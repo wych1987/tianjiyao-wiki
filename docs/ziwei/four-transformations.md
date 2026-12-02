@@ -1,11 +1,18 @@
 ---
 layout: default
 title: 紫微四化飞星速查表：十天干四化口诀、禄权科忌详解与落盘读法
-seo_title: 紫微四化飞星速查表：十天干四化口诀与禄权科忌落盘读法
-description: 【紫微四化飞星速查】一文查清十天干四化口诀表（甲廉破武阳至癸破巨阴贪），详析化禄、化权、化科、化忌的核心含义、十二宫落盘吉凶与生年/大限/流年四化飞星动态推演规则。
+seo_title: 紫微四化飞星速查表：十天干口诀与禄权科忌读法
+description: 紫微四化飞星速查表：整理十天干四化口诀（甲廉破武阳至癸破巨阴贪）、化禄权科忌象义、十二宫落盘吉凶与生年大限流年推演法，支持免费紫微排盘。
 keywords: [ 四化飞星, 十天干四化表, 化禄, 化权, 化科, 化忌, 四化口诀, 紫微斗数排盘, 飞星吉凶 ]
 author: 紫微斗数研究团队
 date: 2025-11-06
+cta_heading: 查完四化口诀，直接排出你的紫微命盘看生年与流年四化
+cta_description: 输入出生时间与性别，主站自动标出你的生年四化、大限四化与当年流年四化落宫，无需手动翻表推飞星。
+cta_primary_url: https://tianjiyao.com/zh/ziwei
+cta_primary_label: 免费排紫微命盘看四化
+cta_secondary_url: https://tianjiyao.com/zh/ziwei/minggong
+cta_secondary_label: 速算紫微命宫身宫
+cta_topic: ziwei-four-transformations
 faqs:
   - question: 什么是紫微斗数的“四化”？化禄、化权、化科、化忌分别代表什么？
     answer: 四化是紫微星曜因天干引动而产生的四种气化流转形态：“化禄”代表机缘、财禄与顺遂（春）；“化权”代表权力、掌控、行动与争胜（夏）；“化科”代表名声、贵人、文墨与解厄（秋）；“化忌”代表阻碍、执念、收敛与变动（冬）。四化是静态星盘运转为动态运势的关键引擎。

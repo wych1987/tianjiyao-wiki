@@ -707,6 +707,64 @@
             color: #fffdf9 !important;
         }
 
+        .wiki-inline-tool-card {
+            margin: 1.75rem 0;
+            padding: 1.2rem 1.35rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 249, 242, 0.96) 0%, rgba(243, 231, 215, 0.88) 100%);
+            border: 1px solid var(--wiki-border-strong);
+            box-shadow: 0 10px 24px rgba(64, 1, 1, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .wiki-inline-tool-card__body {
+            flex: 1 1 320px;
+        }
+
+        .wiki-inline-tool-card__eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--wiki-highlight);
+            margin-bottom: 0.25rem;
+        }
+
+        .wiki-inline-tool-card__title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--wiki-text);
+            margin: 0 0 0.25rem;
+            line-height: 1.4;
+        }
+
+        .wiki-inline-tool-card__desc {
+            font-size: 0.9rem;
+            color: var(--wiki-muted);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        .wiki-inline-tool-card__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .main-content .wiki-callout-btn {
+            color: var(--wiki-accent-strong);
+            text-decoration: none;
+        }
+
+        .main-content .wiki-callout-btn:hover {
+            color: var(--wiki-highlight);
+            text-decoration: none;
+        }
+
         .trigram-calc-widget {
             margin: 1.75rem 0;
             padding: 1.5rem;
@@ -1034,7 +1092,36 @@
 
     <!-- Main Content -->
     <main class="main-content">
-        {{ content }}
+        {% assign raw_article_content = content %}
+        {% unless page.hide_site_cta or page.path == 'index.md' or raw_article_content contains 'wiki-inline-tool-card' %}
+            {% if raw_article_content contains '<h2' %}
+                {% assign h2_segments = raw_article_content | split: '<h2' %}
+                {% if h2_segments.size >= 3 %}
+                    {% capture inline_tool_card %}
+<aside class="wiki-inline-tool-card" aria-label="在线工具入口">
+    <div class="wiki-inline-tool-card__body">
+        <div class="wiki-inline-tool-card__eyebrow">免费在线验证</div>
+        <div class="wiki-inline-tool-card__title">{{ cta_heading }}</div>
+        <p class="wiki-inline-tool-card__desc">{{ cta_description }}</p>
+    </div>
+    <div class="wiki-inline-tool-card__actions">
+        <a class="wiki-callout-btn wiki-callout-btn--primary" href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="inline-tool-card">{{ cta_primary_label }} →</a>
+        {% if cta_secondary_url != blank and cta_secondary_label != blank %}
+        <a class="wiki-callout-btn" href="{{ cta_secondary_url }}" target="_blank" rel="noopener" data-cta-role="secondary" data-cta-slot="inline-tool-card-secondary">{{ cta_secondary_label }}</a>
+        {% endif %}
+    </div>
+</aside>
+                    {% endcapture %}
+                    {{ h2_segments[0] }}<h2{{ h2_segments[1] }}{{ inline_tool_card }}{% for seg in h2_segments offset:2 %}<h2{{ seg }}{% endfor %}
+                {% else %}
+                    {{ raw_article_content }}
+                {% endif %}
+            {% else %}
+                {{ raw_article_content }}
+            {% endif %}
+        {% else %}
+            {{ raw_article_content }}
+        {% endunless %}
     </main>
 
     {% unless page.hide_site_cta %}
