@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ai/ai-introduction.html</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -128,13 +128,13 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ai/knowledge-graph.html</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ai/llm-traditional-prediction.html</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -176,7 +176,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/complete-index.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -194,13 +194,13 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/five-elements.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/four-pillars.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -236,7 +236,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/luck-cycles.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/pattern-analysis.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/ten-gods.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/practice/medical-decision-support-framework.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -482,7 +482,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/practice/self-learning.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -512,7 +512,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/practice/tools-resources.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -554,7 +554,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/earthly-branches.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -566,7 +566,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/heavenly-stems.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -602,19 +602,19 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/shishen-xiangyi-framework.html</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/shishen-xiangyi-misjudgment-cases.html</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/sixty-jiazi.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -632,7 +632,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/yinyang.html</loc>
-    <lastmod>2026-03-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -644,7 +644,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/yijing/bagua.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -704,7 +704,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/yijing/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -722,7 +722,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/yijing/liuyao.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -740,7 +740,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/yijing/najia-system.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -782,7 +782,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/advanced-techniques.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -854,7 +854,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/four-transformations.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -908,7 +908,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/palaces.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -920,13 +920,13 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/pattern-combinations.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/practical-analysis.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -950,7 +950,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/stars.html</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -13,7 +13,7 @@ cta_secondary_url: https://tianjiyao.com/zh/ziwei/minggong
 cta_secondary_label: 先看命宫身宫
 cta_topic: ziwei-life-fortune-cases
 seo_title: 紫微命宫与福德命例：外顺内累如何看
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数命宫与福德命例专题

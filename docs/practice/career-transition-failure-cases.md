@@ -13,7 +13,7 @@ cta_primary_label: 去主站看职业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前转轨机会去占断
 seo_title: 职业转轨失败案例：跳槽误判反面复盘
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 职业转轨失败案例

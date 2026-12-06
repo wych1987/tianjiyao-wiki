@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_primary_label: 去看六爻指南
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接在线起卦
-last_modified_at: 2026-12-06
+last_modified_at: 2026-11-18
 ---
 
 # 六爻学习顺序与完整索引

@@ -6,7 +6,7 @@ keywords: [ 健康风险窗口, 流年健康, 八字流年, 紫微大限, 六爻
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 年度健康风险窗口：八字紫微六爻观察法
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # 年度健康风险窗口

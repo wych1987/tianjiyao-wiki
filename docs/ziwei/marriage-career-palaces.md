@@ -13,7 +13,7 @@ cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看单盘结构
 cta_topic: relationship
 seo_title: 紫微夫妻宫与官禄宫：关系事业联动分析
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数夫妻宫与官禄宫专题

@@ -14,7 +14,7 @@ cta_primary_label: 去主站选适合的入口
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有具体事件先去占断
 seo_title: 跨体系综合判断FAQ：八字紫微六爻分工
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 跨体系综合判断常见问题

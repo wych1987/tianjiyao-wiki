@@ -6,7 +6,7 @@ keywords: [ 大平台还是小团队, offer比较, 职业选择, 紫微官禄, �
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 大平台还是小团队：跨体系职业适配分析
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # 大平台还是小团队

@@ -6,7 +6,7 @@ keywords: [ Rubric模板, AI评测模板, 命理AI, 评分标准, 高风险评�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI评测Rubric模板：问答与风险评分标准
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI评测Rubric模板

@@ -6,7 +6,7 @@ keywords: [ Prompt模板, 提示词规范, AI命理, 高风险模板, 任务拆�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI提示词模板规范：规则与风险分模板
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI提示词模板规范

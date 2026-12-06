@@ -13,7 +13,7 @@ cta_primary_label: 去主站做双盘合盘
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看个人关系结构
 seo_title: 紫微婚姻命例：夫妻宫、福德宫与大限
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数婚姻命例专题

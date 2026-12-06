@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 八字健康命例怎么看：体质偏向、压力结构与风险阶段

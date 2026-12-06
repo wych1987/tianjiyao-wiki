@@ -13,7 +13,7 @@ cta_primary_label: 去主站做八字排盘验证
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
 seo_title: 八字命例分析方法：从命局到大运验证
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 八字命例分析方法

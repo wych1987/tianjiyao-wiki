@@ -6,7 +6,7 @@ keywords: [ RAG失误, 知识库召回, AI案例, 命理知识库, 检索失败,
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI知识库召回失误案例：命中却答偏原因
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI知识库召回失误案例

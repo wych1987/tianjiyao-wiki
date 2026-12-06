@@ -6,7 +6,7 @@ keywords: [ AI评测集, 数据集设计, 命理AI评测, 边界测试, 问答�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI命理评测集设计：规则题与边界题构造
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI评测集设计

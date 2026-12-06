@@ -13,7 +13,7 @@ cta_primary_label: 去主站看财富场域结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 当前项目或回款去占断
 seo_title: 紫微财富命例：财帛、福德与田宅联动
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数财富命例专题

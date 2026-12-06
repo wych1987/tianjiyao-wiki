@@ -34,7 +34,7 @@ cta_primary_label: 去看紫微入门页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先生成紫微命盘
 cta_topic: ziwei-learning-center
-last_modified_at: 2026-12-06
+last_modified_at: 2026-09-18
 ---
 
 # 紫微斗数学习中心：星曜、宫位与命例分析

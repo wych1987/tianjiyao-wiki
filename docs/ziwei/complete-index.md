@@ -13,7 +13,7 @@ cta_primary_label: 去主站做紫微排盘
 cta_secondary_url: https://tianjiyao.com/zh/hepan
 cta_secondary_label: 关系主题去做双盘合盘
 seo_title: 紫微斗数完整索引：星曜宫位到合盘顺序
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 紫微完整索引

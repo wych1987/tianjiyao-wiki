@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看六爻起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
-last_modified_at: 2026-12-06
+last_modified_at: 2026-11-18
 ---
 
 # 六爻应期怎么看：从动爻、合冲到月日引发的推期框架

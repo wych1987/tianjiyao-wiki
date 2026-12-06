@@ -14,7 +14,7 @@ cta_primary_label: 去主站按场景谨慎进入
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有明确恢复问题再去辅助判断
 seo_title: 健康恢复与压力管理FAQ：节奏与边界
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 健康恢复常见问题

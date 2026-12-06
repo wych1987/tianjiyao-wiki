@@ -6,7 +6,7 @@ keywords: [ 知识源污染, RAG污染, AI知识库失效, 命理AI案例, 分�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI知识源污染案例：分层失效如何致错
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI知识源污染案例

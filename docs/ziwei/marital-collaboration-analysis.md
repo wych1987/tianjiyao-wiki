@@ -13,7 +13,7 @@ cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看单盘结构
 cta_topic: relationship
 seo_title: 紫微婚后协同：分工、财务与长期磨合
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数婚后协同专题

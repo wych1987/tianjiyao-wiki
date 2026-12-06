@@ -6,7 +6,7 @@ keywords: [ 收入模式, 财富结构, 八字财运, 紫微财帛, 六爻求财
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 收入模式分类：八字紫微六爻分析框架
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # 收入模式分类判断

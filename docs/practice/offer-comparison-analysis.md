@@ -13,7 +13,7 @@ cta_primary_label: 去主站比较当前 offer
 cta_secondary_url: https://tianjiyao.com/zh/bazi
 cta_secondary_label: 长期职业路径先看八字
 seo_title: Offer比较与待遇选择：跨体系分析框架
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # Offer比较与待遇选择

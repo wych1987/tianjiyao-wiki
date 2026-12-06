@@ -6,7 +6,7 @@ keywords: [ 健康恢复索引, 风险窗口, 复工决策, 恢复慢, 压力管
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 健康与压力恢复索引：科普与边界导航
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # 健康恢复完整索引

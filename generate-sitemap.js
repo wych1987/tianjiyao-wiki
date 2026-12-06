@@ -17,6 +17,21 @@ const DOCS_SITEMAP_PATH = path.join(DOCS_DIR, 'sitemap.xml');
 const ROOT_SITEMAP_PATH = path.join(__dirname, 'sitemap.xml');
 
 function getLastMod(file, filePath) {
+  // 优先使用 front matter 中人工维护的 last_modified_at（仅在正文实质更新时修改）
+  try {
+    const raw0 = fs.readFileSync(filePath, 'utf8');
+    const m0 = raw0.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (m0) {
+      const fm0 = yaml.parse(m0[1]) || {};
+      if (fm0.last_modified_at) {
+        const d0 = new Date(fm0.last_modified_at);
+        if (!Number.isNaN(d0.getTime())) return d0.toISOString().split('T')[0];
+      }
+    }
+  } catch (_) {
+    // fall through to git date
+  }
+
   try {
     const gitDate = execFileSync(
       'git',

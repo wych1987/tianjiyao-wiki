@@ -6,7 +6,7 @@ keywords: [ 知识源分层, AI知识库, 命理知识源, RAG规范, 知识层�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI知识源分层规范：古籍规则与案例分级
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI知识源分层规范

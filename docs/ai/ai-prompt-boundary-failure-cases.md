@@ -6,7 +6,7 @@ keywords: [ Prompt失败案例, 提示词边界, AI命理, 过度输出, LLM约�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI提示词边界失败案例：约束失效分析
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI提示词边界失败案例

@@ -14,7 +14,7 @@ cta_primary_label: 去主站按场景查看
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有明确问题再去占断
 seo_title: 健康风险专题导航：跨体系理性观察路线
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 健康风险专题导航

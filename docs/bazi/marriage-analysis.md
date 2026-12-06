@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘验证
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 八字婚姻感情怎么看：配偶星、日支与关系转折判断顺序

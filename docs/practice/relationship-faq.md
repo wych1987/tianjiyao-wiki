@@ -13,7 +13,7 @@ cta_primary_label: 去主站做关系合盘
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前关系问题去起卦
 seo_title: 婚姻关系FAQ：合婚、复合与婚后协同
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 婚姻关系常见问题

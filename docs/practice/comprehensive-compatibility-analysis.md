@@ -18,7 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘分析
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看双盘结构与关系场
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 综合关系匹配：八字、紫微与六爻的多层判断框架

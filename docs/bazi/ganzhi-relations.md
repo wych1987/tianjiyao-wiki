@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi/four-pillars-calculator
 cta_primary_label: 去主站看四柱
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 八字干支合冲刑害怎么看：判断顺序、真假合化与作用边界

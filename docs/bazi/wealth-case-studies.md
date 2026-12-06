@@ -13,7 +13,7 @@ cta_primary_label: 去主站看财富结构
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
 seo_title: 八字财运命例：食伤生财与财多身弱拆解
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 八字财运命例专题

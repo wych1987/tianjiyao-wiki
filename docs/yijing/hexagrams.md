@@ -25,7 +25,7 @@ cta_primary_label: 去查 64 卦
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有问题就直接起卦
 cta_topic: hexagram-index
-last_modified_at: 2026-12-06
+last_modified_at: 2026-11-18
 ---
 
 # 易经64卦全图解速查表：六十四卦卦名、卦象、卦辞爻辞与八宫世应

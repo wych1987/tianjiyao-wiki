@@ -6,7 +6,7 @@ keywords: [ AI模块索引, AI命理, 知识图谱, LLM, 评估框架, AI伦理 
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI命理模块完整索引：技术、评测与伦理
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI模块完整索引

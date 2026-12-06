@@ -6,7 +6,7 @@ keywords: [ AI命理问答, 问答误判, AI案例, 命理AI, LLM风险, 反面�
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI命理问答误判案例：流畅却失真的原因
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI命理问答误判案例

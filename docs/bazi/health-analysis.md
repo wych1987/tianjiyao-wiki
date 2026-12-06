@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 八字健康怎么看：五行偏枯、寒暖燥湿与风险节奏判断

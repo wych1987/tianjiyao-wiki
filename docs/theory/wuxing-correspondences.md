@@ -6,7 +6,7 @@ keywords: [ 五行对应, 方位, 四时, 颜色, 人体象意, 命理基础 ]
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 五行对应体系：方位、四时与象意总表
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # 五行对应体系

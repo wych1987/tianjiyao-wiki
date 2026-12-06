@@ -13,7 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去在线判断关系题
 cta_secondary_url: https://tianjiyao.com/zh/blog/love-relationships-i-ching
 cta_secondary_label: 先看关系案例
-last_modified_at: 2026-12-06
+last_modified_at: 2026-11-18
 ---
 
 # 六爻婚姻感情怎么看：复合、结婚、分开与世应官财判断

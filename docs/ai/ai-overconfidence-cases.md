@@ -6,7 +6,7 @@ keywords: [ AI过度自信, 命理AI风险, 高风险问答, AI案例, 边界测
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: AI过度自信案例：模型何时夸大确定性
-last_modified_at: 2026-12-06
+last_modified_at: 2026-03-22
 ---
 
 # AI过度自信案例

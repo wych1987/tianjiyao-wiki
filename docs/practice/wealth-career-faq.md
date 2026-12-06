@@ -13,7 +13,7 @@ cta_primary_label: 去主站看财富事业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前决策去占断
 seo_title: 财富事业FAQ：跳槽、创业、副业与收入
-last_modified_at: 2026-12-06
+last_modified_at: 2026-07-11
 ---
 
 # 财富事业常见问题
