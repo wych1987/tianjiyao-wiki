@@ -3,8 +3,9 @@ layout: default
 title: AI命理协作流程：人工判断与模型辅助如何分工
 description: 系统讨论 AI 命理系统中人工与模型的分工边界、协作流程与复核机制，帮助理解怎样把 AI 用成辅助工具而不是失控的替代者。
 keywords: [ AI命理协作, 人工复核, 工作流, 命理AI, 边界, 辅助决策 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # AI命理协作流程

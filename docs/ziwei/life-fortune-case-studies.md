@@ -3,7 +3,7 @@ layout: default
 title: 紫微命宫与福德命例怎么看：外在顺时为什么人还很累
 description: 讲清紫微命宫与福德命例怎么看，包括人格主轴、精神承受和内在消化能力，适合开始练“外在结构”和“内在感受”一起看的命例。
 keywords: [ 紫微斗数命宫命例, 紫微斗数福德命例, 命宫, 福德宫, 人格主轴, 内在承受 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 命运命例读到这里，下一步该回主站用真实命盘练主轴判断
 cta_description: 这页已经把本命结构和阶段起伏拆开了。要把方法变成手感，最直接的动作就是回主站做一轮真实命盘验证。
@@ -12,6 +12,8 @@ cta_primary_label: 去主站做紫微排盘验证
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/minggong
 cta_secondary_label: 先看命宫身宫
 cta_topic: ziwei-life-fortune-cases
+seo_title: 紫微命宫与福德命例：外顺内累如何看
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数命宫与福德命例专题

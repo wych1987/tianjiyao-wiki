@@ -3,8 +3,10 @@ layout: default
 title: AI知识源分层规范：古籍、规则、案例与站内文档如何分级
 description: 系统讲解 AI 命理知识源的分层规范，涵盖古籍原文、现代解释、规则库、案例库与站内文档的组织方式，帮助构建更稳的知识系统。
 keywords: [ 知识源分层, AI知识库, 命理知识源, RAG规范, 知识层级, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI知识源分层规范：古籍规则与案例分级
+last_modified_at: 2026-12-06
 ---
 
 # AI知识源分层规范

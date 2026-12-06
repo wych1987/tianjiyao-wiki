@@ -1,22 +1,17 @@
 # 天机爻 Wiki robots.txt
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://wiki.tianjiyao.com/sitemap.xml
-
-# 禁止访问的目录
 Disallow: /_site/
 Disallow: /assets/vendor/
 Disallow: /.git/
+Disallow: /docs/
 
-# 允许主要内容目录
-Allow: /bazi/
-Allow: /ziwei/
-Allow: /yijing/
-Allow: /ai/
-Allow: /theory/
-Allow: /practice/
+# 明确允许搜索型 AI 爬虫抓取公开知识库内容（GEO）
+User-agent: OAI-SearchBot
+Allow: /
 
-# 爬虫延迟（秒）
-Crawl-delay: 1
+User-agent: PerplexityBot
+Allow: /
+
+# Sitemap
+Sitemap: https://wiki.tianjiyao.com/sitemap.xml

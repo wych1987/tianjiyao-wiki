@@ -3,8 +3,9 @@ layout: default
 title: AI技术在周易占卜中的创新应用
 description: 探索人工智能如何辅助周易占卜，提升分析效率和准确性，适合建立断卦框架、分类占断与实战进阶，帮助读者快速建立清晰的理解框架。
 keywords: [ AI占卜, 人工智能, 周易AI, 智能解卦, 机器学习, 知识图谱 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2025-11-06
+last_modified_at: 2026-03-22
 ---
 
 # AI技术在周易研究中的应用与实践

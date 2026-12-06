@@ -3,16 +3,17 @@ layout: default
 title: 八字学习顺序与完整索引：从四柱到命例的全模块导航
 description: 汇总天机爻 Wiki 八字模块中的基础页、方法页、专题页、命例页与 FAQ，适合先理清八字学习顺序，再按目录继续深读。
 keywords: [ 八字索引, 四柱导航, 十神导航, 八字命例, 八字FAQ, 八字学习路线 ]
-author: 八字命理研究组
+author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_topic: bazi-index
-seo_title: 八字学习顺序与完整索引：从四柱到命例的全模块导航
+seo_title: 八字完整索引：四柱、十神到命例学习路
 cta_heading: 想先把八字学习顺序走一遍？直接去主站八字页
 cta_description: 这页负责整理八字模块目录；如果你想先看真实命盘里四柱、五行、十神和下一步阅读方向，主站八字页更适合先入门，再回来按索引深读。
 cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去看八字总页
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先看主站知识库
+last_modified_at: 2026-12-06
 ---
 
 # 八字学习顺序与完整索引
@@ -37,7 +38,7 @@ cta_secondary_label: 先看主站知识库
 2. [四柱排盘规则](four-pillars.md)
 3. [五行生克与平衡逻辑](five-elements.md)
 4. [十神体系详解](ten-gods.md)
-5. [十神体系详解：从古典到现代](ten-gods-enhanced.md)
+5. [十神象意框架](../theory/shishen-xiangyi-framework.md)
 
 ## 三、核心方法页
 

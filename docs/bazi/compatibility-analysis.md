@@ -3,7 +3,7 @@ layout: default
 title: 八字合婚怎么看：关系结构、配偶星与大运同步判断
 description: 想看八字合婚，先分开看双方各自婚姻结构，再看日主关系、配偶星、日支互动和大运流年是否同步，判断会比只看属相或单一标签更稳。
 keywords: [ 八字合婚怎么看, 八字合盘, 婚配分析, 配偶星, 日支, 大运同步 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 八字合婚怎么看｜关系结构、配偶星与大运同步判断
 cta_topic: compatibility
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘验证
 cta_secondary_url: https://tianjiyao.com/zh/bazi
 cta_secondary_label: 先看个人命盘
+last_modified_at: 2026-07-11
 ---
 
 # 八字合婚怎么看：关系结构、配偶星与大运同步判断

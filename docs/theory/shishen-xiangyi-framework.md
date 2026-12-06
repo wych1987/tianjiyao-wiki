@@ -3,8 +3,10 @@ layout: default
 title: 十神象意框架：关系语言如何落到人物、资源与现实情境
 description: 系统讲解十神的象意形成机制与现实映射方法，帮助学习者理解比劫、食伤、财星、官杀、印星如何从五行关系落到人物、资源与具体问题。
 keywords: [ 十神象意, 十神框架, 比劫, 食伤, 财官印, 八字理论 ]
-author: 命理理论研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: 十神象意框架：从关系语言到现实情境
+last_modified_at: 2026-12-06
 ---
 
 # 十神象意框架
@@ -136,6 +138,6 @@ date: 2026-03-22
 
 1. [象意思维基础：类象、取象与跨体系理解框架](xiangyi-thinking.md)
 2. [五行对应体系：方位、四时、颜色与人体象意的统一框架](wuxing-correspondences.md)
-3. [十神体系：理论与应用全解](../bazi/ten-gods-enhanced.md)
+3. [八字十神详解与读盘顺序](../bazi/ten-gods.md)
 4. [八字用神喜忌与调候通关：从扶抑到病药的完整思路](../bazi/yongshen-tiaohou.md)
 5. [财运与事业判断](../bazi/wealth-career-analysis.md)

@@ -3,7 +3,7 @@ layout: default
 title: 健康恢复常见问题：压力、恢复慢、复工与风险窗口 FAQ
 description: 集中回答健康恢复主题下的高频问题，包括压力管理、恢复慢、病势反复、复工决策与年度风险窗口，适合专题检索与实务参考。
 keywords: [ 健康恢复FAQ, 压力管理, 恢复慢, 复工问题, 风险窗口, 健康专题 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_mode: light
 cta_topic: health-boundary
@@ -13,6 +13,8 @@ cta_primary_url: https://tianjiyao.com/zh
 cta_primary_label: 去主站按场景谨慎进入
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有明确恢复问题再去辅助判断
+seo_title: 健康恢复与压力管理FAQ：节奏与边界
+last_modified_at: 2026-12-06
 ---
 
 # 健康恢复常见问题

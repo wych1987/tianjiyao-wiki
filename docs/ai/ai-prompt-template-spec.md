@@ -3,8 +3,10 @@ layout: default
 title: AI提示词模板规范：规则题、解释题与高风险题怎样分模板
 description: 提供一套可复用的 AI 提示词模板规范，区分规则题、解释题与高风险题的模板骨架，帮助降低同一提示词污染所有任务的问题。
 keywords: [ Prompt模板, 提示词规范, AI命理, 高风险模板, 任务拆分, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI提示词模板规范：规则与风险分模板
+last_modified_at: 2026-12-06
 ---
 
 # AI提示词模板规范

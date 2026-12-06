@@ -3,7 +3,7 @@ layout: default
 title: 六爻出行结果怎么看：旅行、搬家与调动能不能成行
 description: 系统讲解六爻出行结果怎么看，涵盖出差、旅行、搬迁、调动、远行、异地发展等题目的世应、父母、官鬼与动静远近判断。
 keywords: [ 六爻出行, 六爻迁移, 六爻旅行, 六爻搬家, 六爻调动, 世应, 父母爻 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: yijing-travel
 seo_title: 六爻出行结果怎么看：旅行、搬家与调动能不能成行
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看周易起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
+last_modified_at: 2026-11-18
 ---
 
 # 六爻出行结果怎么看：旅行、搬家与调动能不能成行

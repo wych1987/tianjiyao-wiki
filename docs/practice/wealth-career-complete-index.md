@@ -3,8 +3,10 @@ layout: default
 title: 财富事业完整索引：从职业定位到跳槽决策的全站导航
 description: 汇总天机爻 Wiki 中与财富事业相关的总纲页、场景页、失败案例、决策对照页与 FAQ，建立一张可直接使用的财富事业完整索引。
 keywords: [ 财富事业索引, 跳槽导航, 创业导航, 副业导航, offer比较, 职业决策 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: 财富事业完整索引：职业与跳槽全站导航
+last_modified_at: 2026-12-06
 ---
 
 # 财富事业完整索引

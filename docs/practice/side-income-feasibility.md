@@ -9,7 +9,7 @@ keywords:
   - 第二收入来源
   - 八字紫微六爻副业分析
   - 主副业平衡
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: 副业题最怕只凭感觉上，先去主站验证你有没有第二收入承接力
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看副业承接结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前副业机会去占断
+last_modified_at: 2026-07-11
 ---
 
 # 副业与兼职可行性：八字、紫微与六爻的综合判断框架

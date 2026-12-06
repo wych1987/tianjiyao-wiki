@@ -3,8 +3,9 @@ layout: default
 title: 十神象意误判案例：把标签当结论时最容易错在哪里
 description: 通过多个反面案例拆解十神象意中的常见误判，帮助学习者理解为什么把比劫、食伤、财星、官杀、印星直接当固定标签，往往会导致判断失真。
 keywords: [ 十神误判, 十神案例, 十神象意, 八字反例, 命理误区, 八字学习 ]
-author: 命理理论研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-12-06
 ---
 
 # 十神象意误判案例
@@ -129,6 +130,6 @@ date: 2026-03-22
 
 1. [十神象意框架：关系语言如何落到人物、资源与现实情境](shishen-xiangyi-framework.md)
 2. [象意思维基础：类象、取象与跨体系理解框架](xiangyi-thinking.md)
-3. [十神体系：理论与应用全解](../bazi/ten-gods-enhanced.md)
+3. [八字十神详解与读盘顺序](../bazi/ten-gods.md)
 4. [命理学习常见误区：入门避坑与纠错方法](../practice/common-mistakes.md)
 5. [八字事业命例专题](../bazi/career-case-studies.md)

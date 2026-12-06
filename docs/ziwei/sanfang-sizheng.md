@@ -3,7 +3,7 @@ layout: default
 title: 紫微三方四正怎么看：本宫、对宫和结构骨架怎么连
 description: 讲清紫微三方四正怎么看，包括本宫、对宫、借星和结构承接关系，适合开始建立整张盘的阅读骨架。
 keywords: [ 紫微斗数, 三方四正, 对宫, 借星, 宫位结构, 读盘框架 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 紫微三方四正怎么看：结构化读盘骨架
 cta_heading: 想先把读盘结构骨架看清？直接去主站看入门页
@@ -13,6 +13,7 @@ cta_primary_label: 去看紫微入门页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/minggong
 cta_secondary_label: 先看命宫身宫
 cta_topic: ziwei-sanfang-sizheng
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数三方四正与对宫体系

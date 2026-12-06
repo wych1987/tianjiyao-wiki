@@ -11,6 +11,8 @@ keywords:
   - 知识图谱
   - 大语言模型
 date: 2025-11-06
+author: 天机爻 Wiki 编辑部
+last_modified_at: 2026-11-18
 ---
 
 # AI 命理与传统玄学

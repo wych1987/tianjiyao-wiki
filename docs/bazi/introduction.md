@@ -11,7 +11,7 @@ keywords:
   - 子平命理
   - 十神体系
   - 命理格局
-author: 天机爻学术团队
+author: 天机爻 Wiki 编辑部
 date: 2024-01-15
 breadcrumbs:
   - name: 首页
@@ -28,6 +28,7 @@ cta_primary_label: 去看在线八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/bazi/four-pillars-calculator
 cta_secondary_label: 先算四柱
 cta_topic: bazi-introduction
+last_modified_at: 2026-07-11
 ---
 
 # 八字入门先看什么：天干地支、四柱与十神基础

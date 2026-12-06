@@ -3,8 +3,10 @@ layout: default
 title: AI命理问答误判案例：回答流畅却判断失真的常见问题
 description: 通过多个反面案例拆解 AI 命理问答中的常见误判，帮助理解为什么回答流畅、术语正确并不等于判断可靠。
 keywords: [ AI命理问答, 问答误判, AI案例, 命理AI, LLM风险, 反面案例 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI命理问答误判案例：流畅却失真的原因
+last_modified_at: 2026-12-06
 ---
 
 # AI命理问答误判案例

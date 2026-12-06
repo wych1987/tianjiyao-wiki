@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" role="img" aria-label="五行相生与相克循环关系图">
+  <rect width="800" height="440" rx="20" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <text x="400" y="42" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="22" font-weight="700" fill="#400101">五行相生（外环顺行）与相克（内星交叉）关系图</text>
+  <defs>
+    <marker id="arr-sheng" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f6f4e"/>
+    </marker>
+    <marker id="arr-ke" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <!-- 相生外圈: 木(400,115)->火(575,215)->土(510,360)->金(290,360)->水(225,215)->木 -->
+  <path d="M 442 126 Q 520 145 552 184" fill="none" stroke="#2f6f4e" stroke-width="3" marker-end="url(#arr-sheng)"/>
+  <path d="M 570 258 Q 560 315 538 336" fill="none" stroke="#2f6f4e" stroke-width="3" marker-end="url(#arr-sheng)"/>
+  <path d="M 465 370 Q 400 390 335 370" fill="none" stroke="#2f6f4e" stroke-width="3" marker-end="url(#arr-sheng)"/>
+  <path d="M 262 336 Q 240 315 230 258" fill="none" stroke="#2f6f4e" stroke-width="3" marker-end="url(#arr-sheng)"/>
+  <path d="M 248 184 Q 280 145 358 126" fill="none" stroke="#2f6f4e" stroke-width="3" marker-end="url(#arr-sheng)"/>
+  <!-- 相克内星: 木->土->水->火->金->木 -->
+  <line x1="418" y1="156" x2="492" y2="320" stroke="#a64141" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-ke)"/>
+  <line x1="472" y1="342" x2="266" y2="236" stroke="#a64141" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-ke)"/>
+  <line x1="270" y1="215" x2="530" y2="215" stroke="#a64141" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-ke)"/>
+  <line x1="534" y1="236" x2="328" y2="342" stroke="#a64141" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-ke)"/>
+  <line x1="308" y1="320" x2="382" y2="156" stroke="#a64141" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-ke)"/>
+  <!-- Nodes -->
+  <g font-family="-apple-system,PingFang SC,sans-serif" text-anchor="middle">
+    <circle cx="400" cy="115" r="40" fill="#e6f4ea" stroke="#2f6f4e" stroke-width="2.5"/>
+    <text x="400" y="114" font-size="22" font-weight="700" fill="#1f4d36">木</text>
+    <text x="400" y="135" font-size="12" fill="#2f6f4e">春 · 东 · 生发</text>
+
+    <circle cx="575" cy="215" r="40" fill="#fdeceb" stroke="#a64141" stroke-width="2.5"/>
+    <text x="575" y="214" font-size="22" font-weight="700" fill="#8c3535">火</text>
+    <text x="575" y="235" font-size="12" fill="#a64141">夏 · 南 · 炎上</text>
+
+    <circle cx="510" cy="360" r="40" fill="#f7eedc" stroke="#8e5b2f" stroke-width="2.5"/>
+    <text x="510" y="359" font-size="22" font-weight="700" fill="#714624">土</text>
+    <text x="510" y="380" font-size="12" fill="#8e5b2f">四季 · 中 · 承载</text>
+
+    <circle cx="290" cy="360" r="40" fill="#f3f4f6" stroke="#6b7280" stroke-width="2.5"/>
+    <text x="290" y="359" font-size="22" font-weight="700" fill="#374151">金</text>
+    <text x="290" y="380" font-size="12" fill="#4b5563">秋 · 西 · 收敛</text>
+
+    <circle cx="225" cy="215" r="40" fill="#e8f1fb" stroke="#2b5b84" stroke-width="2.5"/>
+    <text x="225" y="214" font-size="22" font-weight="700" fill="#1d4466">水</text>
+    <text x="225" y="235" font-size="12" fill="#2b5b84">冬 · 北 · 润下</text>
+  </g>
+  <!-- Legend -->
+  <line x1="60" y1="412" x2="100" y2="412" stroke="#2f6f4e" stroke-width="3"/>
+  <text x="110" y="417" font-family="-apple-system,PingFang SC,sans-serif" font-size="14" fill="#400101">实线：相生（木→火→土→金→水→木）</text>
+  <line x1="430" y1="412" x2="470" y2="412" stroke="#a64141" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="480" y="417" font-family="-apple-system,PingFang SC,sans-serif" font-size="14" fill="#400101">虚线：相克（木→土→水→火→金→木）</text>
+</svg>

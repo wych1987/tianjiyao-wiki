@@ -9,7 +9,7 @@ keywords:
   - 紫微斗数入门
   - 紫微四化怎么学
   - 紫微合盘问题
-author: 紫微斗数研究组
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: ziwei-faq
 cta_heading: 紫微 FAQ 读到这里，通常已经可以带着自己的盘面问题去主站验证
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/ziwei
 cta_primary_label: 去主站看紫微分析
 cta_secondary_url: https://tianjiyao.com/zh/hepan
 cta_secondary_label: 关系问题直接去合盘
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数常见问题

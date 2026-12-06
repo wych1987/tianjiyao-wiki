@@ -3,9 +3,9 @@ layout: default
 title: 八字健康怎么看：五行偏枯、寒暖燥湿与风险节奏判断
 description: 想看八字健康，先抓五行偏枯、寒暖燥湿、长期压力结构和大运流年触发顺序，再把体质偏向和阶段性风险放回命盘里看。
 keywords: [ 八字健康怎么看, 八字体质, 五行偏枯, 寒暖燥湿, 健康风险, 大运流年 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 八字健康怎么看｜五行偏枯、寒暖燥湿与风险节奏判断
+seo_title: 八字健康怎么看：五行偏枯与寒暖节奏
 cta_topic: health-bazi
 cta_heading: 想把健康节奏放回自己的命盘看？先回主站八字页
 cta_description: 这页负责讲五行偏枯、寒暖燥湿和阶段性风险的判断顺序；如果你想先把自己的四柱、五行和长期结构对起来，主站八字页更适合先入门。如果你还想继续补阅读顺序，也可以先回知识库。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
+last_modified_at: 2026-12-06
 ---
 
 # 八字健康怎么看：五行偏枯、寒暖燥湿与风险节奏判断

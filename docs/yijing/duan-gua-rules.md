@@ -3,7 +3,7 @@ layout: default
 title: 六爻断卦怎么判断：用神、旺衰与应期的核心顺序
 description: 系统讲解六爻断卦法则与判断顺序：全面梳理选取用神、审视日月生克、辨析旬空月破与冲合刑害的核心逻辑。建立条理分明的解卦思维模型，适合易友系统提升断卦分析水平。
 keywords: [ 六爻断卦, 用神, 旺衰, 旬空, 月破, 应期, 生克冲合 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 六爻断卦怎么判断：用神、旺衰与应期的核心顺序
 cta_heading: 想先把六爻断卦顺序看清？直接去主站六爻指南
@@ -13,6 +13,7 @@ cta_primary_label: 去看六爻指南
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接在线起卦
 cta_topic: duan-gua-rules
+last_modified_at: 2026-11-18
 ---
 
 # 六爻断卦怎么判断：用神、旺衰与应期的核心顺序

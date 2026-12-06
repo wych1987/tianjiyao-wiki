@@ -3,7 +3,7 @@ layout: default
 title: 紫微命例怎么分析：先看结构还是先断事情
 description: 讲清紫微命例怎么分析，包括主轴、三方四正、四化和大限流年验证顺序，适合开始练真实命盘拆解。
 keywords: [ 紫微斗数命例, 紫微案例分析, 三方四正, 四化飞星, 大限流年, 命盘解读 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: ziwei-case-method
 cta_heading: 命例方法读完后，最该做的是回主站拿真实星盘练结构
@@ -12,6 +12,7 @@ cta_primary_url: https://tianjiyao.com/zh/ziwei
 cta_primary_label: 去主站做紫微排盘验证
 cta_secondary_url: https://tianjiyao.com/zh/hepan
 cta_secondary_label: 关系主题去做双盘比较
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数命例分析方法

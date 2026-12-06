@@ -3,8 +3,10 @@ layout: default
 title: AI评测集设计：命理问答、规则题与高风险边界如何构造
 description: 系统讲解 AI 命理系统的评测集设计方法，涵盖规则题、问答题、边界题与高风险场景测试，帮助建立更可信的 AI 评估体系。
 keywords: [ AI评测集, 数据集设计, 命理AI评测, 边界测试, 问答评测, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI命理评测集设计：规则题与边界题构造
+last_modified_at: 2026-12-06
 ---
 
 # AI评测集设计

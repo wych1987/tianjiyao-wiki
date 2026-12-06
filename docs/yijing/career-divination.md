@@ -3,7 +3,7 @@ layout: default
 title: 六爻工作问题怎么看：官鬼、父母与岗位变动判断
 description: 系统讲解六爻工作问题怎么看，涵盖求职、升职、跳槽、创业、岗位调整等题目的官鬼、父母、世应与阶段变化判断。
 keywords: [ 六爻事业, 六爻求职, 六爻升职, 六爻跳槽, 官鬼爻, 父母爻 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: career-wealth
 seo_title: 六爻工作问题怎么看：官鬼、父母与岗位变动判断
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看周易起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先看案例库
+last_modified_at: 2026-11-18
 ---
 
 # 六爻工作问题怎么看：官鬼、父母与岗位变动判断

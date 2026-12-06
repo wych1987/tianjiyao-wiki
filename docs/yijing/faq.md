@@ -9,7 +9,7 @@ keywords:
   - 六爻入门
   - 六爻应期问题
   - 六爻准不准
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: yijing-faq
 cta_heading: 想先把常见问题对应到真实起卦？直接去主站周易入口
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看周易起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
+last_modified_at: 2026-11-18
 ---
 
 # 六爻与周易常见问题

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://wiki.tianjiyao.com/about.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://wiki.tianjiyao.com/ai/ai-evaluation-dataset-design.html</loc>
     <lastmod>2026-03-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -194,7 +200,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/four-pillars.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -230,7 +236,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/luck-cycles.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -254,12 +260,6 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/bazi/special-pattern-case-studies.html</loc>
-    <lastmod>2026-07-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://wiki.tianjiyao.com/bazi/ten-gods-enhanced.html</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -554,7 +554,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/earthly-branches.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -566,7 +566,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/theory/heavenly-stems.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -644,7 +644,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/yijing/bagua.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -722,7 +722,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/yijing/liuyao.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -854,7 +854,7 @@
   </url>
   <url>
     <loc>https://wiki.tianjiyao.com/ziwei/four-transformations.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="紫微斗数十二宫位分布与三方四正联动示意图">
+  <rect width="800" height="420" rx="20" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <text x="400" y="38" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="21" font-weight="700" fill="#400101">紫微斗数十二宫位盘式与“三方四正”联动结构</text>
+  <g font-family="-apple-system,PingFang SC,sans-serif" text-anchor="middle">
+    <!-- 4x4 outer ring (12 palaces) -->
+    <!-- Row 1: 巳 午 未 申 -->
+    <rect x="90" y="58" width="150" height="74" fill="#f7f2e8" stroke="#c9b28d"/><text x="165" y="92" font-size="16" font-weight="700" fill="#400101">迁移宫（对宫）</text><text x="165" y="114" font-size="12" fill="#a64141">外在环境 · 冲照命宫</text>
+    <rect x="240" y="58" width="155" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="317" y="92" font-size="15" font-weight="600" fill="#400101">疾厄宫</text><text x="317" y="114" font-size="12" fill="#6a5240">体质承压</text>
+    <rect x="395" y="58" width="155" height="74" fill="#fdeceb" stroke="#a64141" stroke-width="2"/><text x="472" y="92" font-size="16" font-weight="700" fill="#8c3535">财帛宫（三合）</text><text x="472" y="114" font-size="12" fill="#a64141">资源获取与理财</text>
+    <rect x="550" y="58" width="160" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="630" y="92" font-size="15" font-weight="600" fill="#400101">子女宫</text><text x="630" y="114" font-size="12" fill="#6a5240">子女 · 产出</text>
+    <!-- Row 2 left/right -->
+    <rect x="90" y="132" width="150" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="165" y="166" font-size="15" font-weight="600" fill="#400101">交友宫</text><text x="165" y="188" font-size="12" fill="#6a5240">人脉协作</text>
+    <rect x="550" y="132" width="160" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="630" y="166" font-size="15" font-weight="600" fill="#400101">夫妻宫</text><text x="630" y="188" font-size="12" fill="#6a5240">伴侣情感</text>
+    <!-- Row 3 left/right -->
+    <rect x="90" y="206" width="150" height="74" fill="#fdeceb" stroke="#a64141" stroke-width="2"/><text x="165" y="240" font-size="16" font-weight="700" fill="#8c3535">官禄宫（三合）</text><text x="165" y="262" font-size="12" fill="#a64141">事业与行动方式</text>
+    <rect x="550" y="206" width="160" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="630" y="240" font-size="15" font-weight="600" fill="#400101">兄弟宫</text><text x="630" y="262" font-size="12" fill="#6a5240">手足平辈</text>
+    <!-- Row 4: 寅 丑 子 亥 -->
+    <rect x="90" y="280" width="150" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="165" y="314" font-size="15" font-weight="600" fill="#400101">田宅宫</text><text x="165" y="336" font-size="12" fill="#6a5240">家宅资产</text>
+    <rect x="240" y="280" width="155" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="317" y="314" font-size="15" font-weight="600" fill="#400101">福德宫</text><text x="317" y="336" font-size="12" fill="#6a5240">精神与情绪</text>
+    <rect x="395" y="280" width="155" height="74" fill="#fffdf9" stroke="#c9b28d"/><text x="472" y="314" font-size="15" font-weight="600" fill="#400101">父母宫</text><text x="472" y="336" font-size="12" fill="#6a5240">长辈权威</text>
+    <rect x="550" y="280" width="160" height="74" fill="#a64141" stroke="#8c3535" stroke-width="2"/><text x="630" y="314" font-size="17" font-weight="700" fill="#fffdf9">命宫（本宫）</text><text x="630" y="336" font-size="12" fill="#fdeceb">全盘核心枢纽</text>
+    <!-- Center box -->
+    <rect x="240" y="132" width="310" height="148" fill="#f3e7d7" stroke="#c9b28d"/>
+    <text x="395" y="176" font-size="18" font-weight="700" fill="#400101">中宫：三方四正联动</text>
+    <text x="395" y="206" font-size="14" fill="#6a5240">本宫（命宫） + 对宫（迁移宫）</text>
+    <text x="395" y="232" font-size="14" fill="#6a5240">+ 三合位（财帛宫 · 官禄宫）</text>
+    <text x="395" y="260" font-size="13" fill="#8e5b2f">读盘核心：绝不孤立看单宫</text>
+  </g>
+  <text x="400" y="392" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" fill="#6a5240">注：本图为十二宫相对位置与三方四正联动示意，实际盘面命宫可落于十二地支任意一宫</text>
+</svg>

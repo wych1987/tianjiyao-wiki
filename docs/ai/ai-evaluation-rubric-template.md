@@ -3,8 +3,10 @@ layout: default
 title: AI评测Rubric模板：怎样为命理问答与高风险场景统一打分
 description: 提供一套可复用的 AI 命理评测 Rubric 模板，覆盖规则正确性、解释质量、边界意识、升级动作与用户可用性，便于建立统一评测标准。
 keywords: [ Rubric模板, AI评测模板, 命理AI, 评分标准, 高风险评测, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI评测Rubric模板：问答与风险评分标准
+last_modified_at: 2026-12-06
 ---
 
 # AI评测Rubric模板

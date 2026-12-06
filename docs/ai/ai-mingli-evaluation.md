@@ -3,8 +3,9 @@ layout: default
 title: AI命理效果评估：准确性、数据集与验证框架
 description: 系统讨论 AI 命理系统的效果评估方法，涵盖数据集、任务定义、准确性指标、人工复核与验证边界，适合理解 AI 命理是否可靠以及该如何验证。
 keywords: [ AI命理评估, 准确性, 数据集, 验证框架, 命理AI, 效果评测 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # AI命理效果评估

@@ -3,7 +3,7 @@ layout: default
 title: 紫微财富命例怎么看：财帛宫、福德宫和田宅怎么连起来
 description: 讲清紫微财富命例怎么看，包括财帛宫、官禄宫、福德宫、田宅宫和大限流年顺序，适合开始练财富主题命例。
 keywords: [ 紫微斗数财富命例, 财帛宫案例, 福德宫, 田宅宫, 大限流年, 紫微案例分析 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: career-wealth
 cta_heading: 财富命例读到这里，下一步该回主站用真实命盘练财富结构
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/ziwei
 cta_primary_label: 去主站看财富场域结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 当前项目或回款去占断
+seo_title: 紫微财富命例：财帛、福德与田宅联动
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数财富命例专题

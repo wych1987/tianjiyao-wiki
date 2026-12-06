@@ -3,8 +3,10 @@ layout: default
 title: AI评测集失败案例：分数看起来不错却不能真实反映系统能力
 description: 通过多个反面案例拆解 AI 命理评测集设计中的常见失败方式，帮助理解为什么指标正常、分数漂亮，系统仍然可能在真实场景里频繁失误。
 keywords: [ AI评测失败, 评测集案例, 命理AI评估, 数据集失误, 边界测试失败, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI评测集失败案例：高分背后的失真原因
+last_modified_at: 2026-12-06
 ---
 
 # AI评测集失败案例

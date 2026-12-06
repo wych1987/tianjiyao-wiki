@@ -3,7 +3,7 @@ layout: default
 title: 紫微事业命例怎么看：先看官禄宫还是先看命财官迁
 description: 讲清紫微事业命例怎么看，包括官禄宫、命宫、财帛宫、迁移宫和大限起势顺序，适合开始练事业主题的真实命盘。
 keywords: [ 紫微斗数事业命例, 官禄宫案例, 命财官迁, 大限起势, 紫微案例分析 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 事业命例读到这里，下一步该回主站拿真实命盘练结构
 cta_description: 这页已经把官禄、命宫、财帛和迁移的事业逻辑拆开了。要把方法变成手感，最直接的动作就是回主站做一轮真实命盘验证。
@@ -12,6 +12,7 @@ cta_primary_label: 去主站做紫微排盘验证
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/guide
 cta_secondary_label: 先看紫微入门页
 cta_topic: career-wealth
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数事业命例专题

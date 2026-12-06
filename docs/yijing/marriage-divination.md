@@ -3,16 +3,17 @@ layout: default
 title: 六爻婚姻感情怎么看：复合、结婚、分开与世应官财判断
 description: 系统讲解六爻婚姻感情问题怎么看，涵盖恋爱、复合、结婚、离婚等题目的取用神、世应关系、竞争干扰与应期判断。
 keywords: [ 六爻婚姻, 六爻感情, 六爻复合, 六爻离婚, 世应, 妻财, 官鬼 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: relationship
-seo_title: 六爻婚姻感情怎么看：复合、结婚、分开与世应官财判断
+seo_title: 六爻婚姻感情占断：世应官财与复合判断
 cta_heading: 想直接问关系题？去主站带着当前问题在线起卦
 cta_description: 这页负责讲感情题的用神、世应、干扰爻和应期；如果你已经有明确对象和当前阶段，主站周易入口更适合先判断。想先看别人怎么拆关系题，也可以先去关系案例页。
 cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去在线判断关系题
 cta_secondary_url: https://tianjiyao.com/zh/blog/love-relationships-i-ching
 cta_secondary_label: 先看关系案例
+last_modified_at: 2026-12-06
 ---
 
 # 六爻婚姻感情怎么看：复合、结婚、分开与世应官财判断

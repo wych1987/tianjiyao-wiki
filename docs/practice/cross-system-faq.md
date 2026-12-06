@@ -3,7 +3,7 @@ layout: default
 title: 跨体系综合判断常见问题：八字、紫微与六爻如何一起使用
 description: 集中回答跨体系综合判断中的高频问题，包括八字、紫微与六爻各看什么、结论为何不同、如何组合使用以及常见误区。
 keywords: [ 跨体系FAQ, 八字紫微六爻, 综合判断, 命理比较, 多体系分析, 命理FAQ ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_mode: light
 cta_topic: system-selection
@@ -13,6 +13,8 @@ cta_primary_url: https://tianjiyao.com/zh
 cta_primary_label: 去主站选适合的入口
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有具体事件先去占断
+seo_title: 跨体系综合判断FAQ：八字紫微六爻分工
+last_modified_at: 2026-12-06
 ---
 
 # 跨体系综合判断常见问题

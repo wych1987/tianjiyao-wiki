@@ -3,7 +3,7 @@ layout: default
 title: 八字日主旺衰怎么看：月令、通根与判断顺序
 description: 想看八字日主旺衰，先抓月令、通根、透干和寒暖燥湿的判断顺序，再回到自己的命盘看身强身弱、结构承载和后续用神方向。
 keywords: [ 八字日主旺衰怎么看, 身强身弱, 月令, 通根, 透干, 从格, 子平 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 八字日主旺衰怎么看｜月令、通根与判断顺序
 cta_topic: bazi-strength
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字分析
 cta_secondary_url: https://tianjiyao.com/zh/bazi/yongshen
 cta_secondary_label: 继续看用神
+last_modified_at: 2026-07-11
 ---
 
 # 八字日主旺衰怎么看：月令、通根与判断顺序

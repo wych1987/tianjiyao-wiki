@@ -9,7 +9,7 @@ keywords:
   - 八字紫微六爻职业判断
   - 转行时机
   - 平台切换风险
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: 跳槽转行这类题目，最适合把长期结构和眼前节点拆开验证
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 先去主站看长期职业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前机会去占断
+last_modified_at: 2026-07-11
 ---
 
 # 职业转轨与跳槽判断：八字、紫微与六爻的综合分析框架

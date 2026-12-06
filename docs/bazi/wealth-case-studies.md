@@ -3,7 +3,7 @@ layout: default
 title: 八字财运命例专题：从食伤生财到财多身弱的案例化分析
 description: 通过标准化命例分析方法，系统展示八字财运判断在不同命局中的应用，重点分析财星、食伤、比劫与大运兑现逻辑。
 keywords: [ 八字财运命例, 八字案例, 食伤生财, 财多身弱, 比劫夺财, 大运 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: career-wealth
 cta_heading: 财富命例看到这里，下一步就该回主站看自己的财富结构
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看财富结构
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+seo_title: 八字财运命例：食伤生财与财多身弱拆解
+last_modified_at: 2026-12-06
 ---
 
 # 八字财运命例专题

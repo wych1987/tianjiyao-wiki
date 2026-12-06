@@ -3,7 +3,7 @@ layout: default
 title: Offer比较与待遇选择：八字、紫微与六爻的综合判断框架
 description: 围绕 offer 比较、薪资待遇、岗位平台、发展空间与入职时机，结合八字长期结构、紫微场域变化与六爻短期应期做综合判断。
 keywords: [ offer比较, 待遇选择, 跳槽判断, 八字事业, 紫微官禄, 六爻求职 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: Offer 比较这类题目，最适合直接拿现实选项去主站验证
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去主站比较当前 offer
 cta_secondary_url: https://tianjiyao.com/zh/bazi
 cta_secondary_label: 长期职业路径先看八字
+seo_title: Offer比较与待遇选择：跨体系分析框架
+last_modified_at: 2026-12-06
 ---
 
 # Offer比较与待遇选择

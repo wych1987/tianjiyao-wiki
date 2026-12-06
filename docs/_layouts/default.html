@@ -29,8 +29,24 @@
         {% assign section_name = '理论基础' %}
         {% assign section_url = '/theory/' %}
     {% endif %}
+    {% assign is_section_hub = false %}
+    {% if page.path contains '/index.md' %}
+        {% assign is_section_hub = true %}
+    {% endif %}
+    {% assign is_article_page = false %}
+    {% if page.path and page.path != 'index.md' and page.path != 'about.md' and page.noindex != true and is_section_hub == false %}
+        {% assign is_article_page = true %}
+    {% endif %}
+    {% assign is_health_ymyl = false %}
+    {% if page.path contains 'health' or page.path contains 'medical' or page.path contains 'recovery' or page.path contains 'burnout' or page.path contains 'stress' or page.path contains 'return-to-work' or page.cta_topic == 'health' or page.cta_topic == 'medical-boundary' %}
+        {% assign is_health_ymyl = true %}
+    {% endif %}
+    {% assign suppress_site_cta = false %}
+    {% if page.hide_site_cta or is_health_ymyl or page.noindex %}
+        {% assign suppress_site_cta = true %}
+    {% endif %}
     {% assign has_auto_breadcrumbs = false %}
-    {% if page.breadcrumbs == nil and page.path and page.path != 'index.md' %}
+    {% if page.path and page.path != 'index.md' and page.noindex != true %}
         {% assign has_auto_breadcrumbs = true %}
     {% endif %}
     {% assign cta_page_kind = 'content' %}
@@ -151,8 +167,6 @@
     {% assign brand_suffix = site.short_title | default: '天机爻 Wiki' %}
     {% if meta_title contains brand_suffix %}
         {% assign full_title = meta_title %}
-    {% elsif page.path == 'index.md' %}
-        {% assign full_title = site.title %}
     {% elsif meta_title %}
         {% assign full_title = meta_title | append: ' | ' | append: brand_suffix %}
     {% else %}
@@ -160,26 +174,36 @@
     {% endif %}
     <title>{{ full_title }}</title>
     <meta name="description" content="{{ page_description }}">
-    <meta name="keywords" content="{% if page.keywords %}{{ page.keywords | join: ', ' }}, {% endif %}{{ site.keywords | join: ', ' }}">
-    <meta name="author" content="{{ site.author }}">
-    <meta name="robots" content="index,follow,max-image-preview:large">
+    {% if page.keywords and page.keywords.size > 0 %}
+    <meta name="keywords" content="{{ page.keywords | uniq | join: ', ' }}">
+    {% elsif site.keywords %}
+    <meta name="keywords" content="{{ site.keywords | uniq | join: ', ' }}">
+    {% endif %}
+    <meta name="author" content="{{ page.author | default: site.author }}">
+    <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
     
-    {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/home-v2-og.png' %}
+    {% assign resolved_image = '/assets/images/og-home.png' | absolute_url %}
     {% if page.image %}
         {% assign resolved_image = page.image | absolute_url %}
     {% elsif page.path contains 'yijing/' %}
-        {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/bagua-v2-og.png' %}
+        {% assign resolved_image = '/assets/images/bagua-og.png' | absolute_url %}
     {% elsif page.path contains 'bazi/' %}
         {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/bazi-v2-og.png' %}
     {% elsif page.path contains 'ziwei/' %}
         {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/ziwei-v2-og.png' %}
+    {% elsif page.path contains 'ai/' %}
+        {% assign resolved_image = '/assets/images/og-ai.png' | absolute_url %}
+    {% elsif page.path contains 'theory/' %}
+        {% assign resolved_image = '/assets/images/og-theory.png' | absolute_url %}
+    {% elsif page.path contains 'practice/' %}
+        {% assign resolved_image = '/assets/images/og-practice.png' | absolute_url %}
     {% endif %}
     <meta name="thumbnail" content="{{ resolved_image }}">
     <link rel="image_src" href="{{ resolved_image }}">
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-    <meta property="og:title" content="{% if meta_title %}{{ meta_title }}{% else %}{{ site.title }}{% endif %}">
+    <meta property="og:type" content="{% if is_article_page %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ full_title }}">
     <meta property="og:description" content="{{ page_description }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:site_name" content="{{ site.title }}">
@@ -190,7 +214,7 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{% if meta_title %}{{ meta_title }}{% else %}{{ site.title }}{% endif %}">
+    <meta name="twitter:title" content="{{ full_title }}">
     <meta name="twitter:description" content="{{ page_description }}">
     <meta name="twitter:image" content="{{ resolved_image }}">
     
@@ -199,12 +223,14 @@
     {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "name": "{{ site.title }}",
-        "url": "{{ site.url }}",
-        "logo": "{{ '/apple-touch-icon.png' | absolute_url }}",
-        "description": "{{ site.description }}",
+        "name": {{ site.author | default: '天机爻 Wiki 编辑部' | jsonify }},
+        "url": {{ site.url | jsonify }},
+        "logo": {{ '/apple-touch-icon.png' | absolute_url | jsonify }},
+        "description": {{ site.description | jsonify }},
+        "publishingPrinciples": {{ '/about.html' | absolute_url | jsonify }},
         "sameAs": [
-            "https://tianjiyao.com"
+            "https://tianjiyao.com",
+            "https://tianjiyao.com/zh"
         ]
     }
     </script>
@@ -224,13 +250,12 @@
             "name": {{ site.title | jsonify }},
             "url": {{ site.url | jsonify }}
         }{% if page_keywords %},
-        "keywords": {{ page_keywords | join: ', ' | jsonify }}{% endif %}
+        "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
     }
     </script>
 
     <!-- Structured Data - Article -->
-    {% if page.date and page.path %}
-    {% unless page.path contains 'index.md' %}
+    {% if is_article_page and page.date %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -239,55 +264,72 @@
         "description": {{ page_description | jsonify }},
         "image": [{{ resolved_image | jsonify }}],
         "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-        "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
-        "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+        "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": {{ page.url | absolute_url | jsonify }}
+        },
         "author": {
             "@type": "Organization",
-            "name": {{ page.author | default: site.author | jsonify }}
+            "name": {{ page.author | default: site.author | jsonify }},
+            "url": {{ '/about.html' | absolute_url | jsonify }}
         },
         "publisher": {
             "@type": "Organization",
             "name": {{ site.title | jsonify }},
+            "url": {{ site.url | jsonify }},
             "logo": {
                 "@type": "ImageObject",
                 "url": {{ '/apple-touch-icon.png' | absolute_url | jsonify }}
             }
         }{% if section_name != '' %},
         "articleSection": {{ section_name | jsonify }}{% endif %}{% if page_keywords %},
-        "keywords": {{ page_keywords | join: ', ' | jsonify }}{% endif %}
+        "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
     }
     </script>
-    {% endunless %}
     {% endif %}
     
     <!-- Structured Data - Breadcrumb -->
-    {% if page.breadcrumbs or has_auto_breadcrumbs %}
+    {% if has_auto_breadcrumbs %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {% if page.breadcrumbs %}
+            {% if page.breadcrumbs and page.breadcrumbs.size >= 2 %}
             {% for crumb in page.breadcrumbs %}
             {
                 "@type": "ListItem",
                 "position": {{ forloop.index }},
-                "name": "{{ crumb.name }}",
-                "item": "{{ crumb.url | absolute_url }}"
+                "name": {{ crumb.name | jsonify }},
+                "item": {{ crumb.url | absolute_url | jsonify }}
             }{% unless forloop.last %},{% endunless %}
             {% endfor %}
-            {% else %}
+            {% elsif is_section_hub and section_name != '' %}
             {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "首页",
-                "item": "{{ '/' | absolute_url }}"
-            }{% if section_name != '' %},
+                "item": {{ '/' | absolute_url | jsonify }}
+            },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "{{ section_name }}",
-                "item": "{{ section_url | absolute_url }}"
+                "name": {{ section_name | jsonify }},
+                "item": {{ page.url | absolute_url | jsonify }}
+            }
+            {% elsif section_name != '' %}
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": {{ '/' | absolute_url | jsonify }}
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ section_name | jsonify }},
+                "item": {{ section_url | absolute_url | jsonify }}
             },
             {
                 "@type": "ListItem",
@@ -295,14 +337,19 @@
                 "name": {{ current_page_name | jsonify }},
                 "item": {{ page.url | absolute_url | jsonify }}
             }
-            {% else %},
+            {% else %}
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": {{ '/' | absolute_url | jsonify }}
+            },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": {{ current_page_name | jsonify }},
                 "item": {{ page.url | absolute_url | jsonify }}
             }
-            {% endif %}
             {% endif %}
         ]
     }
@@ -354,8 +401,8 @@
     </script>
     {% endif %}
     
-    <!-- Theme CSS from CDN -->
-    <link rel="stylesheet" href="https://pages-themes.github.io/cayman/assets/css/style.css">
+    <!-- Localized Base CSS (no external CDN or Google Fonts render blocking) -->
+    <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}">
     
     <!-- Custom CSS -->
     <style>
@@ -646,8 +693,47 @@
         }
 
         .main-content img {
+            max-width: 100%;
+            height: auto;
             border-radius: 18px;
             box-shadow: 0 16px 36px rgba(64, 1, 1, 0.08);
+        }
+
+        .article-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1.25rem;
+            margin: 0 0 1.25rem;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            background: rgba(247, 242, 232, 0.85);
+            border: 1px solid rgba(217, 201, 175, 0.85);
+            color: var(--wiki-muted);
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .article-meta-bar a {
+            color: var(--wiki-accent-strong);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .ymyl-disclaimer {
+            margin: 0 0 1.5rem;
+            padding: 1rem 1.25rem;
+            border-radius: 14px;
+            border: 1px solid rgba(166, 65, 65, 0.42);
+            border-left: 5px solid var(--wiki-highlight);
+            background: rgba(255, 245, 242, 0.96);
+            color: var(--wiki-text);
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .ymyl-disclaimer strong {
+            color: var(--wiki-highlight-strong);
         }
 
         /* Callout banner & interactive trigram lookup widget */
@@ -1052,10 +1138,10 @@
     </nav>
     
     <!-- Breadcrumb -->
-    {% if page.breadcrumbs or has_auto_breadcrumbs %}
-    <nav class="breadcrumb">
+    {% if has_auto_breadcrumbs %}
+    <nav class="breadcrumb" aria-label="面包屑导航">
         <ol>
-            {% if page.breadcrumbs %}
+            {% if page.breadcrumbs and page.breadcrumbs.size >= 2 %}
             {% for crumb in page.breadcrumbs %}
             <li>
                 {% if crumb.url and forloop.last == false %}
@@ -1065,11 +1151,15 @@
                 {% endif %}
             </li>
             {% endfor %}
+            {% elsif is_section_hub and section_name != '' %}
+            <li><a href="{{ '/' | relative_url }}">首页</a></li>
+            <li>{{ section_name }}</li>
+            {% elsif section_name != '' %}
+            <li><a href="{{ '/' | relative_url }}">首页</a></li>
+            <li><a href="{{ section_url | relative_url }}">{{ section_name }}</a></li>
+            <li>{{ current_page_name }}</li>
             {% else %}
             <li><a href="{{ '/' | relative_url }}">首页</a></li>
-            {% if section_name != '' %}
-            <li><a href="{{ section_url | relative_url }}">{{ section_name }}</a></li>
-            {% endif %}
             <li>{{ current_page_name }}</li>
             {% endif %}
         </ol>
@@ -1080,7 +1170,7 @@
     <section class="page-header">
         <div class="project-name">{{ meta_title | default: site.title }}</div>
         <p class="project-tagline">{{ page_description }}</p>
-        {% unless page.hide_site_cta %}
+        {% unless suppress_site_cta %}
         <div class="page-header-cta" style="position: relative; z-index: 1; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 247, 238, 0.16); border: 1px solid rgba(255, 247, 238, 0.28); padding: 0.45rem 1rem; border-radius: 9999px; font-size: 0.875rem;">
             <span>💡 查阅知识前已有具体问题或出生时间？</span>
             <a href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="header-cta-primary" style="color: #fff7ee; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;">
@@ -1092,8 +1182,21 @@
 
     <!-- Main Content -->
     <main class="main-content">
+        {% if is_health_ymyl %}
+        <aside class="ymyl-disclaimer" role="note" aria-label="医疗与健康边界声明">
+            <strong>重要医疗与健康边界声明：</strong>本页内容仅从中国传统文化与压力节律视角作方法科普，<strong>绝不构成任何医疗诊断、检查替代、手术或用药方案建议，也不构成复工医学评估</strong>。如遇身体不适或面临任何健康与医疗决策，请优先前往正规医疗机构并遵循执业医师意见。详见 <a href="{{ '/about.html' | relative_url }}">编校规范与免责声明</a>。
+        </aside>
+        {% endif %}
+        {% if is_article_page and page.date %}
+        <div class="article-meta-bar">
+            <span>编校：{{ page.author | default: site.author }}</span>
+            <span>发布：{{ page.date | date: "%Y-%m-%d" }}</span>
+            <span>更新：{{ page.last_modified_at | default: page.date | date: "%Y-%m-%d" }}</span>
+            <a href="{{ '/about.html' | relative_url }}">编校规范与免责声明</a>
+        </div>
+        {% endif %}
         {% assign raw_article_content = content %}
-        {% unless page.hide_site_cta or page.path == 'index.md' or raw_article_content contains 'wiki-inline-tool-card' %}
+        {% unless suppress_site_cta or page.path == 'index.md' or raw_article_content contains 'wiki-inline-tool-card' %}
             {% if raw_article_content contains '<h2' %}
                 {% assign h2_segments = raw_article_content | split: '<h2' %}
                 {% if h2_segments.size >= 3 %}
@@ -1124,7 +1227,7 @@
         {% endunless %}
     </main>
 
-    {% unless page.hide_site_cta %}
+    {% unless suppress_site_cta %}
     <section class="site-cta">
         <div class="site-cta-card{% if cta_mode == 'light' %} site-cta-card--light{% endif %}">
             <div class="site-cta-eyebrow">下一步动作</div>
@@ -1144,11 +1247,13 @@
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-links">
-            <a href="https://tianjiyao.com/zh" target="_blank" rel="noopener" data-cta-slot="footer-main-site">天机爻主站</a>
+            <a href="{{ '/about.html' | relative_url }}">关于与编校规范</a>
+            <a href="{{ '/practice/scientific-perspective.html' | relative_url }}">理性边界声明</a>
             <a href="{{ '/feed.xml' | relative_url }}">RSS订阅</a>
+            <a href="https://tianjiyao.com/zh" target="_blank" rel="noopener" data-cta-slot="footer-main-site">天机爻主站</a>
         </div>
-        <p>&copy; {{ 'now' | date: "%Y" }} 天机爻. 致力于传播中国传统文化智慧.</p>
-        <p><small>本站内容仅供学习参考，请理性对待传统命理学</small></p>
+        <p>&copy; {{ 'now' | date: "%Y" }} 天机爻 Wiki 编辑部. 致力于理性整理与传播中国传统文化知识.</p>
+        <p><small>本站内容仅用于传统文化研究与学习参考，不构成医疗、法律或投资建议</small></p>
     </footer>
 
     <script>

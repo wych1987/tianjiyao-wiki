@@ -3,8 +3,9 @@ layout: default
 title: AI提示词边界设计：怎样让模型更克制、更稳地回答
 description: 系统讲解 AI 命理系统中的提示词边界设计方法，涵盖角色约束、回答范围控制、不确定性表达与高风险升级规则，帮助降低过度自信和答非所问问题。
 keywords: [ 提示词设计, Prompt边界, AI命理, 风险控制, LLM约束, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # AI提示词边界设计

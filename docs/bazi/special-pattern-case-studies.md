@@ -3,7 +3,7 @@ layout: default
 title: 八字特殊格命例怎么看：从格、化气格与假从边界
 description: 想看八字特殊格命例，先抓日主承载力、全局气势、真从假从和真假化气的判断顺序，再回到自己的命盘看格局边界和大运验证。
 keywords: [ 八字特殊格命例怎么看, 从格命例, 化气格, 假从, 八字案例, 格局边界 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 八字特殊格命例怎么看｜从格、化气格与假从边界
 cta_topic: special-pattern-cases
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
+last_modified_at: 2026-07-11
 ---
 
 # 八字特殊格命例怎么看：从格、化气格与假从边界

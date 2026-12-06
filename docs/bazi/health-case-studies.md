@@ -3,9 +3,9 @@ layout: default
 title: 八字健康命例怎么看：体质偏向、压力结构与风险阶段
 description: 想看八字健康命例，先抓五行偏枯、寒暖燥湿、长期压力和大运触发顺序，再回到自己的命盘看体质偏向、恢复节奏和风险阶段。
 keywords: [ 八字健康命例怎么看, 八字体质案例, 五行偏枯, 寒暖燥湿, 风险阶段, 八字案例分析 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 八字健康命例怎么看｜体质偏向、压力结构与风险阶段
+seo_title: 八字健康命例：体质偏向与压力阶段分析
 cta_topic: health-cases
 cta_heading: 健康命例看到这里，下一步就该回主站看自己的长期结构
 cta_description: 这页负责讲健康命例的标准拆法；如果你想先把自己的四柱、五行和长期节奏对起来，主站八字页更适合先入门。如果你想继续筛选主站已经整理好的命例入口，也可以先回案例库。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+last_modified_at: 2026-12-06
 ---
 
 # 八字健康命例怎么看：体质偏向、压力结构与风险阶段

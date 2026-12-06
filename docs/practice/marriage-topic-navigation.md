@@ -3,7 +3,7 @@ layout: default
 title: 婚姻关系专题导航：八字、紫微、六爻的跨体系学习路线
 description: 以婚姻与关系问题为主线，串联八字、紫微斗数、六爻中的相关理论页、专题页、命例页与应用页，建立跨体系学习路径。
 keywords: [ 婚姻专题, 关系专题, 八字婚姻, 紫微合盘, 六爻感情, 跨体系学习 ]
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: relationship
 cta_heading: 关系专题已经走到应用层了，可以直接去主站做双人验证
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘分析
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前关系问题去占断
+seo_title: 婚姻关系专题导航：跨体系学习路线汇总
+last_modified_at: 2026-12-06
 ---
 
 # 婚姻关系专题导航

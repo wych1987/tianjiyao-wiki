@@ -3,8 +3,10 @@ layout: default
 title: AI知识库召回失误案例：检索看似命中却仍然答偏的原因
 description: 通过多个反面案例拆解 AI 命理知识库与 RAG 流程中的召回失误，帮助理解为什么“检索到了内容”仍然可能输出错误答案。
 keywords: [ RAG失误, 知识库召回, AI案例, 命理知识库, 检索失败, AI命理 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI知识库召回失误案例：命中却答偏原因
+last_modified_at: 2026-12-06
 ---
 
 # AI知识库召回失误案例

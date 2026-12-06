@@ -3,7 +3,7 @@ layout: default
 title: 紫微迁移宫怎么看：外部机会、异地发展和平台变化
 description: 讲清紫微迁移宫怎么看，包括外部机会、异地发展、公众表现和平台变化，适合排盘后判断离开原位会不会更好。
 keywords: [ 紫微斗数迁移宫, 异地发展, 外部环境, 公众表现, 迁移宫, 三方四正 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 迁移宫专题看到这里，下一步最好回主站对照外部平台结构
 cta_description: 这页负责讲迁移宫、外部机会和平台承接；如果你已经排好盘，主站紫微入口更适合先看整张盘主轴，再回来判断迁移宫细节。
@@ -13,6 +13,7 @@ cta_secondary_url: https://tianjiyao.com/zh/ziwei/sihua
 cta_secondary_label: 先看四化飞星
 cta_topic: ziwei-travel-palace
 seo_title: 紫微迁移宫怎么看：外部环境与异地发展
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数迁移宫专题

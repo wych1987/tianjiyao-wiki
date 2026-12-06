@@ -21,6 +21,8 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
+author: 天机爻 Wiki 编辑部
+last_modified_at: 2026-11-18
 ---
 
 # 八字怎么学：四柱、十神、格局与命例的入门顺序

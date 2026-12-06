@@ -3,9 +3,9 @@ layout: default
 title: 八字事业命例怎么看：官印相生、杀印相生与职业兑现顺序
 description: 想看八字事业命例，先抓日主承载力、官杀印星、食伤输出和大运兑现顺序，再回到自己的命盘看职业结构、进阶路径和起势阶段。
 keywords: [ 八字事业命例怎么看, 官印相生, 杀印相生, 事业分析, 职业结构, 大运兑现 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 八字事业命例怎么看｜官印相生、杀印相生与职业兑现顺序
+seo_title: 八字事业命例：官印杀印与职业兑现逻辑
 cta_topic: career-cases
 cta_heading: 事业命例看到这里，下一步就该回主站看自己的职业结构
 cta_description: 这页负责讲事业命例的标准拆法；如果你想先把自己的四柱、五行和职业财富结构对起来，主站八字页更适合先入门。如果你想继续筛选主站已经整理好的命例入口，也可以先回案例库。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+last_modified_at: 2026-12-06
 ---
 
 # 八字事业命例怎么看：官印相生、杀印相生与职业兑现顺序

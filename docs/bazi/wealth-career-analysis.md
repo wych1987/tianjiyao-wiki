@@ -3,7 +3,7 @@ layout: default
 title: 八字财运事业怎么看：财星、官杀、食伤与兑现顺序
 description: 想看八字财运事业，先分清命局能不能承、财官从哪里来、食伤如何转化，再回到自己的命盘看收入结构、职业方向和大运兑现节奏。
 keywords: [ 八字财运事业怎么看, 财星, 官杀, 食伤生财, 官印相生, 大运兑现 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 八字财运事业怎么看｜财星、官杀、食伤与兑现顺序
 cta_topic: career-wealth
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+last_modified_at: 2026-07-11
 ---
 
 # 八字财运事业怎么看：财星、官杀、食伤与兑现顺序

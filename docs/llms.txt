@@ -1,0 +1,26 @@
+# 天机爻 Wiki
+
+> 天机爻官方中文传统命理学知识库，系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论与 AI 命理方法论；所有内容仅用于传统文化研究、方法学习与自我认知参考，不构成医疗、法律或投资建议。
+
+## 站点说明与编校边界
+- [关于我们、编校规范与免责声明](https://wiki.tianjiyao.com/about.html): 团队主体、典籍核校原则、高风险话题边界与反馈方式
+- [天机爻主站（在线排盘与工具）](https://tianjiyao.com/zh): 负责实际排盘、合盘与占断工具体验；Wiki 负责体系教程、典籍脉络与案例拆解
+
+## 六大核心知识模块
+- [八字命理学习中心](https://wiki.tianjiyao.com/bazi/): 四柱、十神、日主旺衰、用神调候、格局与命例分析
+- [紫微斗数学习中心](https://wiki.tianjiyao.com/ziwei/): 十四主星、十二宫位、三方四正、四化飞星与双人合盘
+- [周易八卦与六爻学习中心](https://wiki.tianjiyao.com/yijing/): 先后天八卦、六十四卦、纳甲装卦、断卦法则与应期判断
+- [理论基础](https://wiki.tianjiyao.com/theory/): 阴阳五行、十天干、十二地支、六十甲子与象意思维框架
+- [实践指南](https://wiki.tianjiyao.com/practice/): 统一学习地图、体系选择指南、命例库与跨体系专题导航
+- [AI 与传统玄学](https://wiki.tianjiyao.com/ai/): 知识图谱、知识库工作流、评测集设计、提示词边界与伦理协作
+
+## 核心基石页面
+- [八字十神详解](https://wiki.tianjiyao.com/bazi/ten-gods.html): 十神定义、生克逻辑、格局配合与读盘顺序
+- [四柱排盘详解](https://wiki.tianjiyao.com/bazi/four-pillars.html): 年月日时四柱排盘规则与起运方法
+- [紫微十四主星解析](https://wiki.tianjiyao.com/ziwei/stars.html): 十四主星核心特质与星系组合
+- [紫微四化飞星详解](https://wiki.tianjiyao.com/ziwei/four-transformations.html): 化禄、化权、化科、化忌的核心运行逻辑
+- [八卦图解与方位口诀](https://wiki.tianjiyao.com/yijing/bagua.html): 先天八卦与后天八卦方位、口诀及五行对照
+- [六十四卦详解](https://wiki.tianjiyao.com/yijing/hexagrams.html): 周易六十四卦卦象、八宫归属与卦辞概要
+- [六十甲子纳音表](https://wiki.tianjiyao.com/theory/sixty-jiazi.html): 六十甲子顺序、生肖干支对照与三十纳音
+- [统一学习地图](https://wiki.tianjiyao.com/practice/learning-map.html): 零基础到进阶的跨体系学习顺序
+- [命理的科学性与边界](https://wiki.tianjiyao.com/practice/scientific-perspective.html): 理性看待传统命理的文化属性与使用边界

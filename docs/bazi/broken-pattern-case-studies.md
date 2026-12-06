@@ -3,9 +3,9 @@ layout: default
 title: 八字破格转运命例怎么看：结构失衡、运势放大与修复顺序
 description: 想看八字破格转运命例，先抓原局主轴、病点、哪类运会放大问题，以及哪类运能补足结构缺口，再回到自己的命盘看阶段变化。
 keywords: [ 八字破格转运命例怎么看, 八字破格, 八字转运, 大运分析, 格局失衡, 命局修复 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 八字破格转运命例怎么看｜结构失衡、运势放大与修复顺序
+seo_title: 八字破格转运命例：失衡与修复分析顺序
 cta_topic: broken-pattern-cases
 cta_heading: 破格转运命例看到这里，下一步就该回主站看自己的阶段节奏
 cta_description: 这页负责讲结构失衡、大运放大与阶段修复怎样在命例里展开；如果你想先把自己的四柱、主轴和阶段变化放回命盘看，主站八字页更适合先入门。如果你还想继续按主题筛选阅读，也可以先回知识库。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
+last_modified_at: 2026-12-06
 ---
 
 # 八字破格转运命例怎么看：结构失衡、运势放大与修复顺序

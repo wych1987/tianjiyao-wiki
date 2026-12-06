@@ -3,7 +3,7 @@ layout: default
 title: 紫微婚后协同怎么看：分工、财务和长期共处怎么磨合
 description: 讲清紫微婚后协同怎么看，包括关系匹配度、分工模式、情绪承接、财务节奏和共同生活结构，适合判断婚后为什么会越过越累或越过越稳。
 keywords: [ 紫微斗数婚后协同, 关系匹配度, 婚后分工, 合盘, 夫妻相处, 紫微关系分析 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 婚后协同读到这里，下一步最自然的是拿真实双盘去验证
 cta_description: 这页讲的是婚后分工、情绪承接和长期共处结构。真正建立手感的方式，是回主站用双方资料做一轮婚姻合盘验证。
@@ -12,6 +12,8 @@ cta_primary_label: 去做婚姻合盘验证
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看单盘结构
 cta_topic: relationship
+seo_title: 紫微婚后协同：分工、财务与长期磨合
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数婚后协同专题

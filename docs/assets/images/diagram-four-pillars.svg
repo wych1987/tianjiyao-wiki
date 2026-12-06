@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img" aria-label="八字四柱年月日时结构与宫位对应图">
+  <rect width="800" height="360" rx="20" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <text x="400" y="40" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="22" font-weight="700" fill="#400101">八字四柱结构与宫位层次示意图</text>
+  <g font-family="-apple-system,PingFang SC,sans-serif" text-anchor="middle">
+    <!-- 4 Columns -->
+    <rect x="44" y="68" width="166" height="236" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="127" y="100" font-size="18" font-weight="700" fill="#400101">年柱（根）</text>
+    <rect x="74" y="118" width="106" height="44" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="127" y="146" font-size="16" font-weight="600" fill="#714624">年干（天干）</text>
+    <rect x="74" y="174" width="106" height="44" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="127" y="202" font-size="16" font-weight="600" fill="#714624">年支（地支）</text>
+    <text x="127" y="250" font-size="13" fill="#6a5240">祖上 · 原生背景</text>
+    <text x="127" y="274" font-size="12" fill="#8e5b2f">交界：严格以立春为准</text>
+
+    <rect x="226" y="68" width="166" height="236" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="309" y="100" font-size="18" font-weight="700" fill="#400101">月柱（苗）</text>
+    <rect x="256" y="118" width="106" height="44" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="309" y="146" font-size="16" font-weight="600" fill="#714624">月干（天干）</text>
+    <rect x="256" y="174" width="106" height="44" rx="8" fill="#f3e7d7" stroke="#a64141" stroke-width="2"/>
+    <text x="309" y="202" font-size="16" font-weight="700" fill="#a64141">月支（月令/提纲）</text>
+    <text x="309" y="250" font-size="13" fill="#6a5240">父母 · 旺衰格局核心</text>
+    <text x="309" y="274" font-size="12" fill="#8e5b2f">交界：十二节气五虎遁</text>
+
+    <rect x="408" y="68" width="166" height="236" rx="14" fill="#fdeceb" stroke="#a64141" stroke-width="2"/>
+    <text x="491" y="100" font-size="18" font-weight="700" fill="#8c3535">日柱（花 · 核心）</text>
+    <rect x="438" y="118" width="106" height="44" rx="8" fill="#a64141"/>
+    <text x="491" y="146" font-size="16" font-weight="700" fill="#fffdf9">日干（日主/日元）</text>
+    <rect x="438" y="174" width="106" height="44" rx="8" fill="#fffdf9" stroke="#a64141"/>
+    <text x="491" y="202" font-size="16" font-weight="600" fill="#8c3535">日支（配偶宫）</text>
+    <text x="491" y="250" font-size="13" fill="#6a5240">本人核心 · 伴侣关系</text>
+    <text x="491" y="274" font-size="12" fill="#8c3535">十神与旺衰皆以日主为坐标</text>
+
+    <rect x="590" y="68" width="166" height="236" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="673" y="100" font-size="18" font-weight="700" fill="#400101">时柱（果）</text>
+    <rect x="620" y="118" width="106" height="44" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="673" y="146" font-size="16" font-weight="600" fill="#714624">时干（天干）</text>
+    <rect x="620" y="174" width="106" height="44" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="673" y="202" font-size="16" font-weight="600" fill="#714624">时支（地支）</text>
+    <text x="673" y="250" font-size="13" fill="#6a5240">晚景 · 子女与成果归宿</text>
+    <text x="673" y="274" font-size="12" fill="#8e5b2f">排法：真太阳时五鼠遁</text>
+  </g>
+  <text x="400" y="336" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" fill="#6a5240">排盘四步：定年柱（立春） → 定月柱（节气） → 查日柱（干支历） → 推时柱（真太阳时）</text>
+</svg>

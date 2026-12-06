@@ -3,8 +3,10 @@ layout: default
 title: 大平台还是小团队：八字、紫微与六爻的综合判断框架
 description: 围绕大平台还是小团队这一常见 offer 比较场景，结合八字职业结构、紫微场域匹配与六爻短期推进质量做综合判断。
 keywords: [ 大平台还是小团队, offer比较, 职业选择, 紫微官禄, 八字事业, 六爻求职 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: 大平台还是小团队：跨体系职业适配分析
+last_modified_at: 2026-12-06
 ---
 
 # 大平台还是小团队

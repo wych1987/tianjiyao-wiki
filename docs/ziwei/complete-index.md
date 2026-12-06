@@ -3,7 +3,7 @@ layout: default
 title: 紫微怎么系统学：一张表看完星曜、宫位、命例和合盘顺序
 description: 汇总天机爻 Wiki 紫微模块的基础页、宫位专题、方法页、命例页和 FAQ，适合想按顺序系统学紫微时直接查路线。
 keywords: [ 紫微索引, 星曜导航, 宫位导航, 紫微命例, 合盘导航, 紫微FAQ ]
-author: 紫微斗数研究组
+author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_topic: ziwei-index
 cta_heading: 紫微模块已经形成主线了，下一步最适合回主站拿真实星盘训练结构
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/ziwei
 cta_primary_label: 去主站做紫微排盘
 cta_secondary_url: https://tianjiyao.com/zh/hepan
 cta_secondary_label: 关系主题去做双盘合盘
+seo_title: 紫微斗数完整索引：星曜宫位到合盘顺序
+last_modified_at: 2026-12-06
 ---
 
 # 紫微完整索引

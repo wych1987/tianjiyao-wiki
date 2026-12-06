@@ -3,8 +3,10 @@ layout: default
 title: AI模块完整索引：从机器学习到评估、伦理与协作流程
 description: 汇总天机爻 Wiki AI 模块中的概论页、技术方法页、知识库工作流、效果评估、伦理边界与协作流程，建立一张可直接使用的 AI 模块完整索引。
 keywords: [ AI模块索引, AI命理, 知识图谱, LLM, 评估框架, AI伦理 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI命理模块完整索引：技术、评测与伦理
+last_modified_at: 2026-12-06
 ---
 
 # AI模块完整索引

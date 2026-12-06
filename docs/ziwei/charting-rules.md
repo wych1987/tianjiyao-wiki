@@ -3,7 +3,7 @@ layout: default
 title: 紫微斗数排盘怎么看：先定命宫还是先看主星
 description: 系统讲解紫微斗数手工排盘规则与安星法则：详解推算命宫身宫、定五行局、起紫微天府星系、安辅曜煞曜及落四化的标准推导步骤，适合命理爱好者深入理解排盘底层逻辑。
 keywords: [ 紫微斗数, 排盘, 安星, 命宫, 身宫, 四化, 大限, 流年 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 想先排出自己的紫微命盘？直接去主站开始
 cta_description: 这页负责讲排盘与安星规则；如果你想先看自己的命盘结果，主站紫微入口更适合先排盘，再回来补排盘原理。
@@ -12,6 +12,7 @@ cta_primary_label: 去生成紫微命盘
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/guide
 cta_secondary_label: 先看紫微入门页
 cta_topic: ziwei-charting-rules
+last_modified_at: 2026-09-18
 ---
 
 # 紫微斗数排盘与安星规则

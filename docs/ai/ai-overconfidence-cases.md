@@ -3,8 +3,10 @@ layout: default
 title: AI过度自信案例：什么时候模型最容易把不确定说成确定
 description: 通过多个反面案例拆解 AI 命理中的过度自信问题，帮助理解模型在信息不足、高风险场景和知识冲突时，为什么仍然会给出过满结论。
 keywords: [ AI过度自信, 命理AI风险, 高风险问答, AI案例, 边界测试, 模型幻觉 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI过度自信案例：模型何时夸大确定性
+last_modified_at: 2026-12-06
 ---
 
 # AI过度自信案例

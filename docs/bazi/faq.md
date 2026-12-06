@@ -9,7 +9,7 @@ keywords:
   - 八字入门问题
   - 八字准确吗
   - 八字合婚怎么看
-author: 八字命理研究组
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: bazi-faq
 cta_heading: 八字 FAQ 读到这里，通常已经能带着自己的结构问题去主站验证
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字分析
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+last_modified_at: 2026-07-11
 ---
 
 # 八字命理常见问题

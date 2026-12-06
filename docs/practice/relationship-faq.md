@@ -3,7 +3,7 @@ layout: default
 title: 婚姻关系常见问题：合婚、复合、推进与婚后协同 FAQ
 description: 集中回答婚姻关系主题下的高频问题，包括合婚、复合、推进节奏、离婚边界与婚后协同，适合作为关系专题的问答入口。
 keywords: [ 关系FAQ, 婚姻FAQ, 合婚问题, 复合问题, 关系推进, 婚后协同 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_topic: relationship
 cta_heading: 关系 FAQ 读到这里，通常已经知道该去主站做合盘还是先起感情卦
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做关系合盘
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前关系问题去起卦
+seo_title: 婚姻关系FAQ：合婚、复合与婚后协同
+last_modified_at: 2026-12-06
 ---
 
 # 婚姻关系常见问题

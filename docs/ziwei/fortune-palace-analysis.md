@@ -3,7 +3,7 @@ layout: default
 title: 紫微福德宫怎么看：幸福感、压力和内在消化能力
 description: 讲清紫微福德宫怎么看，包括幸福感、精神压力、欲求结构和内在消化能力，适合排盘后判断为什么有些人外在顺却一直很累。
 keywords: [ 紫微斗数福德宫, 福德宫, 幸福感, 精神状态, 欲求结构, 三方四正 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 福德宫专题看到这里，下一步最好回主站对照整张盘的承接结构
 cta_description: 这页负责讲福德宫、内在节奏和精神承接；如果你已经排好盘，主站紫微入口更适合先看整张盘主轴，再回来判断福德宫细节。
@@ -12,6 +12,7 @@ cta_primary_label: 去主站看紫微命盘
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/guide
 cta_secondary_label: 先看紫微入门页
 cta_topic: ziwei-fortune-palace
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数福德宫专题

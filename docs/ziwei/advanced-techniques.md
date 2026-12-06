@@ -3,7 +3,7 @@ layout: default
 title: 紫微高级技法怎么学：流日、小限、神煞要不要现在学
 description: 讲清紫微高级技法怎么学，包括流日、小限、神煞和特殊命格的使用边界，适合基础顺序已稳后再往上加层。
 keywords: [ 高级技法, 小限, 流日, 神煞, 特殊命格, 高阶分析, 紫微进阶 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2025-11-06
 seo_title: 紫微高级技法怎么学：流日、小限与神煞
 cta_heading: 想先把紫微基础顺序看清？直接去主站看入门页
@@ -13,6 +13,7 @@ cta_primary_label: 去看紫微入门页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/sihua
 cta_secondary_label: 先看四化飞星
 cta_topic: ziwei-advanced-techniques
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数高级技法：流日、小限、神煞与特殊命格
@@ -328,9 +329,6 @@ cta_topic: ziwei-advanced-techniques
 3. 余春台（清）.《斗数宣微》
 4. 陆斌兆.《紫微斗数讲义》
 5. 徐增生.《紫微斗数深造讲义》
-6. 清华大学《中国传统文化研究》（2019）
-7. 北京大学哲学系《中国哲学史》（2020）
-8. Stanford University《东亚文化研究》（2018）
 
 
 ---

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260" role="img" aria-label="六爻占卜标准五步流程图">
+  <rect width="800" height="260" rx="20" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <text x="400" y="42" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="21" font-weight="700" fill="#400101">六爻预测标准五步操作流程</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system,PingFang SC,sans-serif" text-anchor="middle">
+    <rect x="28" y="84" width="128" height="114" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="92" y="114" font-size="13" font-weight="700" fill="#a64141">STEP 1</text>
+    <text x="92" y="142" font-size="17" font-weight="700" fill="#400101">明确问题</text>
+    <text x="92" y="168" font-size="12" fill="#6a5240">一事一占</text>
+    <text x="92" y="186" font-size="12" fill="#6a5240">界定时间范围</text>
+    <line x1="156" y1="141" x2="178" y2="141" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="182" y="84" width="128" height="114" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="246" y="114" font-size="13" font-weight="700" fill="#a64141">STEP 2</text>
+    <text x="246" y="142" font-size="17" font-weight="700" fill="#400101">起卦成象</text>
+    <text x="246" y="168" font-size="12" fill="#6a5240">铜钱摇卦六次</text>
+    <text x="246" y="186" font-size="12" fill="#6a5240">得主卦与动变卦</text>
+    <line x1="310" y1="141" x2="332" y2="141" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="336" y="84" width="128" height="114" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="400" y="114" font-size="13" font-weight="700" fill="#a64141">STEP 3</text>
+    <text x="400" y="142" font-size="17" font-weight="700" fill="#400101">纳甲装卦</text>
+    <text x="400" y="168" font-size="12" fill="#6a5240">定世应、装地支</text>
+    <text x="400" y="186" font-size="12" fill="#6a5240">配六亲与六神</text>
+    <line x1="464" y1="141" x2="486" y2="141" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="490" y="84" width="128" height="114" rx="14" fill="#fdeceb" stroke="#a64141" stroke-width="2"/>
+    <text x="554" y="114" font-size="13" font-weight="700" fill="#8c3535">STEP 4</text>
+    <text x="554" y="142" font-size="17" font-weight="700" fill="#8c3535">取用断旺衰</text>
+    <text x="554" y="168" font-size="12" fill="#6a5240">定用神与原神</text>
+    <text x="554" y="186" font-size="12" fill="#6a5240">看月建日辰动变</text>
+    <line x1="618" y1="141" x2="640" y2="141" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="644" y="84" width="128" height="114" rx="14" fill="#f7f2e8" stroke="#c9b28d" stroke-width="1.5"/>
+    <text x="708" y="114" font-size="13" font-weight="700" fill="#a64141">STEP 5</text>
+    <text x="708" y="142" font-size="17" font-weight="700" fill="#400101">推演应期</text>
+    <text x="708" y="168" font-size="12" fill="#6a5240">逢值、逢冲、出空</text>
+    <text x="708" y="186" font-size="12" fill="#6a5240">结合现实节点复核</text>
+  </g>
+  <text x="400" y="232" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="13" fill="#6a5240">核心原则：先定用神旺衰定吉凶方向，再论动变与合冲空破推应期</text>
+</svg>

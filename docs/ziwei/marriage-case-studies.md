@@ -3,7 +3,7 @@ layout: default
 title: 紫微婚姻命例怎么看：夫妻宫、福德宫和大限怎么一起看
 description: 讲清紫微婚姻命例怎么看，包括夫妻宫、福德宫、迁移宫和大限流年触发顺序，适合开始练关系主题命例。
 keywords: [ 紫微斗数婚姻命例, 夫妻宫案例, 福德宫, 大限流年, 紫微案例分析 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: relationship
 cta_heading: 婚姻命例看完后，最自然的下一步就是回主站做双盘验证
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做双盘合盘
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看个人关系结构
+seo_title: 紫微婚姻命例：夫妻宫、福德宫与大限
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数婚姻命例专题

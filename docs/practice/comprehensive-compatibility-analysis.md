@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 综合关系匹配：八字、紫微与六爻的多层判断框架
-seo_title: 合婚合盘怎么综合看：八字、紫微、六爻关系判断框架
+seo_title: 合婚合盘综合分析：八字紫微六爻框架
 description: 系统说明如何把八字、紫微斗数与六爻结合起来观察关系结构、双人匹配、婚后协同与阶段推进问题，适合用于专题检索、学习规划与案例延伸。
 keywords:
   - 合婚合盘综合分析
@@ -9,7 +9,7 @@ keywords:
   - 关系匹配度分析
   - 婚姻综合判断
   - 双人关系框架
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: relationship
 cta_heading: 你已经在看合婚合盘框架了，下一步就该去做真实双人验证
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘分析
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看双盘结构与关系场
+last_modified_at: 2026-12-06
 ---
 
 # 综合关系匹配：八字、紫微与六爻的多层判断框架

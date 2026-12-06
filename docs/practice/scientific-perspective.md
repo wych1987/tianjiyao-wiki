@@ -9,7 +9,7 @@ keywords:
   - 理性学习命理
   - 命理边界
   - 命理怎么看待
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_mode: light
 cta_topic: rational-use
@@ -19,6 +19,7 @@ cta_primary_url: https://tianjiyao.com/zh
 cta_primary_label: 去主站按场景查看
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有明确问题再去占断
+last_modified_at: 2026-07-11
 ---
 
 # 命理的科学性、边界与理性学习方法

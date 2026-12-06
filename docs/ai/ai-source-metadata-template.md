@@ -3,8 +3,9 @@ layout: default
 title: AI知识源元数据模板：文档入库前至少应补哪些字段
 description: 提供一套可复用的 AI 知识源元数据模板，涵盖来源层级、体系归属、风险标签、场景标签与适用范围，便于知识库稳定入库与检索。
 keywords: [ 元数据模板, 知识源模板, AI知识库, 文档入库, RAG元数据, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # AI知识源元数据模板

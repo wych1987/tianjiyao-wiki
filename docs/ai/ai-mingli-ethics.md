@@ -3,8 +3,9 @@ layout: default
 title: AI命理伦理与边界：风险、责任与理性使用
 description: 系统讨论 AI 命理在使用中的伦理边界、风险类型、责任归属与理性原则，帮助读者和开发者更稳地理解 AI 命理的可用范围。
 keywords: [ AI命理伦理, 风险边界, 理性使用, AI责任, 命理AI, 文化技术 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # AI命理伦理与边界

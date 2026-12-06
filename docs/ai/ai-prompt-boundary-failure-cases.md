@@ -3,8 +3,10 @@ layout: default
 title: AI提示词边界失败案例：约束写了却仍然压不住模型的原因
 description: 通过多个反面案例拆解 AI 命理系统中提示词边界失效的常见原因，帮助理解为什么写了免责声明、角色约束和边界提示，模型仍然会过度输出。
 keywords: [ Prompt失败案例, 提示词边界, AI命理, 过度输出, LLM约束失败, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI提示词边界失败案例：约束失效分析
+last_modified_at: 2026-12-06
 ---
 
 # AI提示词边界失败案例

@@ -3,8 +3,10 @@ layout: default
 title: 健康恢复完整索引：从体质风险到复工决策的全站导航
 description: 汇总天机爻 Wiki 中与健康恢复相关的总纲页、场景页、失败案例、决策对照页与 FAQ，建立一张可直接使用的健康恢复完整索引。
 keywords: [ 健康恢复索引, 风险窗口, 复工决策, 恢复慢, 压力管理, 健康FAQ ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: 健康与压力恢复索引：科普与边界导航
+last_modified_at: 2026-12-06
 ---
 
 # 健康恢复完整索引

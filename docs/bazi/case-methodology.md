@@ -3,7 +3,7 @@ layout: default
 title: 八字命例分析方法：从命局结构到大运验证的专业写法
 description: 系统讲解八字命例分析的标准方法，涵盖旺衰判断、格局取用、婚姻财运事业切入点以及大运流年验证逻辑，适合入门学习、专题进阶与案例延伸阅读。
 keywords: [ 八字命例, 八字案例分析, 旺衰判断, 格局分析, 用神, 大运流年 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: bazi-case-method
 cta_heading: 命例方法学完后，最有效的练法就是回主站看真实命盘
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站做八字排盘验证
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+seo_title: 八字命例分析方法：从命局到大运验证
+last_modified_at: 2026-12-06
 ---
 
 # 八字命例分析方法

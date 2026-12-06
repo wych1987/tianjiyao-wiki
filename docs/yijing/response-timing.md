@@ -3,9 +3,9 @@ layout: default
 title: 六爻应期怎么看：从动爻、合冲到月日引发的推期框架
 description: 深入剖析六爻应期推算核心秘诀：系统总结生旺墓绝、动静合冲、旬空出空、月破逢填与伏神引发等常见定应期规则，配合详尽分析，助你在测事时精准把握吉凶发生的时间节点。
 keywords: [ 六爻应期, 六爻推期, 动爻, 合冲, 旬空, 月破, 应期判断 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 六爻应期怎么看：从动爻、合冲到月日引发的推期框架
+seo_title: 六爻应期怎么看：动爻合冲与月日推期
 cta_topic: yijing-timing
 cta_heading: 想先看这题该不该追时间？直接去主站六爻入口
 cta_description: 六爻应期最怕空推日期。先分清你问的是消息、动作还是结果，再带着一个具体问题去起卦验证，才比空背口诀更有效。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看六爻起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
+last_modified_at: 2026-12-06
 ---
 
 # 六爻应期怎么看：从动爻、合冲到月日引发的推期框架

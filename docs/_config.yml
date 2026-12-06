@@ -7,7 +7,7 @@ baseurl: ""
 url: "https://wiki.tianjiyao.com"
 
 # SEO Configuration
-author: 天机爻团队
+author: 天机爻 Wiki 编辑部
 lang: zh-CN
 timezone: Asia/Shanghai
 
@@ -31,7 +31,6 @@ social:
 plugins:
   - jekyll-relative-links
   - jekyll-seo-tag
-  - jekyll-feed
 
 relative_links:
   enabled: true
@@ -52,14 +51,16 @@ google_analytics: G-YY5JFZSDNE
 
 # Include files
 include:
-  - README.md
   - index.md
   - _redirects
+  - llms.txt
 
 # Exclude files
 exclude:
   - Gemfile
   - Gemfile.lock
+  - README.md
+  - SEO_IMPLEMENTATION_GUIDE.md
   - vendor/
   - .sass-cache/
   - .jekyll-cache/

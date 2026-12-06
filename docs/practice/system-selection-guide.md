@@ -3,7 +3,7 @@ layout: default
 title: 体系选择指南：什么问题该用八字、紫微还是六爻
 description: 帮助读者根据问题类型选择八字、紫微斗数或六爻，明确长期结构、关系场域与眼前事件的分工，减少学习与判断中的入口混乱。
 keywords: [ 体系选择, 八字还是紫微, 八字还是六爻, 紫微还是六爻, 命理入门, 问题分流 ]
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_mode: light
 cta_topic: system-selection
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh
 cta_primary_label: 去主站按问题类型进入
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有具体事件先去起卦
+last_modified_at: 2026-07-11
 ---
 
 # 体系选择指南

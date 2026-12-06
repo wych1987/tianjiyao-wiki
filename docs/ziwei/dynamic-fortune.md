@@ -3,7 +3,7 @@ layout: default
 title: 紫微大限流年怎么看：先看本命还是先看流年
 description: 讲清紫微大限流年怎么看，包括本命、大限、流年、小限和流曜的判断顺序，适合开始练阶段变化和时间层级。
 keywords: [ 紫微斗数, 大限, 流年, 小限, 流曜, 运势判断, 动态盘 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 想先把大限流年顺序看清？直接去主站看入门页
 cta_description: 这页负责讲大限、流年和动态层级；如果你想先把本命、主星、四化和动态顺序串起来，主站入门页更适合先看，再回来补完整理论。
@@ -12,6 +12,7 @@ cta_primary_label: 去看紫微入门页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/sihua
 cta_secondary_label: 先看四化飞星
 cta_topic: ziwei-dynamic-fortune
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数大限流年总论

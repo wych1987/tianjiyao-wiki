@@ -3,7 +3,7 @@ layout: default
 title: 六爻实战案例怎么看：真实起卦、断卦与反馈验证
 description: 通过真实案例展示六爻实战案例怎么看，包括起卦、装卦、取用、判断过程与反馈验证，适合先看接近自己的问题，再继续回到真实起卦。
 keywords: [ 六爻案例, 实战占断, 案例分析, 验证反馈, 占卜经验 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2025-11-06
 seo_title: 六爻实战案例怎么看：真实起卦、断卦与反馈验证
 cta_heading: 想先找接近自己的案例？直接去主站案例库
@@ -12,6 +12,7 @@ cta_primary_url: https://tianjiyao.com/zh/cases
 cta_primary_label: 去看主站案例库
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接进入周易起卦入口
+last_modified_at: 2026-11-18
 ---
 
 # 六爻实战案例怎么看：真实起卦、断卦与反馈验证

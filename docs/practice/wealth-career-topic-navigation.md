@@ -3,7 +3,7 @@ layout: default
 title: 财富事业专题导航：八字、紫微、六爻的跨体系学习路线
 description: 以财富与事业问题为主线，串联八字、紫微斗数、六爻中的相关理论页、专题页、命例页与应用页，建立跨体系学习路径。
 keywords: [ 财富专题, 事业专题, 八字财运, 紫微官禄, 六爻求财, 跨体系学习 ]
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: career-wealth
 cta_heading: 财富事业专题已经走到应用层了，下一步就是去主站验证你当前那一层问题
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看财富事业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前机会去占断
+seo_title: 财富事业专题导航：跨体系学习路线汇总
+last_modified_at: 2026-12-06
 ---
 
 # 财富事业专题导航

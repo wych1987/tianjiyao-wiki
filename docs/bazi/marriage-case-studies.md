@@ -3,7 +3,7 @@ layout: default
 title: 八字婚姻命例专题：从配偶星与日支结构看关系形成与转折
 description: 通过标准化命例分析方法，系统展示八字婚姻判断在不同命局中的应用，重点分析配偶星、日支、合冲刑害与大运触发。
 keywords: [ 八字婚姻命例, 八字案例, 配偶星, 日支, 婚姻分析, 大运 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: relationship
 cta_heading: 婚姻命例看完后，最该做的是把真实关系放进结构里验证
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘验证
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+seo_title: 八字婚姻命例：配偶星与日支结构拆解
+last_modified_at: 2026-12-06
 ---
 
 # 八字婚姻命例专题

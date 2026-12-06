@@ -3,10 +3,11 @@ layout: default
 title: AI 命理未来趋势：多模态、大模型与知识系统
 description: 分析 AI 命理未来的发展方向，涵盖多模态模型、大语言模型、知识系统与文化应用场景，适合了解技术方法、应用场景与研究边界。
 keywords: [ AI趋势, 技术展望, 文化创新, 多模态AI, 元宇宙, Web3, 未来命理 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2025-11-06
 categories: [ 人工智能, 传统文化, 技术创新 ]
 seo_title: AI 命理未来趋势：多模态与大模型
+last_modified_at: 2026-03-22
 ---
 
 # AI 命理未来趋势：多模态、大模型与知识系统

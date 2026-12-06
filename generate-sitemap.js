@@ -70,6 +70,9 @@ const pageEntries = files.map(file => {
   if (file === 'index.md') {
     priority = '1.0';
     changefreq = 'weekly';
+  } else if (file === 'about.md') {
+    priority = '0.5';
+    changefreq = 'yearly';
   } else if (file.includes('/index.md')) {
     priority = '0.8';
     changefreq = 'weekly';

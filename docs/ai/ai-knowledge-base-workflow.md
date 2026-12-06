@@ -3,8 +3,9 @@ layout: default
 title: AI命理知识库工作流：从古籍整理到可检索问答
 description: 系统讲解 AI 命理知识库从古籍整理、结构化抽取、索引检索到问答输出的完整工作流，帮助理解知识图谱与 RAG 如何真正落地。
 keywords: [ AI命理知识库, RAG, 知识图谱, 工作流, 古籍整理, 命理AI ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # AI命理知识库工作流

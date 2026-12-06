@@ -9,7 +9,7 @@ keywords:
   - 六爻消息应
   - 六爻结果应
   - 六爻出空应
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: yijing-timing
 cta_heading: 想先看时间判断案例入口？直接去主站案例库
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/cases
 cta_primary_label: 去看主站案例库
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接进入周易起卦入口
+last_modified_at: 2026-11-18
 ---
 
 # 六爻时间判断案例：消息、启动、定局与时间转折拆解

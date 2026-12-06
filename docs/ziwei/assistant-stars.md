@@ -3,7 +3,7 @@ layout: default
 title: 紫微辅曜煞曜怎么看：六吉六煞和配星怎么影响主星
 description: 讲清紫微辅曜煞曜怎么看，包括六吉六煞、杂曜和配星层次，适合排盘后把主星读得更细。
 keywords: [ 紫微斗数, 辅曜, 煞曜, 六吉, 六煞, 文昌文曲, 羊陀火铃, 空劫 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 想先看主星和配星怎么排顺序？直接去主站看主星页
 cta_description: 这页负责讲辅曜、煞曜和配星层次；如果你已经排好盘，主站主星页更适合先看主星落点，再回来补完整的辅曜煞曜体系。
@@ -12,6 +12,7 @@ cta_primary_label: 去看十四主星页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/guide
 cta_secondary_label: 先看紫微入门页
 cta_topic: ziwei-assistant-stars
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数辅曜煞曜体系

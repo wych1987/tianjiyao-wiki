@@ -3,7 +3,7 @@ layout: default
 title: 纳甲类象常见误判：会装卦却不会落地时的错误
 description: 通过多个反面案例拆解六爻纳甲类象中的常见误判，帮助学习者理解为什么机械背六亲、忽略世应或过度依赖六神，会让事件判断失真，适合先做方法训练再回到实战。
 keywords: [ 纳甲误判, 六爻案例, 六亲误判, 六神误判, 世应误判, 六爻学习 ]
-author: 命理理论研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 纳甲类象常见误判：会装卦却不会落地时的错误
 cta_heading: 想先把六爻方法训练路径走一遍？直接去主站知识库
@@ -12,6 +12,7 @@ cta_primary_url: https://tianjiyao.com/zh/learn
 cta_primary_label: 去看主站知识库
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
+last_modified_at: 2026-07-11
 ---
 
 # 纳甲类象常见误判：会装卦却不会落地时的错误

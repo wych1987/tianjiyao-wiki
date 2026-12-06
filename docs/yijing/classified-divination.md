@@ -3,9 +3,9 @@ layout: default
 title: 六爻分类占断怎么看：婚姻、求财、事业、疾病的取用框架
 description: 系统整理六爻分类占断怎么看，涵盖婚姻、求财、事业、疾病等常见占题的取用神规则、判断顺序与应期思路，适合先建立分类判断框架。
 keywords: [ 六爻分类占断, 婚姻占断, 求财占断, 事业占断, 疾病占断, 用神 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 六爻分类占断怎么看：婚姻、求财、事业、疾病的取用框架
+seo_title: 六爻分类占断：婚姻、求财与事业取用
 cta_topic: yijing-classified
 cta_heading: 想先判断这题该怎么起卦？直接去主站六爻入口
 cta_description: 婚姻、求财、事业、疾病这些题目，真正有价值的是先把问题收敛成一件事，再带入真实卦象验证。主站周易入口更适合先判断当前问题该怎么进入。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看六爻起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
+last_modified_at: 2026-12-06
 ---
 
 # 六爻分类占断怎么看：婚姻、求财、事业、疾病的取用框架

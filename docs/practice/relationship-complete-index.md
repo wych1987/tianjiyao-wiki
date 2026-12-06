@@ -3,7 +3,7 @@ layout: default
 title: 婚姻关系完整索引：从匹配度到推进节奏的全站导航
 description: 汇总天机爻 Wiki 中与婚姻关系相关的专题导航、方法页、FAQ、合盘应用与推进判断，建立一张可直接使用的关系主题完整索引。
 keywords: [ 关系索引, 婚姻索引, 合婚导航, 合盘导航, 复合判断, 关系FAQ ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_topic: relationship
 cta_heading: 关系线读到这里，最自然的下一步就是去主站做双人验证
@@ -12,6 +12,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做关系合盘
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前关系问题去起卦
+last_modified_at: 2026-07-11
 ---
 
 # 婚姻关系完整索引

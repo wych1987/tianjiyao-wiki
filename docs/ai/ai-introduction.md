@@ -12,7 +12,7 @@ keywords:
   - "深度学习"
   - "大语言模型"
 date: "2023-10-15"
-author: "AI玄学研究实验室"
+author: 天机爻 Wiki 编辑部
 categories: [ "人工智能", "数字人文", "传统文化" ]
 breadcrumbs:
   - name: 首页
@@ -22,6 +22,7 @@ breadcrumbs:
   - name: AI 命理与传统玄学概论
     url: /ai/ai-introduction.html
 seo_title: AI 命理概论：技术、方法与应用
+last_modified_at: 2026-12-06
 ---
 
 # AI 命理与传统玄学概论
@@ -216,7 +217,7 @@ AI分析结果 ← 结果解释 ← 用户输入
 
 ### 相关资源
 - [国际数字人文协会](https://dh2020.adho.org/)
-- [中国人工智能学会](http://www.caai.cn/)
+- [中国人工智能学会](https://www.caai.cn/)
 - [arXiv AI论文预印本](https://arxiv.org/list/cs.AI/recent)
 - [IEEE Xplore数字图书馆](https://ieeexplore.ieee.org/)
 - [Google Scholar](https://scholar.google.com/)

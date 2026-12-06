@@ -3,7 +3,7 @@ layout: default
 title: 财富事业常见问题：跳槽、创业、副业与收入模式 FAQ
 description: 集中回答财富事业主题下的高频问题，包括跳槽、创业、副业、offer 比较、收入模式与职业节奏判断，适合专题检索与实务参考。
 keywords: [ 财富事业FAQ, 跳槽问题, 创业问题, 副业问题, offer比较, 收入模式 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: 财富事业 FAQ 读到这里，通常已经能判断你该先测结构还是先看眼前机会
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看财富事业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前决策去占断
+seo_title: 财富事业FAQ：跳槽、创业、副业与收入
+last_modified_at: 2026-12-06
 ---
 
 # 财富事业常见问题

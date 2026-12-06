@@ -3,7 +3,7 @@ layout: default
 title: 紫微夫妻宫和官禄宫怎么看：关系与事业为什么会互相影响
 description: 讲清紫微夫妻宫和官禄宫怎么看，包括关系结构、事业结构、三方四正和四化承接，适合判断婚姻与事业为什么会相互拉扯。
 keywords: [ 紫微斗数夫妻宫, 紫微斗数官禄宫, 婚姻分析, 事业分析, 三方四正, 四化 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 婚姻与事业联动读到这里，下一步适合回主站做关系验证
 cta_description: 这页负责讲婚姻与事业宫位的联动；如果你想看真实关系如何落到长期协同里，主站婚姻合盘页更适合先做一轮双盘验证。
@@ -12,6 +12,8 @@ cta_primary_label: 去看婚姻合盘页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看单盘结构
 cta_topic: relationship
+seo_title: 紫微夫妻宫与官禄宫：关系事业联动分析
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数夫妻宫与官禄宫专题

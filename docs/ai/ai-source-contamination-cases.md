@@ -3,8 +3,10 @@ layout: default
 title: AI知识源污染案例：分层失效后系统为什么会越答越乱
 description: 通过多个反面案例拆解 AI 命理知识源分层失效后的常见污染问题，帮助理解古籍、规则、案例与边界文档混用时，系统为何会输出失真内容。
 keywords: [ 知识源污染, RAG污染, AI知识库失效, 命理AI案例, 分层失败, AI工程 ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+seo_title: AI知识源污染案例：分层失效如何致错
+last_modified_at: 2026-12-06
 ---
 
 # AI知识源污染案例

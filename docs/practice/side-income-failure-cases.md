@@ -3,7 +3,7 @@ layout: default
 title: 副业失败案例：八字、紫微与六爻的反面案例分析
 description: 通过副业亏损、主副业冲突、节奏失衡与投入无回报等反面案例，拆解副业判断中常见的收入模式误判与承接错误。
 keywords: [ 副业失败, 第二收入, 兼职案例, 八字财运, 紫微财帛, 六爻求财 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: 副业失败案例看完后，最该回主站先验证你的副业承接结构
@@ -12,6 +12,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看副业承接结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前副业机会去占断
+last_modified_at: 2026-07-11
 ---
 
 # 副业失败案例

@@ -3,7 +3,7 @@ layout: default
 title: 八字用神怎么看：喜用神、喜忌判断与调候通关
 description: 系统说明八字用神怎么看，包括用神、喜神、忌神、病药、调候与通关思路，适合排盘后继续判断命局需要什么力量。
 keywords: [ 用神, 喜神, 忌神, 调候, 通关, 病药, 八字 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 八字用神怎么看：喜用神、喜忌判断与调候通关
 cta_heading: 想先看自己的喜用神阅读顺序？直接去主站用神页
@@ -13,6 +13,7 @@ cta_primary_label: 去看用神详解页
 cta_secondary_url: https://tianjiyao.com/zh/bazi/geju
 cta_secondary_label: 先看格局阅读顺序
 cta_topic: useful-elements
+last_modified_at: 2026-07-11
 ---
 
 # 八字用神怎么看：喜用神、喜忌判断与调候通关

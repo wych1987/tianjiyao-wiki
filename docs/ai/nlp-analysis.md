@@ -3,10 +3,11 @@ layout: default
 title: NLP 在命理文本分析中的应用：意图识别与知识抽取
 description: 系统介绍自然语言处理在命理文本分析中的应用，包括意图识别、实体抽取、问答系统与语料处理，适合了解技术方法、应用场景与研究边界。
 keywords: [ 自然语言处理, NLP, 对话系统, 意图识别, 实体抽取, 文本生成, BERT, GPT ]
-author: AI玄学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2025-11-06
 categories: [ 人工智能, 传统文化, 技术创新 ]
 seo_title: NLP 在命理文本分析中的应用
+last_modified_at: 2026-03-22
 ---
 
 # NLP 在命理文本分析中的应用

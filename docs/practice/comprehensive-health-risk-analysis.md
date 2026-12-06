@@ -9,7 +9,7 @@ keywords:
   - 体质承压恢复力分析
   - 健康风险框架
   - 病势节奏综合判断
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_mode: light
 cta_topic: health
@@ -19,6 +19,7 @@ cta_primary_url: https://tianjiyao.com/zh
 cta_primary_label: 去主站按场景查看
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有明确问题再去占断
+last_modified_at: 2026-07-11
 ---
 
 # 综合健康风险判断：八字、紫微与六爻的多层分析框架

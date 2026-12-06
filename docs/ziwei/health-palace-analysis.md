@@ -3,7 +3,7 @@ layout: default
 title: 紫微疾厄宫怎么看：体质、风险和恢复能力
 description: 讲清紫微疾厄宫怎么看，包括体质结构、健康风险、压力表现和恢复能力，适合排盘后判断身体薄弱点和长期消耗接口。
 keywords: [ 紫微斗数疾厄宫, 健康分析, 体质, 风险课题, 疾厄宫, 紫微斗数 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 疾厄宫专题看到这里，下一步最好回主站对照整张盘结构
 cta_description: 这页负责讲疾厄宫的压力、恢复和身体承接；如果你已经排好盘，主站紫微入口更适合先看整张盘主轴，再回来判断疾厄宫细节。
@@ -12,6 +12,7 @@ cta_primary_label: 去主站看紫微命盘
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/guide
 cta_secondary_label: 先看紫微入门页
 cta_topic: ziwei-health-palace
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数疾厄宫专题

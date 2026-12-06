@@ -3,7 +3,7 @@ layout: default
 title: 紫微合盘怎么看：命宫、夫妻宫和关系结构怎么匹配
 description: 讲清紫微合盘怎么看，包括命宫匹配、夫妻宫互动、福德承接和阶段同步，适合开始练双盘关系判断。
 keywords: [ 紫微斗数合盘, 双人合盘, 关系匹配, 夫妻宫, 命宫, 福德宫 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: relationship
 cta_heading: 双人合盘方法看到这里，最自然的下一步就是拿真实双盘去验证
@@ -12,6 +12,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做紫微合盘验证
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先看单盘结构
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数双人合盘方法

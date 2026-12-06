@@ -3,7 +3,7 @@ layout: default
 title: 紫微交友宫怎么看：人际协作、团队支持和合作资源
 description: 讲清紫微交友宫怎么看，包括人际协作、团队支持、合作资源和外部人脉接口，适合排盘后判断朋友和团队关系为什么会耗能或增援。
 keywords: [ 紫微斗数交友宫, 奴仆宫, 交友宫, 团队管理, 人脉关系, 合作资源 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 交友宫专题看到这里，下一步最好回主站对照人际结构
 cta_description: 这页负责讲交友宫、人际协作和支持网络；如果你已经排好盘，主站紫微入口更适合先看整张盘主轴，再回来判断人际结构细节。
@@ -12,6 +12,7 @@ cta_primary_label: 去主站看紫微命盘
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/minggong
 cta_secondary_label: 先看命宫身宫
 cta_topic: ziwei-friendship-palace
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数交友宫专题

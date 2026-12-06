@@ -3,7 +3,7 @@ layout: default
 title: 健康风险专题导航：八字、紫微、六爻的跨体系学习路线
 description: 以健康、体质、压力与风险阶段为主线，串联八字、紫微斗数、六爻中的相关理论页、专题页、命例页与应用页，建立跨体系学习路径。
 keywords: [ 健康专题, 风险专题, 八字体质, 紫微福德, 六爻疾病, 跨体系学习 ]
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_mode: light
 cta_topic: health
@@ -13,6 +13,8 @@ cta_primary_url: https://tianjiyao.com/zh
 cta_primary_label: 去主站按场景查看
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有明确问题再去占断
+seo_title: 健康风险专题导航：跨体系理性观察路线
+last_modified_at: 2026-12-06
 ---
 
 # 健康风险专题导航

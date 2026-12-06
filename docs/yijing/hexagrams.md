@@ -1,10 +1,10 @@
 ---
 layout: default
 title: 六十四卦图表与图文详解：周易64卦八宫归属表、上下经卦序歌诀与世应速查
-seo_title: 六十四卦图表与图文详解：64卦八宫表、卦序口诀与卦辞速查
-description: 【六十四卦图表与图文详解】完整收录周易64卦卦象图对照表、京房八宫六十四卦归属表（本宫/一至五世/游魂/归魂）、上下经卦序记忆歌诀与卦辞爻辞精解，支持上下卦配对速查。
+seo_title: 六十四卦图文全解：八宫表与卦辞速查
+description: 收录周易六十四卦卦象对照表、京房八宫归属表、上下经卦序歌诀与卦辞精解，并支持在线上下卦快速配对查卦。
 keywords: [ 六十四卦, 六十四卦图表, 六十四卦图文详解, 易经64卦速查表, 周易64卦, 八宫六十四卦, 64卦查询, 上下经卦序, 六爻世应规律 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2025-11-06
 faqs:
   - question: 怎么快速查出一个卦的名字和卦象？
@@ -25,6 +25,7 @@ cta_primary_label: 去查 64 卦
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有问题就直接起卦
 cta_topic: hexagram-index
+last_modified_at: 2026-12-06
 ---
 
 # 易经64卦全图解速查表：六十四卦卦名、卦象、卦辞爻辞与八宫世应

@@ -9,7 +9,7 @@ keywords:
   - 职业路径综合判断
   - 财运事业框架
   - 求财求职综合分析
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: 财富事业类问题，最适合先选你现在要验证的那一层
@@ -18,6 +18,7 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看财富事业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前项目去占断
+last_modified_at: 2026-07-11
 ---
 
 # 综合财富事业判断：八字、紫微与六爻的多层分析框架

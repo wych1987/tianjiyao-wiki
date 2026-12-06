@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 紫微斗数怎么入门：先看星曜、宫位还是四化？
-seo_title: 紫微斗数入门全解：十四主星、十二宫位与三方四正读盘法
+seo_title: 紫微斗数入门：主星、宫位与三方四正
 description: 【紫微斗数自学入门】系统梳理紫微斗数读盘看盘顺序：十四主星庙旺特性、十二人事宫位职责、三方四正格局判断与四化飞星引动机制，附排盘要素与高频问答速查。
 keywords:
   - 紫微斗数入门
@@ -10,7 +10,7 @@ keywords:
   - 三方四正
   - 四化飞星
   - 紫微排盘看盘顺序
-author: 紫微斗数学术委员会
+author: 天机爻 Wiki 编辑部
 date: 2024-01-20
 faqs:
   - question: 初学者学紫微斗数，应该按什么顺序看盘？
@@ -34,6 +34,7 @@ cta_primary_label: 去看紫微入门页
 cta_secondary_url: https://tianjiyao.com/zh/ziwei
 cta_secondary_label: 先生成紫微命盘
 cta_topic: ziwei-learning-center
+last_modified_at: 2026-12-06
 ---
 
 # 紫微斗数学习中心：星曜、宫位与命例分析

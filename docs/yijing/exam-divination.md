@@ -3,7 +3,7 @@ layout: default
 title: 六爻考试结果怎么看：考试、录取与通知应期判断
 description: 系统讲解六爻考试结果怎么看，涵盖考试、升学、证书、面试与录取问题中的父母爻、官鬼爻、世爻与通知应期判断。
 keywords: [ 六爻考试, 六爻升学, 六爻证书, 父母爻, 官鬼爻, 录取应期 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: yijing-exam
 seo_title: 六爻考试结果怎么看：考试、录取与通知应期判断
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看周易起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
+last_modified_at: 2026-11-18
 ---
 
 # 六爻考试结果怎么看：考试、录取与通知应期判断

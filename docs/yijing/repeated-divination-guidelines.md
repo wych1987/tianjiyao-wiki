@@ -9,7 +9,7 @@ keywords:
   - 一事一卦
   - 六爻怎么提问
   - 六爻什么时候再问
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_topic: yijing-question-guidelines
 cta_mode: light
@@ -19,6 +19,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看周易起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
 cta_secondary_label: 先看六爻指南
+last_modified_at: 2026-11-18
 ---
 
 # 六爻重复问卦怎么办：一事一卦与重新起卦边界

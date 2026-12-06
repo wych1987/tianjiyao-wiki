@@ -3,7 +3,7 @@ layout: default
 title: 紫微财帛宫怎么看：钱从哪里来、能不能留得住
 description: 讲清紫微财帛宫怎么看，包括赚钱模式、资源承接、理财节奏和财富稳定性，适合排盘后判断钱从哪里来、会不会留得住。
 keywords: [ 紫微斗数财帛宫, 紫微斗数财运, 财帛宫, 三方四正, 四化飞星, 赚钱模式 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 财帛宫专题看到这里，下一步最好回主站验证自己的财富结构
 cta_description: 这页负责讲财帛宫、赚钱模式和资源承接；如果你已经排好盘，主站紫微入口更适合先对照整张盘的财富场域，再回来判断财帛宫细节。
@@ -13,6 +13,7 @@ cta_secondary_url: https://tianjiyao.com/zh/ziwei/sihua
 cta_secondary_label: 先看四化飞星
 cta_topic: career-wealth
 seo_title: 紫微财帛宫怎么看：赚钱模式与财富承接
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数财帛宫专题

@@ -3,7 +3,7 @@ layout: default
 title: 职业转轨失败案例：八字、紫微与六爻的反面案例分析
 description: 通过跳槽失败、转行受挫、平台切换失利等反面案例，拆解职业转轨中常见的结构误判、节奏误判与短期机会误判。
 keywords: [ 转轨失败, 跳槽失败, 职业案例, 八字事业, 紫微官禄, 六爻求职 ]
-author: 命理研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 cta_topic: career-wealth
 cta_heading: 转轨失败案例看完后，最该先确认你换的是方向，还是只是换了焦虑
@@ -12,6 +12,8 @@ cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看职业结构
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 带着当前转轨机会去占断
+seo_title: 职业转轨失败案例：跳槽误判反面复盘
+last_modified_at: 2026-12-06
 ---
 
 # 职业转轨失败案例

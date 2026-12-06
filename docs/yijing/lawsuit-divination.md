@@ -3,7 +3,7 @@ layout: default
 title: 六爻官司纠纷怎么看：诉讼、仲裁与证据对抗判断
 description: 系统讲解六爻官司纠纷怎么看，涵盖官司、仲裁、纠纷、投诉、合同争议等题目的官鬼、父母、世应与对抗结构判断。
 keywords: [ 六爻官司, 六爻诉讼, 六爻仲裁, 六爻纠纷, 官鬼, 父母爻, 朱雀 ]
-author: 周易研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_topic: yijing-litigation
 seo_title: 六爻官司纠纷怎么看：诉讼、仲裁与证据对抗判断
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/ai-divination
 cta_primary_label: 去看周易起卦入口
 cta_secondary_url: https://tianjiyao.com/zh/learn
 cta_secondary_label: 先回知识库
+last_modified_at: 2026-11-18
 ---
 
 # 六爻官司纠纷怎么看：诉讼、仲裁与证据对抗判断

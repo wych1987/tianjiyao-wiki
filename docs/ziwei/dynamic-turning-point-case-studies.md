@@ -3,7 +3,7 @@ layout: default
 title: 紫微大限转折怎么看：阶段主轴和关键年份怎么触发
 description: 讲清紫微大限转折怎么看，包括本命主轴、大限放大和流年触发顺序，适合开始练阶段变化和关键年份判断。
 keywords: [ 紫微斗数大限转折, 紫微流年案例, 动态运势命例, 大限流年, 紫微案例分析 ]
-author: 紫微斗数研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 cta_heading: 大限转折命例读到这里，下一步该回主站验证自己的阶段主轴
 cta_description: 这页已经把本命、大限和流年的转折逻辑拆开了。要真正建立判断手感，最直接的动作就是回主站对照自己的命盘验证阶段变化。
@@ -12,6 +12,7 @@ cta_primary_label: 去主站做紫微排盘验证
 cta_secondary_url: https://tianjiyao.com/zh/ziwei/sihua
 cta_secondary_label: 先看四化飞星
 cta_topic: ziwei-dynamic-case-studies
+last_modified_at: 2026-07-11
 ---
 
 # 紫微斗数大限转折命例专题

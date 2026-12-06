@@ -9,8 +9,9 @@ keywords:
   - 紫微斗数术语
   - 六爻术语
   - 命理词汇索引
-author: 命理学习指导团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-22
+last_modified_at: 2026-03-22
 ---
 
 # 命理术语总表

@@ -3,9 +3,9 @@ layout: default
 title: 八字婚姻感情怎么看：配偶星、日支与关系转折判断顺序
 description: 想看八字婚姻感情，先把配偶星、日支、日主承载力和大运流年触发放到同一个顺序里，再判断关系何时起、何时变、为什么变。
 keywords: [ 八字婚姻感情怎么看, 配偶星, 日支, 夫妻宫, 大运流年, 合冲刑害 ]
-author: 命理学研究团队
+author: 天机爻 Wiki 编辑部
 date: 2026-03-15
-seo_title: 八字婚姻感情怎么看｜配偶星、日支与关系转折判断顺序
+seo_title: 八字婚姻怎么看：配偶星、日支与转折点
 cta_topic: relationship
 cta_heading: 婚姻感情判断看到这里，下一步就该回主站验证真实关系结构
 cta_description: 这页负责讲配偶星、日支、合冲刑害和大运触发的判断顺序；如果你想把双方关系、推进节奏和现实匹配放在一起看，主站合盘入口会更直接。如果你想先看命例怎么拆，也可以先回案例库继续筛选。
@@ -13,6 +13,7 @@ cta_primary_url: https://tianjiyao.com/zh/hepan
 cta_primary_label: 去主站做合盘验证
 cta_secondary_url: https://tianjiyao.com/zh/cases
 cta_secondary_label: 先回案例库
+last_modified_at: 2026-12-06
 ---
 
 # 八字婚姻感情怎么看：配偶星、日支与关系转折判断顺序
