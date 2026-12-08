@@ -1,6 +1,12 @@
 # 天机爻 Wiki CTA 路由配置表
 # 解析优先级：页面 frontmatter -> exact -> prefixes（最长前缀优先） -> defaults[module] -> defaults._default
-# 说明：所有外链均使用已验证的主站入口，YMYL 健康边界页与 about/noindex 页不纳入此表。
+# 说明：
+# - YMYL 健康边界页与 about/noindex 页不纳入此表，由模板层按规则隐藏站点 CTA。
+# - 所有外链均不使用 `/zh/learn`；以下主站入口与深层子路径已于 2026-12-08 HTTP 200 verified：
+#   - 通用与专题总入口：/zh, /zh/ai-divination, /zh/liuyao-guide, /zh/64-gua, /zh/cases
+#   - 八字子路径（/zh/bazi/*）：/zh/bazi, /zh/bazi/shishen, /zh/bazi/yongshen, /zh/bazi/geju, /zh/bazi/four-pillars-calculator, /zh/online-bazi-fortune
+#   - 紫微子路径（/zh/ziwei/*）：/zh/ziwei, /zh/ziwei/guide, /zh/ziwei/minggong, /zh/ziwei/sihua, /zh/ziwei/xingyao, /zh/ziwei/zuhe
+#   - 合盘子路径：/zh/hepan, /zh/hepan/love/marriage
 
 defaults:
   _default:
@@ -202,6 +208,94 @@ prefixes:
     cta_secondary_label: 先看双盘结构
     cta_mode: standard
 
+  theory/palace-field:
+    cta_topic: ziwei-palace-field
+    cta_heading: 理解宫位场域后，去主站紫微星盘对照宫位结构
+    cta_description: 十二宫位与三方四正要在真实命盘里结合主星与四化联动观察，先排一张紫微盘会更直观。
+    cta_primary_url: https://tianjiyao.com/zh/ziwei
+    cta_primary_label: 去主站做紫微排盘
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ziwei/guide
+    cta_secondary_label: 先看紫微入门指南
+    cta_mode: light
+
+  theory/najia-xiangyi:
+    cta_topic: yijing-najia
+    cta_heading: 理解纳甲类象后，去主站六爻起卦对照实践
+    cta_description: 六亲、六神与世应只有落到具体占问和动变结构里，才能真正看清事件指向。
+    cta_primary_url: https://tianjiyao.com/zh/ai-divination
+    cta_primary_label: 去主站起卦实操
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/liuyao-guide
+    cta_secondary_label: 先看六爻指南
+    cta_mode: light
+
+  theory/shishen-xiangyi:
+    cta_topic: bazi-shishen
+    cta_heading: 理解十神象意后，去主站核对自己的十神分布
+    cta_description: 把抽象的十神关系词落回自己的四柱配置里，更容易分清主体结构与常见误判边界。
+    cta_primary_url: https://tianjiyao.com/zh/bazi/shishen
+    cta_primary_label: 去主站看十神解析
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/bazi
+    cta_secondary_label: 做完整八字排盘
+    cta_mode: light
+
+  theory/climate-tiaohou:
+    cta_topic: bazi-tiaohou
+    cta_heading: 理解气候与调候后，去主站查看用神与喜忌配置
+    cta_description: 寒暖燥湿的平衡要结合月令节气与整体五行分布判断，对照真实盘面更容易把握取用方向。
+    cta_primary_url: https://tianjiyao.com/zh/bazi/yongshen
+    cta_primary_label: 去主站看用神分析
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/bazi
+    cta_secondary_label: 做完整八字排盘
+    cta_mode: light
+
+  theory/yinyang:
+    cta_topic: theory-cross-system
+    cta_heading: 理解阴阳平衡框架后，按自己的问题进入主站工具
+    cta_description: 阴阳转化是八字、紫微与六爻共同的判断底座；你可以从主站入口选择最顺手的工具开始对照。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/64-gua
+    cta_secondary_label: 查看 64 卦象辞
+    cta_mode: light
+
+  theory/wuxing-correspondences:
+    cta_topic: theory-cross-system
+    cta_heading: 理解五行对应体系后，去主站用真实盘面验证生克
+    cta_description: 五行方位、四时与象意既能用于八字命盘，也能辅助六爻与日常观察，建议结合实际工具对照记忆。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/bazi
+    cta_secondary_label: 去主站看八字五行
+    cta_mode: light
+
+  theory/xiangyi-thinking:
+    cta_topic: theory-cross-system
+    cta_heading: 建立象意思维后，去主站结合实际盘卦练习取象
+    cta_description: 类象与取象跨八字、紫微与六爻通用，带着具体问题去主站对照真实盘面，能更快把符号翻译成判断。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 去主站起卦练习
+    cta_mode: light
+
+  theory/ganzhi-time-space:
+    cta_topic: theory-cross-system
+    cta_heading: 理解干支时空框架后，去主站看不同体系的排盘表达
+    cta_description: 天干地支同时承载时间与空间结构，既用于四柱八字，也贯穿六爻纳甲；选一个入口实际对照会更清楚。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/bazi/four-pillars-calculator
+    cta_secondary_label: 查看四柱干支排盘
+    cta_mode: light
+
 exact:
   index.md:
     cta_topic: home
@@ -283,9 +377,9 @@ exact:
   theory/index.md:
     cta_topic: theory-hub
     cta_heading: 理解底层框架后，可用主站工具对照验证
-    cta_description: 如果你已经想好先从八字还是紫微切入，可以直接去主站看实际盘面；也可以先看理论完整索引梳理全局。
-    cta_primary_url: https://tianjiyao.com/zh/bazi
-    cta_primary_label: 用八字验证底层框架
+    cta_description: 理论区贯穿八字、紫微与六爻共同的底层概念；选好方向后可去主站实际排盘，或先看理论完整索引梳理全局。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
     cta_secondary_type: internal
     cta_secondary_url: /theory/complete-index.html
     cta_secondary_label: 查看理论完整索引
@@ -294,9 +388,9 @@ exact:
   theory/complete-index.md:
     cta_topic: theory-index
     cta_heading: 理论结构已就绪，去主站用真实盘面加深理解
-    cta_description: 阴阳五行、干支象意与调候框架放到真实命盘里对照最容易消化；想继续系统检索也可以回到理论总览。
-    cta_primary_url: https://tianjiyao.com/zh/bazi
-    cta_primary_label: 去主站验证理论框架
+    cta_description: 阴阳五行、干支象意、宫位与纳甲框架放到真实排盘里对照最容易消化；想继续系统检索也可以回到理论总览。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站选择工具验证
     cta_secondary_type: internal
     cta_secondary_url: /theory/
     cta_secondary_label: 返回理论基础总览

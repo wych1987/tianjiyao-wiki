@@ -35,6 +35,12 @@ const VERIFIED_MAIN_SITE_URLS = new Set([
   'https://tianjiyao.com/zh/cases',
 ]);
 
+// Legacy frontmatter overrides that still exist until Phase 3 frontmatter cleanup.
+// cta_routes.yml itself must NEVER reference /zh/learn.
+const LEGACY_ALLOWED_FRONTMATTER_URLS = new Set([
+  'https://tianjiyao.com/zh/learn',
+]);
+
 function parseFrontmatter(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -197,6 +203,13 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
         entry.cta_secondary_url && entry.cta_secondary_url.startsWith('/'),
         `cta_routes entry "${key}" internal secondary URL must start with /: ${entry.cta_secondary_url}`
       );
+      const internalRel = entry.cta_secondary_url.endsWith('/')
+        ? `${entry.cta_secondary_url.slice(1)}index.md`
+        : `${entry.cta_secondary_url.slice(1).replace(/\.html$/, '')}.md`;
+      assert.ok(
+        fs.existsSync(path.join(DOCS_DIR, internalRel)),
+        `cta_routes entry "${key}" internal secondary URL must resolve to an existing doc (${internalRel})`
+      );
     } else if (entry.cta_secondary_url) {
       assert.ok(
         VERIFIED_MAIN_SITE_URLS.has(entry.cta_secondary_url),
@@ -236,6 +249,50 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
       resolveRouteFromTable(`${pfx}-test.md`, ctaRoutes).cta_primary_url,
       'https://tianjiyao.com/zh/hepan',
       `Prefix ${pfx} must route to /zh/hepan`
+    );
+  }
+
+  // Theory sub-topics must route to their matching system (not all forced to /zh/bazi)
+  assert.equal(
+    resolveRouteFromTable('theory/palace-field-framework.md', ctaRoutes).cta_primary_url,
+    'https://tianjiyao.com/zh/ziwei',
+    'theory/palace-field-framework.md must route to /zh/ziwei'
+  );
+  assert.equal(
+    resolveRouteFromTable('theory/palace-field-misjudgment-cases.md', ctaRoutes).cta_primary_url,
+    'https://tianjiyao.com/zh/ziwei',
+    'theory/palace-field-misjudgment-cases.md must route to /zh/ziwei'
+  );
+  assert.equal(
+    resolveRouteFromTable('theory/najia-xiangyi-framework.md', ctaRoutes).cta_primary_url,
+    'https://tianjiyao.com/zh/ai-divination',
+    'theory/najia-xiangyi-framework.md must route to /zh/ai-divination'
+  );
+  assert.equal(
+    resolveRouteFromTable('theory/najia-xiangyi-misjudgment-cases.md', ctaRoutes).cta_primary_url,
+    'https://tianjiyao.com/zh/ai-divination',
+    'theory/najia-xiangyi-misjudgment-cases.md route table entry must route to /zh/ai-divination'
+  );
+  assert.equal(
+    resolveRouteFromTable('theory/shishen-xiangyi-framework.md', ctaRoutes).cta_primary_url,
+    'https://tianjiyao.com/zh/bazi/shishen',
+    'theory/shishen-xiangyi-framework.md must route to /zh/bazi/shishen'
+  );
+  assert.equal(
+    resolveRouteFromTable('theory/climate-tiaohou-framework.md', ctaRoutes).cta_primary_url,
+    'https://tianjiyao.com/zh/bazi/yongshen',
+    'theory/climate-tiaohou-framework.md must route to /zh/bazi/yongshen'
+  );
+  for (const crossPath of [
+    'theory/yinyang.md',
+    'theory/wuxing-correspondences.md',
+    'theory/xiangyi-thinking.md',
+    'theory/ganzhi-time-space-framework.md',
+  ]) {
+    assert.equal(
+      resolveRouteFromTable(crossPath, ctaRoutes).cta_primary_url,
+      'https://tianjiyao.com/zh',
+      `${crossPath} must route to cross-system hub /zh`
     );
   }
 
@@ -290,19 +347,23 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
     }
 
     const resolved = resolveEffectiveCta(relPath, fm, ctaRoutes);
-    if (!resolved.cta_primary_url || !resolved.cta_primary_url.startsWith('https://tianjiyao.com/')) {
+    const isVerifiedPrimary = VERIFIED_MAIN_SITE_URLS.has(resolved.cta_primary_url);
+    const isLegacyFrontmatterOverride =
+      fm.cta_primary_url === resolved.cta_primary_url &&
+      LEGACY_ALLOWED_FRONTMATTER_URLS.has(resolved.cta_primary_url);
+    if (!isVerifiedPrimary && !isLegacyFrontmatterOverride) {
       unresolvedCount += 1;
     }
     assert.ok(
-      resolved.cta_primary_url && resolved.cta_primary_url.startsWith('https://tianjiyao.com/'),
-      `${relPath} failed to resolve cta_primary_url`
+      isVerifiedPrimary || isLegacyFrontmatterOverride,
+      `${relPath} resolved unverified cta_primary_url: ${resolved.cta_primary_url}`
     );
     assert.ok(resolved.cta_primary_label, `${relPath} missing cta_primary_label`);
     assert.ok(resolved.cta_heading, `${relPath} missing cta_heading`);
     assert.ok(resolved.cta_description, `${relPath} missing cta_description`);
     assert.ok(resolved.cta_topic, `${relPath} missing cta_topic`);
 
-    if (relPath.startsWith('ai/')) {
+    if (relPath.startsWith('ai/') || relPath.startsWith('theory/')) {
       assert.equal(resolved.cta_mode, 'light', `${relPath} must resolve cta_mode: light`);
     }
   }
