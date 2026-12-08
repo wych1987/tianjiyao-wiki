@@ -654,3 +654,379 @@
         padding: 0 1rem;
     }
 }
+
+/* Interactive Bazi Ten-Gods calculator widget */
+.bazi-tengod__fallback {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+    color: var(--wiki-muted);
+}
+
+.bazi-tengod__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.bazi-tengod__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.5rem;
+}
+
+.bazi-tengod__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bazi-tengod__pill {
+    appearance: none;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    padding: 0.44rem 0.85rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bazi-tengod__pill:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.bazi-tengod__pill:focus-visible,
+.bazi-tengod__swap:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.bazi-tengod__pill.is-active,
+.bazi-tengod__pill[aria-checked="true"] {
+    background: var(--wiki-highlight);
+    border-color: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.bazi-tengod__toolbar {
+    display: flex;
+    align-items: center;
+}
+
+.bazi-tengod__swap {
+    appearance: none;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-bg-elevated);
+    color: var(--wiki-accent-strong);
+    padding: 0.38rem 0.9rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bazi-tengod__swap:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.bazi-tengod__result {
+    text-align: left;
+}
+
+.bazi-tengod__badge {
+    display: inline-block;
+    padding: 0.22rem 0.7rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+}
+
+.bazi-tengod__headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.85rem;
+    margin-bottom: 0.35rem;
+}
+
+.bazi-tengod__god {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--wiki-highlight-strong);
+}
+
+.bazi-tengod__alias {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wiki-accent-strong);
+}
+
+.bazi-tengod__formula {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--wiki-text);
+    margin-bottom: 0.55rem;
+}
+
+.bazi-tengod__theme {
+    margin: 0 0 0.85rem;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--wiki-muted);
+}
+
+.bazi-tengod__caution {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    border-left: 4px solid var(--wiki-accent-strong);
+    background: rgba(247, 242, 232, 0.85);
+    color: var(--wiki-text);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.bazi-tengod__wiki-link-row,
+.jiazi-lookup__wiki-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.bazi-tengod__cta-row,
+.jiazi-lookup__cta-row {
+    margin-top: 1rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--wiki-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Interactive 60 Jiazi lookup widget */
+.jiazi-lookup__fallback {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+    color: var(--wiki-muted);
+}
+
+.jiazi-lookup__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.jiazi-lookup__panel {
+    padding: 0.95rem 1rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border);
+    background: rgba(255, 253, 249, 0.82);
+}
+
+.jiazi-lookup__panel-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.6rem;
+}
+
+.jiazi-lookup__input-row {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+}
+
+.jiazi-lookup__input {
+    flex: 1 1 120px;
+    min-width: 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
+    font-family: var(--wiki-font-mono);
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: 10px;
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    outline: none;
+}
+
+.jiazi-lookup__input:focus {
+    border-color: var(--wiki-highlight);
+    box-shadow: 0 0 0 3px var(--wiki-highlight-soft);
+}
+
+.jiazi-lookup__submit {
+    appearance: none;
+    padding: 0.56rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--wiki-highlight);
+    background: var(--wiki-highlight);
+    color: #fff9f2;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.jiazi-lookup__submit:hover {
+    background: var(--wiki-highlight-strong);
+    border-color: var(--wiki-highlight-strong);
+}
+
+.jiazi-lookup__submit:focus-visible,
+.jiazi-lookup__preset:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.jiazi-lookup__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.jiazi-lookup__preset {
+    appearance: none;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-surface);
+    color: var(--wiki-accent-strong);
+    padding: 0.28rem 0.72rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.jiazi-lookup__preset:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.jiazi-lookup__sb-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.55rem;
+    align-items: end;
+}
+
+.jiazi-lookup__field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--wiki-muted);
+    margin-bottom: 0.28rem;
+}
+
+.jiazi-lookup__select {
+    padding: 0.52rem 0.65rem;
+    font-size: 0.9rem;
+}
+
+.jiazi-lookup__result {
+    text-align: left;
+}
+
+.jiazi-lookup__badge {
+    display: inline-block;
+    padding: 0.22rem 0.7rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.jiazi-lookup__ganzhi {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--wiki-highlight-strong);
+    margin-bottom: 0.85rem;
+}
+
+.jiazi-lookup__meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 0.95rem;
+}
+
+.jiazi-lookup__meta-item {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--wiki-radius-sm);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-bg-elevated);
+}
+
+.jiazi-lookup__meta-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--wiki-muted);
+    margin-bottom: 0.2rem;
+}
+
+.jiazi-lookup__meta-value {
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--wiki-text);
+}
+
+.jiazi-lookup__note {
+    margin: 0 0 1rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    border-left: 4px solid var(--wiki-accent-strong);
+    background: rgba(247, 242, 232, 0.85);
+    color: var(--wiki-text);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.jiazi-lookup__error {
+    margin: 0 0 0.6rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid rgba(166, 65, 65, 0.42);
+    border-left: 4px solid var(--wiki-highlight);
+    background: rgba(255, 245, 242, 0.96);
+    color: var(--wiki-highlight-strong);
+    font-size: 0.93rem;
+    font-weight: 700;
+}
+
+.jiazi-lookup__error-hint {
+    margin: 0 0 0.95rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--wiki-muted);
+}
+
+@media (max-width: 640px) {
+    .jiazi-lookup__sb-row {
+        grid-template-columns: 1fr 1fr;
+    }
+    .jiazi-lookup__submit--sb {
+        grid-column: 1 / -1;
+    }
+}

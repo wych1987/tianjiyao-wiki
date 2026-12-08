@@ -493,3 +493,642 @@ test('browser DOM init renders safe DOM, respects base-url, calls decorateLinks 
         else global.window = prevWin;
     }
 });
+
+// ============================================================================
+// Phase 2 Task 2: Bazi Ten-Gods & 60 Jiazi Micro-Tools
+// ============================================================================
+
+const BAZI_MODULE_PATH = path.resolve(__dirname, '../docs/assets/js/bazi-tools.js');
+const DOCS_ROOT = path.resolve(__dirname, '../docs');
+
+function loadBaziToolsModule() {
+    delete require.cache[BAZI_MODULE_PATH];
+    return require(BAZI_MODULE_PATH);
+}
+
+function createBaziMockDomEnv() {
+    class BaziClassList {
+        constructor() {
+            this.set = new Set();
+        }
+        add(...names) {
+            names.forEach((n) => this.set.add(n));
+        }
+        remove(...names) {
+            names.forEach((n) => this.set.delete(n));
+        }
+        contains(name) {
+            return this.set.has(name);
+        }
+    }
+
+    class BaziElement {
+        constructor(tagName, attrs = {}) {
+            this.tagName = tagName.toUpperCase();
+            this.children = [];
+            this.parentNode = null;
+            this.attributes = {};
+            this.dataset = {};
+            this.classList = new BaziClassList();
+            this._listeners = new Map();
+            this._textContent = '';
+            this.id = '';
+            this.hidden = false;
+            this.type = '';
+            this.disabled = false;
+            this.selected = false;
+            this._value = '';
+            this.tabIndex = 0;
+
+            Object.entries(attrs).forEach(([k, v]) => this.setAttribute(k, v));
+        }
+
+        get className() {
+            return Array.from(this.classList.set).join(' ');
+        }
+        set className(val) {
+            this.classList.set = new Set(String(val || '').split(/\s+/).filter(Boolean));
+        }
+
+        get textContent() {
+            if (this.children.length === 0) return this._textContent;
+            return this._textContent + this.children.map((c) => c.textContent).join('');
+        }
+        set textContent(val) {
+            this._textContent = String(val ?? '');
+            this.children = [];
+        }
+
+        get href() {
+            return this.attributes.href || '';
+        }
+        set href(val) {
+            this.attributes.href = String(val ?? '');
+        }
+
+        get value() {
+            if (this.tagName === 'SELECT' && !this._value) {
+                const selectedOpt = this.children.find((c) => c.selected) || this.children[0];
+                return selectedOpt ? selectedOpt.value : '';
+            }
+            return this._value;
+        }
+        set value(val) {
+            this._value = String(val ?? '');
+            if (this.tagName === 'SELECT') {
+                this.children.forEach((c) => {
+                    c.selected = c.value === this._value;
+                });
+            }
+        }
+
+        setAttribute(name, value) {
+            const strVal = String(value ?? '');
+            this.attributes[name] = strVal;
+            if (name === 'id') this.id = strVal;
+            else if (name === 'class') this.className = strVal;
+            else if (name === 'type') this.type = strVal;
+            else if (name === 'value') this.value = strVal;
+            else if (name === 'hidden') this.hidden = true;
+            else if (name.startsWith('data-')) {
+                const camel = name.slice(5).replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+                this.dataset[camel] = strVal;
+            }
+        }
+        getAttribute(name) {
+            return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+        }
+        removeAttribute(name) {
+            delete this.attributes[name];
+            if (name === 'hidden') this.hidden = false;
+        }
+
+        appendChild(child) {
+            if (child.parentNode) child.parentNode.removeChild(child);
+            child.parentNode = this;
+            this.children.push(child);
+            return child;
+        }
+        removeChild(child) {
+            const idx = this.children.indexOf(child);
+            if (idx !== -1) {
+                this.children.splice(idx, 1);
+                child.parentNode = null;
+            }
+            return child;
+        }
+        replaceChildren(...nodes) {
+            this.children.forEach((c) => {
+                c.parentNode = null;
+            });
+            this.children = [];
+            this._textContent = '';
+            nodes.forEach((n) => this.appendChild(n));
+        }
+
+        addEventListener(type, fn) {
+            if (!this._listeners.has(type)) this._listeners.set(type, []);
+            this._listeners.get(type).push(fn);
+        }
+        dispatchEvent(event) {
+            const ev = event || {};
+            ev.target = ev.target || this;
+            ev.currentTarget = this;
+            if (!ev.preventDefault) ev.preventDefault = () => {};
+            const list = this._listeners.get(ev.type) || [];
+            list.forEach((fn) => fn.call(this, ev));
+        }
+        click() {
+            this.dispatchEvent({ type: 'click' });
+        }
+        focus() {
+            document.activeElement = this;
+            this._focusCount = (this._focusCount || 0) + 1;
+        }
+
+        matches(selector) {
+            return selector.split(',').some((part) => {
+                const s = part.trim();
+                if (!s) return false;
+                if (s.startsWith('#')) return this.id === s.slice(1);
+                if (s.startsWith('.')) return this.classList.contains(s.slice(1));
+                const attrMatch = s.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
+                if (attrMatch) {
+                    const actual = this.getAttribute(attrMatch[1]);
+                    if (attrMatch[2] !== undefined) return actual === attrMatch[2];
+                    return actual !== null;
+                }
+                const tagAttrMatch = s.match(/^([a-zA-Z0-9]+)\[([^=\]]+)(?:="([^"]*)")?\]$/);
+                if (tagAttrMatch) {
+                    if (this.tagName !== tagAttrMatch[1].toUpperCase()) return false;
+                    const actual = this.getAttribute(tagAttrMatch[2]);
+                    if (tagAttrMatch[3] !== undefined) return actual === tagAttrMatch[3];
+                    return actual !== null;
+                }
+                return this.tagName === s.toUpperCase();
+            });
+        }
+
+        querySelectorAll(selector) {
+            const out = [];
+            const walk = (node) => {
+                for (const child of node.children) {
+                    if (child.matches(selector)) out.push(child);
+                    walk(child);
+                }
+            };
+            walk(this);
+            return out;
+        }
+        querySelector(selector) {
+            return this.querySelectorAll(selector)[0] || null;
+        }
+    }
+
+    const body = new BaziElement('body');
+    const tengodMount = new BaziElement('div', {
+        class: 'bazi-tengod-widget trigram-calc-widget',
+        'data-widget': 'bazi-tengod',
+        'data-base-url': '/wiki/'
+    });
+    const jiaziMount = new BaziElement('div', {
+        class: 'jiazi-lookup-widget trigram-calc-widget',
+        'data-widget': 'jiazi-lookup',
+        'data-base-url': '/wiki/'
+    });
+    body.appendChild(tengodMount);
+    body.appendChild(jiaziMount);
+
+    const document = {
+        readyState: 'complete',
+        activeElement: null,
+        body,
+        createElement(tag) {
+            return new BaziElement(tag);
+        },
+        querySelectorAll(sel) {
+            return body.querySelectorAll(sel);
+        },
+        querySelector(sel) {
+            return body.querySelector(sel);
+        },
+        addEventListener() {}
+    };
+
+    const decoratedCalls = [];
+    const trackedEvents = [];
+    const windowObj = {
+        TianjiyaoWiki: {
+            decorateLinks(root) {
+                decoratedCalls.push(root);
+            },
+            trackEvent(name, params) {
+                trackedEvents.push({ name, params });
+            }
+        }
+    };
+
+    return { tengodMount, jiaziMount, document, windowObj, decoratedCalls, trackedEvents };
+}
+
+test('calcTenGod handles all 10x10 stem pairs, classical edge cases, and invalid stems', () => {
+    const { STEMS, calcTenGod } = loadBaziToolsModule();
+    assert.deepEqual(STEMS, ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸']);
+
+    const VALID_RELATIONS = new Set(['同我', '我生', '我克', '克我', '生我']);
+    const VALID_TENGODS = new Set([
+        '比肩', '劫财', '食神', '伤官', '偏财',
+        '正财', '七杀', '正官', '偏印', '正印'
+    ]);
+
+    for (const day of STEMS) {
+        const seenTenGods = new Set();
+        for (const target of STEMS) {
+            const res = calcTenGod(day, target);
+            assert.ok(res && typeof res === 'object', `${day}+${target} must return object`);
+            assert.equal(res.dayStem, day);
+            assert.equal(res.targetStem, target);
+            assert.ok(['木', '火', '土', '金', '水'].includes(res.dayElement));
+            assert.ok(['木', '火', '土', '金', '水'].includes(res.targetElement));
+            assert.ok(VALID_RELATIONS.has(res.relation), `Invalid relation: ${res.relation}`);
+            assert.equal(typeof res.polarityMatch, 'boolean');
+            assert.ok(VALID_TENGODS.has(res.tenGod), `Invalid tenGod: ${res.tenGod}`);
+            assert.equal(typeof res.alias, 'string');
+            assert.ok(res.alias.length > 0);
+            assert.equal(typeof res.theme, 'string');
+            assert.ok(res.theme.length > 0);
+            assert.equal(typeof res.caution, 'string');
+            assert.ok(res.caution.includes('日主强弱') && res.caution.includes('用神'));
+            seenTenGods.add(res.tenGod);
+        }
+        assert.equal(seenTenGods.size, 10, `Day stem ${day} must map bijectively to all 10 Ten-Gods`);
+    }
+
+    assert.equal(calcTenGod('甲', '甲').tenGod, '比肩');
+    assert.equal(calcTenGod('甲', '甲').relation, '同我');
+    assert.equal(calcTenGod('甲', '甲').polarityMatch, true);
+    assert.ok(calcTenGod('甲', '甲').alias.includes('禄神帮身'));
+
+    assert.equal(calcTenGod('甲', '乙').tenGod, '劫财');
+    assert.equal(calcTenGod('甲', '乙').polarityMatch, false);
+
+    assert.equal(calcTenGod('甲', '丙').tenGod, '食神');
+    assert.equal(calcTenGod('甲', '丙').relation, '我生');
+
+    assert.equal(calcTenGod('甲', '丁').tenGod, '伤官');
+    assert.equal(calcTenGod('甲', '戊').tenGod, '偏财');
+    assert.equal(calcTenGod('甲', '己').tenGod, '正财');
+
+    assert.equal(calcTenGod('甲', '庚').tenGod, '七杀');
+    assert.equal(calcTenGod('甲', '庚').relation, '克我');
+    assert.equal(calcTenGod('甲', '庚').alias, '偏官');
+
+    assert.equal(calcTenGod('甲', '辛').tenGod, '正官');
+    assert.equal(calcTenGod('甲', '辛').polarityMatch, false);
+
+    assert.equal(calcTenGod('甲', '壬').tenGod, '偏印');
+    assert.equal(calcTenGod('甲', '壬').alias, '枭神');
+
+    assert.equal(calcTenGod('甲', '癸').tenGod, '正印');
+    assert.equal(calcTenGod('甲', '癸').relation, '生我');
+    assert.equal(calcTenGod('甲', '癸').polarityMatch, false);
+
+    // Yin day master verification
+    assert.equal(calcTenGod('辛', '丙').tenGod, '正官');
+    assert.equal(calcTenGod('辛', '丁').tenGod, '七杀');
+    assert.equal(calcTenGod('癸', '戊').tenGod, '正官');
+    assert.equal(calcTenGod('乙', '癸').tenGod, '偏印');
+
+    // Invalid inputs
+    for (const bad of [
+        ['X', '甲'],
+        ['甲', 'Y'],
+        ['', '甲'],
+        ['甲', ''],
+        [null, '甲'],
+        ['甲', undefined],
+        ['子', '甲']
+    ]) {
+        assert.equal(calcTenGod(bad[0], bad[1]), null, `Invalid pair (${bad[0]}, ${bad[1]}) must return null`);
+    }
+});
+
+test('60 Jiazi data matches docs/theory/sixty-jiazi.md 100% and lookupJiaziByYear handles boundaries & errors', () => {
+    const { JIAZI_CYCLE, lookupJiaziByYear } = loadBaziToolsModule();
+
+    // Parse authoritative table from docs/theory/sixty-jiazi.md
+    const sixtyDoc = fs.readFileSync(path.join(DOCS_ROOT, 'theory', 'sixty-jiazi.md'), 'utf8');
+    const rowRegex = /^\|\s*(\d{2})\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*[^|]+\|\s*([^|]+?)\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*[^|]+\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/gm;
+    const docEntries = [];
+    let match;
+    while ((match = rowRegex.exec(sixtyDoc)) !== null) {
+        docEntries.push({
+            number: Number(match[1]),
+            ganzhi: match[2].trim(),
+            zodiac: match[3].trim(),
+            nayin: match[4].trim(),
+            xunShou: match[5].trim(),
+            kongWang: match[6].replace(/、/g, '').trim()
+        });
+    }
+    assert.equal(docEntries.length, 60, 'Expected 60 entries in sixty-jiazi.md table');
+    assert.equal(JIAZI_CYCLE.length, 60, 'JIAZI_CYCLE must contain 60 entries');
+
+    const seenGanzhi = new Set();
+    for (let i = 0; i < 60; i += 1) {
+        const actual = JIAZI_CYCLE[i];
+        const expected = docEntries[i];
+        assert.equal(actual.number, expected.number);
+        assert.equal(actual.ganzhi, expected.ganzhi);
+        assert.equal(actual.zodiac, expected.zodiac);
+        assert.equal(actual.nayin, expected.nayin);
+        assert.equal(actual.xunShou, expected.xunShou);
+        assert.equal(actual.kongWang, expected.kongWang);
+        seenGanzhi.add(actual.ganzhi);
+    }
+    assert.equal(seenGanzhi.size, 60);
+
+    const y1984 = lookupJiaziByYear(1984);
+    assert.deepEqual(
+        {
+            valid: y1984.valid,
+            year: y1984.year,
+            number: y1984.number,
+            ganzhi: y1984.ganzhi,
+            stem: y1984.stem,
+            branch: y1984.branch,
+            zodiac: y1984.zodiac,
+            nayin: y1984.nayin,
+            xunShou: y1984.xunShou,
+            kongWang: y1984.kongWang,
+            error: y1984.error
+        },
+        {
+            valid: true,
+            year: 1984,
+            number: 1,
+            ganzhi: '甲子',
+            stem: '甲',
+            branch: '子',
+            zodiac: '鼠',
+            nayin: '海中金',
+            xunShou: '甲子旬',
+            kongWang: '戌亥',
+            error: null
+        }
+    );
+    assert.ok(y1984.lichunNote.includes('立春'));
+
+    const y2026 = lookupJiaziByYear(2026);
+    assert.equal(y2026.valid, true);
+    assert.equal(y2026.number, 43);
+    assert.equal(y2026.ganzhi, '丙午');
+    assert.equal(y2026.zodiac, '马');
+    assert.equal(y2026.nayin, '天河水');
+    assert.equal(y2026.xunShou, '甲辰旬');
+    assert.equal(y2026.kongWang, '寅卯');
+    assert.ok(y2026.lichunNote.includes('立春'));
+
+    // Pre-1984 and boundary checks (including 砂中金 / 大溪水 / 砂中土 / 壁上土 / 石榴木)
+    assert.equal(lookupJiaziByYear(1900).ganzhi, '庚子');
+    assert.equal(lookupJiaziByYear(1900).nayin, '壁上土');
+    assert.equal(lookupJiaziByYear(1954).ganzhi, '甲午');
+    assert.equal(lookupJiaziByYear(1954).nayin, '砂中金');
+    assert.equal(lookupJiaziByYear(1974).ganzhi, '甲寅');
+    assert.equal(lookupJiaziByYear(1974).nayin, '大溪水');
+    assert.equal(lookupJiaziByYear(1976).ganzhi, '丙辰');
+    assert.equal(lookupJiaziByYear(1976).nayin, '砂中土');
+    assert.equal(lookupJiaziByYear(2100).ganzhi, '庚申');
+    assert.equal(lookupJiaziByYear(2100).nayin, '石榴木');
+    assert.equal(lookupJiaziByYear('2024').ganzhi, '甲辰');
+
+    // Out-of-range and invalid years
+    for (const badYear of [1850, 1899, 2101, NaN, 'abc', '', null, undefined, 2024.5, false]) {
+        const res = lookupJiaziByYear(badYear);
+        assert.equal(res.valid, false, `Year ${String(badYear)} must be invalid`);
+        assert.equal(typeof res.error, 'string');
+        assert.ok(res.error.length > 0);
+    }
+});
+
+test('lookupJiaziByStemBranch validates parity across all 120 pairs and unknown inputs', () => {
+    const { STEMS, BRANCHES, JIAZI_CYCLE, lookupJiaziByStemBranch } = loadBaziToolsModule();
+
+    let validCount = 0;
+    let parityErrCount = 0;
+    for (let sIdx = 0; sIdx < STEMS.length; sIdx += 1) {
+        for (let bIdx = 0; bIdx < BRANCHES.length; bIdx += 1) {
+            const res = lookupJiaziByStemBranch(STEMS[sIdx], BRANCHES[bIdx]);
+            if (sIdx % 2 === bIdx % 2) {
+                validCount += 1;
+                assert.equal(res.valid, true);
+                assert.equal(res.error, null);
+                assert.equal(res.ganzhi, STEMS[sIdx] + BRANCHES[bIdx]);
+                const entry = JIAZI_CYCLE[res.number - 1];
+                assert.equal(entry.ganzhi, res.ganzhi);
+                assert.equal(res.nayin, entry.nayin);
+                assert.equal(res.zodiac, entry.zodiac);
+                assert.equal(res.xunShou, entry.xunShou);
+                assert.equal(res.kongWang, entry.kongWang);
+                assert.ok(Array.isArray(res.yearsExample) && res.yearsExample.length >= 3);
+                assert.ok(res.lichunNote.includes('立春'));
+            } else {
+                parityErrCount += 1;
+                assert.equal(res.valid, false);
+                assert.equal(res.error, '天干与地支阴阳必须同奇同偶');
+            }
+        }
+    }
+    assert.equal(validCount, 60);
+    assert.equal(parityErrCount, 60);
+
+    const invalidInput = lookupJiaziByStemBranch('', '子');
+    assert.equal(invalidInput.valid, false);
+    assert.equal(invalidInput.error, '请输入有效的天干与地支');
+    assert.equal(lookupJiaziByStemBranch('甲', 'X').valid, false);
+});
+
+test('browser DOM init for bazi-tengod and jiazi-lookup enforces safe DOM, base-url, decorateLinks, trackEvent, and error states', () => {
+    const src = fs.readFileSync(BAZI_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'bazi-tools.js must not use innerHTML');
+
+    const { tengodMount, jiaziMount, document, windowObj, decoratedCalls, trackedEvents } = createBaziMockDomEnv();
+    const prevDoc = global.document;
+    const prevWin = global.window;
+
+    global.document = document;
+    global.window = windowObj;
+    try {
+        const exported = loadBaziToolsModule();
+        assert.ok(windowObj.TianjiyaoBaziTools, 'window.TianjiyaoBaziTools must be registered');
+        assert.equal(typeof windowObj.TianjiyaoBaziTools.calcTenGod, 'function');
+        assert.equal(typeof windowObj.TianjiyaoBaziTools.lookupJiaziByYear, 'function');
+        assert.equal(typeof windowObj.TianjiyaoBaziTools.lookupJiaziByStemBranch, 'function');
+
+        // Both widgets initialized without firing interaction event on initial mount
+        assert.equal(tengodMount.getAttribute('data-initialized'), 'true');
+        assert.equal(jiaziMount.getAttribute('data-initialized'), 'true');
+        assert.equal(trackedEvents.length, 0);
+        assert.ok(decoratedCalls.length >= 2);
+
+        // Guard prevents double-init
+        const initialTengodChildren = tengodMount.children.slice();
+        exported.initBaziTools();
+        assert.deepEqual(tengodMount.children, initialTengodChildren);
+
+        // Ten-God widget: roving tabindex, base-url, click & keyboard nav
+        const dayBtns = tengodMount.querySelectorAll('[data-tengod-day]');
+        const targetBtns = tengodMount.querySelectorAll('[data-tengod-target]');
+        assert.equal(dayBtns.length, 10);
+        assert.equal(targetBtns.length, 10);
+
+        const tengodWikiLinks = tengodMount.querySelectorAll('.bazi-tengod__wiki-link');
+        assert.ok(tengodWikiLinks.length >= 2);
+        assert.ok(tengodWikiLinks.every((a) => a.href.startsWith('/wiki/')));
+        const tengodMainLinks = tengodMount.querySelectorAll('.bazi-tengod__cta');
+        assert.ok(tengodMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/bazi/shishen'));
+        assert.ok(tengodMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/bazi/four-pillars-calculator'));
+
+        const dayDingBtn = tengodMount.querySelector('[data-tengod-day="丁"]');
+        const targetRenBtn = tengodMount.querySelector('[data-tengod-target="壬"]');
+        dayDingBtn.click();
+        targetRenBtn.click();
+        assert.equal(dayDingBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(dayDingBtn.getAttribute('tabindex'), '0');
+        assert.ok(tengodMount.querySelector('.bazi-tengod__god').textContent.includes('正官'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].name, 'wiki_widget_interact');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'bazi-tengod');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, '丁_壬');
+
+        // Keyboard arrow navigation on target stems
+        let prevented = 0;
+        targetRenBtn.dispatchEvent({
+            type: 'keydown',
+            key: 'ArrowRight',
+            preventDefault() {
+                prevented += 1;
+            }
+        });
+        assert.equal(prevented, 1);
+        const targetGuiBtn = tengodMount.querySelector('[data-tengod-target="癸"]');
+        assert.equal(targetGuiBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, targetGuiBtn);
+        assert.ok(tengodMount.querySelector('.bazi-tengod__god').textContent.includes('七杀'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, '丁_癸');
+
+        // Swap button reverses day and target stems
+        const swapBtn = tengodMount.querySelector('[data-tengod-swap]');
+        assert.ok(swapBtn);
+        swapBtn.click();
+        assert.equal(tengodMount.querySelector('[data-tengod-day="癸"]').getAttribute('aria-checked'), 'true');
+        assert.equal(tengodMount.querySelector('[data-tengod-target="丁"]').getAttribute('aria-checked'), 'true');
+        assert.ok(tengodMount.querySelector('.bazi-tengod__god').textContent.includes('偏财'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, '癸_丁');
+
+        // Home & End navigation on target stems
+        targetRenBtn.dispatchEvent({ type: 'keydown', key: 'Home', preventDefault() {} });
+        assert.equal(tengodMount.querySelector('[data-tengod-target="甲"]').getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, tengodMount.querySelector('[data-tengod-target="甲"]'));
+        tengodMount.querySelector('[data-tengod-target="甲"]').dispatchEvent({ type: 'keydown', key: 'End', preventDefault() {} });
+        assert.equal(targetGuiBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, targetGuiBtn);
+
+        // Jiazi Lookup widget: initial 2026 render, base-url, preset click, invalid year error, stem/branch parity error
+        assert.ok(jiaziMount.querySelector('.jiazi-lookup__ganzhi').textContent.includes('丙午'));
+        assert.ok(jiaziMount.querySelector('.jiazi-lookup__note').textContent.includes('立春'));
+        const jiaziWikiLinks = jiaziMount.querySelectorAll('.jiazi-lookup__wiki-link');
+        assert.ok(jiaziWikiLinks.length >= 2);
+        assert.ok(jiaziWikiLinks.every((a) => a.href.startsWith('/wiki/')));
+        const jiaziMainLinks = jiaziMount.querySelectorAll('.jiazi-lookup__cta');
+        assert.ok(jiaziMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/bazi'));
+        assert.ok(jiaziMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/bazi/four-pillars-calculator'));
+
+        const preset1984 = jiaziMount.querySelector('[data-jiazi-preset="1984"]');
+        assert.ok(preset1984);
+        preset1984.click();
+        assert.ok(jiaziMount.querySelector('.jiazi-lookup__ganzhi').textContent.includes('甲子'));
+        assert.ok(jiaziMount.querySelector('.jiazi-lookup__result').textContent.includes('海中金'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'jiazi-lookup');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'year:1984');
+
+        // Out-of-range year error
+        const yearInput = jiaziMount.querySelector('[data-jiazi-year]');
+        yearInput.value = '1850';
+        yearInput.dispatchEvent({ type: 'change' });
+        const yearErr = jiaziMount.querySelector('.jiazi-lookup__error');
+        assert.ok(yearErr && yearErr.getAttribute('role') === 'alert');
+        assert.ok(yearErr.textContent.includes('1900'));
+
+        // Stem + branch parity error
+        const stemSelect = jiaziMount.querySelector('[data-jiazi-stem]');
+        const branchSelect = jiaziMount.querySelector('[data-jiazi-branch]');
+        stemSelect.value = '甲';
+        branchSelect.value = '丑';
+        branchSelect.dispatchEvent({ type: 'change' });
+        const parityErr = jiaziMount.querySelector('.jiazi-lookup__error');
+        assert.ok(parityErr && parityErr.textContent.includes('天干与地支阴阳必须同奇同偶'));
+
+        // Valid stem + branch lookup
+        stemSelect.value = '甲';
+        branchSelect.value = '子';
+        branchSelect.dispatchEvent({ type: 'change' });
+        assert.equal(jiaziMount.querySelector('.jiazi-lookup__error'), null);
+        assert.ok(jiaziMount.querySelector('.jiazi-lookup__ganzhi').textContent.includes('甲子'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'stembranch:甲子');
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('bazi-tengod and jiazi-lookup Jekyll partials satisfy Kramdown safety and are embedded in all 4 docs', () => {
+    const partials = [
+        { file: 'widgets/bazi-tengod.html', widget: 'bazi-tengod' },
+        { file: 'widgets/jiazi-lookup.html', widget: 'jiazi-lookup' }
+    ];
+
+    for (const p of partials) {
+        const fullPath = path.join(DOCS_ROOT, '_includes', p.file);
+        assert.ok(fs.existsSync(fullPath), `Missing partial: ${fullPath}`);
+        const raw = fs.readFileSync(fullPath, 'utf8');
+        assert.ok(raw.includes(`data-widget="${p.widget}"`), `${p.file} missing data-widget="${p.widget}"`);
+        assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'), `${p.file} missing data-base-url`);
+        assert.ok(raw.includes('/assets/js/bazi-tools.js'), `${p.file} must load bazi-tools.js`);
+        assert.equal(
+            (raw.match(/\{%/g) || []).length,
+            (raw.match(/%\}/g) || []).length,
+            `${p.file} has unbalanced Liquid {% %}`
+        );
+        assert.equal(
+            (raw.match(/\{\{/g) || []).length,
+            (raw.match(/\}\}/g) || []).length,
+            `${p.file} has unbalanced Liquid {{ }}`
+        );
+
+        const lines = raw.split(/\r?\n/);
+        let divDepth = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+            const line = lines[i];
+            const opens = (line.match(/<div\b/g) || []).length;
+            const closes = (line.match(/<\/div>/g) || []).length;
+            assert.equal(/^ {3,}/.test(line), false, `${p.file} line ${i + 1} must use at most 2 spaces indent`);
+            if (divDepth > 0) {
+                assert.notEqual(line.trim(), '', `${p.file} line ${i + 1} must not have blank lines inside div`);
+            }
+            divDepth = Math.max(0, divDepth + opens - closes);
+        }
+    }
+
+    const embeds = [
+        ['bazi/ten-gods.md', '{% include widgets/bazi-tengod.html %}'],
+        ['theory/heavenly-stems.md', '{% include widgets/bazi-tengod.html %}'],
+        ['theory/sixty-jiazi.md', '{% include widgets/jiazi-lookup.html %}'],
+        ['theory/earthly-branches.md', '{% include widgets/jiazi-lookup.html %}']
+    ];
+    for (const [relDoc, includeTag] of embeds) {
+        const docContent = fs.readFileSync(path.join(DOCS_ROOT, relDoc), 'utf8');
+        assert.ok(docContent.includes(includeTag), `${relDoc} must embed ${includeTag}`);
+    }
+});

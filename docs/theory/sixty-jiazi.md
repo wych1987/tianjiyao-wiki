@@ -31,6 +31,8 @@ last_modified_at: 2026-12-06
 
 <figure><img src="/assets/images/diagram-jiazi-cycle.svg" alt="十天干与十二地支组合六十甲子原理图" width="800" height="300" loading="lazy" decoding="async"><figcaption>图：十天干 × 十二地支构成六十甲子与六甲空亡示意图</figcaption></figure>
 
+{% include widgets/jiazi-lookup.html %}
+
 ## 一、六十花甲纳音五行全要素速查总表
 
 为方便快速查阅干支序号、生肖对应、纳音五行与旬空归属，下表按六十甲子固定顺序完整收录：

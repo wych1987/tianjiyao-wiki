@@ -76,6 +76,8 @@ last_modified_at: 2026-12-06
 - 我克者：财星（正财、偏财）
 - 同我者：比劫（比肩、劫财）
 
+{% include widgets/bazi-tengod.html %}
+
 ## 十神详细分类与释义
 
 ### 同我者（比劫）
