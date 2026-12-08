@@ -21,3 +21,5 @@ next-env.d.ts
 .DS_Store
 node_modules
 .env
+# Local worktrees
+.worktrees/
