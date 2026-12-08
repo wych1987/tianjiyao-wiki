@@ -1,22 +1,47 @@
 ---
 layout: default
+layout_mode: hub
 title: 命理实践指南：学习地图、命例库与专题导航
-seo_title: 命理实践指南：学习地图、命例库与专题导航
-description: 提供命理学习地图、命例库索引、专题导航、自学方法与工具资源，帮助读者把八字、紫微与六爻真正用起来，适合用于专题检索、学习规划与案例延伸。
+seo_title: 命理实践指南：学习地图与专题导航
+description: 【命理实践导航速查】汇总统一学习地图、命例库、婚姻与财业专题线、系统选择指南、术语总表与排盘工具资源，助你把八字紫微六爻真正用起来。
 keywords:
   - 命理学习
   - 实战案例
   - 学习方法
   - 工具资源
   - 常见误区
+level: 专题实战
+read_time: "7分钟"
 date: 2025-11-06
 author: 天机爻 Wiki 编辑部
-last_modified_at: 2026-11-18
+cta_topic: practice-hub
+cta_primary_url: https://tianjiyao.com/zh
+cta_primary_label: 去主站按场景进入
+cta_secondary_type: internal
+cta_secondary_url: /practice/learning-map.html
+cta_secondary_label: 查看统一学习地图
+faqs:
+  - question: 面对职业、婚姻或突发抉择问题，应该先看实践区的哪一页？
+    answer: 如果还不确定该用八字、紫微还是六爻，建议先用“体系选择指南”；若已明确现实主题，可直接进入“专题导航中心”，按婚姻关系、财富事业或健康边界三条专题线直达对应方法页。
+  - question: 实践指南里的“综合判断框架”为什么常结合八字、紫微与六爻？
+    answer: 三大体系各有强项：八字擅长看长期趋势与资源承载力，紫微擅长看性格心理与人际宫位场域，六爻擅长针对具体选项判断短期时机与应期。跨体系对照能避免单凭一端下结论。
+  - question: 阅读实践区的健康风险类专题需要注意什么边界？
+    answer: 所有涉及体质、压力恢复与健康风险的内容仅作传统文化节律参考，绝不替代正规医院检查、执业医师诊断或用药建议；遇到真实身体不适或医疗决策时，务必优先就医。
+last_modified_at: 2026-12-08
 ---
 
 # 命理实践指南
 
 面向八字、紫微、周易学习者的实践导航页，集中整理学习地图、命例库、专题导航、自学方法与常用工具。
+
+## 实践模块核心入口速查表
+
+| 使用场景 | 核心入口页面 | 解决什么问题 |
+|:---|:---|:---|
+| **选体系与规划路线** | [体系选择指南](system-selection-guide.md)、[统一学习地图](learning-map.md) | 确认问题该用八字、紫微还是六爻，规划阶段阅读顺序 |
+| **按现实主题检索** | [专题导航中心](topic-navigation-center.md)、[婚姻关系完整索引](relationship-complete-index.md)、[财富事业完整索引](wealth-career-complete-index.md) | 按婚姻、职业财富或健康边界主题直达方法页与案例 |
+| **查词与看案例** | [命理术语总表](glossary-index.md)、[命例库索引](case-library.md) | 跨体系快速检索核心概念，按难度与主题复盘实战案例 |
+| **工具、边界与自学** | [工具资源](tools-resources.md)、[命理的科学性与边界](scientific-perspective.md)、[自学指南](self-learning.md) | 选择真太阳时排盘工具、理解理性边界与反面误区 |
 
 ## 📚 核心内容
 
@@ -60,7 +85,7 @@ last_modified_at: 2026-11-18
 把跳槽、转岗、转行与平台切换问题拆成长期结构、现实场域与眼前节点三层处理。
 
 ### [副业与兼职可行性](side-income-feasibility.md)
-把副业、兼职、第二收入来源与主副业冲突问题拆成结构、节奏与现实承接三层判断。
+把副业、兼职、第二收入来源与主副业冲突问题拆成结构、节奏与现实时间承载三层判断。
 
 ### [收入模式分类判断](income-model-classification.md)
 把工资型、提成型、项目型、经营型与复合型收入拆成长期结构、现实场域与眼前机会三层判断。

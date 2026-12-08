@@ -1,17 +1,39 @@
 ---
 layout: default
+layout_mode: hub
 title: 专题导航中心：婚姻、财富事业、健康风险的统一总入口
-description: 汇总天机爻Wiki中婚姻关系、财富事业、健康风险三大跨体系专题导航，帮助读者按问题进入八字、紫微、六爻的系统学习。
+description: 【跨体系专题导航速查】汇总婚姻关系、财富事业、健康边界三大现实主题的八字、紫微、六爻综合方法页与完整索引，按问题一键直达。
 keywords: [ 专题导航, 婚姻专题, 财富事业专题, 健康风险专题, 跨体系学习, 命理导航 ]
+level: 专题实战
+read_time: "6分钟"
 author: 天机爻 Wiki 编辑部
 date: 2026-03-15
 seo_title: 专题导航中心：婚姻、事业与健康总入口
-last_modified_at: 2026-03-28
+cta_topic: topic-navigation
+cta_primary_url: https://tianjiyao.com/zh
+cta_primary_label: 去主站按场景进入
+cta_secondary_type: internal
+cta_secondary_url: /practice/learning-map.html
+cta_secondary_label: 查看统一学习地图
+faqs:
+  - question: “专题导航中心”是如何串联八字、紫微与六爻三套体系的？
+    answer: 在婚姻、职业财富和健康节律等复杂现实议题上，通常采用“八字看长期结构与承载力 → 紫微看性格场域与双人互动 → 六爻看当前事件节点与短期应期”的三层协同分工，避免用单一体系硬扛所有问题。
+  - question: 专题导航中心里的健康风险线可以直接用于病情或复工医学决策吗？
+    answer: 不可以。健康风险专题仅从传统文化与压力节律视角整理观察框架，明确标注了医疗边界；遇到任何身体症状、检查、手术或复工医学评估，请务必优先前往正规医院并遵从执业医师指导。
+last_modified_at: 2026-12-08
 ---
 
 # 专题导航中心
 
 当站内内容逐渐完整之后，读者最容易遇到的新问题不再是“有没有文章”，而是“我现在最关心的是婚姻、事业还是健康，该从哪里开始点进去”。
+
+## 三大跨体系专题线速查表
+
+| 现实专题 | 关注核心 | 专题导航与完整索引 | 三大体系分工重点 |
+|:---|:---|:---|:---|
+| **婚姻关系线** | 合婚匹配、关系推进、复合并存与婚后协同 | [婚姻专题导航](marriage-topic-navigation.md) / [完整索引](relationship-complete-index.md) | 八字看配偶星与运势同步；紫微看夫妻/福德双盘；六爻看当前推进应期 |
+| **财富事业线** | 职业定位、跳槽转轨、Offer、副业与创业选择 | [财富事业导航](wealth-career-topic-navigation.md) / [完整索引](wealth-career-complete-index.md) | 八字看财官承载与大运；紫微看官禄迁移场；六爻看求职项目机会 |
+| **健康边界线** | 体质底盘、压力恢复节奏与医疗免责边界 | [健康专题导航](health-risk-topic-navigation.md) / [完整索引](health-recovery-complete-index.md) | 仅作传统节律自我关照参考，严格守住正规就医与执业医师边界 |
 
 如果只按八字、紫微、六爻三个体系分别导航，适合系统学习；但如果读者带着现实问题进入站点，更需要一张按主题组织的总入口页。
 

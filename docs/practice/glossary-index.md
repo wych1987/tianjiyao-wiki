@@ -2,7 +2,9 @@
 layout: default
 title: 命理术语总表：八字、紫微、六爻常用概念统一索引
 seo_title: 命理术语总表：八字、紫微、六爻名词解释
-description: 汇总八字命理、紫微斗数、周易六爻中的高频术语与核心概念，帮助读者快速查词、建立统一理解框架，适合用于专题检索、学习规划与案例延伸。
+description: 【命理术语速查表】一页汇总八字、紫微斗数、周易六爻、阴阳五行理论与 AI 命理工程高频术语对照表，快速辨析跨体系同名词差异。
+level: 入门
+read_time: "10分钟"
 keywords:
   - 命理术语表
   - 八字名词解释
@@ -11,7 +13,12 @@ keywords:
   - 命理词汇索引
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
-last_modified_at: 2026-03-22
+last_modified_at: 2026-12-08
+faqs:
+  - question: 为什么“用神”和“格局”在八字、紫微、六爻里的含义完全不同？
+    answer: 三套体系建立在不同符号模型上：八字“用神”指调节命局五行失衡的核心力量，六爻“用神”指所问之事对应的六亲代表爻；八字“格局”看月令与全局气势组织，紫微“格局”看特定宫位与星曜组合模式，切忌跨体系直接套用定义。
+  - question: 这份术语总表和“统一学习地图”应该如何配合使用？
+    answer: 建议先通过统一学习地图选定主修模块，阅读专题或命例时遇到陌生概念，直接在本页筛选框输入关键词查词义与延伸阅读入口；涉及 AI 知识库与评测术语时，也可切换查看底层理论与 AI 词条。
 ---
 
 # 命理术语总表
@@ -19,6 +26,17 @@ last_modified_at: 2026-03-22
 随着站内内容越来越多，很多读者遇到的第一个障碍已经不是“找不到文章”，而是“同一个词在不同体系里到底是什么意思”。
 
 这页的作用，就是把八字、紫微斗数、周易六爻里最常见、最容易混淆的术语集中整理成一张统一索引。你可以把它当成全站的查词中心。
+
+## 术语板块速查总表
+
+| 知识板块 | 收录词条 | 核心高频概念 | 高频易混提示 |
+|:---|:---|:---|:---|
+| **八字命理** | 16 词 | 日主、十神、旺衰、用神、格局、调候、通关、刑冲合害 | 八字“用神”偏调衡药方，不同于六爻用神 |
+| **紫微斗数** | 15 词 | 命宫、星曜、三方四正、四化、大限流年、身宫、来因宫 | 紫微“格局”看星曜宫位组合，不同于八字气势格 |
+| **周易六爻** | 14 词 | 用神、世应、动爻、旬空、月破、应期、伏神飞神、回头克 | 六爻“应期”看近期或阶段触发，不同于八字流年 |
+| **理论基础** | 10 词 | 阴阳消长、五行制化、十天干、十二地支、六十甲子、象意 | 先明干支时空与象意，再入具体术数分支 |
+| **AI 命理工程** | 8 词 | 知识图谱、本体建模、RAG 检索、知识源分级、评测 Rubric | 明确区分古籍原文、规则边界与模型生成文本 |
+| **跨体系辨析** | 3 组 | 用神辨析、格局辨析、应期与流年对比 | 阅读跨体系专题前先核对同名异义词 |
 
 ## 一、这页怎么用
 
@@ -108,6 +126,128 @@ last_modified_at: 2026-03-22
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="四柱八字" data-keywords="年柱 月柱 日柱 时柱 排盘 干支" markdown="1">
+
+### 四柱八字
+
+以出生年、月、日、时对应天干地支组成的四组干支（共八个字），分别对应祖荫、父母事业、自身婚姻与晚年子女等不同信息面向。
+
+延伸阅读：
+
+- [四柱结构详解](../bazi/four-pillars.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="月令" data-keywords="月支 提纲 旺衰 节气" markdown="1">
+
+### 月令
+
+指月柱地支，又称“提纲”，按二十四节气之“节”交接划分。月令决定出生季节的五行旺相休囚死，是衡量日主旺衰与定格局的首要依据。
+
+延伸阅读：
+
+- [日主旺衰判断](../bazi/day-master-strength.md)
+- [五行格局判断](../bazi/pattern-analysis.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="通根与透干" data-keywords="地支藏干 透出 根气 力量" markdown="1">
+
+### 通根与透干
+
+天干在地支藏干中有同类五行呼应称为“通根”，地支所藏五行显现于天干称为“透干”。通根决定天干是否扎实有力，透干决定力量是否显化发挥。
+
+延伸阅读：
+
+- [干支关系详解](../bazi/ganzhi-relations.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="刑冲合害" data-keywords="六合 三合 六冲 三刑 六害 生克制化" markdown="1">
+
+### 刑冲合害
+
+地支之间的五类核心作用关系：合（三合、六合、半合）、冲（六冲）、刑（三刑、自刑）、害（六害）与破。分析八字结构变化时，常以此判断宫位牵动与力量转化。
+
+延伸阅读：
+
+- [干支关系详解](../bazi/ganzhi-relations.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="喜忌" data-keywords="喜神 忌神 用神 仇神 闲神" markdown="1">
+
+### 喜忌
+
+命局中能助益用神或平衡失衡的力量称为“喜神”，加剧失衡或克损用神的力量称为“忌神”。喜忌必须回到具体原局结构判断，不能机械以五行好坏论。
+
+延伸阅读：
+
+- [用神喜忌与调候通关](../bazi/yongshen-tiaohou.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="通关" data-keywords="五行连续相生 调解 矛盾转化" markdown="1">
+
+### 通关
+
+当命局中两种五行剧烈交战（如金木相克、水火相战）时，引入中间能泄一方、生另一方的五行（如水通关金木、木通关水火），使对抗转为相生循环。
+
+延伸阅读：
+
+- [用神喜忌与调候通关](../bazi/yongshen-tiaohou.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="身强与身弱" data-keywords="日主强弱 得令 得地 得势 平衡" markdown="1">
+
+### 身强与身弱
+
+“身强”指日主得令、通根或帮扶充足，有能力担财官或需食伤泄秀；“身弱”指日主失令少根、耗泄克压偏重，多需印比生扶或顺势转化，本身并无绝对吉凶。
+
+延伸阅读：
+
+- [日主旺衰判断](../bazi/day-master-strength.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="从格与专旺" data-keywords="特殊格局 从财 从杀 从儿 一行得气" markdown="1">
+
+### 从格与专旺
+
+八字中某一方气势极强而另一方毫无根气时形成的特殊格局。“专旺格”是日主气势独旺需顺其势；“从格”则是日主极弱无依而顺从全局最旺之神。
+
+延伸阅读：
+
+- [特殊格命例专题](../bazi/special-pattern-case-studies.md)
+- [破格与转运命例专题](../bazi/broken-pattern-case-studies.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="时机应期" data-title="大运与流年" data-keywords="十年大运 太岁 岁运并临 应期" markdown="1">
+
+### 大运与流年
+
+大运代表每十年一换的阶段性外环境主轴，流年代表每一年太岁干支的即时触发。读盘常讲“原局定象、大运定势、流年定应期”。
+
+延伸阅读：
+
+- [大运与流年分析](../bazi/luck-cycles.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="神煞" data-keywords="天乙贵人 桃花 驿马 华盖 羊刃 辅助参考" markdown="1">
+
+### 神煞
+
+传统八字中按干支特定组合抽取的辅助符号，如天乙贵人、驿马、桃花、华盖、羊刃等。神煞应作为细节象意辅助，不能脱离五行旺衰与用神主线孤立断吉凶。
+
+延伸阅读：
+
+- [八字常见问题 FAQ](../bazi/faq.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="ziwei" markdown="1">
@@ -118,7 +258,7 @@ last_modified_at: 2026-03-22
 
 ### 命宫
 
-命宫是紫微斗数的核心宫位之一，用来观察人格主轴、人生起点和整体承接方式。它不是全部人生，但常是读盘入口。
+命宫是紫微斗数的核心宫位之一，用来观察人格主轴、人生起点和整体应对方式。它不是全部人生，但常是读盘入口。
 
 延伸阅读：
 
@@ -190,6 +330,119 @@ last_modified_at: 2026-03-22
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="基础概念" data-title="身宫" data-keywords="后天宫位 迁移 官禄 财帛 夫妻 福德" markdown="1">
+
+### 身宫
+
+紫微中代表后天行事倾向与人生重心落点的标记，必落在命、迁、财、官、夫、福六宫之一，与命宫共同构成“先天基调 + 后天执着点”的双轴。
+
+延伸阅读：
+
+- [十二宫位详解](../ziwei/palaces.md)
+- [命宫专题](../ziwei/life-palace-analysis.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="基础概念" data-title="主星与辅煞" data-keywords="十四主星 六吉星 六煞星 辅曜" markdown="1">
+
+### 主星与辅煞
+
+十四主星（紫微、天机、太阳等）决定各宫位的基本主题与性格底色；六吉星（左辅、右弼、文昌、文曲、天魁、天钺）与六煞星（擎羊、陀罗、火星、铃星、地空、地劫）则负责放大助力或摩擦。
+
+延伸阅读：
+
+- [紫微斗数星曜解析](../ziwei/stars.md)
+- [辅曜煞曜体系](../ziwei/assistant-stars.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="基础概念" data-title="庙旺利陷" data-keywords="星曜亮度 入庙 旺地 落陷" markdown="1">
+
+### 庙旺利陷
+
+衡量星曜所处地支宫位时发挥顺畅度的亮度分级（庙、旺、得、利、平、闲、陷）。入庙旺地往往表现正面稳定，落陷则易显压力或曲折，但仍需结合四化与吉煞同参。
+
+延伸阅读：
+
+- [紫微斗数星曜解析](../ziwei/stars.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="来因宫" data-keywords="生年天干 生年四化 飞星 源头" markdown="1">
+
+### 来因宫
+
+与出生年天干相同的那个地支宫位，在飞星紫微派中被视为生年四化能量的“源头宫”，用于追索命主此生课题、资源起点与核心牵动领域。
+
+延伸阅读：
+
+- [四化飞星理论](../ziwei/four-transformations.md)
+- [高阶技巧与流派专题](../ziwei/advanced-techniques.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="飞星转忌" data-keywords="宫干四化 自化 禄随忌走 飞宫" markdown="1">
+
+### 飞星转忌
+
+以任意宫位的天干引发四化飞入其他宫位，用以追踪人事物之间的因果互动链条，特别是化禄与化忌在宫位间的串联与碰撞。
+
+延伸阅读：
+
+- [四化飞星理论](../ziwei/four-transformations.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="紫微格局" data-keywords="君臣庆会 杀破狼 机月同梁 日月并明" markdown="1">
+
+### 紫微格局
+
+由特定主星、辅曜与宫位配置组成的典型结构模板，如“机月同梁”“杀破狼”“日月并明”等。看格局重在整体成格与破格条件，而非见到名字即定吉凶。
+
+延伸阅读：
+
+- [星曜组合与格局专题](../ziwei/pattern-combinations.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="基础概念" data-title="空宫与借星" data-keywords="对宫借星 无主星 迁移宫" markdown="1">
+
+### 空宫与借星
+
+某宫位内没有十四主星时称为“空宫”，传统读盘会借用其对宫主星作为参照（通常力量打折或更具外向适应性），同时仍以本宫辅煞、四化及三方四正为准。
+
+延伸阅读：
+
+- [三方四正与对宫体系](../ziwei/sanfang-sizheng.md)
+- [紫微实战分析方法](../ziwei/practical-analysis.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="福德宫" data-keywords="精神世界 情绪承压 价值观 命宫对轴" markdown="1">
+
+### 福德宫
+
+紫微中观察内在心理秩序、精神满足感、焦虑模式与长期底气的宫位，常与命宫、夫妻宫联动解读。
+
+延伸阅读：
+
+- [福德宫专题](../ziwei/fortune-palace-analysis.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="双人合盘" data-keywords="夫妻宫 叠宫 飞星交涉 关系匹配" markdown="1">
+
+### 双人合盘
+
+将双方紫微命盘通过宫位叠合、主星互补度与互飞四化进行交叉比对，用于评估沟通习惯、摩擦点与长期协作节奏。
+
+延伸阅读：
+
+- [紫微双人合盘方法](../ziwei/compatibility-analysis.md)
+- [夫妻宫与官禄宫专题](../ziwei/marriage-career-palaces.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="yijing" markdown="1">
@@ -250,7 +503,7 @@ last_modified_at: 2026-03-22
 
 ### 月破
 
-月破表示当前阶段力量受损、事情不稳，往往提示当下难成或需要等待后续月份、日辰重新承接。
+月破表示当前阶段力量受损、事情不稳，往往提示当下难成或需要等待后续月份、日辰重新接续。
 
 延伸阅读：
 
@@ -271,11 +524,343 @@ last_modified_at: 2026-03-22
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="基础概念" data-title="本卦与变卦" data-keywords="主卦 之卦 现状 趋势" markdown="1">
+
+### 本卦与变卦
+
+起卦得到的初始六爻卦象称为“本卦”（反映事态当下状态与原点），卦中动爻阴阳反转后形成的新卦称为“变卦”（反映演化方向与结果趋势）。
+
+延伸阅读：
+
+- [六爻入门与基础](../yijing/liuyao.md)
+- [六十四卦图解速查](../yijing/hexagrams.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="基础概念" data-title="纳甲装卦" data-keywords="八宫 纳干支 六亲 六神 世应" markdown="1">
+
+### 纳甲装卦
+
+京房六爻体系的核心装卦规则，将天干、地支、五行及六亲、世应配入六十四卦的每一爻，使易经卦象可与占卦当下的月建、日辰发生生克冲合运算。
+
+延伸阅读：
+
+- [六爻纳甲装卦体系](../yijing/najia-system.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="基础概念" data-title="六亲" data-keywords="父母 兄弟 子孙 妻财 官鬼 用神" markdown="1">
+
+### 六亲
+
+根据各爻地支五行与本宫五行之间的生克关系分出的五类角色（父母、兄弟、子孙、妻财、官鬼，加本宫兄弟共称六亲体系），是六爻取用神的基本分类坐标。
+
+延伸阅读：
+
+- [六爻分类占断总论](../yijing/classified-divination.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="基础概念" data-title="六神（六兽）" data-keywords="青龙 朱雀 勾陈 腾蛇 白虎 玄武" markdown="1">
+
+### 六神（六兽）
+
+按起卦日天干自初爻向上顺排的六种辅助象意符号：青龙、朱雀、勾陈、腾蛇、白虎、玄武，主要用于描摹事物性质与心理氛围，不可替代用神生克定吉凶。
+
+延伸阅读：
+
+- [六爻断卦核心法则](../yijing/duan-gua-rules.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="格局结构" data-title="伏神与飞神" data-keywords="用神不上卦 借伏 本宫首卦" markdown="1">
+
+### 伏神与飞神
+
+当所取用神未在本卦六爻中出现时，需从本宫首卦（八纯卦）对应位置借出的用神称为“伏神”，遮盖其上的本卦之爻称为“飞神”，以此判断潜藏资源是否能透出。
+
+延伸阅读：
+
+- [六爻断卦核心法则](../yijing/duan-gua-rules.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="时机应期" data-title="暗动与日破" data-keywords="日辰冲爻 静爻旺相 休囚" markdown="1">
+
+### 暗动与日破
+
+静爻被起卦日辰相冲时，若该爻在月建旺相有气则称为“暗动”（暗中迅速发生作用）；若休囚无气且无救应，则称为“日破”（力量涣散受损）。
+
+延伸阅读：
+
+- [六爻应期判断](../yijing/response-timing.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="时机应期" data-title="回头生与回头克" data-keywords="动爻 变爻 化进神 化退神" markdown="1">
+
+### 回头生与回头克
+
+动爻化出变爻后，变爻地支五行反过来生助原动爻称为“回头生”（根基稳固、后劲足）；反过来克制原动爻称为“回头克”（事态中途自损或受阻）。
+
+延伸阅读：
+
+- [六爻断卦核心法则](../yijing/duan-gua-rules.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="基础概念" data-title="错卦、综卦与互卦" data-keywords="旁通 覆卦 互体 卦象变换" markdown="1">
+
+### 错卦、综卦与互卦
+
+传统易学观察卦象多维视角的三种变换：阴阳全反为“错卦”，上下倒置为“综卦”，取二三四与三四五爻重组为“互卦”，用于推演隐藏矛盾与中间过程。
+
+延伸阅读：
+
+- [易经起卦方法](../yijing/divination-methods.md)
+- [解卦与象辞解读](../yijing/interpretation.md)
+
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="theory cross" markdown="1">
+
+## 五、理论基础常用术语
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="阴阳消长" data-keywords="对立统一 互根转化 平衡" markdown="1">
+
+### 阴阳消长
+
+传统术数最底层的动态哲学模型，强调任何状态均包含相互依存又彼此制约的阴阳两面，吉凶判断重在失衡程度与转化节点，而非静止贴好坏标签。
+
+延伸阅读：
+
+- [阴阳理论基础](../theory/yinyang.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="五行生克制化" data-keywords="木火土金水 相生 相克 反侮 制化" markdown="1">
+
+### 五行生克制化
+
+木、火、土、金、水五种运动态势之间的促进（相生）、约束（相克）以及克中有生、过度反侮的动态平衡机制，贯穿八字、六爻与中医象意。
+
+延伸阅读：
+
+- [五行对应体系](../theory/wuxing-correspondences.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="十天干" data-keywords="甲乙丙丁戊己庚辛壬癸 天干五合 冲克" markdown="1">
+
+### 十天干
+
+甲、乙、丙、丁、戊、己、庚、辛、壬、癸十个符号，各分阴阳五行，常用来表征外显气象、日主属性、紫微四化触发源以及六爻六神排布基准。
+
+延伸阅读：
+
+- [天干详解](../theory/heavenly-stems.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="十二地支" data-keywords="子丑寅卯辰巳午未申酉戌亥 藏干 十二宫" markdown="1">
+
+### 十二地支
+
+子、丑、寅、卯、辰、巳、午、未、申、酉、戌、亥十二个符号，既是四季月建与时辰刻度，也是八字藏干、紫微十二宫盘面及六爻纳甲地支的共同底层坐标。
+
+延伸阅读：
+
+- [地支详解](../theory/earthly-branches.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="六十甲子" data-keywords="干支纪年 纪日 纳音 六十花甲" markdown="1">
+
+### 六十甲子
+
+十天干与十二地支按“阳配阳、阴配阴”顺序组合成的 60 个不重复干支周期，构成中国传统历法记年、记月、记日、记时的核心时间网格。
+
+延伸阅读：
+
+- [六十甲子体系](../theory/sixty-jiazi.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="纳音五行" data-keywords="海中金 炉中火 六十甲子 音律五行" markdown="1">
+
+### 纳音五行
+
+将六十甲子两两配对赋予三十种具象五行（如海中金、炉中火、大林木），常用于补充意象描述与紫微五行局定局，在子平八字中则属辅助参考。
+
+延伸阅读：
+
+- [六十甲子体系](../theory/sixty-jiazi.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="格局结构" data-title="象意思维" data-keywords="取象 类象 八字十神 紫微宫位 六爻纳甲" markdown="1">
+
+### 象意思维
+
+将抽象干支、五行、星曜或卦爻映射为现实人物、环境、事件与心理状态的思维方式，需依托结构规则约束，避免天马行空联想。
+
+延伸阅读：
+
+- [象意思维基础](../theory/xiangyi-thinking.md)
+- [十神象意框架](../theory/shishen-xiangyi-framework.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="格局结构" data-title="寒暖燥湿" data-keywords="气候调候 四季 调候优先" markdown="1">
+
+### 寒暖燥湿
+
+从季节气候与生发条件审视盘面的宏观维度（冬寒需火暖、夏燥需水润），在理论层与八字调候中常具高于单纯机械扶抑的优先级。
+
+延伸阅读：
+
+- [气候与调候框架](../theory/climate-tiaohou-framework.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="时机应期" data-title="干支时空尺度" data-keywords="年 月 日 时 空间方位 时间周期" markdown="1">
+
+### 干支时空尺度
+
+天干偏外显气机与方向、地支偏内载根基与时段；年月日时逐级收敛，构成传统术数将宏大生命周期拆解到具体时间窗口的通用尺度。
+
+延伸阅读：
+
+- [干支时空框架](../theory/ganzhi-time-space-framework.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="时机应期" data-title="旺相休囚死" data-keywords="四季五行 盛衰状态 月令强弱" markdown="1">
+
+### 旺相休囚死
+
+五行随四季更替呈现的五种活跃状态：当令者“旺”、所生者“相”、生我者“休”、克我者“囚”、我克者“死”，是八字定月令与六爻看月建的基础标尺。
+
+延伸阅读：
+
+- [五行对应体系](../theory/wuxing-correspondences.md)
+
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="ai cross" markdown="1">
+
+## 六、AI 命理工程常用术语
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="命理知识图谱" data-keywords="本体建模 关系抽取 实体 图推理" markdown="1">
+
+### 命理知识图谱
+
+将干支生克、十神关系、紫微宫位四化与六爻纳甲规则转化为结构化“实体-关系-属性”图网络，用于减少大模型长链路逻辑推演幻觉。
+
+延伸阅读：
+
+- [命理知识图谱](../ai/knowledge-graph.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="本体建模" data-keywords="Schema 概念定义 跨体系对齐" markdown="1">
+
+### 本体建模
+
+在构建知识图谱或问答系统前，先为“八字用神”“六爻用神”“星曜”“宫位”等易混概念建立严密类型、约束边界与语义映射 Schema。
+
+延伸阅读：
+
+- [命理知识图谱](../ai/knowledge-graph.md)
+- [AI与传统玄学概论](../ai/ai-introduction.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="RAG检索增强" data-keywords="知识库 工作流 召回 切片" markdown="1">
+
+### RAG检索增强
+
+先从经过核校的传统典籍、规则表与教学案例库中检索高相关片段，再交给大语言模型组织回答，是压制凭空捏造口诀与断语的核心工程路径。
+
+延伸阅读：
+
+- [AI命理知识库工作流](../ai/ai-knowledge-base-workflow.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="知识源分级" data-keywords="古籍 规则 案例 权威度 元数据" markdown="1">
+
+### 知识源分级
+
+按来源可靠度将语料区分为传世原典、规则与公式标准、教学示范案例及站内综述文档，防止模型把网络口水文当成经典定论引用。
+
+延伸阅读：
+
+- [AI知识源分级规范](../ai/ai-source-layering-spec.md)
+- [AI知识源元数据模板](../ai/ai-source-metadata-template.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="评测集与Rubric" data-keywords="效果评估 评分细则 规则题 边界题" markdown="1">
+
+### 评测集与Rubric
+
+将命理 AI 问答拆分为规则计算题、结构解释题与高风险拒答题三类测试集，并制定可量化扣分与及格线的 Rubric 评分细则。
+
+延伸阅读：
+
+- [AI评测集设计](../ai/ai-evaluation-dataset-design.md)
+- [AI评测Rubric模板](../ai/ai-evaluation-rubric-template.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="提示词护栏" data-keywords="Prompt边界 拒答 YMYL 克制输出" markdown="1">
+
+### 提示词护栏
+
+在系统提示词与后置规则中显式约束模型：排盘缺失信息不得编造、健康医疗与投资法律议题必须拒答并提示就医或咨询专业人士。
+
+延伸阅读：
+
+- [AI提示词边界设计](../ai/ai-prompt-boundary-design.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="模型幻觉与过度自信" data-keywords="反例 误判 确定性断言 幻觉" markdown="1">
+
+### 模型幻觉与过度自信
+
+大模型在排盘条件残缺、流派存有争议或跨体系概念混淆时，依然用流畅肯定的口吻输出虚假星曜、错误生克或绝对化吉凶断言。
+
+延伸阅读：
+
+- [AI过度自信案例](../ai/ai-overconfidence-cases.md)
+- [大语言模型在传统预测中的应用](../ai/llm-traditional-prediction.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="人机协同复核" data-keywords="人工把关 确定性计算 AI辅助" markdown="1">
+
+### 人机协同复核
+
+让确定性程序负责历法换算、四柱排盘与纳甲装卦，由大模型辅助条理化检索与多视角提示，最后由人工研究者进行真太阳时与核心边界复核。
+
+延伸阅读：
+
+- [AI命理协作流程](../ai/ai-human-collaboration.md)
+- [AI命理效果评估](../ai/ai-mingli-evaluation.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="cross" markdown="1">
 
-## 五、最容易混淆的几个词
+## 七、最容易混淆的几个词
 
 <div class="wiki-filter-card" data-filter-item data-system="cross bazi yijing ziwei" data-topic="概念辨析" data-title="三套体系里的“用神”是不是同一个意思" data-keywords="用神 混淆 跨体系 八字 六爻 紫微" markdown="1">
 
@@ -316,7 +901,7 @@ last_modified_at: 2026-03-22
 
 </div>
 
-## 六、建议怎么配合全站使用
+## 八、建议怎么配合全站使用
 
 如果你是初学者，推荐顺序：
 

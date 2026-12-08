@@ -1,8 +1,9 @@
 ---
 layout: default
+layout_mode: hub
 title: AI与传统玄学 - 天机爻Wiki
-seo_title: AI 命理与传统玄学：机器学习、LLM、评估与伦理
-description: 聚焦 AI 命理与传统玄学的结合，涵盖机器学习、自然语言处理、知识图谱、大语言模型、知识库工作流、效果评估与伦理边界，适合系统了解 AI 命理模块。
+seo_title: AI 命理与传统玄学：大模型、RAG与边界
+description: 【AI 命理技术与边界速查】梳理机器学习、NLP 古籍抽取、知识图谱、RAG 知识库工作流、评测 Rubric 与伦理边界，附模块导航对照表与高频问答。
 keywords:
   - AI命理
   - 机器学习
@@ -10,14 +11,39 @@ keywords:
   - NLP
   - 知识图谱
   - 大语言模型
+level: 进阶
+read_time: "7分钟"
 date: 2025-11-06
 author: 天机爻 Wiki 编辑部
-last_modified_at: 2026-11-18
+cta_topic: ai-hub
+cta_primary_url: https://tianjiyao.com/zh
+cta_primary_label: 去主站看真实应用
+cta_secondary_type: internal
+cta_secondary_url: /ai/complete-index.html
+cta_secondary_label: 查看 AI 模块完整索引
+cta_mode: light
+faqs:
+  - question: AI 命理系统为什么不能直接把大语言模型的流畅回答当成可靠判断？
+    answer: 通用大语言模型容易在节气换柱、星曜安星或六亲装卦上产生“幻觉计算”与过度自信。工程上需要用确定性历法/排盘引擎计算结构，再由知识库检索（RAG）与溯源约束控制文本解释，并对医疗、法律、投资等高风险问题触发拒答或降级。
+  - question: AI 模块里的“知识源分级”和“评测集设计”主要解决什么问题？
+    answer: 知识源分级把传统原典、现代方法解读、排盘规则、教学案例与高风险边界文档严格区隔，防止二手口诀污染原典规则；评测集则把规则计算题、结构问答题与高风险边界题分开打分，避免只凭表面流畅度误判系统效果。
+  - question: 初学者或开发者应该按什么顺序阅读 AI 命理模块？
+    answer: 建议先看“AI与传统玄学概论”和“大模型与传统预测”建立全局认知，再按需要分两条线：偏工程实现看“知识库工作流 → 知识源分级 → 评测集设计”，偏风控治理看“效果评估 → 伦理与边界 → 协作流程及各类失败案例”。
+last_modified_at: 2026-12-08
 ---
 
 # AI 命理与传统玄学
 
 聚焦人工智能技术在传统命理学中的应用，覆盖机器学习、自然语言处理、知识图谱、大语言模型、知识库工作流、效果评估与伦理边界等方向，帮助读者理解 AI 命理到底能做什么、不能做什么，以及该如何更稳地使用它。
+
+## AI 命理模块学习路径速查表
+
+| 专题方向 | 核心问题 | 优先阅读篇目 | 适合读者 |
+|:---|:---|:---|:---|
+| **概论与模型底座** | AI 如何辅助传统符号解析与特征建模 | [AI与传统玄学概论](ai-introduction.md)、[大模型与传统预测](llm-traditional-prediction.md) | 所有初次进入 AI 模块的读者 |
+| **算法与结构表示** | 干支特征工程、古籍 NLP 抽取与图谱推理 | [机器学习与八字](machine-learning-bazi.md)、[NLP文本分析](nlp-analysis.md)、[知识图谱构建](knowledge-graph.md) | 偏算法与数据建模的开发者 |
+| **RAG 与知识治理** | 知识库链路、源文档分级与元数据规范 | [AI命理知识库工作流](ai-knowledge-base-workflow.md)、[AI知识源分级规范](ai-source-layering-spec.md) | 知识工程与内容治理负责人 |
+| **评测、边界与反例** | Rubric 评分、提示词护栏与召回/幻觉复盘 | [AI命理效果评估](ai-mingli-evaluation.md)、[AI命理伦理与边界](ai-mingli-ethics.md)、[AI模块完整索引](complete-index.md) | 负责上线质量与风控的团队 |
 
 如果你此前把 AI 模块只理解为“技术炫点”，这一版更适合把它当成一个完整学习区：既看技术方法，也看评估框架、风险边界与真实应用条件。
 
@@ -55,8 +81,8 @@ last_modified_at: 2026-11-18
 ### [AI评测集设计](ai-evaluation-dataset-design.md)
 讲清规则题、问答题、边界题和高风险升级题应该如何设计，补足工程评测层。
 
-### [AI知识源分层规范](ai-source-layering-spec.md)
-讲清古籍、现代解释、规则、案例和边界文档在知识库里如何分层，补足知识治理层。
+### [AI知识源分级规范](ai-source-layering-spec.md)
+讲清古籍、现代解释、规则、案例和边界文档在知识库里如何按可信层级划分，补足知识治理层。
 
 ### [AI提示词边界设计](ai-prompt-boundary-design.md)
 讲清怎样通过提示词控制角色、任务、语言和升级边界，降低系统过度自信风险。
@@ -74,7 +100,7 @@ last_modified_at: 2026-11-18
 用反面案例训练为什么“分数好看”不等于评测集真的有效。
 
 ### [AI知识源污染案例](ai-source-contamination-cases.md)
-用反面案例训练知识分层一旦失效，系统为什么会越答越乱。
+用反面案例训练知识语料分级一旦失效，系统为什么会越答越乱。
 
 ### [AI提示词边界失败案例](ai-prompt-boundary-failure-cases.md)
 用反面案例训练为什么写了边界约束，模型仍然可能继续过度输出。

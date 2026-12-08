@@ -285,3 +285,132 @@ test('countBodyNonWsChars agrees across tools and analyze-docs detects duplicate
   const realOversized = analyzer.findOversizedRootAssets();
   assert.equal(realOversized.length, 0);
 });
+
+test('Phase 3 Wave 1: 22 hubs, complete indexes, practice guides, glossary, case library, tools, and about satisfy contracts', async () => {
+  const auditMod = require('../tools/audit-seo-ctr.js');
+  const DocumentAnalyzer = require('../analyze-docs.js');
+  const analyzer = new DocumentAnalyzer(DOCS_DIR);
+
+  const WAVE1_HUBS = [
+    'bazi/index.md',
+    'ziwei/index.md',
+    'yijing/index.md',
+    'theory/index.md',
+    'practice/index.md',
+    'ai/index.md',
+    'bazi/complete-index.md',
+    'ziwei/complete-index.md',
+    'yijing/complete-index.md',
+    'theory/complete-index.md',
+    'ai/complete-index.md',
+    'practice/learning-map.md',
+    'practice/topic-navigation-center.md',
+    'practice/case-library.md',
+  ];
+
+  const WAVE1_DOCS = [
+    ...WAVE1_HUBS,
+    'practice/system-selection-guide.md',
+    'practice/glossary-index.md',
+    'practice/tools-resources.md',
+    'practice/scientific-perspective.md',
+    'practice/relationship-complete-index.md',
+    'practice/wealth-career-complete-index.md',
+    'practice/health-recovery-complete-index.md',
+    'about.md',
+  ];
+
+  assert.equal(WAVE1_DOCS.length, 22, 'Expected 22 Wave 1 target docs');
+
+  for (const relPath of WAVE1_HUBS) {
+    const raw = fs.readFileSync(path.join(DOCS_DIR, relPath), 'utf8');
+    const parsed = analyzer.parseDocument(raw, relPath);
+    assert.equal(parsed.frontmatter.layout_mode, 'hub', `${relPath} must set layout_mode: hub`);
+  }
+
+  for (const relPath of WAVE1_DOCS) {
+    const absPath = path.join(DOCS_DIR, relPath);
+    const raw = fs.readFileSync(absPath, 'utf8');
+    const parsed = analyzer.parseDocument(raw, relPath);
+    const fm = parsed.frontmatter || {};
+    const audit = auditMod.auditDoc(absPath);
+
+    assert.ok(audit && !audit.error, `${relPath} must parse without YAML errors`);
+    assert.ok(
+      typeof fm.seo_title === 'string' && fm.seo_title.trim().length > 0 && fm.seo_title.trim().length <= 45,
+      `${relPath} must have non-empty seo_title <= 45 chars`
+    );
+    assert.ok(
+      typeof fm.description === 'string' && fm.description.trim().length >= 50 && fm.description.trim().length <= 160,
+      `${relPath} description must be 50-160 chars`
+    );
+    assert.ok(Array.isArray(fm.faqs) && fm.faqs.length >= 2, `${relPath} must define >= 2 faqs in frontmatter`);
+    assert.equal(audit.hasLevel, true, `${relPath} must define non-empty level`);
+    assert.equal(audit.hasReadTime, true, `${relPath} must define non-empty read_time`);
+    assert.ok(audit.score >= 85, `${relPath} auditDoc score must be >= 85, got ${audit.score} (${audit.issues.join('; ')})`);
+    assert.equal(audit.ymylBodyClean, true, `${relPath} must have ymylBodyClean === true`);
+    assert.equal(parsed.hasDuplicateBottomSections, false, `${relPath} must not have duplicate bottom link sections`);
+
+    for (const fw of auditMod.FORBIDDEN_WORDS) {
+      assert.equal(raw.includes(fw), false, `${relPath} must not contain forbidden word "${fw}"`);
+    }
+
+    if (relPath !== 'about.md') {
+      assert.ok(
+        audit.bodyCharCount >= 1800,
+        `${relPath} bodyCharCount must be >= 1800, got ${audit.bodyCharCount}`
+      );
+    }
+  }
+
+  // Specific priority & YMYL & widget invariants
+  assert.equal(
+    auditMod.auditDoc(path.join(DOCS_DIR, 'ziwei/index.md')).score,
+    100,
+    'docs/ziwei/index.md priority doc must keep 100/100 score'
+  );
+  assert.equal(
+    auditMod.auditDoc(path.join(DOCS_DIR, 'practice/health-recovery-complete-index.md')).isYmyl,
+    true,
+    'docs/practice/health-recovery-complete-index.md must be treated as YMYL'
+  );
+  assert.ok(
+    fs.readFileSync(path.join(DOCS_DIR, 'practice/system-selection-guide.md'), 'utf8').includes('{% include widgets/system-router.html %}'),
+    'docs/practice/system-selection-guide.md must keep widgets/system-router.html'
+  );
+  assert.ok(
+    fs.readFileSync(path.join(DOCS_DIR, 'practice/case-library.md'), 'utf8').includes('{% include widgets/list-filter.html %}'),
+    'docs/practice/case-library.md must keep widgets/list-filter.html'
+  );
+
+  // Glossary >= 60 cards covering bazi, ziwei, yijing, theory, ai
+  const glossarySrc = fs.readFileSync(path.join(DOCS_DIR, 'practice/glossary-index.md'), 'utf8');
+  assert.ok(glossarySrc.includes('{% include widgets/list-filter.html %}'), 'glossary-index.md must keep widgets/list-filter.html');
+  const glossaryCards = glossarySrc.match(/<div\b[^>]*\bdata-filter-item\b[^>]*>/g) || [];
+  assert.ok(glossaryCards.length >= 60, `glossary-index.md must have >= 60 data-filter-item cards, got ${glossaryCards.length}`);
+
+  const coveredDomains = new Set();
+  for (const tag of glossaryCards) {
+    const m = tag.match(/\bdata-system="([^"]+)"/);
+    if (m) {
+      for (const tok of m[1].split(/[,，\s/|]+/)) {
+        if (tok) coveredDomains.add(tok.trim().toLowerCase());
+      }
+    }
+  }
+  for (const reqSys of ['bazi', 'ziwei', 'yijing', 'theory', 'ai']) {
+    assert.ok(coveredDomains.has(reqSys), `glossary-index.md cards must cover "${reqSys}" in data-system`);
+  }
+
+  // About >= 3 valid internal links
+  const aboutParsed = analyzer.parseDocument(fs.readFileSync(path.join(DOCS_DIR, 'about.md'), 'utf8'), 'about.md');
+  const validAboutInternalLinks = aboutParsed.links.filter((l) => {
+    if (!l.isInternal) return false;
+    const res = analyzer.resolveInternalLinkTarget('about.md', l.url);
+    return !res.ignored && res.exists;
+  });
+  assert.ok(
+    validAboutInternalLinks.length >= 3,
+    `docs/about.md must have >= 3 valid internal links, got ${validAboutInternalLinks.length}`
+  );
+});

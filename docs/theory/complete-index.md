@@ -1,17 +1,41 @@
 ---
 layout: default
+layout_mode: hub
 title: 理论基础完整索引：从阴阳五行到十神、宫位与纳甲方法
-description: 汇总天机爻 Wiki 理论模块中的基础页、方法页、误判训练页与模块对接页，建立一张可直接使用的理论基础完整索引。
+description: 【理论基础完整索引速查】汇总阴阳五行、干支甲子、象意思维、气候调候及三大体系对接与误判案例页，助你按路线补齐命理底层框架。
 keywords: [ 理论基础索引, 阴阳五行, 十神象意, 宫位场域, 纳甲类象, 命理理论 ]
+level: 入门
+read_time: "5分钟"
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
 seo_title: 理论基础完整索引：阴阳五行到象意框架
-last_modified_at: 2026-03-22
+cta_topic: theory-index
+cta_primary_url: https://tianjiyao.com/zh
+cta_primary_label: 去主站选择工具验证
+cta_secondary_type: internal
+cta_secondary_url: /theory/
+cta_secondary_label: 返回理论基础总览
+cta_mode: light
+faqs:
+  - question: 理论模块里的“对接页”和“误判训练页”有什么作用？
+    answer: 对接页把抽象的阴阳五行与干支分别翻译为八字的十神关系、紫微的宫位场域和六爻的纳甲类象；误判训练页则通过反面案例指出“机械贴标签、只看单宫、会装不会断”等常见错误边界。
+  - question: 只想专攻八字、紫微或六爻之一，如何跳过无关理论篇目？
+    answer: 可直接查看本页第六节“按学习者类型进入”的定向书单：学八字重点看五行、调候与十神象意；学紫微重点看象意思维与宫位场域；学六爻重点看象意、干支时空与纳甲类象。
+last_modified_at: 2026-12-08
 ---
 
 # 理论基础完整索引
 
 如果你进入站点后发现理论页已经不少，但不知道该先学什么、哪些页是底层概念、哪些页是方法页、哪些页是反例训练页，那么最省时间的方式不是逐篇翻，而是先用这张完整索引把学习路线理顺。
+
+## 理论模块四层级速查表
+
+| 知识层级 | 包含篇数 | 核心功能 | 推荐入口 |
+|:---|:---|:---|:---|
+| **1. 底层概念** | 6 篇 | 阴阳平衡、天干地支、六十甲子与五行对应 | [阴阳理论基础](yinyang.md)、[五行对应体系](wuxing-correspondences.md) |
+| **2. 中层方法** | 2 篇 | 取象思维与寒暖燥湿气候调候优先级 | [象意思维基础](xiangyi-thinking.md)、[气候与调候框架](climate-tiaohou-framework.md) |
+| **3. 模块对接** | 3 篇 | 分别桥梁对接八字十神、紫微宫位与六爻纳甲 | [十神象意框架](shishen-xiangyi-framework.md)、[宫位场域框架](palace-field-framework.md) |
+| **4. 误判训练** | 3 篇 | 排查标签化、单宫孤断与装卦脱节误区 | [十神象意误判案例](shishen-xiangyi-misjudgment-cases.md)、[纳甲类象误判案例](najia-xiangyi-misjudgment-cases.md) |
 
 这页把理论模块现有内容按“底层概念 → 中层方法 → 模块对接 → 误判训练 → 回接主模块”的方式重新整理，目标不是再解释一遍理论，而是让你知道每一页该在什么时候读、为什么要读。
 
