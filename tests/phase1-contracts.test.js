@@ -724,12 +724,49 @@ test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMY
 });
 
 test('Task 5: homepage portal, bagua dedup, YMYL inline scrub, link fixes, root theme, and dead binary cleanup', () => {
-  // 1. docs/index.md portal structure & layout_mode
+  // 1. docs/index.md portal structure & layout_mode + Kramdown safety
   const { fm: homeFm, body: homeBody } = parseFrontmatter(path.join(DOCS_DIR, 'index.md'));
   assert.equal(homeFm.layout_mode, 'home', 'docs/index.md must set layout_mode: home');
   assert.ok(homeBody.includes('wiki-module-grid'), 'docs/index.md body must contain .wiki-module-grid');
   assert.ok(homeBody.includes('wiki-tool-matrix'), 'docs/index.md body must contain .wiki-tool-matrix');
   assert.ok(homeBody.includes('id="wiki-system-router-mount"'), 'docs/index.md body must contain #wiki-system-router-mount');
+  assert.match(
+    homeBody,
+    /<div\s+id="wiki-system-router-mount"[^>]*\bmarkdown="1"/,
+    'docs/index.md #wiki-system-router-mount must declare markdown="1"'
+  );
+  assert.match(
+    homeBody,
+    /<div\s+class="wiki-module-grid"[^>]*\bmarkdown="1"/,
+    'docs/index.md .wiki-module-grid must declare markdown="1"'
+  );
+  const moduleCardTags = homeBody.match(/<div\s+class="wiki-module-card"[^>]*>/g) || [];
+  assert.equal(moduleCardTags.length, 6, 'docs/index.md must have 6 .wiki-module-card elements');
+  for (const tag of moduleCardTags) {
+    assert.match(tag, /\bmarkdown="1"/, `Every .wiki-module-card must declare markdown="1": ${tag}`);
+  }
+  if (/\[[^\]]+\]\([^)]+\)/.test((homeBody.match(/<div\s+class="wiki-tool-matrix"[\s\S]*?<\/div>\s*\n##/) || [''])[0])) {
+    assert.match(
+      homeBody,
+      /<div\s+class="wiki-tool-matrix"[^>]*\bmarkdown="1"/,
+      'docs/index.md .wiki-tool-matrix with Markdown links must declare markdown="1"'
+    );
+  }
+  const homeDivLines = homeBody.split(/\r?\n/);
+  let divDepth = 0;
+  for (let i = 0; i < homeDivLines.length; i += 1) {
+    const line = homeDivLines[i];
+    const opens = (line.match(/<div\b/g) || []).length;
+    const closes = (line.match(/<\/div>/g) || []).length;
+    if (divDepth > 0 || opens > 0) {
+      assert.equal(
+        /^ {4,}/.test(line),
+        false,
+        `docs/index.md line inside <div> must not start with 4+ spaces (Kramdown code-block hazard): line ${i + 1}: ${line}`
+      );
+    }
+    divDepth = Math.max(0, divDepth + opens - closes);
+  }
 
   // 2. docs/yijing/bagua.md removes duplicate .wiki-callout-bar while preserving .trigram-calc-widget
   const baguaSrc = fs.readFileSync(path.join(DOCS_DIR, 'yijing', 'bagua.md'), 'utf8');
