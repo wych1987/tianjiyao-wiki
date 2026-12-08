@@ -36,58 +36,7 @@ last_modified_at: 2026-12-06
 
 如果你想先弄清“先天八卦、后天八卦、卦数和 64 卦是什么关系”，可以先去 [主站 64 卦总览](https://tianjiyao.com/zh/64-gua) 看卦名、卦象和白话解读，再回来补八卦的底层结构；如果你遇到具体事情想推演卦象，也可以直接使用 [六爻在线起卦](https://tianjiyao.com/zh/ai-divination)。
 
-<div class="trigram-calc-widget">
-  <div class="trigram-calc-widget__title">
-    <span>⚡</span> 易经 64 卦快速配对推演器
-  </div>
-  <p class="trigram-calc-widget__desc">
-    上下两卦相重即成六十四卦。选定你的<strong>上卦（外卦）</strong>与<strong>下卦（内卦）</strong>，即可快速查阅对应卦名、卦象符号与白话解卦，并可直接深入查阅完整爻辞或在线起卦。
-  </p>
-  
-  <div class="trigram-calc-grid">
-    <div>
-      <label class="trigram-calc-label">上卦（外卦 / 悔）</label>
-      <select class="trigram-up-select trigram-calc-select">
-        <option value="乾" selected>乾 ☰（天 / 阳金）</option>
-        <option value="坤">坤 ☷（地 / 阴土）</option>
-        <option value="震">震 ☳（雷 / 阳木）</option>
-        <option value="巽">巽 ☴（风 / 阴木）</option>
-        <option value="坎">坎 ☵（水 / 阳水）</option>
-        <option value="离">离 ☲（火 / 阴火）</option>
-        <option value="艮">艮 ☶（山 / 阳土）</option>
-        <option value="兑">兑 ☱（泽 / 阴金）</option>
-      </select>
-    </div>
-    <div>
-      <label class="trigram-calc-label">下卦（内卦 / 贞）</label>
-      <select class="trigram-down-select trigram-calc-select">
-        <option value="乾" selected>乾 ☰（天 / 阳金）</option>
-        <option value="坤">坤 ☷（地 / 阴土）</option>
-        <option value="震">震 ☳（雷 / 阳木）</option>
-        <option value="巽">巽 ☴（风 / 阴木）</option>
-        <option value="坎">坎 ☵（水 / 阳水）</option>
-        <option value="离">离 ☲（火 / 阴火）</option>
-        <option value="艮">艮 ☶（山 / 阳土）</option>
-        <option value="兑">兑 ☱（泽 / 阴金）</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="trigram-calc-result">
-    <div class="trigram-symbol">䷀</div>
-    <div class="trigram-title">第01卦 乾卦（乾為天）</div>
-    <div class="trigram-desc">元亨利贞。刚健笃实，自强不息，盛极当防亏。</div>
-    <div class="trigram-calc-actions">
-      <a class="trigram-btn trigram-detail-link" href="https://tianjiyao.com/zh/64-gua/01-Qian" target="_blank" rel="noopener noreferrer">
-        查看该卦白话详解与爻辞 →
-      </a>
-      <a class="trigram-btn trigram-secondary-link" href="https://tianjiyao.com/zh/ai-divination" target="_blank" rel="noopener noreferrer">
-        针对眼前问题在线起卦 →
-      </a>
-    </div>
-  </div>
-</div>
-<script src="/assets/js/hexagram-lookup.js" defer></script>
+{% include widgets/hexagram-calc.html %}
 
 ## 一、八卦的起源与形成
 

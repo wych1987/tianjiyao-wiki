@@ -1434,3 +1434,299 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* Hexagram Lookup v2: Jingfang palace meta, 6-line diagram, transform jumps */
+.trigram-palace-meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.85rem;
+    margin-bottom: 0.9rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    border: 1px solid var(--wiki-border-strong);
+    color: var(--wiki-accent-strong);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.trigram-lines {
+    max-width: 280px;
+    margin: 0 auto 1rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-bg-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.trigram-line {
+    display: grid;
+    grid-template-columns: 3.1rem 1fr 2.2rem;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.22rem 0.4rem;
+    border-radius: 6px;
+}
+
+.trigram-line.is-shi {
+    background: rgba(166, 65, 65, 0.08);
+}
+
+.trigram-line.is-ying {
+    background: rgba(139, 90, 43, 0.08);
+}
+
+.trigram-line__name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--wiki-muted);
+    text-align: left;
+}
+
+.trigram-line__bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 10px;
+}
+
+.trigram-line__seg {
+    display: block;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--wiki-text);
+}
+
+.trigram-line.is-yang .trigram-line__seg.is-solid {
+    width: 100%;
+    background: var(--wiki-highlight);
+}
+
+.trigram-line.is-yin .trigram-line__seg.is-broken {
+    width: calc(50% - 8px);
+    background: var(--wiki-accent-strong);
+}
+
+.trigram-line__gap {
+    display: block;
+    width: 16px;
+    flex-shrink: 0;
+}
+
+.trigram-line__role {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--wiki-muted);
+    text-align: center;
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--wiki-radius-pill);
+}
+
+.trigram-line__role.is-shi {
+    background: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.trigram-line__role.is-ying {
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    border: 1px solid var(--wiki-border-strong);
+}
+
+.trigram-transforms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1.1rem;
+}
+
+.trigram-transform-btn {
+    appearance: none;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--wiki-radius-pill);
+    border: 1px solid var(--wiki-border-strong);
+    background: var(--wiki-bg-elevated);
+    color: var(--wiki-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.trigram-transform-btn:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.trigram-transform-btn:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.trigram-wiki-links {
+    margin-top: 0.95rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--wiki-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+}
+
+.trigram-wiki-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--wiki-accent-strong);
+    text-decoration: underline;
+}
+
+.trigram-wiki-link:hover {
+    color: var(--wiki-highlight);
+}
+
+/* Glossary & Case Library interactive filter widget */
+.wiki-filter-widget {
+    margin: 1.5rem 0 1.75rem;
+}
+
+.wiki-filter__search-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    margin-bottom: 0.95rem;
+}
+
+.wiki-filter__label {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+}
+
+.wiki-filter__input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    font-size: 0.94rem;
+    outline: none;
+}
+
+.wiki-filter__input:focus {
+    border-color: var(--wiki-highlight);
+    box-shadow: 0 0 0 3px var(--wiki-highlight-soft);
+}
+
+.wiki-filter__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.wiki-filter__pill {
+    appearance: none;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    padding: 0.42rem 0.9rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wiki-filter__pill:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.wiki-filter__pill:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.wiki-filter__pill.is-active,
+.wiki-filter__pill[aria-checked="true"] {
+    background: var(--wiki-highlight);
+    border-color: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.wiki-filter__status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--wiki-muted);
+    margin-top: 0.25rem;
+}
+
+.wiki-filter-empty {
+    margin-top: 0.95rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px dashed var(--wiki-border-strong);
+    background: var(--wiki-surface);
+    text-align: center;
+}
+
+.wiki-filter-empty[hidden],
+.wiki-filter-group.hidden,
+.wiki-filter-card.hidden {
+    display: none;
+}
+
+.wiki-filter-empty__text {
+    margin: 0 0 0.75rem;
+    color: var(--wiki-muted);
+    font-size: 0.92rem;
+}
+
+.wiki-filter-empty__reset {
+    appearance: none;
+    padding: 0.48rem 1.05rem;
+    border-radius: var(--wiki-radius-pill);
+    border: 1px solid var(--wiki-highlight);
+    background: var(--wiki-highlight);
+    color: #fff9f2;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wiki-filter-empty__reset:hover {
+    background: var(--wiki-highlight-strong);
+    border-color: var(--wiki-highlight-strong);
+}
+
+.wiki-filter-card {
+    margin: 0.9rem 0;
+    padding: 1rem 1.2rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-bg-elevated);
+}
+
+.wiki-filter-card > h3:first-child {
+    margin-top: 0;
+}
+
+@media (max-width: 640px) {
+    .trigram-lines {
+        max-width: 100%;
+    }
+    .trigram-transforms {
+        flex-direction: column;
+    }
+    .trigram-transform-btn {
+        width: 100%;
+    }
+}

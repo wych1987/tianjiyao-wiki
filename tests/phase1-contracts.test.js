@@ -778,7 +778,7 @@ test('Task 5: homepage portal, bagua dedup, YMYL inline scrub, link fixes, root 
   // 2. docs/yijing/bagua.md removes duplicate .wiki-callout-bar while preserving .trigram-calc-widget
   const baguaSrc = fs.readFileSync(path.join(DOCS_DIR, 'yijing', 'bagua.md'), 'utf8');
   assert.equal(baguaSrc.includes('<div class="wiki-callout-bar">'), false, 'docs/yijing/bagua.md must NOT contain <div class="wiki-callout-bar">');
-  assert.ok(baguaSrc.includes('trigram-calc-widget'), 'docs/yijing/bagua.md must keep .trigram-calc-widget');
+  assert.ok(expandWidgetIncludes(baguaSrc).includes('trigram-calc-widget'), 'docs/yijing/bagua.md must keep .trigram-calc-widget');
 
   // 3. None of the 15 is_health_ymyl files contain tianjiyao.com in Markdown body, and health-divination.md clears promotional CTA frontmatter
   const allDocs = getPublishableDocs();

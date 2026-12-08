@@ -1632,3 +1632,699 @@ test('ziwei-palaces and ziwei-sihua Jekyll partials satisfy Kramdown safety and 
         assert.ok(docContent.includes(includeTag), `${relDoc} must embed ${includeTag}`);
     }
 });
+
+// ============================================================================
+// Phase 2 Task 4: 64-Hexagram Lookup v2 & Glossary/Case List Filter
+// ============================================================================
+
+const HEXAGRAM_MODULE_PATH = path.resolve(__dirname, '../docs/assets/js/hexagram-lookup.js');
+const LIST_FILTER_MODULE_PATH = path.resolve(__dirname, '../docs/assets/js/list-filter.js');
+
+function loadHexagramModule() {
+    delete require.cache[HEXAGRAM_MODULE_PATH];
+    return require(HEXAGRAM_MODULE_PATH);
+}
+
+function loadListFilterModule() {
+    delete require.cache[LIST_FILTER_MODULE_PATH];
+    return require(LIST_FILTER_MODULE_PATH);
+}
+
+function createTask4MockDomEnv() {
+    class MockClassList {
+        constructor() {
+            this.set = new Set();
+        }
+        add(...names) {
+            names.forEach((n) => this.set.add(n));
+        }
+        remove(...names) {
+            names.forEach((n) => this.set.delete(n));
+        }
+        toggle(name, force) {
+            if (force === true) {
+                this.set.add(name);
+                return true;
+            }
+            if (force === false) {
+                this.set.delete(name);
+                return false;
+            }
+            if (this.set.has(name)) {
+                this.set.delete(name);
+                return false;
+            }
+            this.set.add(name);
+            return true;
+        }
+        contains(name) {
+            return this.set.has(name);
+        }
+    }
+
+    class MockElement {
+        constructor(tagName, attrs = {}) {
+            this.tagName = tagName.toUpperCase();
+            this.children = [];
+            this.parentNode = null;
+            this.attributes = {};
+            this.dataset = {};
+            this.classList = new MockClassList();
+            this._listeners = new Map();
+            this._textContent = '';
+            this.id = '';
+            this.hidden = false;
+            this.type = '';
+            this.disabled = false;
+            this.value = '';
+            this.htmlFor = '';
+
+            Object.entries(attrs).forEach(([k, v]) => this.setAttribute(k, v));
+        }
+
+        get className() {
+            return Array.from(this.classList.set).join(' ');
+        }
+        set className(val) {
+            this.classList.set = new Set(String(val || '').split(/\s+/).filter(Boolean));
+        }
+
+        get textContent() {
+            if (this.children.length === 0) return this._textContent;
+            return this._textContent + this.children.map((c) => c.textContent).join('');
+        }
+        set textContent(val) {
+            this._textContent = String(val ?? '');
+            this.children = [];
+        }
+
+        get href() {
+            return this.attributes.href || '';
+        }
+        set href(val) {
+            this.attributes.href = String(val ?? '');
+        }
+
+        setAttribute(name, value) {
+            const strVal = String(value ?? '');
+            this.attributes[name] = strVal;
+            if (name === 'id') this.id = strVal;
+            else if (name === 'for') this.htmlFor = strVal;
+            else if (name === 'class') this.className = strVal;
+            else if (name === 'type') this.type = strVal;
+            else if (name === 'value') this.value = strVal;
+            else if (name === 'hidden') this.hidden = true;
+            else if (name.startsWith('data-')) {
+                const camel = name.slice(5).replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+                this.dataset[camel] = strVal;
+            }
+        }
+        getAttribute(name) {
+            if (name === 'for' && this.htmlFor) return this.htmlFor;
+            if (name === 'id' && this.id) return this.id;
+            return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+        }
+        removeAttribute(name) {
+            delete this.attributes[name];
+            if (name === 'hidden') this.hidden = false;
+        }
+
+        appendChild(child) {
+            if (child.parentNode) child.parentNode.removeChild(child);
+            child.parentNode = this;
+            this.children.push(child);
+            if (this.tagName === 'SELECT' && child.tagName === 'OPTION' && this.value === '') {
+                this.value = child.value;
+            }
+            return child;
+        }
+        removeChild(child) {
+            const idx = this.children.indexOf(child);
+            if (idx !== -1) {
+                this.children.splice(idx, 1);
+                child.parentNode = null;
+            }
+            return child;
+        }
+        replaceChildren(...nodes) {
+            this.children.forEach((c) => {
+                c.parentNode = null;
+            });
+            this.children = [];
+            this._textContent = '';
+            nodes.forEach((n) => this.appendChild(n));
+        }
+
+        addEventListener(type, fn) {
+            if (!this._listeners.has(type)) this._listeners.set(type, []);
+            this._listeners.get(type).push(fn);
+        }
+        dispatchEvent(event) {
+            const ev = event || {};
+            ev.target = ev.target || this;
+            ev.currentTarget = this;
+            if (!ev.preventDefault) ev.preventDefault = () => {};
+            const list = this._listeners.get(ev.type) || [];
+            list.forEach((fn) => fn.call(this, ev));
+        }
+        click() {
+            this.dispatchEvent({ type: 'click' });
+        }
+        focus() {
+            this._ownerDoc.activeElement = this;
+            this._focusCount = (this._focusCount || 0) + 1;
+        }
+
+        matches(selector) {
+            return selector.split(',').some((part) => {
+                const s = part.trim();
+                if (!s) return false;
+                if (s.startsWith('#')) return this.id === s.slice(1);
+                if (s.startsWith('.')) return this.classList.contains(s.slice(1));
+                const attrMatch = s.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
+                if (attrMatch) {
+                    const actual = this.getAttribute(attrMatch[1]);
+                    if (attrMatch[2] !== undefined) return actual === attrMatch[2];
+                    return actual !== null;
+                }
+                const tagAttrMatch = s.match(/^([a-zA-Z0-9]+)\[([^=\]]+)(?:="([^"]*)")?\]$/);
+                if (tagAttrMatch) {
+                    if (this.tagName !== tagAttrMatch[1].toUpperCase()) return false;
+                    const actual = this.getAttribute(tagAttrMatch[2]);
+                    if (tagAttrMatch[3] !== undefined) return actual === tagAttrMatch[3];
+                    return actual !== null;
+                }
+                return this.tagName === s.toUpperCase();
+            });
+        }
+
+        querySelectorAll(selector) {
+            const out = [];
+            const walk = (node) => {
+                for (const child of node.children) {
+                    if (child.matches(selector)) out.push(child);
+                    walk(child);
+                }
+            };
+            walk(this);
+            return out;
+        }
+        querySelector(selector) {
+            return this.querySelectorAll(selector)[0] || null;
+        }
+    }
+
+    const body = new MockElement('body');
+    const document = {
+        readyState: 'complete',
+        activeElement: null,
+        body,
+        createElement(tag) {
+            const el = new MockElement(tag);
+            el._ownerDoc = document;
+            return el;
+        },
+        querySelectorAll(sel) {
+            return body.querySelectorAll(sel);
+        },
+        querySelector(sel) {
+            return body.querySelector(sel);
+        },
+        addEventListener() {}
+    };
+
+    const makeEl = (tag, attrs = {}) => {
+        const el = new MockElement(tag, attrs);
+        el._ownerDoc = document;
+        return el;
+    };
+
+    const decoratedCalls = [];
+    const trackedEvents = [];
+    const windowObj = {
+        TianjiyaoWiki: {
+            decorateLinks(root) {
+                decoratedCalls.push(root);
+            },
+            trackEvent(name, params) {
+                trackedEvents.push({ name, params });
+            }
+        }
+    };
+
+    return { body, makeEl, document, windowObj, decoratedCalls, trackedEvents };
+}
+
+test('hexagram-lookup v2 resolves all 64 hexagrams, Jingfang 8-palace shi/ying, and lines cleanly', () => {
+    const { TRIGRAM_BITS, getHexagramByTrigrams } = loadHexagramModule();
+
+    assert.deepEqual(TRIGRAM_BITS, {
+        '乾': [1, 1, 1],
+        '兑': [1, 1, 0],
+        '离': [1, 0, 1],
+        '震': [1, 0, 0],
+        '巽': [0, 1, 1],
+        '坎': [0, 1, 0],
+        '艮': [0, 0, 1],
+        '坤': [0, 0, 0]
+    });
+
+    const trigrams = Object.keys(TRIGRAM_BITS);
+    assert.equal(trigrams.length, 8);
+
+    const VALID_GENERATIONS = new Set([
+        '本宫（八纯）', '一世', '二世', '三世', '四世', '五世', '游魂', '归魂'
+    ]);
+
+    const seenNums = new Set();
+    const seenSlugs = new Set();
+    const palaceCounts = new Map();
+
+    // Parse 64-row table from docs/yijing/hexagrams.md to verify Jingfang palace assignment
+    const hexDocRaw = fs.readFileSync(path.join(DOCS_ROOT, 'yijing', 'hexagrams.md'), 'utf8');
+    const palaceByNumInDoc = new Map();
+    const rowRe = /^\|\s*(\d{2})\s*\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*([乾兑离震巽坎艮坤])宫\s*\|/gm;
+    let m;
+    while ((m = rowRe.exec(hexDocRaw)) !== null) {
+        palaceByNumInDoc.set(Number(m[1]), m[2]);
+    }
+    assert.equal(palaceByNumInDoc.size, 64);
+
+    for (const up of trigrams) {
+        for (const down of trigrams) {
+            const hex = getHexagramByTrigrams(up, down);
+            assert.ok(hex && typeof hex === 'object', `Expected hexagram for ${up}_${down}`);
+            assert.equal(hex.key, `${up}_${down}`);
+            assert.equal(hex.up, up);
+            assert.equal(hex.down, down);
+            assert.ok(Number.isInteger(hex.num) && hex.num >= 1 && hex.num <= 64);
+            assert.ok(typeof hex.name === 'string' && hex.name.length > 0);
+            assert.ok(typeof hex.subtitle === 'string' && hex.subtitle.length > 0);
+            assert.match(hex.slug, /^\d{2}-[A-Za-z-]+$/);
+            assert.ok(typeof hex.symbol === 'string' && hex.symbol.length > 0);
+            assert.ok(typeof hex.desc === 'string' && hex.desc.length > 0);
+            assert.deepEqual(hex.lines, [...TRIGRAM_BITS[down], ...TRIGRAM_BITS[up]]);
+            assert.ok(trigrams.includes(hex.palace), `Invalid palace ${hex.palace}`);
+            assert.ok(VALID_GENERATIONS.has(hex.generation), `Invalid generation ${hex.generation}`);
+            assert.ok(Number.isInteger(hex.shi) && hex.shi >= 1 && hex.shi <= 6);
+            assert.ok(Number.isInteger(hex.ying) && hex.ying >= 1 && hex.ying <= 6);
+            assert.equal(Math.abs(hex.shi - hex.ying), 3);
+            assert.equal(hex.palace, palaceByNumInDoc.get(hex.num), `Palace mismatch for #${hex.num} ${hex.name}`);
+
+            seenNums.add(hex.num);
+            seenSlugs.add(hex.slug);
+            palaceCounts.set(hex.palace, (palaceCounts.get(hex.palace) || 0) + 1);
+        }
+    }
+
+    assert.equal(seenNums.size, 64);
+    assert.equal(seenSlugs.size, 64);
+    for (const p of trigrams) {
+        assert.equal(palaceCounts.get(p), 8, `Palace ${p} must contain 8 hexagrams`);
+    }
+
+    for (const bad of [null, undefined, '', '无效']) {
+        assert.equal(getHexagramByTrigrams(bad, '乾'), null);
+        assert.equal(getHexagramByTrigrams('乾', bad), null);
+    }
+});
+
+test('getCuoGua, getZongGua, and getHuGua compute exact transformations and reject invalid inputs', () => {
+    const { getCuoGua, getZongGua, getHuGua } = loadHexagramModule();
+
+    const cuoQian = getCuoGua('乾', '乾');
+    assert.equal(cuoQian.key, '坤_坤');
+    assert.equal(cuoQian.name, '坤卦');
+
+    const zongZhun = getZongGua('坎', '震');
+    assert.equal(zongZhun.key, '艮_坎');
+    assert.equal(zongZhun.name, '蒙卦');
+
+    const huPi = getHuGua('乾', '坤');
+    assert.equal(huPi.key, '巽_艮');
+    assert.equal(huPi.name, '渐卦');
+
+    const huZhun = getHuGua('坎', '震');
+    assert.equal(huZhun.key, '艮_坤');
+    assert.equal(huZhun.name, '剥卦');
+
+    for (const bad of ['', null, undefined, '水']) {
+        assert.equal(getCuoGua(bad, '乾'), null);
+        assert.equal(getZongGua('坎', bad), null);
+        assert.equal(getHuGua(bad, bad), null);
+    }
+});
+
+test('hexagram-lookup v2 DOM renders 6-line diagram, palace meta, transform jumps, decorateLinks, and trackEvent', () => {
+    const src = fs.readFileSync(HEXAGRAM_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'hexagram-lookup.js must not use innerHTML');
+
+    const { body, makeEl, document, windowObj, decoratedCalls, trackedEvents } = createTask4MockDomEnv();
+    const mount = makeEl('div', {
+        class: 'trigram-calc-widget',
+        'data-widget': 'hexagram-calc',
+        'data-base-url': '/wiki/'
+    });
+    body.appendChild(mount);
+
+    const prevDoc = global.document;
+    const prevWin = global.window;
+    global.document = document;
+    global.window = windowObj;
+    try {
+        const exported = loadHexagramModule();
+        assert.ok(windowObj.TianjiyaoHexagrams, 'window.TianjiyaoHexagrams must be registered');
+        assert.equal(mount.getAttribute('data-initialized'), 'true');
+        assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+        assert.ok(decoratedCalls.includes(mount), 'decorateLinks must be called on widget on mount');
+
+        // Guard prevents double-init
+        const snapshotChildren = mount.children.slice();
+        exported.initHexagramWidgets();
+        assert.deepEqual(mount.children, snapshotChildren);
+
+        const upSelect = mount.querySelector('.trigram-up-select');
+        const downSelect = mount.querySelector('.trigram-down-select');
+        const symbolEl = mount.querySelector('.trigram-symbol');
+        const titleEl = mount.querySelector('.trigram-title');
+        const descEl = mount.querySelector('.trigram-desc');
+        const detailLink = mount.querySelector('.trigram-detail-link');
+        const linesEl = mount.querySelector('.trigram-lines');
+        const palaceMetaEl = mount.querySelector('.trigram-palace-meta');
+        const transformsEl = mount.querySelector('.trigram-transforms');
+
+        assert.ok(upSelect && downSelect && symbolEl && titleEl && descEl && detailLink);
+        assert.ok(linesEl && palaceMetaEl && transformsEl);
+
+        // Accessible labels associated with selects
+        const labels = mount.querySelectorAll('label');
+        assert.ok(labels.some((lbl) => lbl.getAttribute('for') && lbl.getAttribute('for') === upSelect.getAttribute('id')));
+        assert.ok(labels.some((lbl) => lbl.getAttribute('for') && lbl.getAttribute('for') === downSelect.getAttribute('id')));
+
+        // Initial 乾_乾 state
+        assert.equal(symbolEl.textContent, '䷀');
+        assert.ok(titleEl.textContent.includes('第01卦 乾卦'));
+        assert.ok(palaceMetaEl.textContent.includes('乾宫'));
+        assert.ok(palaceMetaEl.textContent.includes('本宫'));
+
+        // 6-line diagram ordered top-to-bottom (line 6 -> line 1)
+        const lineRows = linesEl.querySelectorAll('.trigram-line');
+        assert.equal(lineRows.length, 6);
+        assert.ok(lineRows[0].textContent.includes('上爻') && lineRows[0].textContent.includes('世'));
+        assert.ok(lineRows[3].textContent.includes('三爻') && lineRows[3].textContent.includes('应'));
+        assert.ok(lineRows[5].textContent.includes('初爻'));
+
+        // Transform jump buttons
+        const transformBtns = transformsEl.querySelectorAll('button');
+        assert.equal(transformBtns.length, 3);
+        assert.ok(transformsEl.textContent.includes('错卦') && transformsEl.textContent.includes('综卦') && transformsEl.textContent.includes('互卦'));
+
+        // Change selects to 坎_震 (水雷屯)
+        const prevDecoratedCount = decoratedCalls.length;
+        upSelect.value = '坎';
+        downSelect.value = '震';
+        upSelect.dispatchEvent({ type: 'change' });
+
+        assert.equal(symbolEl.textContent, '䷂');
+        assert.ok(titleEl.textContent.includes('第03卦 屯卦'));
+        assert.ok(palaceMetaEl.textContent.includes('坎宫') && palaceMetaEl.textContent.includes('二世'));
+        assert.equal(detailLink.href, 'https://tianjiyao.com/zh/64-gua/03-Zhun');
+        assert.ok(decoratedCalls.length > prevDecoratedCount, 'decorateLinks must re-run on update');
+        assert.deepEqual(trackedEvents[trackedEvents.length - 1], {
+            name: 'wiki_widget_interact',
+            params: { widget_id: 'hexagram-calc', action: '坎_震' }
+        });
+
+        // Click 综卦 jump button -> jumps to 艮_坎 (山水蒙)
+        const zongBtn = transformsEl.querySelector('[data-transform-kind="zong"]');
+        assert.ok(zongBtn);
+        zongBtn.click();
+
+        assert.equal(upSelect.value, '艮');
+        assert.equal(downSelect.value, '坎');
+        assert.ok(titleEl.textContent.includes('第04卦 蒙卦'));
+        assert.ok(palaceMetaEl.textContent.includes('离宫') && palaceMetaEl.textContent.includes('四世'));
+        assert.deepEqual(trackedEvents[trackedEvents.length - 1], {
+            name: 'wiki_widget_interact',
+            params: { widget_id: 'hexagram-calc', action: '艮_坎' }
+        });
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('list-filter filterItems handles query, system, topic, combined filters, and invalid/empty inputs', () => {
+    const { filterItems } = loadListFilterModule();
+
+    assert.deepEqual(filterItems(null, { query: 'test' }), []);
+    assert.deepEqual(filterItems(undefined, {}), []);
+    assert.deepEqual(filterItems([], { system: 'bazi' }), []);
+
+    const sampleItems = [
+        {
+            title: '日主',
+            summary: '八字分析的中心点，指日柱天干',
+            keywords: ['日柱天干', '旺衰', 'TenGod'],
+            system: 'bazi',
+            topic: '基础概念'
+        },
+        {
+            title: '夫妻宫与婚后协同',
+            summary: '紫微夫妻宫与双人合盘对照',
+            keywords: '合盘 婚姻',
+            system: ['ziwei', 'cross'],
+            topics: ['婚姻关系', '案例方法']
+        },
+        {
+            title: '六爻应期判断',
+            summary: '动爻、旬空与月破触发时机',
+            keywords: ['应期', '旬空'],
+            system: 'yijing',
+            topic: '时机应期, 案例方法'
+        }
+    ];
+
+    assert.equal(filterItems(sampleItems).length, 3);
+    assert.equal(filterItems(sampleItems, { system: 'all', topic: 'all' }).length, 3);
+
+    // Case-insensitive query across keywords/summary/title
+    assert.deepEqual(filterItems(sampleItems, { query: 'tengod' }).map((i) => i.title), ['日主']);
+    assert.deepEqual(filterItems(sampleItems, { query: '旬空' }).map((i) => i.title), ['六爻应期判断']);
+
+    // System filter with English code or Chinese label
+    assert.deepEqual(filterItems(sampleItems, { system: 'bazi' }).map((i) => i.title), ['日主']);
+    assert.deepEqual(filterItems(sampleItems, { system: '八字' }).map((i) => i.title), ['日主']);
+    assert.deepEqual(filterItems(sampleItems, { system: 'cross' }).map((i) => i.title), ['夫妻宫与婚后协同']);
+
+    // Topic filter across string/array/comma-separated
+    assert.deepEqual(filterItems(sampleItems, { topic: '婚姻关系' }).map((i) => i.title), ['夫妻宫与婚后协同']);
+    assert.deepEqual(filterItems(sampleItems, { topic: '案例方法' }).map((i) => i.title), ['夫妻宫与婚后协同', '六爻应期判断']);
+
+    // Combined filter
+    assert.deepEqual(
+        filterItems(sampleItems, { query: '触发', system: 'yijing', topic: '时机应期' }).map((i) => i.title),
+        ['六爻应期判断']
+    );
+
+    // Unmatched returns empty array
+    assert.deepEqual(filterItems(sampleItems, { query: '不存在的术语' }), []);
+});
+
+test('list-filter DOM toggles data-filter-item/group visibility, preserves headings, handles empty reset & trackEvent', () => {
+    const src = fs.readFileSync(LIST_FILTER_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'list-filter.js must not use innerHTML');
+
+    const { body, makeEl, document, windowObj, trackedEvents } = createTask4MockDomEnv();
+
+    const widget = makeEl('div', {
+        class: 'wiki-filter-widget trigram-calc-widget',
+        'data-widget': 'list-filter',
+        'data-base-url': '/wiki/'
+    });
+    body.appendChild(widget);
+
+    const groupBazi = makeEl('div', { class: 'wiki-filter-group', 'data-filter-group': '', 'data-system': 'bazi' });
+    const groupBaziHeading = makeEl('h2');
+    groupBaziHeading.textContent = '二、八字常用术语';
+    const itemRizhu = makeEl('div', {
+        class: 'wiki-filter-card',
+        'data-filter-item': '',
+        'data-system': 'bazi',
+        'data-topic': '基础概念',
+        'data-title': '日主',
+        'data-keywords': '日柱天干 旺衰'
+    });
+    const itemRizhuH3 = makeEl('h3');
+    itemRizhuH3.textContent = '日主';
+    itemRizhu.appendChild(itemRizhuH3);
+    groupBazi.appendChild(groupBaziHeading);
+    groupBazi.appendChild(itemRizhu);
+
+    const groupZiwei = makeEl('div', { class: 'wiki-filter-group', 'data-filter-group': '', 'data-system': 'ziwei' });
+    const groupZiweiHeading = makeEl('h2');
+    groupZiweiHeading.textContent = '三、紫微常用术语';
+    const itemMinggong = makeEl('div', {
+        class: 'wiki-filter-card',
+        'data-filter-item': '',
+        'data-system': 'ziwei',
+        'data-topic': '婚姻关系',
+        'data-title': '夫妻宫',
+        'data-keywords': '伴侣 关系'
+    });
+    const itemMinggongH3 = makeEl('h3');
+    itemMinggongH3.textContent = '夫妻宫';
+    itemMinggong.appendChild(itemMinggongH3);
+    groupZiwei.appendChild(groupZiweiHeading);
+    groupZiwei.appendChild(itemMinggong);
+
+    body.appendChild(groupBazi);
+    body.appendChild(groupZiwei);
+
+    const prevDoc = global.document;
+    const prevWin = global.window;
+    global.document = document;
+    global.window = windowObj;
+    try {
+        const exported = loadListFilterModule();
+        assert.ok(windowObj.TianjiyaoListFilter, 'window.TianjiyaoListFilter must be registered');
+        assert.equal(widget.getAttribute('data-initialized'), 'true');
+        assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+
+        // Guard prevents double-init
+        const snapshotChildren = widget.children.slice();
+        exported.initListFilters();
+        assert.deepEqual(widget.children, snapshotChildren);
+
+        const searchInput = widget.querySelector('.wiki-filter__input');
+        const searchLabel = widget.querySelector('label');
+        const statusEl = widget.querySelector('.wiki-filter__status');
+        const emptyEl = widget.querySelector('.wiki-filter-empty');
+        const emptyResetBtn = widget.querySelector('.wiki-filter-empty__reset');
+        assert.ok(searchInput && searchLabel && statusEl && emptyEl && emptyResetBtn);
+        assert.equal(searchLabel.getAttribute('for'), searchInput.getAttribute('id'));
+        assert.equal(statusEl.getAttribute('aria-live'), 'polite');
+        assert.ok(statusEl.textContent.includes('2'));
+        assert.equal(emptyEl.hidden, true);
+
+        // Filter by system = bazi
+        const baziPill = widget.querySelector('[data-filter-system="bazi"]');
+        assert.ok(baziPill);
+        baziPill.click();
+
+        assert.equal(itemRizhu.hidden, false);
+        assert.equal(itemMinggong.hidden, true);
+        assert.equal(groupBazi.hidden, false);
+        assert.equal(groupZiwei.hidden, true);
+        assert.equal(groupZiwei.classList.contains('hidden'), true);
+        assert.ok(body.querySelectorAll('h3').length === 2, 'Headings must stay in DOM');
+        assert.ok(statusEl.textContent.includes('1'));
+        assert.deepEqual(trackedEvents[trackedEvents.length - 1], {
+            name: 'wiki_widget_interact',
+            params: { widget_id: 'list-filter', action: 'filter' }
+        });
+
+        // Search unmatched query -> shows empty panel with reset button
+        searchInput.value = 'completely-unmatched-query';
+        searchInput.dispatchEvent({ type: 'input' });
+        assert.equal(itemRizhu.hidden, true);
+        assert.equal(itemMinggong.hidden, true);
+        assert.equal(groupBazi.hidden, true);
+        assert.equal(emptyEl.hidden, false);
+        assert.ok(statusEl.textContent.includes('0'));
+
+        // Click empty-state reset button -> restores all
+        emptyResetBtn.click();
+        assert.equal(searchInput.value, '');
+        assert.equal(itemRizhu.hidden, false);
+        assert.equal(itemMinggong.hidden, false);
+        assert.equal(groupBazi.hidden, false);
+        assert.equal(groupZiwei.hidden, false);
+        assert.equal(emptyEl.hidden, true);
+        assert.ok(statusEl.textContent.includes('2'));
+        assert.deepEqual(trackedEvents[trackedEvents.length - 1], {
+            name: 'wiki_widget_interact',
+            params: { widget_id: 'list-filter', action: 'reset' }
+        });
+
+        // Keyboard navigation on system pills
+        baziPill.dispatchEvent({ type: 'keydown', key: 'Home', preventDefault() {} });
+        const allSysPill = widget.querySelector('[data-filter-system="all"]');
+        assert.equal(allSysPill.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, allSysPill);
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('hexagram-calc and list-filter partials satisfy Kramdown safety and docs embed/deduplicate properly', () => {
+    const partials = [
+        { file: 'widgets/hexagram-calc.html', widget: 'hexagram-calc', script: '/assets/js/hexagram-lookup.js' },
+        { file: 'widgets/list-filter.html', widget: 'list-filter', script: '/assets/js/list-filter.js' }
+    ];
+
+    for (const p of partials) {
+        const fullPath = path.join(DOCS_ROOT, '_includes', p.file);
+        assert.ok(fs.existsSync(fullPath), `Missing partial: ${fullPath}`);
+        const raw = fs.readFileSync(fullPath, 'utf8');
+        assert.ok(raw.includes(`data-widget="${p.widget}"`), `${p.file} missing data-widget="${p.widget}"`);
+        assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'), `${p.file} missing data-base-url`);
+        assert.ok(raw.includes('markdown="1"'), `${p.file} must declare markdown="1"`);
+        assert.ok(raw.includes(p.script), `${p.file} must load ${p.script}`);
+        assert.equal((raw.match(/\{%/g) || []).length, (raw.match(/%\}/g) || []).length);
+        assert.equal((raw.match(/\{\{/g) || []).length, (raw.match(/\}\}/g) || []).length);
+
+        const lines = raw.split(/\r?\n/);
+        let divDepth = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+            const line = lines[i];
+            const opens = (line.match(/<div\b/g) || []).length;
+            const closes = (line.match(/<\/div>/g) || []).length;
+            assert.equal(/^ {3,}/.test(line), false, `${p.file} line ${i + 1} must use at most 2 spaces indent`);
+            if (divDepth > 0) {
+                assert.notEqual(line.trim(), '', `${p.file} line ${i + 1} must not have blank lines inside div`);
+            }
+            divDepth = Math.max(0, divDepth + opens - closes);
+        }
+    }
+
+    // hexagrams.md and bagua.md deduplicate inline widget HTML and use include
+    for (const relDoc of ['yijing/hexagrams.md', 'yijing/bagua.md']) {
+        const docContent = fs.readFileSync(path.join(DOCS_ROOT, relDoc), 'utf8');
+        assert.ok(docContent.includes('{% include widgets/hexagram-calc.html %}'), `${relDoc} must include widgets/hexagram-calc.html`);
+        assert.equal(docContent.includes('<div class="trigram-calc-widget">'), false, `${relDoc} must remove raw <div class="trigram-calc-widget">`);
+        assert.equal(docContent.includes('/assets/js/hexagram-lookup.js'), false, `${relDoc} must not inline script hexagram-lookup.js`);
+    }
+
+    // najia-system.md embeds hexagram-calc.html
+    const najiaContent = fs.readFileSync(path.join(DOCS_ROOT, 'yijing', 'najia-system.md'), 'utf8');
+    assert.ok(najiaContent.includes('{% include widgets/hexagram-calc.html %}'), 'yijing/najia-system.md must embed widgets/hexagram-calc.html');
+
+    // glossary-index.md and case-library.md embed list-filter.html and wrap entries with data-filter-item + Kramdown safety
+    for (const relDoc of ['practice/glossary-index.md', 'practice/case-library.md']) {
+        const docContent = fs.readFileSync(path.join(DOCS_ROOT, relDoc), 'utf8');
+        assert.ok(docContent.includes('{% include widgets/list-filter.html %}'), `${relDoc} must embed widgets/list-filter.html`);
+        const cardTags = docContent.match(/<div\s+class="wiki-filter-card"[^>]*>/g) || [];
+        assert.ok(cardTags.length >= 15, `${relDoc} must wrap entry sections with data-filter-item`);
+        for (const tag of cardTags) {
+            assert.ok(tag.includes('data-filter-item'), `${relDoc} card missing data-filter-item`);
+            assert.ok(tag.includes('markdown="1"'), `${relDoc} card missing markdown="1"`);
+        }
+        const docLines = docContent.split(/\r?\n/);
+        let divDepth = 0;
+        for (let i = 0; i < docLines.length; i += 1) {
+            const line = docLines[i];
+            const opens = (line.match(/<div\b/g) || []).length;
+            const closes = (line.match(/<\/div>/g) || []).length;
+            if (divDepth > 0 || opens > 0) {
+                assert.equal(/^ {4,}/.test(line), false, `${relDoc} line ${i + 1} inside <div> must not indent 4+ spaces`);
+            }
+            divDepth = Math.max(0, divDepth + opens - closes);
+        }
+    }
+});

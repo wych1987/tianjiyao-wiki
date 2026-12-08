@@ -23,9 +23,15 @@ last_modified_at: 2026-09-18
 2. 按主题找案例：适合专门练婚姻、事业、财富、健康等专题的人
 3. 按学习阶段找案例：适合想从基础命例过渡到复杂案例的人
 
+{% include widgets/list-filter.html %}
+
+<div class="wiki-filter-group" data-filter-group data-system="bazi" markdown="1">
+
 ## 二、八字命例库
 
 八字部分已经形成了比较清晰的命例链，适合按“常规主题 → 高阶结构 → 复合专题”顺序练习。
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="方法与入门" data-title="八字基础命例入口" data-keywords="命例分析方法 婚姻 财运 事业 健康" markdown="1">
 
 ### 八字基础命例入口
 
@@ -35,10 +41,18 @@ last_modified_at: 2026-09-18
 4. [事业命例专题](../bazi/career-case-studies.md)
 5. [健康命例专题](../bazi/health-case-studies.md)
 
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="高阶结构" data-title="八字高阶命例入口" data-keywords="特殊格 破格 转运" markdown="1">
+
 ### 八字高阶命例入口
 
 1. [特殊格命例专题](../bazi/special-pattern-case-studies.md)
 2. [破格与转运命例专题](../bazi/broken-pattern-case-studies.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="婚姻关系, 财富事业, 健康承压" data-title="八字应用专题入口" data-keywords="婚姻感情 合婚 财运 事业 健康判断" markdown="1">
 
 ### 八字应用专题入口
 
@@ -47,13 +61,25 @@ last_modified_at: 2026-09-18
 3. [财运与事业判断](../bazi/wealth-career-analysis.md)
 4. [健康判断](../bazi/health-analysis.md)
 
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="ziwei" markdown="1">
+
 ## 三、紫微命例库
 
 紫微部分已经不只停留在宫位专题，而是形成了“方法页 + 主题命例 + 双盘应用”的结构。
 
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="方法与入门" data-title="紫微命例方法入口" data-keywords="命例分析方法 紫微" markdown="1">
+
 ### 紫微命例方法入口
 
 1. [命例分析方法](../ziwei/case-methodology.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="婚姻关系, 财富事业, 时机应期" data-title="紫微高频命例入口" data-keywords="婚姻 事业 财富 大限转折 命宫 福德" markdown="1">
 
 ### 紫微高频命例入口
 
@@ -63,10 +89,18 @@ last_modified_at: 2026-09-18
 4. [大限转折命例专题](../ziwei/dynamic-turning-point-case-studies.md)
 5. [命宫与福德命例专题](../ziwei/life-fortune-case-studies.md)
 
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="婚姻关系" data-title="紫微关系应用入口" data-keywords="双人合盘 婚后协同 夫妻" markdown="1">
+
 ### 紫微关系应用入口
 
 1. [双人合盘方法](../ziwei/compatibility-analysis.md)
 2. [婚后协同专题](../ziwei/marital-collaboration-analysis.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="婚姻关系, 财富事业, 时机应期" data-title="紫微配套专题入口" data-keywords="夫妻宫 官禄宫 财帛宫 福德宫 大限流年" markdown="1">
 
 ### 紫微配套专题入口
 
@@ -75,9 +109,17 @@ last_modified_at: 2026-09-18
 3. [福德宫专题](../ziwei/fortune-palace-analysis.md)
 4. [大限流年总论](../ziwei/dynamic-fortune.md)
 
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="yijing" markdown="1">
+
 ## 四、六爻实战库
 
 六爻目前的重点在高频实战专题和分类判断框架，后续还可以继续补更细的案例页。
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="方法与入门, 时机应期" data-title="六爻基础实战入口" data-keywords="分类占断 应期判断 应期案例 实战案例" markdown="1">
 
 ### 六爻基础实战入口
 
@@ -85,6 +127,10 @@ last_modified_at: 2026-09-18
 2. [六爻应期判断](../yijing/response-timing.md)
 3. [六爻应期案例专题](../yijing/response-timing-cases.md)
 4. [六爻实战案例](../yijing/practical-cases.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="婚姻关系, 财富事业, 健康承压, 学业升学" data-title="六爻高频专题入口" data-keywords="婚姻 求财 事业 疾病 考试 失物 官司 出行" markdown="1">
 
 ### 六爻高频专题入口
 
@@ -97,9 +143,17 @@ last_modified_at: 2026-09-18
 7. [六爻官司诉讼占断](../yijing/lawsuit-divination.md)
 8. [六爻出行迁移占断](../yijing/travel-divination.md)
 
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="cross bazi ziwei yijing" markdown="1">
+
 ## 五、按主题检索案例
 
 如果你不是按体系，而是按问题来练，可以直接走下面这条主题索引。
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing cross" data-topic="婚姻关系" data-title="婚姻与关系" data-keywords="合婚 夫妻 双人合盘 复合 婚后协同" markdown="1">
 
 ### 婚姻与关系
 
@@ -112,6 +166,10 @@ last_modified_at: 2026-09-18
 7. [综合关系匹配：八字、紫微与六爻的多层判断框架](comprehensive-compatibility-analysis.md)
 8. [婚姻关系常见问题：合婚、复合、推进与婚后协同 FAQ](relationship-faq.md)
 9. [婚姻关系完整索引：从匹配度到推进节奏的全站导航](relationship-complete-index.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing cross" data-topic="财富事业" data-title="财富与事业" data-keywords="求财 跳槽 副业 创业 Offer 收入模式" markdown="1">
 
 ### 财富与事业
 
@@ -132,6 +190,10 @@ last_modified_at: 2026-09-18
 15. [大平台还是小团队：八字、紫微与六爻的综合判断框架](big-platform-vs-small-team.md)
 16. [继续跳槽还是先稳住：八字、紫微与六爻的综合判断框架](jump-again-or-stabilize.md)
 
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing cross" data-topic="健康承压" data-title="健康与承压" data-keywords="健康 压力 恢复 过劳 复工 医学决策" markdown="1">
+
 ### 健康与承压
 
 1. [八字健康判断](../bazi/health-analysis.md)
@@ -147,6 +209,10 @@ last_modified_at: 2026-09-18
 11. [过劳崩盘案例：八字、紫微与六爻的反面案例分析](burnout-breakdown-case-studies.md)
 12. [复工还是继续休整：八字、紫微与六爻的综合判断框架](return-to-work-or-rest.md)
 
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing" data-topic="时机应期" data-title="阶段变化与时间判断" data-keywords="破格 转运 大限转折 应期" markdown="1">
+
 ### 阶段变化与时间判断
 
 1. [八字破格与转运命例专题](../bazi/broken-pattern-case-studies.md)
@@ -154,11 +220,23 @@ last_modified_at: 2026-09-18
 3. [六爻应期判断](../yijing/response-timing.md)
 4. [六爻应期案例专题](../yijing/response-timing-cases.md)
 
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="学业升学" data-title="学业、证件、录取" data-keywords="考试 升学 录取 证件" markdown="1">
+
 ### 学业、证件、录取
 
 1. [六爻考试升学占断](../yijing/exam-divination.md)
 
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="bazi ziwei yijing cross" markdown="1">
+
 ## 六、按学习阶段检索
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing" data-topic="方法与入门" data-title="初学者" data-keywords="入门 命例分析方法 分类占断" markdown="1">
 
 ### 初学者
 
@@ -167,6 +245,10 @@ last_modified_at: 2026-09-18
 1. [八字命例分析方法](../bazi/case-methodology.md)
 2. [紫微命例分析方法](../ziwei/case-methodology.md)
 3. [六爻分类占断总论](../yijing/classified-divination.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing" data-topic="高阶结构, 时机应期" data-title="进阶者" data-keywords="特殊格 破格 大限转折 应期" markdown="1">
 
 ### 进阶者
 
@@ -177,6 +259,10 @@ last_modified_at: 2026-09-18
 3. [紫微大限转折命例专题](../ziwei/dynamic-turning-point-case-studies.md)
 4. [六爻应期判断](../yijing/response-timing.md)
 
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi ziwei yijing cross" data-topic="婚姻关系, 学业升学" data-title="应用型学习者" data-keywords="合婚 双人合盘 婚后协同 考试 综合关系" markdown="1">
+
 ### 应用型学习者
 
 适合直接练双盘、合婚与具体问题：
@@ -186,6 +272,10 @@ last_modified_at: 2026-09-18
 3. [紫微婚后协同专题](../ziwei/marital-collaboration-analysis.md)
 4. [六爻考试升学占断](../yijing/exam-divination.md)
 5. [综合关系匹配：八字、紫微与六爻的多层判断框架](comprehensive-compatibility-analysis.md)
+
+</div>
+
+</div>
 
 ## 七、建议的配套用法
 
