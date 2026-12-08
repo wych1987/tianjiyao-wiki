@@ -369,3 +369,151 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
   }
   assert.equal(unresolvedCount, 0);
 });
+
+test('modular CSS files define design tokens, 3-column shell, widget classes, and zero external @import', () => {
+  const tokensPath = path.join(DOCS_DIR, 'assets', 'css', 'tokens.css');
+  const layoutPath = path.join(DOCS_DIR, 'assets', 'css', 'layout.css');
+  const widgetsPath = path.join(DOCS_DIR, 'assets', 'css', 'widgets.css');
+
+  for (const [label, filePath] of [
+    ['tokens.css', tokensPath],
+    ['layout.css', layoutPath],
+    ['widgets.css', widgetsPath],
+  ]) {
+    assert.ok(fs.existsSync(filePath), `${label} must exist`);
+  }
+
+  const tokensCss = fs.readFileSync(tokensPath, 'utf8');
+  const layoutCss = fs.readFileSync(layoutPath, 'utf8');
+  const widgetsCss = fs.readFileSync(widgetsPath, 'utf8');
+
+  for (const [label, css] of [
+    ['tokens.css', tokensCss],
+    ['layout.css', layoutCss],
+    ['widgets.css', widgetsCss],
+  ]) {
+    assert.equal(/@import\b/i.test(css), false, `${label} must not contain @import`);
+    assert.equal(/https?:\/\//i.test(css), false, `${label} must not reference external URLs`);
+  }
+
+  // Required tokens in tokens.css
+  for (const tokenPattern of [
+    /--wiki-bg:\s*#f4efe2/,
+    /--wiki-surface:\s*#fffdf9/,
+    /--wiki-text:\s*#400101/,
+    /--wiki-muted:\s*#6a5240/,
+    /--wiki-accent:\s*#8e5b2f/,
+    /--wiki-highlight:\s*#a64141/,
+    /--wiki-radius-/,
+    /--wiki-shell-max:\s*1380px/,
+    /--wiki-prose-max:\s*760px/,
+  ]) {
+    assert.match(tokensCss, tokenPattern, `tokens.css missing ${tokenPattern}`);
+  }
+
+  // Required layout classes, IDs, breakpoints, and overflow guards in layout.css
+  for (const selector of [
+    '.wiki-header',
+    '.wiki-nav',
+    '.wiki-main-dropdown',
+    '.wiki-drawer',
+    '.wiki-shell--home',
+    '.wiki-shell--hub',
+    '.wiki-shell--article',
+    '.wiki-sidebar',
+    '.wiki-prose',
+    '.wiki-toc',
+    '.toc-mini-cta',
+    '.wiki-prev-next',
+    '.wiki-search-modal',
+    '#wiki-search-modal',
+    '#wiki-search-open',
+    '#wiki-search-input',
+    '#wiki-search-results',
+    '#wiki-search-filters',
+    '#wiki-drawer',
+    '#wiki-drawer-toggle',
+    '#wiki-drawer-close',
+    '#wiki-main-dropdown-btn',
+    '#wiki-main-dropdown-menu',
+    '#wiki-toc-list',
+  ]) {
+    assert.ok(layoutCss.includes(selector), `layout.css missing selector ${selector}`);
+  }
+
+  assert.match(layoutCss, /min-width:\s*1200px/, 'layout.css must define >= 1200px desktop breakpoint');
+  assert.match(layoutCss, /260px\s+minmax\(0,\s*760px\)\s+220px/, 'layout.css must define 3-column grid template');
+  assert.match(layoutCss, /240px\s+minmax\(0,\s*1fr\)/, 'layout.css must define 2-column tablet grid template');
+  assert.match(layoutCss, /max-width:\s*959px/, 'layout.css must define < 960px mobile drawer breakpoint');
+  assert.match(layoutCss, /overflow-x:\s*auto/, 'layout.css must guard tables/pre with overflow-x: auto');
+  assert.match(layoutCss, /max-width:\s*100%/, 'layout.css must guard figures/images with max-width: 100%');
+
+  // Required widget & preserved compatibility classes in widgets.css
+  for (const selector of [
+    '.wiki-faq-list',
+    '.wiki-faq-item',
+    '.wiki-callout-bar',
+    '.site-cta',
+    '.ymyl-disclaimer',
+    '.article-meta-bar',
+    '.wiki-module-grid',
+    '.wiki-tool-matrix',
+    '.wiki-tool-card',
+    '.trigram-calc-widget',
+  ]) {
+    assert.ok(widgetsCss.includes(selector), `widgets.css missing selector ${selector}`);
+  }
+});
+
+test('docs/search.json uses layout: null, pre-filters site.pages safely, and emits valid Liquid JSON template', () => {
+  const searchJsonPath = path.join(DOCS_DIR, 'search.json');
+  assert.ok(fs.existsSync(searchJsonPath), 'docs/search.json must exist');
+
+  const raw = fs.readFileSync(searchJsonPath, 'utf8');
+  assert.match(raw, /^---\r?\nlayout:\s*null\r?\n---/, 'docs/search.json must start with layout: null frontmatter');
+
+  // Must pre-filter site.pages via chained where_exp BEFORE the for loop so forloop.last never leaves a trailing comma
+  assert.match(raw, /site\.pages[\s\S]*where_exp:/, 'docs/search.json must pre-filter site.pages with where_exp');
+  assert.match(raw, /p\.path contains '\.md'/, 'docs/search.json must restrict to .md pages');
+  assert.match(raw, /p\.noindex != true/, 'docs/search.json must exclude noindex pages');
+  assert.match(raw, /p\.path != 'README\.md'/, 'docs/search.json must exclude README.md');
+  assert.match(raw, /p\.path != 'SEO_IMPLEMENTATION_GUIDE\.md'/, 'docs/search.json must exclude SEO_IMPLEMENTATION_GUIDE.md');
+  assert.match(raw, /p\.title != nil/, 'docs/search.json must require non-nil title');
+  assert.match(raw, /\{%-?\s*unless forloop\.last\s*-?%\},\{%-?\s*endunless\s*-?%\}/, 'docs/search.json must guard commas with forloop.last');
+  assert.match(raw, /\|\s*jsonify/, 'docs/search.json must serialize values with jsonify');
+
+  // Required output fields & section mappings
+  for (const field of ['"title"', '"url"', '"section"', '"section_slug"', '"level"', '"keywords"', '"summary"', '"faqs"']) {
+    assert.ok(raw.includes(field), `docs/search.json missing JSON field ${field}`);
+  }
+  for (const slug of ['bazi', 'ziwei', 'yijing', 'theory', 'practice', 'ai', 'home']) {
+    assert.ok(raw.includes(`'${slug}'`), `docs/search.json missing section_slug ${slug}`);
+  }
+
+  // Verify Liquid syntax integrity: balanced tags and no unclosed braces
+  const openTags = (raw.match(/\{%/g) || []).length;
+  const closeTags = (raw.match(/%\}/g) || []).length;
+  assert.equal(openTags, closeTags, 'docs/search.json has unbalanced Liquid {% %} tags');
+
+  const openVars = (raw.match(/\{\{/g) || []).length;
+  const closeVars = (raw.match(/\}\}/g) || []).length;
+  assert.equal(openVars, closeVars, 'docs/search.json has unbalanced Liquid {{ }} tags');
+
+  // Verify _config.yml includes search.json and does not exclude it
+  const config = yaml.parse(fs.readFileSync(path.join(DOCS_DIR, '_config.yml'), 'utf8'));
+  assert.ok(Array.isArray(config.include) && config.include.includes('search.json'), '_config.yml include must list search.json');
+  assert.equal((config.exclude || []).includes('search.json'), false, '_config.yml must not exclude search.json');
+
+  // Verify excluded non-md files on disk would NOT pass the p.path contains '.md' filter
+  for (const excludedPath of [
+    '404.html',
+    'feed.xml',
+    'robots.txt',
+    'sitemap.xml',
+    'bazi/ten-gods-enhanced.html',
+    'docs/bazi/introduction.html',
+  ]) {
+    assert.ok(fs.existsSync(path.join(DOCS_DIR, excludedPath)), `Expected file ${excludedPath} to exist on disk`);
+    assert.equal(excludedPath.includes('.md'), false, `${excludedPath} must be filtered out by p.path contains '.md'`);
+  }
+});

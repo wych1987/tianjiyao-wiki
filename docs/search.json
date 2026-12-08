@@ -1,0 +1,43 @@
+---
+layout: null
+---
+{%- assign empty_array = "" | split: "," -%}
+{%- assign search_pages = site.pages | where_exp: "p", "p.path contains '.md'" | where_exp: "p", "p.noindex != true" | where_exp: "p", "p.path != 'README.md'" | where_exp: "p", "p.path != 'SEO_IMPLEMENTATION_GUIDE.md'" | where_exp: "p", "p.title != nil" | sort: "path" -%}
+[
+{%- for p in search_pages -%}
+{%- assign path_prefix = p.path | split: '/' | first -%}
+{%- case path_prefix -%}
+  {%- when 'bazi' -%}
+    {%- assign item_section = '八字命理' -%}
+    {%- assign item_section_slug = 'bazi' -%}
+  {%- when 'ziwei' -%}
+    {%- assign item_section = '紫微斗数' -%}
+    {%- assign item_section_slug = 'ziwei' -%}
+  {%- when 'yijing' -%}
+    {%- assign item_section = '周易八卦' -%}
+    {%- assign item_section_slug = 'yijing' -%}
+  {%- when 'theory' -%}
+    {%- assign item_section = '理论基础' -%}
+    {%- assign item_section_slug = 'theory' -%}
+  {%- when 'practice' -%}
+    {%- assign item_section = '实践指南' -%}
+    {%- assign item_section_slug = 'practice' -%}
+  {%- when 'ai' -%}
+    {%- assign item_section = 'AI与传统玄学' -%}
+    {%- assign item_section_slug = 'ai' -%}
+  {%- else -%}
+    {%- assign item_section = '全站总览' -%}
+    {%- assign item_section_slug = 'home' -%}
+{%- endcase %}
+  {
+    "title": {{ p.seo_title | default: p.title | jsonify }},
+    "url": {{ p.url | relative_url | jsonify }},
+    "section": {{ item_section | jsonify }},
+    "section_slug": {{ item_section_slug | jsonify }},
+    "level": {{ p.level | default: '' | jsonify }},
+    "keywords": {{ p.keywords | default: empty_array | jsonify }},
+    "summary": {{ p.description | default: '' | jsonify }},
+    "faqs": [{% if p.faqs and p.faqs.size > 0 %}{% for faq in p.faqs %}{{ faq.question | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}]
+  }{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor %}
+]

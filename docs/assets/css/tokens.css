@@ -1,0 +1,49 @@
+/* Design tokens for 天机爻 Wiki (no external CDN imports) */
+:root {
+    color-scheme: light;
+
+    /* Palette */
+    --wiki-bg: #f4efe2;
+    --wiki-bg-elevated: #f7f2e8;
+    --wiki-surface: #fffdf9;
+    --wiki-surface-strong: #f0e5d3;
+    --wiki-border: #d9c9af;
+    --wiki-border-strong: #c9b28d;
+    --wiki-text: #400101;
+    --wiki-muted: #6a5240;
+    --wiki-accent: #8e5b2f;
+    --wiki-accent-strong: #714624;
+    --wiki-highlight: #a64141;
+    --wiki-highlight-strong: #8c3535;
+    --wiki-accent-soft: #f3e7d7;
+    --wiki-highlight-soft: rgba(166, 65, 65, 0.1);
+    --wiki-shadow: rgba(64, 1, 1, 0.1);
+
+    /* Elevation */
+    --wiki-shadow-sm: 0 8px 20px rgba(64, 1, 1, 0.06);
+    --wiki-shadow-md: 0 18px 36px rgba(64, 1, 1, 0.08);
+    --wiki-shadow-lg: 0 26px 56px rgba(64, 1, 1, 0.12);
+
+    /* Typography */
+    --wiki-font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --wiki-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    /* Radii */
+    --wiki-radius-sm: 8px;
+    --wiki-radius-md: 14px;
+    --wiki-radius-lg: 20px;
+    --wiki-radius-xl: 26px;
+    --wiki-radius-pill: 999px;
+
+    /* Layout geometry */
+    --wiki-shell-max: 1380px;
+    --wiki-prose-max: 760px;
+    --wiki-header-height: 64px;
+    --wiki-sidebar-width: 260px;
+    --wiki-toc-width: 220px;
+
+    /* Z-index layers */
+    --wiki-z-header: 100;
+    --wiki-z-drawer: 200;
+    --wiki-z-modal: 300;
+}

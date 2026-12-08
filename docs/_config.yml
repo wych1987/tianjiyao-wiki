@@ -54,6 +54,7 @@ include:
   - index.md
   - _redirects
   - llms.txt
+  - search.json
 
 # Exclude files
 exclude:
