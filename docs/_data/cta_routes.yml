@@ -1,0 +1,391 @@
+# 天机爻 Wiki CTA 路由配置表
+# 解析优先级：页面 frontmatter -> exact -> prefixes（最长前缀优先） -> defaults[module] -> defaults._default
+# 说明：所有外链均使用已验证的主站入口，YMYL 健康边界页与 about/noindex 页不纳入此表。
+
+defaults:
+  _default:
+    cta_topic: general
+    cta_heading: 读完这一页后，可以去主站做真实验证
+    cta_description: Wiki 负责学习路径与方法拆解，主站负责排盘、占断与实际体验。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 先做一次六爻占断
+    cta_mode: standard
+
+  bazi:
+    cta_topic: bazi
+    cta_heading: 学完八字框架后，去主站用真实命盘验证
+    cta_description: 先在站内把旺衰、取用和命例顺序走清，再到主站看真实排盘会更稳。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站做八字排盘
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/hepan
+    cta_secondary_label: 关系主题去做合盘
+    cta_mode: standard
+
+  ziwei:
+    cta_topic: ziwei
+    cta_heading: 学完紫微结构后，去主站用真实星盘验证
+    cta_description: 站内先理解宫位、星曜和三方四正，再到主站看真实命盘更容易建立稳定判断。
+    cta_primary_url: https://tianjiyao.com/zh/ziwei
+    cta_primary_label: 去主站做紫微排盘
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/hepan
+    cta_secondary_label: 关系主题去做合盘
+    cta_mode: standard
+
+  yijing:
+    cta_topic: yijing
+    cta_heading: 学完六爻框架后，去主站起卦验证会更直接
+    cta_description: 六爻最适合带着具体问题进入真实判断，先在站内走清装卦和断卦顺序，再去主站实操。
+    cta_primary_url: https://tianjiyao.com/zh/ai-divination
+    cta_primary_label: 去主站起卦实操
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/64-gua
+    cta_secondary_label: 速查 64 卦象辞
+    cta_mode: standard
+
+  theory:
+    cta_topic: theory
+    cta_heading: 理论层更适合先选方法，再去主站验证
+    cta_description: 如果你已经知道自己更偏八字、紫微还是六爻，就直接去对应工具验证；还没分清，就先继续看站内模块首页。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 先用八字验证底层框架
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ziwei
+    cta_secondary_label: 或去看紫微结构
+    cta_mode: light
+
+  practice:
+    cta_topic: practice
+    cta_heading: 先明确问题边界，再进入主站对应分析
+    cta_description: 实践指南帮你缩小问题范围并选对体系；准备好验证自己的问题时，可以去主站按场景进入。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景选择工具
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/learning-map.html
+    cta_secondary_label: 查看统一学习地图
+    cta_mode: standard
+
+  ai:
+    cta_topic: ai
+    cta_heading: AI 模块更适合回到真实产品看落地效果
+    cta_description: 这里讲的是方法、评估与边界；如果你想看 AI 在真实场景里的表现，可以直接回主站体验。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站看真实应用
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 体验 AI 六爻占断
+    cta_mode: light
+
+prefixes:
+  practice/career:
+    cta_topic: career-wealth
+    cta_heading: 职业与财富类问题，先分清长期结构和眼前时机
+    cta_description: 更偏长期格局与承载力的问题，适合先看八字；更偏当下决策与短期推进的问题，适合带着具体问题去主站占断。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 先去主站看长期结构
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 带着当下问题去占断
+    cta_mode: standard
+
+  practice/wealth:
+    cta_topic: career-wealth
+    cta_heading: 职业与财富类问题，先分清长期结构和眼前时机
+    cta_description: 更偏长期格局与承载力的问题，适合先看八字；更偏当下决策与短期推进的问题，适合带着具体问题去主站占断。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 先去主站看长期结构
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 带着当下问题去占断
+    cta_mode: standard
+
+  practice/income:
+    cta_topic: career-wealth
+    cta_heading: 收入模式与承压结构，先去主站看八字排盘
+    cta_description: 先看清楚长期财源结构与阶段节奏，再决定是否针对当下选择做进一步占断。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站看八字排盘
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 带着当下问题去占断
+    cta_mode: standard
+
+  practice/offer:
+    cta_topic: career-wealth
+    cta_heading: Offer 比较与选择，兼顾长期格局与当下节点
+    cta_description: 先用八字看清未来几年的事业承载方向，再结合六爻占断把握眼前的节点差异。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 先去主站看长期结构
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 带着具体选项去占断
+    cta_mode: standard
+
+  practice/entrepreneurship:
+    cta_topic: career-wealth
+    cta_heading: 创业还是上班，先看命盘长期承担结构
+    cta_description: 创业对风险承受与运势起伏更敏感，建议先在主站用八字看清底盘与大运节奏。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站看八字格局
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 带着当前节点去占断
+    cta_mode: standard
+
+  practice/big-platform:
+    cta_topic: career-wealth
+    cta_heading: 大平台还是小团队，先分清自身发力方式
+    cta_description: 在主站核对自己的十神结构与用神喜忌，能更清楚哪种组织环境更适合长期发挥。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站看八字结构
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 针对眼前选择起卦
+    cta_mode: standard
+
+  practice/jump-again:
+    cta_topic: career-wealth
+    cta_heading: 继续跳槽还是先稳住，先看阶段大运与流年节奏
+    cta_description: 短期变动前先看清未来几年的流年走势，再结合现实条件决定是否立即行动。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站看大运流年
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 针对当前机会起卦
+    cta_mode: standard
+
+  practice/side-income:
+    cta_topic: career-wealth
+    cta_heading: 副业与兼职可行性，先看财星结构与精力分配
+    cta_description: 通过主站八字排盘核对偏财与精力承压情况，避免在低效窗口分散主业投入。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站看八字财局
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 带着具体副业方向占断
+    cta_mode: standard
+
+  practice/marriage:
+    cta_topic: relationship
+    cta_heading: 婚姻与关系议题，更适合去主站做双人合盘验证
+    cta_description: Wiki 负责讲清判断框架与边界，主站负责把双方出生信息带入真实合盘与协同分析。
+    cta_primary_url: https://tianjiyao.com/zh/hepan
+    cta_primary_label: 去主站做合盘分析
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ziwei
+    cta_secondary_label: 先看双盘结构
+    cta_mode: standard
+
+  practice/relationship:
+    cta_topic: relationship
+    cta_heading: 关系类内容更适合去主站做双人验证
+    cta_description: 把双方结构放到同一张时间与互动坐标系里观察，比单方猜想更容易看清节奏。
+    cta_primary_url: https://tianjiyao.com/zh/hepan
+    cta_primary_label: 去主站做合盘分析
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ziwei
+    cta_secondary_label: 先看双盘结构
+    cta_mode: standard
+
+  practice/comprehensive-compatibility:
+    cta_topic: relationship
+    cta_heading: 关系类内容更适合去主站做双人验证
+    cta_description: Wiki 负责讲清结构与边界，主站负责把双方信息带入真实合盘与关系分析。
+    cta_primary_url: https://tianjiyao.com/zh/hepan
+    cta_primary_label: 去主站做合盘分析
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ziwei
+    cta_secondary_label: 先看双盘结构
+    cta_mode: standard
+
+exact:
+  index.md:
+    cta_topic: home
+    cta_heading: 带着明确问题来？直接去主站开始实操
+    cta_description: 如果你已经知道自己想做八字、紫微、六爻或合盘，不必先把 Wiki 全部看完；先到主站动手，再回来补方法会更高效。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: external
+    cta_secondary_url: https://tianjiyao.com/zh/ai-divination
+    cta_secondary_label: 先做一次六爻占断
+    cta_mode: standard
+
+  bazi/index.md:
+    cta_topic: bazi-index-hub
+    cta_heading: 想先从自己的命盘开始？去主站八字页直接排盘
+    cta_description: 如果你想先把自己的四柱、五行和十神结果对起来，可以直接去主站排盘，再回到站内完整目录按阶段深读。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站做八字排盘
+    cta_secondary_type: internal
+    cta_secondary_url: /bazi/complete-index.html
+    cta_secondary_label: 查看八字完整索引
+    cta_mode: standard
+
+  bazi/complete-index.md:
+    cta_topic: bazi-index
+    cta_heading: 想先把八字学习顺序走一遍？直接去主站八字页
+    cta_description: 结合真实命盘查看四柱、五行、十神与大运起伏，再对照索引挑选对应专题深读会更容易上手。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站做八字排盘
+    cta_secondary_type: internal
+    cta_secondary_url: /bazi/
+    cta_secondary_label: 返回八字学习中心
+    cta_mode: standard
+
+  ziwei/index.md:
+    cta_topic: ziwei-learning-center
+    cta_heading: 想先按顺序入门紫微？去主站看入门指南
+    cta_description: 先从主站紫微入门页建立排盘、主星、四化和宫位的整体印象，再回到站内专题逐篇深化。
+    cta_primary_url: https://tianjiyao.com/zh/ziwei/guide
+    cta_primary_label: 去看紫微入门页
+    cta_secondary_type: internal
+    cta_secondary_url: /ziwei/complete-index.html
+    cta_secondary_label: 查看紫微完整索引
+    cta_mode: standard
+
+  ziwei/complete-index.md:
+    cta_topic: ziwei-index
+    cta_heading: 紫微结构已经清晰，下一步去主站拿真实星盘验证
+    cta_description: 明确自己要补星曜、宫位、四化还是双盘应用后，对照真实命盘训练三方四正会更快建立手感。
+    cta_primary_url: https://tianjiyao.com/zh/ziwei
+    cta_primary_label: 去主站做紫微排盘
+    cta_secondary_type: internal
+    cta_secondary_url: /ziwei/
+    cta_secondary_label: 返回紫微学习中心
+    cta_mode: standard
+
+  yijing/index.md:
+    cta_topic: yijing-learning-center
+    cta_heading: 想先走一遍周易六爻主线？去主站六爻指南
+    cta_description: 先从主站六爻指南快速建立起卦、装卦与断卦顺序，再回到站内按分类占断与应期专题深读。
+    cta_primary_url: https://tianjiyao.com/zh/liuyao-guide
+    cta_primary_label: 去看六爻指南
+    cta_secondary_type: internal
+    cta_secondary_url: /yijing/complete-index.html
+    cta_secondary_label: 查看六爻完整索引
+    cta_mode: standard
+
+  yijing/complete-index.md:
+    cta_topic: yijing-index
+    cta_heading: 想先把六爻学习顺序走一遍？直接去主站六爻指南
+    cta_description: 先看起卦、装卦、断卦和分类占断的主线顺序，再回来按完整索引挑选专题和实战案例阅读。
+    cta_primary_url: https://tianjiyao.com/zh/liuyao-guide
+    cta_primary_label: 去看六爻指南
+    cta_secondary_type: internal
+    cta_secondary_url: /yijing/
+    cta_secondary_label: 返回周易学习中心
+    cta_mode: standard
+
+  theory/index.md:
+    cta_topic: theory-hub
+    cta_heading: 理解底层框架后，可用主站工具对照验证
+    cta_description: 如果你已经想好先从八字还是紫微切入，可以直接去主站看实际盘面；也可以先看理论完整索引梳理全局。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 用八字验证底层框架
+    cta_secondary_type: internal
+    cta_secondary_url: /theory/complete-index.html
+    cta_secondary_label: 查看理论完整索引
+    cta_mode: light
+
+  theory/complete-index.md:
+    cta_topic: theory-index
+    cta_heading: 理论结构已就绪，去主站用真实盘面加深理解
+    cta_description: 阴阳五行、干支象意与调候框架放到真实命盘里对照最容易消化；想继续系统检索也可以回到理论总览。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站验证理论框架
+    cta_secondary_type: internal
+    cta_secondary_url: /theory/
+    cta_secondary_label: 返回理论基础总览
+    cta_mode: light
+
+  practice/index.md:
+    cta_topic: practice-hub
+    cta_heading: 已经带着现实问题来了？去主站按场景选择工具
+    cta_description: 实践区帮你先看清适用边界与分析方法；如果你已选定对应方向，可以直接进入主站实操。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/learning-map.html
+    cta_secondary_label: 查看统一学习地图
+    cta_mode: standard
+
+  practice/learning-map.md:
+    cta_topic: learning-map
+    cta_heading: 按学习地图选好路线后，去主站开始第一次实操
+    cta_description: 不必等全部文档读完才动手；先在主站按你的问题进入对应工具，再按地图回来补齐方法论。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/topic-navigation-center.html
+    cta_secondary_label: 前往专题导航中心
+    cta_mode: standard
+
+  practice/glossary-index.md:
+    cta_topic: glossary-index
+    cta_heading: 术语概念理清了？去主站真实盘面里对照查看
+    cta_description: 把十神、四化、世应等术语放到真实排盘结果里对照，能更快形成直觉与整体感。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站对照盘面
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/learning-map.html
+    cta_secondary_label: 查看统一学习地图
+    cta_mode: standard
+
+  practice/case-library.md:
+    cta_topic: case-library
+    cta_heading: 看完站内命例拆解，去主站体验完整分析流程
+    cta_description: 案例库用于训练分析顺序与误判复盘；如果想验证自己的实际盘面或问题，可直接前往主站。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站实操验证
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/topic-navigation-center.html
+    cta_secondary_label: 前往专题导航中心
+    cta_mode: standard
+
+  practice/topic-navigation-center.md:
+    cta_topic: topic-navigation
+    cta_heading: 找准你关心的现实主题，去主站进入对应工具
+    cta_description: 先按关系、事业或自学主题收敛问题范围，再到主站做八字、紫微、合盘或六爻验证。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站按场景进入
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/learning-map.html
+    cta_secondary_label: 查看统一学习地图
+    cta_mode: standard
+
+  practice/wealth-career-complete-index.md:
+    cta_topic: career-wealth
+    cta_heading: 事业与财富专题已经汇总，去主站先看长期格局
+    cta_description: 职业选择与财富节奏适合先用八字看长期结构与大运走向；也可以继续浏览财富事业专题导航。
+    cta_primary_url: https://tianjiyao.com/zh/bazi
+    cta_primary_label: 去主站看八字格局
+    cta_secondary_type: internal
+    cta_secondary_url: /practice/wealth-career-topic-navigation.html
+    cta_secondary_label: 查看财富事业专题导航
+    cta_mode: standard
+
+  ai/index.md:
+    cta_topic: ai-hub
+    cta_heading: 了解 AI 命理架构后，去主站看真实产品表现
+    cta_description: 这里聚焦方法原理、评估指标与伦理边界；如果想直接体验 AI 辅助分析效果，可前往主站查看。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站看真实应用
+    cta_secondary_type: internal
+    cta_secondary_url: /ai/complete-index.html
+    cta_secondary_label: 查看 AI 模块完整索引
+    cta_mode: light
+
+  ai/complete-index.md:
+    cta_topic: ai-index
+    cta_heading: AI 工程规范与案例索引已就绪，去主站体验实际产品
+    cta_description: 从知识源整理、提示词边界到评测集设计都已汇总于此；若想体验实际交互，可随时前往主站。
+    cta_primary_url: https://tianjiyao.com/zh
+    cta_primary_label: 去主站看真实应用
+    cta_secondary_type: internal
+    cta_secondary_url: /ai/
+    cta_secondary_label: 返回 AI 与传统玄学总览
+    cta_mode: light

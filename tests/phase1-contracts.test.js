@@ -1,0 +1,310 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const glob = require('glob');
+const yaml = require('yaml');
+
+const ROOT = path.resolve(__dirname, '..');
+const DOCS_DIR = path.join(ROOT, 'docs');
+const NAV_PATH = path.join(DOCS_DIR, '_data', 'nav.yml');
+const CTA_ROUTES_PATH = path.join(DOCS_DIR, '_data', 'cta_routes.yml');
+
+const MODULE_SLUGS = ['bazi', 'ziwei', 'yijing', 'theory', 'practice', 'ai'];
+const VALID_LEVELS = new Set(['入门', '方法', '专题', '案例', '工程规范', '索引']);
+
+const VERIFIED_MAIN_SITE_URLS = new Set([
+  'https://tianjiyao.com/zh',
+  'https://tianjiyao.com/zh/bazi',
+  'https://tianjiyao.com/zh/bazi/shishen',
+  'https://tianjiyao.com/zh/bazi/yongshen',
+  'https://tianjiyao.com/zh/bazi/geju',
+  'https://tianjiyao.com/zh/bazi/four-pillars-calculator',
+  'https://tianjiyao.com/zh/online-bazi-fortune',
+  'https://tianjiyao.com/zh/ziwei',
+  'https://tianjiyao.com/zh/ziwei/guide',
+  'https://tianjiyao.com/zh/ziwei/minggong',
+  'https://tianjiyao.com/zh/ziwei/sihua',
+  'https://tianjiyao.com/zh/ziwei/xingyao',
+  'https://tianjiyao.com/zh/ziwei/zuhe',
+  'https://tianjiyao.com/zh/ai-divination',
+  'https://tianjiyao.com/zh/liuyao-guide',
+  'https://tianjiyao.com/zh/hepan',
+  'https://tianjiyao.com/zh/hepan/love/marriage',
+  'https://tianjiyao.com/zh/64-gua',
+  'https://tianjiyao.com/zh/cases',
+]);
+
+function parseFrontmatter(filePath) {
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return { fm: {}, body: raw };
+  return { fm: yaml.parse(match[1]) || {}, body: match[2] };
+}
+
+function isHealthYmyl(relPath, fm) {
+  return (
+    relPath.includes('health') ||
+    relPath.includes('medical') ||
+    relPath.includes('recovery') ||
+    relPath.includes('burnout') ||
+    relPath.includes('stress') ||
+    relPath.includes('return-to-work') ||
+    fm.cta_topic === 'health' ||
+    fm.cta_topic === 'medical-boundary'
+  );
+}
+
+function expectedJekyllUrl(relPath) {
+  if (relPath === 'index.md') return '/';
+  if (relPath.endsWith('/index.md')) {
+    return '/' + relPath.slice(0, -'index.md'.length);
+  }
+  return '/' + relPath.replace(/\.md$/, '.html');
+}
+
+function getModuleDocs() {
+  return glob
+    .sync('{bazi,ziwei,yijing,theory,practice,ai}/*.md', { cwd: DOCS_DIR, nodir: true })
+    .sort();
+}
+
+function getPublishableDocs() {
+  return glob
+    .sync('**/*.md', {
+      cwd: DOCS_DIR,
+      nodir: true,
+      ignore: ['**/README.md', '**/SEO_*.md', '_layouts/**', '_includes/**'],
+    })
+    .sort();
+}
+
+function resolveRouteFromTable(relPath, ctaRoutes) {
+  const exact = ctaRoutes.exact || {};
+  if (exact[relPath]) return exact[relPath];
+
+  const prefixes = ctaRoutes.prefixes || {};
+  const matchingPrefixes = Object.keys(prefixes)
+    .filter((prefix) => relPath.startsWith(prefix))
+    .sort((a, b) => b.length - a.length);
+  if (matchingPrefixes.length > 0) {
+    return prefixes[matchingPrefixes[0]];
+  }
+
+  const defaults = ctaRoutes.defaults || {};
+  const modSlug = relPath.includes('/') ? relPath.split('/')[0] : '_default';
+  return defaults[modSlug] || defaults._default || {};
+}
+
+function resolveEffectiveCta(relPath, fm, ctaRoutes) {
+  const fallback = resolveRouteFromTable(relPath, ctaRoutes);
+  return {
+    cta_topic: fm.cta_topic || fallback.cta_topic,
+    cta_heading: fm.cta_heading || fallback.cta_heading,
+    cta_description: fm.cta_description || fallback.cta_description,
+    cta_primary_url: fm.cta_primary_url || fallback.cta_primary_url,
+    cta_primary_label: fm.cta_primary_label || fallback.cta_primary_label,
+    cta_secondary_type: fm.cta_secondary_type || fallback.cta_secondary_type || 'external',
+    cta_secondary_url: fm.cta_secondary_url || fallback.cta_secondary_url,
+    cta_secondary_label: fm.cta_secondary_label || fallback.cta_secondary_label,
+    cta_mode: fm.cta_mode || fallback.cta_mode || 'standard',
+  };
+}
+
+test('nav.yml defines all 6 modules and 5 verified main_site_tools', () => {
+  const nav = yaml.parse(fs.readFileSync(NAV_PATH, 'utf8'));
+  assert.ok(nav && Array.isArray(nav.modules), 'nav.modules must be an array');
+
+  const slugs = nav.modules.map((m) => m.slug);
+  assert.deepEqual(slugs, MODULE_SLUGS, 'nav.modules must define the 6 modules in order');
+
+  for (const mod of nav.modules) {
+    assert.ok(mod.title && typeof mod.title === 'string', `${mod.slug} missing title`);
+    assert.ok(mod.short_title && typeof mod.short_title === 'string', `${mod.slug} missing short_title`);
+    assert.equal(mod.url, `/${mod.slug}/`, `${mod.slug} url must be /${mod.slug}/`);
+    assert.ok(mod.summary && typeof mod.summary === 'string', `${mod.slug} missing summary`);
+    assert.ok(Array.isArray(mod.groups) && mod.groups.length > 0, `${mod.slug} must have groups`);
+  }
+
+  assert.ok(Array.isArray(nav.main_site_tools), 'nav.main_site_tools must be an array');
+  assert.equal(nav.main_site_tools.length, 5, 'nav.main_site_tools must list 5 entries');
+
+  const expectedTools = [
+    ['生辰八字排盘', 'https://tianjiyao.com/zh/bazi'],
+    ['紫微斗数排盘', 'https://tianjiyao.com/zh/ziwei'],
+    ['AI 六爻起卦', 'https://tianjiyao.com/zh/ai-divination'],
+    ['命理合盘分析', 'https://tianjiyao.com/zh/hepan'],
+    ['64 卦全查', 'https://tianjiyao.com/zh/64-gua'],
+  ];
+  for (const [label, url] of expectedTools) {
+    const tool = nav.main_site_tools.find((t) => t.label === label && t.url === url);
+    assert.ok(tool, `main_site_tools must include ${label} -> ${url}`);
+    assert.ok(tool.id && typeof tool.id === 'string', `${label} missing id`);
+    assert.ok(tool.desc && typeof tool.desc === 'string', `${label} missing desc`);
+    assert.ok(tool.slot && typeof tool.slot === 'string', `${label} missing slot`);
+  }
+});
+
+test('nav.yml maps every one of the 160 module pages cleanly with valid metadata', () => {
+  const nav = yaml.parse(fs.readFileSync(NAV_PATH, 'utf8'));
+  const diskModuleDocs = getModuleDocs();
+  assert.equal(diskModuleDocs.length, 160, 'Expected 160 module markdown files under docs/');
+
+  const seenCounts = new Map();
+  for (const mod of nav.modules) {
+    for (const group of mod.groups) {
+      assert.ok(group.label && typeof group.label === 'string', `${mod.slug} group missing label`);
+      assert.ok(Array.isArray(group.items) && group.items.length > 0, `${mod.slug}/${group.label} items missing`);
+
+      for (const item of group.items) {
+        assert.ok(item.path && item.path.startsWith(`${mod.slug}/`), `Invalid item path ${item.path} in ${mod.slug}`);
+        assert.ok(fs.existsSync(path.join(DOCS_DIR, item.path)), `Missing file for nav item: ${item.path}`);
+        assert.ok(item.title && typeof item.title === 'string', `${item.path} missing title`);
+        assert.equal(item.url, expectedJekyllUrl(item.path), `${item.path} url mismatch`);
+        assert.ok(VALID_LEVELS.has(item.level), `${item.path} invalid level: ${item.level}`);
+        assert.ok(
+          Number.isInteger(item.read_time) && item.read_time > 0,
+          `${item.path} read_time must be integer > 0, got ${item.read_time}`
+        );
+
+        seenCounts.set(item.path, (seenCounts.get(item.path) || 0) + 1);
+      }
+    }
+  }
+
+  for (const relPath of diskModuleDocs) {
+    assert.equal(seenCounts.get(relPath), 1, `${relPath} must appear exactly once in nav.yml`);
+  }
+});
+
+test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fixes practice/learning-hub gaps', () => {
+  const ctaRoutes = yaml.parse(fs.readFileSync(CTA_ROUTES_PATH, 'utf8'));
+  assert.ok(ctaRoutes && ctaRoutes.defaults && ctaRoutes.prefixes && ctaRoutes.exact, 'cta_routes.yml missing defaults/prefixes/exact');
+
+  // Verify every URL defined inside cta_routes.yml uses verified HTTP 200 main-site URLs (never /zh/learn)
+  const routeGroups = [
+    ...Object.entries(ctaRoutes.defaults),
+    ...Object.entries(ctaRoutes.prefixes),
+    ...Object.entries(ctaRoutes.exact),
+  ];
+  for (const [key, entry] of routeGroups) {
+    assert.ok(
+      VERIFIED_MAIN_SITE_URLS.has(entry.cta_primary_url),
+      `cta_routes entry "${key}" primary URL must be verified HTTP 200 (not /zh/learn): ${entry.cta_primary_url}`
+    );
+    if (entry.cta_secondary_type === 'internal') {
+      assert.ok(
+        entry.cta_secondary_url && entry.cta_secondary_url.startsWith('/'),
+        `cta_routes entry "${key}" internal secondary URL must start with /: ${entry.cta_secondary_url}`
+      );
+    } else if (entry.cta_secondary_url) {
+      assert.ok(
+        VERIFIED_MAIN_SITE_URLS.has(entry.cta_secondary_url),
+        `cta_routes entry "${key}" external secondary URL must be verified HTTP 200 (not /zh/learn): ${entry.cta_secondary_url}`
+      );
+    }
+  }
+
+  // Practice default must NOT force career/wealth pages to ai-divination
+  assert.notEqual(
+    ctaRoutes.defaults.practice.cta_primary_url,
+    'https://tianjiyao.com/zh/ai-divination',
+    'defaults.practice must not default to ai-divination'
+  );
+
+  // Career/wealth prefixes must route to /zh/bazi
+  for (const pfx of [
+    'practice/career',
+    'practice/wealth',
+    'practice/income',
+    'practice/offer',
+    'practice/entrepreneurship',
+    'practice/big-platform',
+    'practice/jump-again',
+    'practice/side-income',
+  ]) {
+    assert.equal(
+      resolveRouteFromTable(`${pfx}-test.md`, ctaRoutes).cta_primary_url,
+      'https://tianjiyao.com/zh/bazi',
+      `Prefix ${pfx} must route to /zh/bazi`
+    );
+  }
+
+  // Relationship prefixes must route to /zh/hepan
+  for (const pfx of ['practice/marriage', 'practice/relationship', 'practice/comprehensive-compatibility']) {
+    assert.equal(
+      resolveRouteFromTable(`${pfx}-test.md`, ctaRoutes).cta_primary_url,
+      'https://tianjiyao.com/zh/hepan',
+      `Prefix ${pfx} must route to /zh/hepan`
+    );
+  }
+
+  // Learning-hub pages must have internal secondary CTAs and never bounce to /zh/learn
+  const learningHubs = [
+    'bazi/index.md',
+    'bazi/complete-index.md',
+    'ziwei/index.md',
+    'ziwei/complete-index.md',
+    'yijing/index.md',
+    'yijing/complete-index.md',
+    'theory/index.md',
+    'theory/complete-index.md',
+    'practice/index.md',
+    'practice/learning-map.md',
+    'practice/glossary-index.md',
+    'practice/case-library.md',
+    'practice/topic-navigation-center.md',
+    'practice/wealth-career-complete-index.md',
+    'ai/index.md',
+    'ai/complete-index.md',
+  ];
+  for (const hubPath of learningHubs) {
+    const entry = ctaRoutes.exact[hubPath];
+    assert.ok(entry, `Learning hub ${hubPath} must have an exact entry in cta_routes.yml`);
+    assert.equal(entry.cta_secondary_type, 'internal', `${hubPath} must set cta_secondary_type: internal`);
+    assert.ok(
+      entry.cta_secondary_url && entry.cta_secondary_url.startsWith('/'),
+      `${hubPath} secondary URL must be internal`
+    );
+  }
+
+  for (const hubPath of ['practice/learning-map.md', 'practice/glossary-index.md', 'practice/case-library.md']) {
+    assert.equal(ctaRoutes.exact[hubPath].cta_primary_url, 'https://tianjiyao.com/zh');
+  }
+
+  // Resolve all 162 publishable docs
+  const allDocs = getPublishableDocs();
+  assert.equal(allDocs.length, 162, 'Expected 162 publishable markdown files');
+
+  let unresolvedCount = 0;
+  for (const relPath of allDocs) {
+    const { fm } = parseFrontmatter(path.join(DOCS_DIR, relPath));
+    const healthYmyl = isHealthYmyl(relPath, fm);
+    if (healthYmyl || relPath === 'about.md' || fm.noindex) {
+      assert.equal(
+        ctaRoutes.exact[relPath],
+        undefined,
+        `YMYL/about/noindex page ${relPath} must not have an exact entry in cta_routes.yml`
+      );
+      continue;
+    }
+
+    const resolved = resolveEffectiveCta(relPath, fm, ctaRoutes);
+    if (!resolved.cta_primary_url || !resolved.cta_primary_url.startsWith('https://tianjiyao.com/')) {
+      unresolvedCount += 1;
+    }
+    assert.ok(
+      resolved.cta_primary_url && resolved.cta_primary_url.startsWith('https://tianjiyao.com/'),
+      `${relPath} failed to resolve cta_primary_url`
+    );
+    assert.ok(resolved.cta_primary_label, `${relPath} missing cta_primary_label`);
+    assert.ok(resolved.cta_heading, `${relPath} missing cta_heading`);
+    assert.ok(resolved.cta_description, `${relPath} missing cta_description`);
+    assert.ok(resolved.cta_topic, `${relPath} missing cta_topic`);
+
+    if (relPath.startsWith('ai/')) {
+      assert.equal(resolved.cta_mode, 'light', `${relPath} must resolve cta_mode: light`);
+    }
+  }
+  assert.equal(unresolvedCount, 0);
+});
