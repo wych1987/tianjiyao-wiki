@@ -1030,3 +1030,407 @@
         grid-column: 1 / -1;
     }
 }
+
+/* Interactive Ziwei 12-Palace Sanfang-Sizheng ring widget */
+.ziwei-palaces__fallback,
+.ziwei-sihua__fallback {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+    color: var(--wiki-muted);
+}
+
+.ziwei-palaces__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.65rem;
+    margin-bottom: 1rem;
+}
+
+.ziwei-palaces__legend-chip,
+.ziwei-palaces__role-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.68rem;
+    border-radius: var(--wiki-radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ziwei-palaces__legend-chip.is-self,
+.ziwei-palaces__role-pill.is-self {
+    background: var(--wiki-highlight);
+    color: #fff9f2;
+    border: 1px solid var(--wiki-highlight);
+}
+
+.ziwei-palaces__legend-chip.is-opposite,
+.ziwei-palaces__role-pill.is-opposite {
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    border: 1px solid var(--wiki-accent);
+}
+
+.ziwei-palaces__legend-chip.is-triad,
+.ziwei-palaces__role-pill.is-triad {
+    background: var(--wiki-highlight-soft);
+    color: var(--wiki-highlight-strong);
+    border: 1px dashed var(--wiki-highlight);
+}
+
+.ziwei-palace-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: auto minmax(120px, auto) minmax(120px, auto) auto;
+    gap: 0.6rem;
+    align-items: stretch;
+}
+
+.ziwei-palace-cell {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.28rem;
+    min-height: 74px;
+    padding: 0.62rem 0.72rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.ziwei-palace-cell:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    transform: translateY(-1px);
+}
+
+.ziwei-palace-cell:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.ziwei-palace-cell--0 { grid-row: 4; grid-column: 1; }
+.ziwei-palace-cell--1 { grid-row: 4; grid-column: 2; }
+.ziwei-palace-cell--2 { grid-row: 4; grid-column: 3; }
+.ziwei-palace-cell--3 { grid-row: 4; grid-column: 4; }
+.ziwei-palace-cell--4 { grid-row: 3; grid-column: 4; }
+.ziwei-palace-cell--5 { grid-row: 2; grid-column: 4; }
+.ziwei-palace-cell--6 { grid-row: 1; grid-column: 4; }
+.ziwei-palace-cell--7 { grid-row: 1; grid-column: 3; }
+.ziwei-palace-cell--8 { grid-row: 1; grid-column: 2; }
+.ziwei-palace-cell--9 { grid-row: 1; grid-column: 1; }
+.ziwei-palace-cell--10 { grid-row: 2; grid-column: 1; }
+.ziwei-palace-cell--11 { grid-row: 3; grid-column: 1; }
+
+.ziwei-palace-cell__order {
+    font-family: var(--wiki-font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--wiki-muted);
+    line-height: 1;
+}
+
+.ziwei-palace-cell__name {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.ziwei-palace-cell__role {
+    display: inline-block;
+    padding: 0.14rem 0.48rem;
+    border-radius: var(--wiki-radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.ziwei-palace-cell.is-self {
+    background: var(--wiki-highlight);
+    border-color: var(--wiki-highlight);
+    color: #fff9f2;
+    box-shadow: 0 8px 18px rgba(166, 65, 65, 0.18);
+}
+
+.ziwei-palace-cell.is-self .ziwei-palace-cell__order {
+    color: rgba(255, 249, 242, 0.85);
+}
+
+.ziwei-palace-cell.is-self .ziwei-palace-cell__role {
+    background: rgba(255, 249, 242, 0.22);
+    color: #fffdf9;
+}
+
+.ziwei-palace-cell.is-opposite {
+    background: var(--wiki-accent-soft);
+    border: 2px solid var(--wiki-accent);
+    color: var(--wiki-text);
+}
+
+.ziwei-palace-cell.is-opposite .ziwei-palace-cell__role {
+    background: var(--wiki-accent-strong);
+    color: #fff9f2;
+}
+
+.ziwei-palace-cell.is-triad {
+    background: rgba(166, 65, 65, 0.08);
+    border: 2px dashed var(--wiki-highlight);
+    color: var(--wiki-text);
+}
+
+.ziwei-palace-cell.is-triad .ziwei-palace-cell__role {
+    background: var(--wiki-highlight-soft);
+    color: var(--wiki-highlight-strong);
+}
+
+.ziwei-palace-grid__center {
+    grid-column: 2 / 4;
+    grid-row: 2 / 4;
+    background: var(--wiki-surface);
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-md);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    gap: 0.55rem;
+}
+
+.ziwei-palaces__badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.22rem 0.7rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.ziwei-palaces__headline {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--wiki-highlight-strong);
+}
+
+.ziwei-palaces__structure {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.ziwei-palaces__summary {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.6;
+    color: var(--wiki-text);
+}
+
+.ziwei-palaces__misjudgment {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--wiki-radius-sm);
+    border: 1px solid rgba(166, 65, 65, 0.32);
+    border-left: 4px solid var(--wiki-highlight);
+    background: rgba(255, 245, 242, 0.9);
+    color: var(--wiki-text);
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+.ziwei-palaces__wiki-link-row,
+.ziwei-sihua__wiki-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.ziwei-palaces__cta-row,
+.ziwei-sihua__cta-row {
+    margin-top: 0.35rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--wiki-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+@media (max-width: 559px) {
+    .ziwei-palace-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto;
+    }
+    .ziwei-palace-cell--0,
+    .ziwei-palace-cell--1,
+    .ziwei-palace-cell--2,
+    .ziwei-palace-cell--3,
+    .ziwei-palace-cell--4,
+    .ziwei-palace-cell--5,
+    .ziwei-palace-cell--6,
+    .ziwei-palace-cell--7,
+    .ziwei-palace-cell--8,
+    .ziwei-palace-cell--9,
+    .ziwei-palace-cell--10,
+    .ziwei-palace-cell--11 {
+        grid-row: auto;
+        grid-column: auto;
+    }
+    .ziwei-palace-grid__center {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+}
+
+/* Interactive Ziwei 10-Stem Four Transformations (Sihua) lookup widget */
+.ziwei-sihua__controls {
+    margin-bottom: 1.15rem;
+}
+
+.ziwei-sihua__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.5rem;
+}
+
+.ziwei-sihua__stems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ziwei-sihua__stem-btn {
+    appearance: none;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    padding: 0.44rem 0.92rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ziwei-sihua__stem-btn:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.ziwei-sihua__stem-btn:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.ziwei-sihua__stem-btn.is-active,
+.ziwei-sihua__stem-btn[aria-checked="true"] {
+    background: var(--wiki-highlight);
+    border-color: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.ziwei-sihua__result {
+    text-align: left;
+}
+
+.ziwei-sihua__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.85rem;
+    margin-bottom: 0.9rem;
+}
+
+.ziwei-sihua__badge {
+    display: inline-block;
+    padding: 0.24rem 0.72rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.ziwei-sihua__mnemonic {
+    font-family: var(--wiki-font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--wiki-highlight-strong);
+    padding: 0.22rem 0.72rem;
+    border-radius: var(--wiki-radius-sm);
+    background: var(--wiki-bg-elevated);
+    border: 1px solid var(--wiki-border);
+}
+
+.ziwei-sihua__cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ziwei-sihua__card {
+    padding: 0.8rem 0.85rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-bg-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.ziwei-sihua__card--lu { border-top: 3px solid #3d7a5a; }
+.ziwei-sihua__card--quan { border-top: 3px solid var(--wiki-highlight); }
+.ziwei-sihua__card--ke { border-top: 3px solid var(--wiki-accent); }
+.ziwei-sihua__card--ji { border-top: 3px solid var(--wiki-text); }
+
+.ziwei-sihua__card-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--wiki-muted);
+}
+
+.ziwei-sihua__card-star {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--wiki-text);
+}
+
+.ziwei-sihua__card-hint {
+    font-size: 0.76rem;
+    color: var(--wiki-muted);
+}
+
+.ziwei-sihua__school-note {
+    margin: 0 0 1rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    border-left: 4px solid var(--wiki-accent-strong);
+    background: rgba(247, 242, 232, 0.88);
+    color: var(--wiki-text);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.ziwei-sihua__school-note.is-variant {
+    border-left-color: var(--wiki-highlight);
+    background: rgba(255, 245, 242, 0.94);
+}
+
+@media (max-width: 640px) {
+    .ziwei-sihua__cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

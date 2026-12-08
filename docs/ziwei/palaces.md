@@ -25,6 +25,8 @@ last_modified_at: 2026-12-06
 
 <figure><img src="/assets/images/diagram-ziwei-sanfang.svg" alt="紫微斗数十二宫位分布与三方四正联动示意图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：紫微斗数十二宫位盘式与“三方四正”联动结构示意</figcaption></figure>
 
+{% include widgets/ziwei-palaces.html %}
+
 ## 一、宫位概述：理论基础与整体框架
 
 紫微斗数作为中国传统命理学的重要分支，其核心理论构建在天人相应、阴阳五行及星象学基础之上。十二宫位体系源自《紫微斗数全书》（明·陈希夷传），融合了《易经》的宇宙观和《黄帝内经》的人体观，形成了一套完整的人生轨迹分析系统。

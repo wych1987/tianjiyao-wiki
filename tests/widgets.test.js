@@ -1132,3 +1132,503 @@ test('bazi-tengod and jiazi-lookup Jekyll partials satisfy Kramdown safety and a
         assert.ok(docContent.includes(includeTag), `${relDoc} must embed ${includeTag}`);
     }
 });
+
+// ============================================================================
+// Phase 2 Task 3: Ziwei 12-Palace Sanfang-Sizheng Grid & 4-Transformations Lookup
+// ============================================================================
+
+const ZIWEI_MODULE_PATH = path.resolve(__dirname, '../docs/assets/js/ziwei-tools.js');
+
+function loadZiweiToolsModule() {
+    delete require.cache[ZIWEI_MODULE_PATH];
+    return require(ZIWEI_MODULE_PATH);
+}
+
+function createZiweiMockDomEnv() {
+    class ZiweiClassList {
+        constructor() {
+            this.set = new Set();
+        }
+        add(...names) {
+            names.forEach((n) => this.set.add(n));
+        }
+        remove(...names) {
+            names.forEach((n) => this.set.delete(n));
+        }
+        contains(name) {
+            return this.set.has(name);
+        }
+    }
+
+    class ZiweiElement {
+        constructor(tagName, attrs = {}) {
+            this.tagName = tagName.toUpperCase();
+            this.children = [];
+            this.parentNode = null;
+            this.attributes = {};
+            this.dataset = {};
+            this.classList = new ZiweiClassList();
+            this._listeners = new Map();
+            this._textContent = '';
+            this.id = '';
+            this.hidden = false;
+            this.type = '';
+            this.tabIndex = 0;
+
+            Object.entries(attrs).forEach(([k, v]) => this.setAttribute(k, v));
+        }
+
+        get className() {
+            return Array.from(this.classList.set).join(' ');
+        }
+        set className(val) {
+            this.classList.set = new Set(String(val || '').split(/\s+/).filter(Boolean));
+        }
+
+        get textContent() {
+            if (this.children.length === 0) return this._textContent;
+            return this._textContent + this.children.map((c) => c.textContent).join('');
+        }
+        set textContent(val) {
+            this._textContent = String(val ?? '');
+            this.children = [];
+        }
+
+        get href() {
+            return this.attributes.href || '';
+        }
+        set href(val) {
+            this.attributes.href = String(val ?? '');
+        }
+
+        setAttribute(name, value) {
+            const strVal = String(value ?? '');
+            this.attributes[name] = strVal;
+            if (name === 'id') this.id = strVal;
+            else if (name === 'class') this.className = strVal;
+            else if (name === 'type') this.type = strVal;
+            else if (name === 'hidden') this.hidden = true;
+            else if (name.startsWith('data-')) {
+                const camel = name.slice(5).replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+                this.dataset[camel] = strVal;
+            }
+        }
+        getAttribute(name) {
+            return Object.prototype.hasOwnProperty.call(this.attributes, name) ? this.attributes[name] : null;
+        }
+        removeAttribute(name) {
+            delete this.attributes[name];
+            if (name === 'hidden') this.hidden = false;
+        }
+
+        appendChild(child) {
+            if (child.parentNode) child.parentNode.removeChild(child);
+            child.parentNode = this;
+            this.children.push(child);
+            return child;
+        }
+        removeChild(child) {
+            const idx = this.children.indexOf(child);
+            if (idx !== -1) {
+                this.children.splice(idx, 1);
+                child.parentNode = null;
+            }
+            return child;
+        }
+        replaceChildren(...nodes) {
+            this.children.forEach((c) => {
+                c.parentNode = null;
+            });
+            this.children = [];
+            this._textContent = '';
+            nodes.forEach((n) => this.appendChild(n));
+        }
+
+        addEventListener(type, fn) {
+            if (!this._listeners.has(type)) this._listeners.set(type, []);
+            this._listeners.get(type).push(fn);
+        }
+        dispatchEvent(event) {
+            const ev = event || {};
+            ev.target = ev.target || this;
+            ev.currentTarget = this;
+            if (!ev.preventDefault) ev.preventDefault = () => {};
+            const list = this._listeners.get(ev.type) || [];
+            list.forEach((fn) => fn.call(this, ev));
+        }
+        click() {
+            this.dispatchEvent({ type: 'click' });
+        }
+        focus() {
+            document.activeElement = this;
+            this._focusCount = (this._focusCount || 0) + 1;
+        }
+
+        matches(selector) {
+            return selector.split(',').some((part) => {
+                const s = part.trim();
+                if (!s) return false;
+                if (s.startsWith('#')) return this.id === s.slice(1);
+                if (s.startsWith('.')) return this.classList.contains(s.slice(1));
+                const attrMatch = s.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
+                if (attrMatch) {
+                    const actual = this.getAttribute(attrMatch[1]);
+                    if (attrMatch[2] !== undefined) return actual === attrMatch[2];
+                    return actual !== null;
+                }
+                const tagAttrMatch = s.match(/^([a-zA-Z0-9]+)\[([^=\]]+)(?:="([^"]*)")?\]$/);
+                if (tagAttrMatch) {
+                    if (this.tagName !== tagAttrMatch[1].toUpperCase()) return false;
+                    const actual = this.getAttribute(tagAttrMatch[2]);
+                    if (tagAttrMatch[3] !== undefined) return actual === tagAttrMatch[3];
+                    return actual !== null;
+                }
+                return this.tagName === s.toUpperCase();
+            });
+        }
+
+        querySelectorAll(selector) {
+            const out = [];
+            const walk = (node) => {
+                for (const child of node.children) {
+                    if (child.matches(selector)) out.push(child);
+                    walk(child);
+                }
+            };
+            walk(this);
+            return out;
+        }
+        querySelector(selector) {
+            return this.querySelectorAll(selector)[0] || null;
+        }
+    }
+
+    const body = new ZiweiElement('body');
+    const palacesMount = new ZiweiElement('div', {
+        class: 'ziwei-palaces-widget trigram-calc-widget',
+        'data-widget': 'ziwei-palaces',
+        'data-base-url': '/wiki/'
+    });
+    const sihuaMount = new ZiweiElement('div', {
+        class: 'ziwei-sihua-widget trigram-calc-widget',
+        'data-widget': 'ziwei-sihua',
+        'data-base-url': '/wiki/'
+    });
+    body.appendChild(palacesMount);
+    body.appendChild(sihuaMount);
+
+    const document = {
+        readyState: 'complete',
+        activeElement: null,
+        body,
+        createElement(tag) {
+            return new ZiweiElement(tag);
+        },
+        querySelectorAll(sel) {
+            return body.querySelectorAll(sel);
+        },
+        querySelector(sel) {
+            return body.querySelector(sel);
+        },
+        addEventListener() {}
+    };
+
+    const decoratedCalls = [];
+    const trackedEvents = [];
+    const windowObj = {
+        TianjiyaoWiki: {
+            decorateLinks(root) {
+                decoratedCalls.push(root);
+            },
+            trackEvent(name, params) {
+                trackedEvents.push({ name, params });
+            }
+        }
+    };
+
+    return { palacesMount, sihuaMount, document, windowObj, decoratedCalls, trackedEvents };
+}
+
+test('getSanfangSizheng computes canonical 12-palace ring, invariants for 0..11, and rejects invalid inputs', () => {
+    const { PALACES, getSanfangSizheng } = loadZiweiToolsModule();
+
+    assert.deepEqual(PALACES, [
+        '命宫', '兄弟', '夫妻', '子女', '财帛', '疾厄',
+        '迁移', '交友', '官禄', '田宅', '福德', '父母'
+    ]);
+
+    const ming = getSanfangSizheng(0);
+    assert.equal(ming.index, 0);
+    assert.equal(ming.name, '命宫');
+    assert.equal(ming.oppositeIndex, 6);
+    assert.equal(ming.oppositeName, '迁移');
+    assert.deepEqual(ming.triadIndices, [4, 8]);
+    assert.deepEqual(ming.triadNames, ['财帛', '官禄']);
+    assert.equal(typeof ming.summary, 'string');
+    assert.ok(ming.summary.length > 0);
+    assert.equal(typeof ming.misjudgment, 'string');
+    assert.ok(ming.misjudgment.length > 0);
+
+    const caibo = getSanfangSizheng(4);
+    assert.equal(caibo.index, 4);
+    assert.equal(caibo.name, '财帛');
+    assert.equal(caibo.oppositeIndex, 10);
+    assert.equal(caibo.oppositeName, '福德');
+    assert.deepEqual(caibo.triadIndices, [0, 8]);
+    assert.deepEqual(caibo.triadNames, ['命宫', '官禄']);
+    assert.ok(caibo.summary.length > 0);
+    assert.ok(caibo.misjudgment.length > 0);
+
+    for (let i = 0; i < 12; i += 1) {
+        const info = getSanfangSizheng(i);
+        assert.ok(info && typeof info === 'object', `Palace ${i} must return object`);
+        assert.equal(info.index, i);
+        assert.equal(info.name, PALACES[i]);
+        assert.equal(info.oppositeIndex, (i + 6) % 12);
+        assert.equal(info.oppositeName, PALACES[(i + 6) % 12]);
+        const expectedTriadSorted = [(i + 4) % 12, (i + 8) % 12].sort((a, b) => a - b);
+        assert.deepEqual(info.triadIndices, expectedTriadSorted);
+        assert.deepEqual(info.triadNames, expectedTriadSorted.map((idx) => PALACES[idx]));
+        assert.equal(typeof info.summary, 'string');
+        assert.ok(info.summary.trim().length > 10);
+        assert.equal(typeof info.misjudgment, 'string');
+        assert.ok(info.misjudgment.trim().length > 10);
+    }
+
+    for (const bad of [-1, 12, NaN, 1.5, 'abc', '', null, undefined, false]) {
+        assert.equal(getSanfangSizheng(bad), null, `Invalid index ${String(bad)} must return null`);
+    }
+});
+
+test('getSihuaByStem matches docs/ziwei/four-transformations.md verbatim and provides schoolNote on variants', () => {
+    const { getSihuaByStem } = loadZiweiToolsModule();
+
+    const docRaw = fs.readFileSync(path.join(DOCS_ROOT, 'ziwei', 'four-transformations.md'), 'utf8');
+    const rowRegex = /^\|\s*\*\*([甲乙丙丁戊己庚辛壬癸])\*\*\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*([^|\s]+)\s*\|/gm;
+    const docRows = [];
+    let match;
+    while ((match = rowRegex.exec(docRaw)) !== null) {
+        docRows.push({
+            stem: match[1].trim(),
+            lu: match[2].trim(),
+            quan: match[3].trim(),
+            ke: match[4].trim(),
+            ji: match[5].trim(),
+            mnemonic: match[6].trim()
+        });
+    }
+    assert.equal(docRows.length, 10, 'Expected 10 Sihua rows in docs/ziwei/four-transformations.md');
+
+    for (const expected of docRows) {
+        const actual = getSihuaByStem(expected.stem);
+        assert.ok(actual && typeof actual === 'object', `Stem ${expected.stem} must return object`);
+        assert.equal(actual.stem, expected.stem);
+        assert.equal(actual.lu, expected.lu);
+        assert.equal(actual.quan, expected.quan);
+        assert.equal(actual.ke, expected.ke);
+        assert.equal(actual.ji, expected.ji);
+        assert.equal(actual.mnemonic, expected.mnemonic);
+        assert.equal(typeof actual.schoolNote, 'string');
+    }
+
+    for (const variantStem of ['戊', '庚', '壬', '癸']) {
+        const info = getSihuaByStem(variantStem);
+        assert.ok(info.schoolNote && info.schoolNote.trim().length > 10, `Variant stem ${variantStem} must have non-empty schoolNote`);
+    }
+    assert.ok(getSihuaByStem('戊').schoolNote.includes('右弼') && getSihuaByStem('戊').schoolNote.includes('太阳'));
+    assert.ok(getSihuaByStem('庚').schoolNote.includes('天同') && getSihuaByStem('庚').schoolNote.includes('天相'));
+
+    for (const bad of ['X', '', null, undefined, '子', 1]) {
+        assert.equal(getSihuaByStem(bad), null, `Invalid stem ${String(bad)} must return null`);
+    }
+});
+
+test('browser DOM init for ziwei-palaces and ziwei-sihua enforces safe DOM, ring highlights, base-url, decorateLinks, and trackEvent', () => {
+    const src = fs.readFileSync(ZIWEI_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'ziwei-tools.js must not use innerHTML');
+
+    const { palacesMount, sihuaMount, document, windowObj, decoratedCalls, trackedEvents } = createZiweiMockDomEnv();
+    const prevDoc = global.document;
+    const prevWin = global.window;
+
+    global.document = document;
+    global.window = windowObj;
+    try {
+        const exported = loadZiweiToolsModule();
+        assert.ok(windowObj.TianjiyaoZiweiTools, 'window.TianjiyaoZiweiTools must be registered');
+        assert.equal(typeof windowObj.TianjiyaoZiweiTools.getSanfangSizheng, 'function');
+        assert.equal(typeof windowObj.TianjiyaoZiweiTools.getSihuaByStem, 'function');
+
+        // Initialized without firing interaction event on mount
+        assert.equal(palacesMount.getAttribute('data-initialized'), 'true');
+        assert.equal(sihuaMount.getAttribute('data-initialized'), 'true');
+        assert.equal(trackedEvents.length, 0);
+        assert.ok(decoratedCalls.length >= 2);
+
+        // Guard prevents double-init
+        const initialPalaceChildren = palacesMount.children.slice();
+        exported.initZiweiTools();
+        assert.deepEqual(palacesMount.children, initialPalaceChildren);
+
+        // Ziwei Palaces widget: 12 cells in ring + initial 0 (命宫) highlights
+        const palaceCells = palacesMount.querySelectorAll('[data-ziwei-palace]');
+        assert.equal(palaceCells.length, 12);
+
+        const cell0 = palacesMount.querySelector('[data-ziwei-palace="0"]');
+        const cell6 = palacesMount.querySelector('[data-ziwei-palace="6"]');
+        const cell4 = palacesMount.querySelector('[data-ziwei-palace="4"]');
+        const cell8 = palacesMount.querySelector('[data-ziwei-palace="8"]');
+        const cell1 = palacesMount.querySelector('[data-ziwei-palace="1"]');
+
+        assert.equal(cell0.classList.contains('is-self'), true);
+        assert.equal(cell0.getAttribute('aria-checked'), 'true');
+        assert.equal(cell0.getAttribute('tabindex'), '0');
+        assert.ok(cell0.textContent.includes('本宫'));
+        assert.equal(cell6.classList.contains('is-opposite'), true);
+        assert.ok(cell6.textContent.includes('对宫'));
+        assert.equal(cell4.classList.contains('is-triad'), true);
+        assert.equal(cell8.classList.contains('is-triad'), true);
+        assert.ok(cell4.textContent.includes('三合'));
+        assert.equal(cell1.classList.contains('is-self') || cell1.classList.contains('is-opposite') || cell1.classList.contains('is-triad'), false);
+
+        const centerPanel = palacesMount.querySelector('.ziwei-palace-grid__center');
+        assert.ok(centerPanel);
+        assert.ok(decoratedCalls.includes(centerPanel), 'decorateLinks must receive palace detail panel');
+        assert.ok(centerPanel.textContent.includes('命宫'));
+        assert.ok(centerPanel.textContent.includes('迁移'));
+
+        const palaceWikiLinks = palacesMount.querySelectorAll('.ziwei-palaces__wiki-link');
+        assert.ok(palaceWikiLinks.length >= 2);
+        assert.ok(palaceWikiLinks.every((a) => a.href.startsWith('/wiki/')));
+        const palaceMainLinks = palacesMount.querySelectorAll('.ziwei-palaces__cta');
+        assert.ok(palaceMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/ziwei'));
+        assert.ok(palaceMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/ziwei/guide'));
+
+        // Click 财帛 (4) -> self=4, opposite=10 (福德), triad=[0, 8]
+        cell4.click();
+        const cell10 = palacesMount.querySelector('[data-ziwei-palace="10"]');
+        assert.equal(cell4.classList.contains('is-self'), true);
+        assert.equal(cell4.getAttribute('aria-checked'), 'true');
+        assert.equal(cell0.classList.contains('is-self'), false);
+        assert.equal(cell0.classList.contains('is-triad'), true);
+        assert.equal(cell6.classList.contains('is-opposite'), false);
+        assert.equal(cell10.classList.contains('is-opposite'), true);
+        assert.equal(cell8.classList.contains('is-triad'), true);
+        assert.ok(centerPanel.textContent.includes('财帛'));
+        assert.ok(centerPanel.textContent.includes('福德'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].name, 'wiki_widget_interact');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'ziwei-palaces');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'palace:财帛');
+
+        // Keyboard navigation on palace cells
+        let palacePrevented = 0;
+        cell4.dispatchEvent({
+            type: 'keydown',
+            key: 'ArrowRight',
+            preventDefault() {
+                palacePrevented += 1;
+            }
+        });
+        assert.equal(palacePrevented, 1);
+        const cell5 = palacesMount.querySelector('[data-ziwei-palace="5"]');
+        assert.equal(cell5.classList.contains('is-self'), true);
+        assert.equal(document.activeElement, cell5);
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'palace:疾厄');
+
+        cell5.dispatchEvent({ type: 'keydown', key: 'End', preventDefault() {} });
+        const cell11 = palacesMount.querySelector('[data-ziwei-palace="11"]');
+        assert.equal(cell11.classList.contains('is-self'), true);
+        assert.equal(document.activeElement, cell11);
+
+        cell11.dispatchEvent({ type: 'keydown', key: 'Home', preventDefault() {} });
+        assert.equal(cell0.classList.contains('is-self'), true);
+        assert.equal(document.activeElement, cell0);
+
+        // Ziwei Sihua widget: 10 stems, cards, schoolNote, links, click & keyboard nav
+        const stemBtns = sihuaMount.querySelectorAll('[data-ziwei-sihua-stem]');
+        assert.equal(stemBtns.length, 10);
+
+        const sihuaResult = sihuaMount.querySelector('.ziwei-sihua__result');
+        assert.ok(sihuaResult);
+        assert.ok(decoratedCalls.includes(sihuaResult), 'decorateLinks must receive sihuaResult');
+        assert.ok(sihuaResult.textContent.includes('甲廉破武阳'));
+        assert.ok(sihuaResult.textContent.includes('廉贞'));
+
+        const sihuaWikiLinks = sihuaMount.querySelectorAll('.ziwei-sihua__wiki-link');
+        assert.ok(sihuaWikiLinks.length >= 2);
+        assert.ok(sihuaWikiLinks.every((a) => a.href.startsWith('/wiki/')));
+        const sihuaMainLinks = sihuaMount.querySelectorAll('.ziwei-sihua__cta');
+        assert.ok(sihuaMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/ziwei/sihua'));
+        assert.ok(sihuaMainLinks.some((a) => a.href === 'https://tianjiyao.com/zh/ziwei'));
+
+        const stemGengBtn = sihuaMount.querySelector('[data-ziwei-sihua-stem="庚"]');
+        stemGengBtn.click();
+        assert.equal(stemGengBtn.getAttribute('aria-checked'), 'true');
+        assert.ok(sihuaResult.textContent.includes('庚阳武阴同'));
+        assert.ok(sihuaResult.textContent.includes('天同'));
+        assert.ok(sihuaResult.textContent.includes('天相'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'ziwei-sihua');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'stem:庚');
+
+        stemGengBtn.dispatchEvent({ type: 'keydown', key: 'ArrowRight', preventDefault() {} });
+        const stemXinBtn = sihuaMount.querySelector('[data-ziwei-sihua-stem="辛"]');
+        assert.equal(stemXinBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, stemXinBtn);
+        assert.ok(sihuaResult.textContent.includes('辛巨阳曲昌'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'stem:辛');
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('ziwei-palaces and ziwei-sihua Jekyll partials satisfy Kramdown safety and are embedded in all 3 Ziwei docs', () => {
+    const partials = [
+        { file: 'widgets/ziwei-palaces.html', widget: 'ziwei-palaces' },
+        { file: 'widgets/ziwei-sihua.html', widget: 'ziwei-sihua' }
+    ];
+
+    for (const p of partials) {
+        const fullPath = path.join(DOCS_ROOT, '_includes', p.file);
+        assert.ok(fs.existsSync(fullPath), `Missing partial: ${fullPath}`);
+        const raw = fs.readFileSync(fullPath, 'utf8');
+        assert.ok(raw.includes(`data-widget="${p.widget}"`), `${p.file} missing data-widget="${p.widget}"`);
+        assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'), `${p.file} missing data-base-url`);
+        assert.ok(raw.includes('/assets/js/ziwei-tools.js'), `${p.file} must load ziwei-tools.js`);
+        assert.equal(
+            (raw.match(/\{%/g) || []).length,
+            (raw.match(/%\}/g) || []).length,
+            `${p.file} has unbalanced Liquid {% %}`
+        );
+        assert.equal(
+            (raw.match(/\{\{/g) || []).length,
+            (raw.match(/\}\}/g) || []).length,
+            `${p.file} has unbalanced Liquid {{ }}`
+        );
+
+        const lines = raw.split(/\r?\n/);
+        let divDepth = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+            const line = lines[i];
+            const opens = (line.match(/<div\b/g) || []).length;
+            const closes = (line.match(/<\/div>/g) || []).length;
+            assert.equal(/^ {3,}/.test(line), false, `${p.file} line ${i + 1} must use at most 2 spaces indent`);
+            if (divDepth > 0) {
+                assert.notEqual(line.trim(), '', `${p.file} line ${i + 1} must not have blank lines inside div`);
+            }
+            divDepth = Math.max(0, divDepth + opens - closes);
+        }
+    }
+
+    const embeds = [
+        ['ziwei/palaces.md', '{% include widgets/ziwei-palaces.html %}'],
+        ['ziwei/sanfang-sizheng.md', '{% include widgets/ziwei-palaces.html %}'],
+        ['ziwei/four-transformations.md', '{% include widgets/ziwei-sihua.html %}']
+    ];
+    for (const [relDoc, includeTag] of embeds) {
+        const docContent = fs.readFileSync(path.join(DOCS_ROOT, relDoc), 'utf8');
+        assert.ok(docContent.includes(includeTag), `${relDoc} must embed ${includeTag}`);
+    }
+});
