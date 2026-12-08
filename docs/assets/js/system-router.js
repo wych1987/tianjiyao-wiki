@@ -225,12 +225,12 @@
         return base + clean;
     }
 
-    function decorateWidgetLinks(widget) {
+    function decorateWidgetLinks(container) {
         if (typeof window === 'undefined') return;
         if (window.TianjiyaoWiki && typeof window.TianjiyaoWiki.decorateLinks === 'function') {
-            window.TianjiyaoWiki.decorateLinks(widget);
+            window.TianjiyaoWiki.decorateLinks(container);
         } else if (typeof window.decorateTianjiyaoLinks === 'function') {
-            window.decorateTianjiyaoLinks(widget);
+            window.decorateTianjiyaoLinks(container);
         }
     }
 
@@ -244,6 +244,17 @@
             window.TianjiyaoWiki.trackEvent('wiki_widget_interact', payload);
         } else if (typeof window.gtag === 'function') {
             window.gtag('event', 'wiki_widget_interact', payload);
+        }
+    }
+
+    function setRadioButtonState(btn, active) {
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+            btn.classList.add('is-active');
+        } else {
+            btn.classList.remove('is-active');
         }
     }
 
@@ -261,21 +272,41 @@
         pillRow.setAttribute('role', 'radiogroup');
         pillRow.setAttribute('aria-label', labelText);
 
-        items.forEach(function (item) {
+        var buttons = [];
+        items.forEach(function (item, idx) {
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'system-router__pill';
             btn.setAttribute('role', 'radio');
             btn.setAttribute(attrName, item.id);
             btn.textContent = item.label;
-            var active = item.id === selectedId;
-            btn.setAttribute('aria-checked', active ? 'true' : 'false');
-            if (active) {
-                btn.classList.add('is-active');
-            }
+            setRadioButtonState(btn, item.id === selectedId);
+
             btn.addEventListener('click', function () {
-                onSelect(item.id);
+                onSelect(item.id, null);
             });
+
+            btn.addEventListener('keydown', function (event) {
+                var key = event && event.key;
+                var nextIdx = -1;
+                if (key === 'ArrowRight' || key === 'ArrowDown') {
+                    nextIdx = (idx + 1) % items.length;
+                } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+                    nextIdx = (idx - 1 + items.length) % items.length;
+                } else if (key === 'Home') {
+                    nextIdx = 0;
+                } else if (key === 'End') {
+                    nextIdx = items.length - 1;
+                } else {
+                    return;
+                }
+                if (typeof event.preventDefault === 'function') {
+                    event.preventDefault();
+                }
+                onSelect(items[nextIdx].id, buttons[nextIdx]);
+            });
+
+            buttons.push(btn);
             pillRow.appendChild(btn);
         });
 
@@ -287,17 +318,11 @@
         var buttons = groupEl.querySelectorAll('[' + attrName + ']');
         for (var i = 0; i < buttons.length; i += 1) {
             var btn = buttons[i];
-            var active = btn.getAttribute(attrName) === selectedId;
-            btn.setAttribute('aria-checked', active ? 'true' : 'false');
-            if (active) {
-                btn.classList.add('is-active');
-            } else {
-                btn.classList.remove('is-active');
-            }
+            setRadioButtonState(btn, btn.getAttribute(attrName) === selectedId);
         }
     }
 
-    function renderResultPanel(resultEl, state, baseUrl, widget) {
+    function renderResultPanel(resultEl, state, baseUrl) {
         var res = routeUserProblem(state.domain, state.condition);
         var nodes = [];
 
@@ -358,7 +383,7 @@
         }
 
         resultEl.replaceChildren.apply(resultEl, nodes);
-        decorateWidgetLinks(widget);
+        decorateWidgetLinks(resultEl);
     }
 
     function initSystemRouters() {
@@ -389,17 +414,23 @@
             resultEl.className = 'system-router__result trigram-calc-result';
             resultEl.setAttribute('aria-live', 'polite');
 
-            var domainGroup = buildPillGroup('1. 你想解决哪类问题？', DOMAINS, 'data-router-domain', state.domain, function (nextDomain) {
+            var domainGroup = buildPillGroup('1. 你想解决哪类问题？', DOMAINS, 'data-router-domain', state.domain, function (nextDomain, focusBtn) {
                 state.domain = nextDomain;
                 syncPillGroup(domainGroup, 'data-router-domain', state.domain);
-                renderResultPanel(resultEl, state, baseUrl, widget);
+                if (focusBtn && typeof focusBtn.focus === 'function') {
+                    focusBtn.focus();
+                }
+                renderResultPanel(resultEl, state, baseUrl);
                 emitInteractEvent(state.domain, state.condition);
             });
 
-            var conditionGroup = buildPillGroup('2. 目前掌握的出生信息条件？', CONDITIONS, 'data-router-condition', state.condition, function (nextCondition) {
+            var conditionGroup = buildPillGroup('2. 目前掌握的出生信息条件？', CONDITIONS, 'data-router-condition', state.condition, function (nextCondition, focusBtn) {
                 state.condition = nextCondition;
                 syncPillGroup(conditionGroup, 'data-router-condition', state.condition);
-                renderResultPanel(resultEl, state, baseUrl, widget);
+                if (focusBtn && typeof focusBtn.focus === 'function') {
+                    focusBtn.focus();
+                }
+                renderResultPanel(resultEl, state, baseUrl);
                 emitInteractEvent(state.domain, state.condition);
             });
 
@@ -407,7 +438,7 @@
             controlsEl.appendChild(conditionGroup);
 
             widget.replaceChildren(titleEl, descEl, controlsEl, resultEl);
-            renderResultPanel(resultEl, state, baseUrl, widget);
+            renderResultPanel(resultEl, state, baseUrl);
         }
     }
 

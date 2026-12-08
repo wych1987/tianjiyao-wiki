@@ -269,6 +269,10 @@ function createMockDomEnv() {
         click() {
             this.dispatchEvent({ type: 'click' });
         }
+        focus() {
+            document.activeElement = this;
+            this._focusCount = (this._focusCount || 0) + 1;
+        }
 
         matches(selector) {
             return selector.split(',').some((part) => {
@@ -321,6 +325,7 @@ function createMockDomEnv() {
 
     const document = {
         readyState: 'complete',
+        activeElement: null,
         body,
         createElement(tag) {
             return new FakeElement(tag);
@@ -370,17 +375,40 @@ test('browser DOM init renders safe DOM, respects base-url, calls decorateLinks 
         assert.equal(conditionBtns.length, 5);
         assert.equal(trackedEvents.length, 0);
         assert.ok(decoratedCalls.length >= 1);
+        assert.ok(
+            decoratedCalls.every((el) => el.classList.contains('system-router__result')),
+            'decorateLinks should receive resultEl directly'
+        );
+
+        // Initial roving tabindex & aria-checked state
+        assert.equal(domainBtns[0].getAttribute('aria-checked'), 'true');
+        assert.equal(domainBtns[0].getAttribute('tabindex'), '0');
+        assert.equal(domainBtns[0].tabIndex, 0);
+        for (const btn of domainBtns.slice(1)) {
+            assert.equal(btn.getAttribute('aria-checked'), 'false');
+            assert.equal(btn.getAttribute('tabindex'), '-1');
+            assert.equal(btn.tabIndex, -1);
+        }
 
         // Wiki step links respect data-base-url="/wiki/"
         const wikiLinks = mount.querySelectorAll('.system-router__step-link');
         assert.ok(wikiLinks.length >= 2);
         assert.ok(wikiLinks.every((a) => a.href.startsWith('/wiki/')));
 
-        // Click relationship domain
+        // Click relationship domain & two-people condition -> updates aria-checked and roving tabindex
         const relBtn = mount.querySelector('[data-router-domain="relationship"]');
         const twoPeopleBtn = mount.querySelector('[data-router-condition="two-people"]');
         relBtn.click();
         twoPeopleBtn.click();
+
+        assert.equal(domainBtns[0].getAttribute('aria-checked'), 'false');
+        assert.equal(domainBtns[0].getAttribute('tabindex'), '-1');
+        assert.equal(relBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(relBtn.getAttribute('tabindex'), '0');
+        assert.equal(conditionBtns[0].getAttribute('aria-checked'), 'false');
+        assert.equal(conditionBtns[0].getAttribute('tabindex'), '-1');
+        assert.equal(twoPeopleBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(twoPeopleBtn.getAttribute('tabindex'), '0');
 
         const lastTrack = trackedEvents[trackedEvents.length - 1];
         assert.equal(lastTrack.name, 'wiki_widget_interact');
@@ -389,6 +417,63 @@ test('browser DOM init renders safe DOM, respects base-url, calls decorateLinks 
 
         const ctaLink = mount.querySelector('.system-router__cta');
         assert.ok(ctaLink && ctaLink.href === 'https://tianjiyao.com/zh/hepan');
+
+        // Keyboard navigation: ArrowLeft wraps from first condition to last, ArrowRight wraps back, Home/End work
+        const firstConditionBtn = conditionBtns[0];
+        const lastConditionBtn = conditionBtns[conditionBtns.length - 1];
+        let prevented = 0;
+        firstConditionBtn.dispatchEvent({
+            type: 'keydown',
+            key: 'ArrowLeft',
+            preventDefault() {
+                prevented += 1;
+            }
+        });
+        assert.equal(prevented, 1);
+        assert.equal(lastConditionBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(lastConditionBtn.getAttribute('tabindex'), '0');
+        assert.equal(document.activeElement, lastConditionBtn);
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'relationship:any');
+
+        lastConditionBtn.dispatchEvent({
+            type: 'keydown',
+            key: 'ArrowRight',
+            preventDefault() {
+                prevented += 1;
+            }
+        });
+        assert.equal(prevented, 2);
+        assert.equal(firstConditionBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(firstConditionBtn.getAttribute('tabindex'), '0');
+        assert.equal(document.activeElement, firstConditionBtn);
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'relationship:exact-time');
+
+        // Selecting uncertain-time renders .system-router__warning
+        firstConditionBtn.dispatchEvent({
+            type: 'keydown',
+            key: 'ArrowRight',
+            preventDefault() {
+                prevented += 1;
+            }
+        });
+        const uncertainWarningEl = mount.querySelector('.system-router__warning');
+        assert.ok(
+            uncertainWarningEl && uncertainWarningEl.textContent.includes('定盘'),
+            'uncertain-time must render .system-router__warning'
+        );
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'relationship:uncertain-time');
+
+        // Home & End keys jump to first and last options
+        const uncertainBtn = mount.querySelector('[data-router-condition="uncertain-time"]');
+        uncertainBtn.dispatchEvent({ type: 'keydown', key: 'End', preventDefault() {} });
+        assert.equal(lastConditionBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, lastConditionBtn);
+        lastConditionBtn.dispatchEvent({ type: 'keydown', key: 'Home', preventDefault() {} });
+        assert.equal(firstConditionBtn.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, firstConditionBtn);
+
+        // Restore two-people before health assertion
+        twoPeopleBtn.click();
 
         // Click health domain -> strict YMYL UI (no main-site CTA, explicit disclaimer)
         const healthBtn = mount.querySelector('[data-router-domain="health"]');
