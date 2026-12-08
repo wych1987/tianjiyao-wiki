@@ -1,0 +1,13 @@
+{% if page.faqs and page.faqs.size > 0 %}
+{% unless raw_article_content contains '常见问题' or raw_article_content contains 'FAQ' or page.hide_auto_faq %}
+<section class="wiki-faq-list" aria-label="常见问题解答">
+    <h2 class="wiki-faq-list__heading">常见问题解答</h2>
+    {% for faq in page.faqs %}
+    <details class="wiki-faq-item">
+        <summary>{{ faq.question }}</summary>
+        <div class="wiki-faq-item__answer">{{ faq.answer }}</div>
+    </details>
+    {% endfor %}
+</section>
+{% endunless %}
+{% endif %}

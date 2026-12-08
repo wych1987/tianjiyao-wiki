@@ -1,0 +1,11 @@
+<aside class="wiki-toc" aria-label="页面大纲">
+    <div class="wiki-toc__title">本页大纲</div>
+    <nav id="wiki-toc-list" aria-label="文章目录"></nav>
+    {% unless suppress_site_cta %}
+    <div class="toc-mini-cta">
+        <div class="toc-mini-cta__label">实操验证</div>
+        <div class="toc-mini-cta__title">{{ cta_heading }}</div>
+        <a class="toc-mini-cta__btn" href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="toc-mini">{{ cta_primary_label }} →</a>
+    </div>
+    {% endunless %}
+</aside>

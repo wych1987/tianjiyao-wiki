@@ -1,0 +1,20 @@
+{% if active_module %}
+<aside class="wiki-sidebar" aria-label="{{ active_module.title }}目录导航">
+    <div class="wiki-sidebar__title">{{ active_module.title }}</div>
+    {% for grp in active_module.groups %}
+    <div class="wiki-sidebar__group">
+        <div class="wiki-sidebar__group-label">{{ grp.label }}</div>
+        <ul class="wiki-sidebar__list">
+            {% for item in grp.items %}
+            <li>
+                <a class="wiki-sidebar__link{% if item.path == page.path %} is-active{% endif %}" href="{{ item.url | relative_url }}"{% if item.path == page.path %} aria-current="page"{% endif %}>
+                    <span>{{ item.title }}</span>
+                    {% if item.level %}<span class="wiki-sidebar__badge">{{ item.level }}</span>{% endif %}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</aside>
+{% endif %}

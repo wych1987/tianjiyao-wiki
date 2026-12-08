@@ -1,0 +1,20 @@
+{% unless suppress_site_cta %}
+<section class="site-cta" aria-label="下一步动作">
+    <div class="site-cta-card{% if cta_mode == 'light' %} site-cta-card--light{% endif %}">
+        <div class="site-cta-eyebrow">下一步动作</div>
+        <h3>{{ cta_heading }}</h3>
+        <p>{{ cta_description }}</p>
+        <div class="site-cta-links">
+            <a href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="global-cta-primary">{{ cta_primary_label }}</a>
+            {% if cta_secondary_url != blank and cta_secondary_label != blank %}
+                {% if cta_secondary_type == 'internal' %}
+            <a href="{{ cta_secondary_url | relative_url }}" data-cta-role="secondary" data-cta-slot="global-cta-secondary">{{ cta_secondary_label }}</a>
+                {% else %}
+            <a href="{{ cta_secondary_url }}" target="_blank" rel="noopener" data-cta-role="secondary" data-cta-slot="global-cta-secondary">{{ cta_secondary_label }}</a>
+                {% endif %}
+            {% endif %}
+        </div>
+        <div class="site-cta-note">站内先学方法，主站再做真实排盘、占断或双人验证。</div>
+    </div>
+</section>
+{% endunless %}

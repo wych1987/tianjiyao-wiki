@@ -1,0 +1,250 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- SEO Meta Tags -->
+    {% assign brand_suffix = site.short_title | default: '天机爻 Wiki' %}
+    {% if meta_title contains brand_suffix %}
+        {% assign full_title = meta_title %}
+    {% elsif meta_title %}
+        {% assign full_title = meta_title | append: ' | ' | append: brand_suffix %}
+    {% else %}
+        {% assign full_title = site.title %}
+    {% endif %}
+    <title>{{ full_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    {% if page.keywords and page.keywords.size > 0 %}
+    <meta name="keywords" content="{{ page.keywords | uniq | join: ', ' }}">
+    {% elsif site.keywords %}
+    <meta name="keywords" content="{{ site.keywords | uniq | join: ', ' }}">
+    {% endif %}
+    <meta name="author" content="{{ page.author | default: site.author }}">
+    <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
+
+    {% assign resolved_image = '/assets/images/og-home.png' | absolute_url %}
+    {% if page.image %}
+        {% assign resolved_image = page.image | absolute_url %}
+    {% elsif page.path contains 'yijing/' %}
+        {% assign resolved_image = '/assets/images/bagua-og.png' | absolute_url %}
+    {% elsif page.path contains 'bazi/' %}
+        {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/bazi-v2-og.png' %}
+    {% elsif page.path contains 'ziwei/' %}
+        {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/ziwei-v2-og.png' %}
+    {% elsif page.path contains 'ai/' %}
+        {% assign resolved_image = '/assets/images/og-ai.png' | absolute_url %}
+    {% elsif page.path contains 'theory/' %}
+        {% assign resolved_image = '/assets/images/og-theory.png' | absolute_url %}
+    {% elsif page.path contains 'practice/' %}
+        {% assign resolved_image = '/assets/images/og-practice.png' | absolute_url %}
+    {% endif %}
+    <meta name="thumbnail" content="{{ resolved_image }}">
+    <link rel="image_src" href="{{ resolved_image }}">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="{% if is_article_page %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ full_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:image" content="{{ resolved_image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_CN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ full_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:image" content="{{ resolved_image }}">
+
+    <!-- Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ site.author | default: '天机爻 Wiki 编辑部' | jsonify }},
+        "url": {{ site.url | jsonify }},
+        "logo": {{ '/apple-touch-icon.png' | absolute_url | jsonify }},
+        "description": {{ site.description | jsonify }},
+        "publishingPrinciples": {{ '/about.html' | absolute_url | jsonify }},
+        "sameAs": [
+            "https://tianjiyao.com",
+            "https://tianjiyao.com/zh"
+        ]
+    }
+    </script>
+
+    <!-- Structured Data - WebPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": {{ current_page_name | jsonify }},
+        "url": {{ page.url | absolute_url | jsonify }},
+        "description": {{ page_description | jsonify }},
+        "image": {{ resolved_image | jsonify }},
+        "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
+        "isPartOf": {
+            "@type": "WebSite",
+            "name": {{ site.title | jsonify }},
+            "url": {{ site.url | jsonify }}
+        }{% if page_keywords %},
+        "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
+    }
+    </script>
+
+    <!-- Structured Data - Article -->
+    {% if is_article_page and page.date %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": {% if page.path contains 'ai/' %}"TechArticle"{% else %}"Article"{% endif %},
+        "headline": {{ current_page_name | jsonify }},
+        "description": {{ page_description | jsonify }},
+        "image": [{{ resolved_image | jsonify }}],
+        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+        "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": {{ page.url | absolute_url | jsonify }}
+        },
+        "author": {
+            "@type": "Organization",
+            "name": {{ page.author | default: site.author | jsonify }},
+            "url": {{ '/about.html' | absolute_url | jsonify }}
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": {{ site.title | jsonify }},
+            "url": {{ site.url | jsonify }},
+            "logo": {
+                "@type": "ImageObject",
+                "url": {{ '/apple-touch-icon.png' | absolute_url | jsonify }}
+            }
+        }{% if section_name != '' %},
+        "articleSection": {{ section_name | jsonify }}{% endif %}{% if page_keywords %},
+        "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
+    }
+    </script>
+    {% endif %}
+
+    <!-- Structured Data - Breadcrumb -->
+    {% if has_auto_breadcrumbs %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {% if page.breadcrumbs and page.breadcrumbs.size >= 2 %}
+            {% for crumb in page.breadcrumbs %}
+            {
+                "@type": "ListItem",
+                "position": {{ forloop.index }},
+                "name": {{ crumb.name | jsonify }},
+                "item": {{ crumb.url | absolute_url | jsonify }}
+            }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+            {% elsif is_section_hub and section_name != '' %}
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": {{ '/' | absolute_url | jsonify }}
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ section_name | jsonify }},
+                "item": {{ page.url | absolute_url | jsonify }}
+            }
+            {% elsif section_name != '' %}
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": {{ '/' | absolute_url | jsonify }}
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ section_name | jsonify }},
+                "item": {{ section_url | absolute_url | jsonify }}
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": {{ current_page_name | jsonify }},
+                "item": {{ page.url | absolute_url | jsonify }}
+            }
+            {% else %}
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": {{ '/' | absolute_url | jsonify }}
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": {{ current_page_name | jsonify }},
+                "item": {{ page.url | absolute_url | jsonify }}
+            }
+            {% endif %}
+        ]
+    }
+    </script>
+    {% endif %}
+
+    <!-- Structured Data - FAQPage -->
+    {% if page.faqs and page.faqs.size > 0 %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {% for faq in page.faqs %}
+            {
+                "@type": "Question",
+                "name": {{ faq.question | jsonify }},
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": {{ faq.answer | jsonify }}
+                }
+            }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+        ]
+    }
+    </script>
+    {% endif %}
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
+    <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
+
+    <!-- Google Analytics 4 -->
+    {% assign ga_id = site.google_analytics | default: 'G-YY5JFZSDNE' %}
+    {% if ga_id != blank %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ ga_id }}');
+    </script>
+    {% endif %}
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/widgets.css' | relative_url }}">
+</head>

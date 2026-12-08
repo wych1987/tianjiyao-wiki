@@ -1,1354 +1,194 @@
+{% assign meta_title = page.seo_title | default: page.title %}
+{% assign page_description = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | default: site.description %}
+{% assign page_keywords = page.keywords | default: site.keywords %}
+{% assign current_page_name = meta_title | default: site.title %}
+{% assign section_slug = '' %}
+{% assign section_name = '' %}
+{% assign section_url = '' %}
+{% if page.path contains 'bazi/' %}{% assign section_slug = 'bazi' %}{% assign section_name = '八字命理' %}{% assign section_url = '/bazi/' %}
+{% elsif page.path contains 'ziwei/' %}{% assign section_slug = 'ziwei' %}{% assign section_name = '紫微斗数' %}{% assign section_url = '/ziwei/' %}
+{% elsif page.path contains 'yijing/' %}{% assign section_slug = 'yijing' %}{% assign section_name = '周易八卦' %}{% assign section_url = '/yijing/' %}
+{% elsif page.path contains 'ai/' %}{% assign section_slug = 'ai' %}{% assign section_name = 'AI与传统玄学' %}{% assign section_url = '/ai/' %}
+{% elsif page.path contains 'practice/' %}{% assign section_slug = 'practice' %}{% assign section_name = '实践指南' %}{% assign section_url = '/practice/' %}
+{% elsif page.path contains 'theory/' %}{% assign section_slug = 'theory' %}{% assign section_name = '理论基础' %}{% assign section_url = '/theory/' %}
+{% endif %}
+{% assign is_section_hub = false %}
+{% if page.path contains '/index.md' %}{% assign is_section_hub = true %}{% endif %}
+{% assign is_article_page = false %}
+{% if page.path and page.path != 'index.md' and page.path != 'about.md' and page.noindex != true and is_section_hub == false %}{% assign is_article_page = true %}{% endif %}
+{% assign is_health_ymyl = false %}
+{% if page.path contains 'health' or page.path contains 'medical' or page.path contains 'recovery' or page.path contains 'burnout' or page.path contains 'stress' or page.path contains 'return-to-work' or page.cta_topic == 'health' or page.cta_topic == 'medical-boundary' %}{% assign is_health_ymyl = true %}{% endif %}
+{% assign suppress_site_cta = false %}
+{% if page.hide_site_cta or is_health_ymyl or page.noindex %}{% assign suppress_site_cta = true %}{% endif %}
+{% assign has_auto_breadcrumbs = false %}
+{% if page.path and page.path != 'index.md' and page.noindex != true %}{% assign has_auto_breadcrumbs = true %}{% endif %}
+{% assign layout_mode = page.layout_mode %}
+{% if layout_mode == blank %}
+    {% if page.path == 'index.md' %}{% assign layout_mode = 'home' %}
+    {% elsif is_section_hub or page.path contains 'complete-index.md' or page.path == 'practice/learning-map.md' or page.path == 'practice/topic-navigation-center.md' or page.path == 'practice/case-library.md' %}{% assign layout_mode = 'hub' %}
+    {% else %}{% assign layout_mode = 'article' %}{% endif %}
+{% endif %}
+{% assign cta_page_kind = 'content' %}
+{% if page.path == 'index.md' %}{% assign cta_page_kind = 'home' %}
+{% elsif is_section_hub %}{% assign cta_page_kind = 'module-hub' %}{% endif %}
+{% assign exact_route = site.data.cta_routes.exact[page.path] %}
+{% assign prefix_route = nil %}
+{% assign best_prefix_len = 0 %}
+{% for pair in site.data.cta_routes.prefixes %}
+    {% assign pfx = pair[0] %}
+    {% assign pfx_head = page.path | slice: 0, pfx.size %}
+    {% if pfx_head == pfx and pfx.size > best_prefix_len %}
+        {% assign best_prefix_len = pfx.size %}
+        {% assign prefix_route = pair[1] %}
+    {% endif %}
+{% endfor %}
+{% assign default_route = site.data.cta_routes.defaults[section_slug] | default: site.data.cta_routes.defaults._default %}
+{% assign fallback_route = exact_route | default: prefix_route | default: default_route %}
+{% assign cta_heading = page.cta_heading | default: fallback_route.cta_heading %}
+{% assign cta_description = page.cta_description | default: fallback_route.cta_description %}
+{% assign cta_primary_url = page.cta_primary_url | default: fallback_route.cta_primary_url %}
+{% assign cta_primary_label = page.cta_primary_label | default: fallback_route.cta_primary_label %}
+{% assign cta_secondary_type = page.cta_secondary_type | default: fallback_route.cta_secondary_type | default: 'external' %}
+{% assign cta_secondary_url = page.cta_secondary_url | default: fallback_route.cta_secondary_url %}
+{% assign cta_secondary_label = page.cta_secondary_label | default: fallback_route.cta_secondary_label %}
+{% assign cta_topic = page.cta_topic | default: fallback_route.cta_topic | default: section_slug | default: 'general' %}
+{% assign cta_mode = page.cta_mode | default: fallback_route.cta_mode | default: 'standard' %}
+{% if layout_mode == 'hub' and page.cta_secondary_url contains '/zh/learn' and exact_route.cta_secondary_type == 'internal' %}
+    {% assign cta_secondary_type = exact_route.cta_secondary_type %}
+    {% assign cta_secondary_url = exact_route.cta_secondary_url %}
+    {% assign cta_secondary_label = exact_route.cta_secondary_label %}
+{% endif %}
+{% assign active_module = nil %}
+{% if section_slug != '' %}
+    {% for mod in site.data.nav.modules %}
+        {% if mod.slug == section_slug %}{% assign active_module = mod %}{% break %}{% endif %}
+    {% endfor %}
+{% endif %}
+{% assign current_nav_item = nil %}
+{% assign prev_item = nil %}
+{% assign next_item = nil %}
+{% assign _last_item = nil %}
+{% assign _take_next = false %}
+{% if active_module %}
+    {% for grp in active_module.groups %}
+        {% for item in grp.items %}
+            {% if _take_next %}{% assign next_item = item %}{% assign _take_next = false %}{% break %}{% endif %}
+            {% if item.path == page.path %}{% assign current_nav_item = item %}{% assign prev_item = _last_item %}{% assign _take_next = true %}
+            {% else %}{% assign _last_item = item %}{% endif %}
+        {% endfor %}
+        {% if next_item %}{% break %}{% endif %}
+    {% endfor %}
+{% endif %}
+{% assign raw_article_content = content %}
+{% capture prose_header %}
+{% if is_article_page or current_nav_item %}
+    {% if page.date or current_nav_item %}
+    <div class="article-meta-bar">
+        {% if current_nav_item.level %}<span>层级：{{ current_nav_item.level }}</span>{% endif %}
+        {% if current_nav_item.read_time %}<span>预计阅读：{{ current_nav_item.read_time }} 分钟</span>{% endif %}
+        {% if page.date %}
+        <span>编校：{{ page.author | default: site.author }}</span>
+        <span>发布：{{ page.date | date: "%Y-%m-%d" }}</span>
+        <span>更新：{{ page.last_modified_at | default: page.date | date: "%Y-%m-%d" }}</span>
+        {% endif %}
+        <a href="{{ '/about.html' | relative_url }}">编校规范与免责声明</a>
+    </div>
+    {% endif %}
+{% endif %}
+{% if is_health_ymyl %}
+    <aside class="ymyl-disclaimer" role="note" aria-label="医疗与健康边界声明">
+        <strong>重要医疗与健康边界声明：</strong>本页内容仅从中国传统文化与压力节律视角作方法科普，<strong>绝不构成任何医疗诊断、检查替代、手术或用药方案建议，也不构成复工医学评估</strong>。如遇身体不适或面临任何健康与医疗决策，请优先前往正规医疗机构并遵循执业医师意见。详见 <a href="{{ '/about.html' | relative_url }}">编校规范与免责声明</a>。
+    </aside>
+{% endif %}
+{% endcapture %}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'zh-CN' }}">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    {% assign meta_title = page.seo_title | default: page.title %}
-    {% assign page_description = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 | default: site.description %}
-    {% assign page_keywords = page.keywords | default: site.keywords %}
-    {% assign current_page_name = meta_title | default: site.title %}
-    {% assign section_name = '' %}
-    {% assign section_url = '' %}
-    {% if page.path contains 'bazi/' %}
-        {% assign section_name = '八字命理' %}
-        {% assign section_url = '/bazi/' %}
-    {% elsif page.path contains 'ziwei/' %}
-        {% assign section_name = '紫微斗数' %}
-        {% assign section_url = '/ziwei/' %}
-    {% elsif page.path contains 'yijing/' %}
-        {% assign section_name = '周易八卦' %}
-        {% assign section_url = '/yijing/' %}
-    {% elsif page.path contains 'ai/' %}
-        {% assign section_name = 'AI与传统玄学' %}
-        {% assign section_url = '/ai/' %}
-    {% elsif page.path contains 'practice/' %}
-        {% assign section_name = '实践指南' %}
-        {% assign section_url = '/practice/' %}
-    {% elsif page.path contains 'theory/' %}
-        {% assign section_name = '理论基础' %}
-        {% assign section_url = '/theory/' %}
-    {% endif %}
-    {% assign is_section_hub = false %}
-    {% if page.path contains '/index.md' %}
-        {% assign is_section_hub = true %}
-    {% endif %}
-    {% assign is_article_page = false %}
-    {% if page.path and page.path != 'index.md' and page.path != 'about.md' and page.noindex != true and is_section_hub == false %}
-        {% assign is_article_page = true %}
-    {% endif %}
-    {% assign is_health_ymyl = false %}
-    {% if page.path contains 'health' or page.path contains 'medical' or page.path contains 'recovery' or page.path contains 'burnout' or page.path contains 'stress' or page.path contains 'return-to-work' or page.cta_topic == 'health' or page.cta_topic == 'medical-boundary' %}
-        {% assign is_health_ymyl = true %}
-    {% endif %}
-    {% assign suppress_site_cta = false %}
-    {% if page.hide_site_cta or is_health_ymyl or page.noindex %}
-        {% assign suppress_site_cta = true %}
-    {% endif %}
-    {% assign has_auto_breadcrumbs = false %}
-    {% if page.path and page.path != 'index.md' and page.noindex != true %}
-        {% assign has_auto_breadcrumbs = true %}
-    {% endif %}
-    {% assign cta_page_kind = 'content' %}
-    {% if page.path == 'index.md' %}
-        {% assign cta_page_kind = 'home' %}
-    {% elsif page.path contains '/index.md' %}
-        {% assign cta_page_kind = 'module-hub' %}
-    {% endif %}
-    {% assign cta_heading = page.cta_heading %}
-    {% assign cta_description = page.cta_description %}
-    {% assign cta_primary_url = page.cta_primary_url %}
-    {% assign cta_primary_label = page.cta_primary_label %}
-    {% assign cta_secondary_url = page.cta_secondary_url %}
-    {% assign cta_secondary_label = page.cta_secondary_label %}
-    {% assign cta_topic = page.cta_topic %}
-    {% if page.cta_mode %}
-        {% assign cta_mode = page.cta_mode %}
-    {% elsif page.path contains 'theory/' or page.path contains 'ai/' %}
-        {% assign cta_mode = 'light' %}
-    {% else %}
-        {% assign cta_mode = 'standard' %}
-    {% endif %}
-    {% if cta_topic == blank %}
-        {% if page.path contains 'compatibility' or page.path contains 'marriage' or page.path contains 'relationship' %}
-            {% assign cta_topic = 'relationship' %}
-        {% elsif page.path contains 'practice/career' or page.path contains 'practice/wealth' or page.path contains 'practice/income' or page.path contains 'practice/offer' or page.path contains 'practice/entrepreneurship' or page.path contains 'practice/big-platform' or page.path contains 'practice/jump-again' or page.path contains 'practice/side-income' %}
-            {% assign cta_topic = 'career-wealth' %}
-        {% elsif page.path contains 'practice/health' or page.path contains 'practice/recovery' or page.path contains 'practice/stress' or page.path contains 'practice/medical' or page.path contains 'practice/burnout' or page.path contains 'practice/return-to-work' or page.path contains 'practice/annual-health' %}
-            {% assign cta_topic = 'health' %}
-        {% elsif section_name != '' %}
-            {% assign cta_topic = section_name | slugify %}
-        {% else %}
-            {% assign cta_topic = current_page_name | slugify %}
-        {% endif %}
-    {% endif %}
-    {% if cta_primary_url == blank %}
-        {% if page.path == 'index.md' %}
-            {% assign cta_heading = '带着明确问题来？直接去主站开始实操' %}
-            {% assign cta_description = '如果你已经知道自己想做八字、紫微、六爻或合盘，不必先把 Wiki 全部看完；先到主站动手，再回来补方法会更高效。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh' %}
-            {% assign cta_primary_label = '去主站按场景进入' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_secondary_label = '先做一次六爻占断' %}
-        {% elsif page.path contains 'compatibility' or page.path contains 'marriage-topic-navigation' or page.path contains 'comprehensive-compatibility' or page.path contains 'marital-collaboration' %}
-            {% assign cta_heading = '关系类内容更适合去主站做双人验证' %}
-            {% assign cta_description = 'Wiki 负责讲结构与边界，主站负责把双方信息带入真实合盘与关系分析。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/hepan' %}
-            {% assign cta_primary_label = '去主站做合盘分析' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/ziwei' %}
-            {% assign cta_secondary_label = '先看双盘结构' %}
-        {% elsif page.path contains 'practice/career' or page.path contains 'practice/wealth' or page.path contains 'practice/income' or page.path contains 'practice/offer' or page.path contains 'practice/entrepreneurship' or page.path contains 'practice/big-platform' or page.path contains 'practice/jump-again' or page.path contains 'practice/side-income' %}
-            {% assign cta_heading = '职业与财富类问题，先分清长期结构和眼前时机' %}
-            {% assign cta_description = '更偏长期格局与承载力的问题，适合先看八字；更偏当下决策与短期推进的问题，适合带着具体问题去主站占断。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/bazi' %}
-            {% assign cta_primary_label = '先去主站看长期结构' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_secondary_label = '带着当下问题去占断' %}
-        {% elsif page.path contains 'practice/health' or page.path contains 'practice/recovery' or page.path contains 'practice/stress' or page.path contains 'practice/medical' or page.path contains 'practice/burnout' or page.path contains 'practice/return-to-work' or page.path contains 'practice/annual-health' %}
-            {% assign cta_heading = '健康与恢复类内容，适合把结构判断和当前节点分开处理' %}
-            {% assign cta_description = '如果你是在看体质底盘和长期承压结构，可以先看八字；如果你面对的是具体时间点或现实决策，可去主站带着问题做占断。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_primary_label = '带着当前问题去主站占断' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/bazi' %}
-            {% assign cta_secondary_label = '先看体质与长期结构' %}
-        {% elsif page.path contains 'bazi/' %}
-            {% assign cta_heading = '学完八字框架后，去主站用真实命盘验证' %}
-            {% assign cta_description = '先在站内把旺衰、取用和命例顺序走清，再到主站看真实排盘会更稳。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/bazi' %}
-            {% assign cta_primary_label = '去主站做八字排盘' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/hepan' %}
-            {% assign cta_secondary_label = '关系主题去做合盘' %}
-        {% elsif page.path contains 'ziwei/' %}
-            {% assign cta_heading = '学完紫微结构后，去主站用真实星盘验证' %}
-            {% assign cta_description = '站内先理解宫位、星曜和三方四正，再到主站看真实命盘更容易建立稳定判断。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/ziwei' %}
-            {% assign cta_primary_label = '去主站做紫微排盘' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/hepan' %}
-            {% assign cta_secondary_label = '关系主题去做合盘' %}
-        {% elsif page.path contains 'yijing/' %}
-            {% assign cta_heading = '学完六爻框架后，去主站起卦验证会更直接' %}
-            {% assign cta_description = '六爻最适合带着具体问题进入真实判断，先在站内走清装卦和断卦顺序，再去主站实操。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_primary_label = '去主站起卦实操' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh' %}
-            {% assign cta_secondary_label = '查看全部主站工具' %}
-        {% elsif page.path contains 'practice/' %}
-            {% assign cta_heading = '已经带着现实问题来了？直接去主站做对应分析' %}
-            {% assign cta_description = '实践区适合缩小问题范围；如果你已经知道自己要验证什么，现在就可以去主站动手。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_primary_label = '带着问题去主站占断' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/hepan' %}
-            {% assign cta_secondary_label = '关系主题去做合盘' %}
-        {% elsif page.path contains 'theory/' %}
-            {% assign cta_heading = '理论层更适合先选方法，再去主站验证' %}
-            {% assign cta_description = '如果你已经知道自己更偏八字、紫微还是六爻，就直接去对应工具验证；还没分清，就先继续看站内模块首页。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh/bazi' %}
-            {% assign cta_primary_label = '先用八字验证底层框架' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/ziwei' %}
-            {% assign cta_secondary_label = '或去看紫微结构' %}
-        {% elsif page.path contains 'ai/' %}
-            {% assign cta_heading = 'AI 模块更适合回到真实产品看落地效果' %}
-            {% assign cta_description = '这里讲的是方法、评估与边界；如果你想看 AI 在真实场景里的表现，可以直接回主站体验。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh' %}
-            {% assign cta_primary_label = '去主站看真实应用' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_secondary_label = '直接体验 AI 占断' %}
-        {% else %}
-            {% assign cta_heading = '读完这一页后，可以去主站做真实验证' %}
-            {% assign cta_description = 'Wiki 负责学习路径与方法拆解，主站负责排盘、占断与实际体验。' %}
-            {% assign cta_primary_url = 'https://tianjiyao.com/zh' %}
-            {% assign cta_primary_label = '去主站继续' %}
-            {% assign cta_secondary_url = 'https://tianjiyao.com/zh/ai-divination' %}
-            {% assign cta_secondary_label = '先做一次占断' %}
-        {% endif %}
-    {% endif %}
-    
-    <!-- SEO Meta Tags -->
-    {% assign brand_suffix = site.short_title | default: '天机爻 Wiki' %}
-    {% if meta_title contains brand_suffix %}
-        {% assign full_title = meta_title %}
-    {% elsif meta_title %}
-        {% assign full_title = meta_title | append: ' | ' | append: brand_suffix %}
-    {% else %}
-        {% assign full_title = site.title %}
-    {% endif %}
-    <title>{{ full_title }}</title>
-    <meta name="description" content="{{ page_description }}">
-    {% if page.keywords and page.keywords.size > 0 %}
-    <meta name="keywords" content="{{ page.keywords | uniq | join: ', ' }}">
-    {% elsif site.keywords %}
-    <meta name="keywords" content="{{ site.keywords | uniq | join: ', ' }}">
-    {% endif %}
-    <meta name="author" content="{{ page.author | default: site.author }}">
-    <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
-    
-    {% assign resolved_image = '/assets/images/og-home.png' | absolute_url %}
-    {% if page.image %}
-        {% assign resolved_image = page.image | absolute_url %}
-    {% elsif page.path contains 'yijing/' %}
-        {% assign resolved_image = '/assets/images/bagua-og.png' | absolute_url %}
-    {% elsif page.path contains 'bazi/' %}
-        {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/bazi-v2-og.png' %}
-    {% elsif page.path contains 'ziwei/' %}
-        {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/ziwei-v2-og.png' %}
-    {% elsif page.path contains 'ai/' %}
-        {% assign resolved_image = '/assets/images/og-ai.png' | absolute_url %}
-    {% elsif page.path contains 'theory/' %}
-        {% assign resolved_image = '/assets/images/og-theory.png' | absolute_url %}
-    {% elsif page.path contains 'practice/' %}
-        {% assign resolved_image = '/assets/images/og-practice.png' | absolute_url %}
-    {% endif %}
-    <meta name="thumbnail" content="{{ resolved_image }}">
-    <link rel="image_src" href="{{ resolved_image }}">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="{% if is_article_page %}article{% else %}website{% endif %}">
-    <meta property="og:title" content="{{ full_title }}">
-    <meta property="og:description" content="{{ page_description }}">
-    <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:image" content="{{ resolved_image }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="zh_CN">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ full_title }}">
-    <meta name="twitter:description" content="{{ page_description }}">
-    <meta name="twitter:image" content="{{ resolved_image }}">
-    
-    <!-- Structured Data - Organization -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": {{ site.author | default: '天机爻 Wiki 编辑部' | jsonify }},
-        "url": {{ site.url | jsonify }},
-        "logo": {{ '/apple-touch-icon.png' | absolute_url | jsonify }},
-        "description": {{ site.description | jsonify }},
-        "publishingPrinciples": {{ '/about.html' | absolute_url | jsonify }},
-        "sameAs": [
-            "https://tianjiyao.com",
-            "https://tianjiyao.com/zh"
-        ]
-    }
-    </script>
-
-    <!-- Structured Data - WebPage -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": {{ current_page_name | jsonify }},
-        "url": {{ page.url | absolute_url | jsonify }},
-        "description": {{ page_description | jsonify }},
-        "image": {{ resolved_image | jsonify }},
-        "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
-        "isPartOf": {
-            "@type": "WebSite",
-            "name": {{ site.title | jsonify }},
-            "url": {{ site.url | jsonify }}
-        }{% if page_keywords %},
-        "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
-    }
-    </script>
-
-    <!-- Structured Data - Article -->
-    {% if is_article_page and page.date %}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": {% if page.path contains 'ai/' %}"TechArticle"{% else %}"Article"{% endif %},
-        "headline": {{ current_page_name | jsonify }},
-        "description": {{ page_description | jsonify }},
-        "image": [{{ resolved_image | jsonify }}],
-        "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-        "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": {{ page.url | absolute_url | jsonify }}
-        },
-        "author": {
-            "@type": "Organization",
-            "name": {{ page.author | default: site.author | jsonify }},
-            "url": {{ '/about.html' | absolute_url | jsonify }}
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": {{ site.title | jsonify }},
-            "url": {{ site.url | jsonify }},
-            "logo": {
-                "@type": "ImageObject",
-                "url": {{ '/apple-touch-icon.png' | absolute_url | jsonify }}
-            }
-        }{% if section_name != '' %},
-        "articleSection": {{ section_name | jsonify }}{% endif %}{% if page_keywords %},
-        "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
-    }
-    </script>
-    {% endif %}
-    
-    <!-- Structured Data - Breadcrumb -->
-    {% if has_auto_breadcrumbs %}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {% if page.breadcrumbs and page.breadcrumbs.size >= 2 %}
-            {% for crumb in page.breadcrumbs %}
-            {
-                "@type": "ListItem",
-                "position": {{ forloop.index }},
-                "name": {{ crumb.name | jsonify }},
-                "item": {{ crumb.url | absolute_url | jsonify }}
-            }{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-            {% elsif is_section_hub and section_name != '' %}
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "首页",
-                "item": {{ '/' | absolute_url | jsonify }}
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": {{ section_name | jsonify }},
-                "item": {{ page.url | absolute_url | jsonify }}
-            }
-            {% elsif section_name != '' %}
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "首页",
-                "item": {{ '/' | absolute_url | jsonify }}
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": {{ section_name | jsonify }},
-                "item": {{ section_url | absolute_url | jsonify }}
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": {{ current_page_name | jsonify }},
-                "item": {{ page.url | absolute_url | jsonify }}
-            }
-            {% else %}
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "首页",
-                "item": {{ '/' | absolute_url | jsonify }}
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": {{ current_page_name | jsonify }},
-                "item": {{ page.url | absolute_url | jsonify }}
-            }
-            {% endif %}
-        ]
-    }
-    </script>
-    {% endif %}
-    
-    <!-- Structured Data - FAQPage -->
-    {% if page.faqs and page.faqs.size > 0 %}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {% for faq in page.faqs %}
-            {
-                "@type": "Question",
-                "name": {{ faq.question | jsonify }},
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": {{ faq.answer | jsonify }}
-                }
-            }{% unless forloop.last %},{% endunless %}
-            {% endfor %}
-        ]
-    }
-    </script>
-    {% endif %}
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
-    
-    <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
-    <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
-    
-    <!-- Google Analytics 4 - Head Section -->
-    {% if site.google_analytics %}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '{{ site.google_analytics }}');
-    </script>
-    {% endif %}
-    
-    <!-- Localized Base CSS (no external CDN or Google Fonts render blocking) -->
-    <link rel="stylesheet" href="{{ '/assets/css/base.css' | relative_url }}">
-    
-    <!-- Custom CSS -->
-    <style>
-        :root {
-            color-scheme: light;
-            --wiki-bg: #f4efe2;
-            --wiki-bg-elevated: #f7f2e8;
-            --wiki-surface: #fffdf9;
-            --wiki-surface-strong: #f0e5d3;
-            --wiki-border: #d9c9af;
-            --wiki-border-strong: #c9b28d;
-            --wiki-text: #400101;
-            --wiki-muted: #6a5240;
-            --wiki-accent: #8e5b2f;
-            --wiki-accent-strong: #714624;
-            --wiki-highlight: #a64141;
-            --wiki-highlight-strong: #8c3535;
-            --wiki-accent-soft: #f3e7d7;
-            --wiki-highlight-soft: rgba(166, 65, 65, 0.1);
-            --wiki-shadow: rgba(64, 1, 1, 0.1);
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            background: var(--wiki-bg);
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            color: var(--wiki-text);
-            background:
-                radial-gradient(circle at top left, rgba(190, 107, 107, 0.14), transparent 34%),
-                radial-gradient(circle at top right, rgba(142, 91, 47, 0.12), transparent 28%),
-                linear-gradient(180deg, #fbf7f0 0%, var(--wiki-bg) 48%, #efe4d1 100%);
-        }
-
-        a {
-            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-        }
-
-        .main-nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 0.9rem 0;
-            background: rgba(255, 253, 249, 0.9);
-            border-bottom: 1px solid rgba(217, 201, 175, 0.9);
-            backdrop-filter: blur(16px);
-            box-shadow: 0 10px 24px rgba(64, 1, 1, 0.05);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .nav-brand {
-            color: var(--wiki-text);
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            text-decoration: none;
-        }
-
-        .nav-menu {
-            display: flex;
-            flex-wrap: wrap;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            gap: 0.75rem;
-        }
-
-        .nav-menu a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 40px;
-            padding: 0 1rem;
-            border-radius: 999px;
-            color: var(--wiki-muted);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .nav-menu a:hover {
-            background: var(--wiki-accent-soft);
-            color: var(--wiki-highlight);
-        }
-
-        .nav-menu a[data-cta-slot="nav-main-site"] {
-            background: var(--wiki-highlight);
-            border: 1px solid rgba(140, 53, 53, 0.68);
-            color: #fff8f1;
-            box-shadow: 0 10px 20px rgba(64, 1, 1, 0.12);
-        }
-
-        .nav-menu a[data-cta-slot="nav-main-site"]:hover {
-            background: var(--wiki-highlight-strong);
-            color: #fffdf9;
-        }
-
-        .breadcrumb {
-            background: rgba(247, 242, 232, 0.92);
-            padding: 0.75rem 2rem;
-            border-bottom: 1px solid rgba(217, 201, 175, 0.88);
-        }
-
-        .breadcrumb ol {
-            list-style: none;
-            margin: 0 auto;
-            padding: 0;
-            max-width: 1200px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .breadcrumb li {
-            font-size: 0.875rem;
-        }
-
-        .breadcrumb li:last-child {
-            color: var(--wiki-text);
-            font-weight: 600;
-        }
-
-        .breadcrumb li:not(:last-child)::after {
-            content: "›";
-            margin: 0 0.5rem;
-            color: rgba(106, 82, 64, 0.68);
-        }
-
-        .breadcrumb a {
-            color: var(--wiki-muted);
-            text-decoration: none;
-        }
-
-        .breadcrumb a:hover {
-            color: var(--wiki-highlight);
-        }
-
-        .page-header {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, rgba(64, 1, 1, 0.94) 0%, rgba(92, 26, 26, 0.92) 46%, rgba(142, 91, 47, 0.95) 100%);
-            color: #fff7ee;
-            box-shadow: 0 18px 42px rgba(64, 1, 1, 0.14);
-        }
-
-        .page-header::after {
-            content: "";
-            position: absolute;
-            right: -8%;
-            bottom: -45%;
-            width: 42%;
-            height: 220px;
-            background: radial-gradient(circle, rgba(255, 247, 238, 0.16) 0%, transparent 72%);
-            pointer-events: none;
-        }
-
-        .project-name,
-        .project-tagline {
-            position: relative;
-            z-index: 1;
-        }
-
-        .project-name {
-            color: #fff7ee;
-            text-shadow: 0 10px 24px rgba(64, 1, 1, 0.22);
-        }
-
-        .project-tagline {
-            color: rgba(255, 242, 228, 0.86);
-        }
-
-        .main-content {
-            max-width: 1200px;
-            margin: 2rem auto 0;
-            padding: 2.5rem;
-            background: rgba(255, 253, 249, 0.88);
-            border: 1px solid rgba(217, 201, 175, 0.92);
-            border-radius: 28px;
-            box-shadow: 0 26px 56px rgba(64, 1, 1, 0.08);
-            backdrop-filter: blur(6px);
-        }
-
-        .main-content > :first-child {
-            margin-top: 0;
-        }
-
-        .main-content h1,
-        .main-content h2,
-        .main-content h3,
-        .main-content h4,
-        .main-content h5,
-        .main-content h6 {
-            color: var(--wiki-text);
-        }
-
-        .main-content h1,
-        .main-content h2 {
-            border-bottom-color: rgba(217, 201, 175, 0.78);
-        }
-
-        .main-content h3,
-        .main-content h4,
-        .main-content h5,
-        .main-content h6 {
-            color: var(--wiki-accent-strong);
-        }
-
-        .main-content a {
-            color: var(--wiki-highlight);
-            text-underline-offset: 0.16em;
-        }
-
-        .main-content a:hover {
-            color: var(--wiki-accent);
-        }
-
-        .main-content strong {
-            color: var(--wiki-text);
-        }
-
-        .main-content blockquote {
-            color: var(--wiki-muted);
-            border-left: 4px solid var(--wiki-accent);
-            background: rgba(243, 231, 215, 0.68);
-            border-radius: 0 16px 16px 0;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-        }
-
-        .main-content code {
-            color: var(--wiki-highlight);
-            background: rgba(240, 229, 211, 0.78);
-            border-radius: 8px;
-        }
-
-        .main-content pre {
-            background: #381313;
-            border: 1px solid rgba(166, 65, 65, 0.22);
-            border-radius: 18px;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        }
-
-        .main-content pre code {
-            color: #fff4e8;
-            background: transparent;
-        }
-
-        .main-content hr {
-            background-color: rgba(217, 201, 175, 0.88);
-        }
-
-        .main-content table {
-            display: block;
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .main-content table th {
-            color: var(--wiki-text);
-            background: var(--wiki-surface-strong);
-            border-color: rgba(217, 201, 175, 0.95);
-        }
-
-        .main-content table td {
-            background: rgba(255, 253, 249, 0.72);
-            border-color: rgba(217, 201, 175, 0.78);
-        }
-
-        .main-content table tr {
-            background: transparent;
-        }
-
-        .main-content table tr:nth-child(2n) {
-            background: rgba(247, 242, 232, 0.68);
-        }
-
-        .main-content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 18px;
-            box-shadow: 0 16px 36px rgba(64, 1, 1, 0.08);
-        }
-
-        .article-meta-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem 1.25rem;
-            margin: 0 0 1.25rem;
-            padding: 0.65rem 1rem;
-            border-radius: 12px;
-            background: rgba(247, 242, 232, 0.85);
-            border: 1px solid rgba(217, 201, 175, 0.85);
-            color: var(--wiki-muted);
-            font-size: 0.86rem;
-            line-height: 1.5;
-        }
-
-        .article-meta-bar a {
-            color: var(--wiki-accent-strong);
-            font-weight: 600;
-            text-decoration: underline;
-        }
-
-        .ymyl-disclaimer {
-            margin: 0 0 1.5rem;
-            padding: 1rem 1.25rem;
-            border-radius: 14px;
-            border: 1px solid rgba(166, 65, 65, 0.42);
-            border-left: 5px solid var(--wiki-highlight);
-            background: rgba(255, 245, 242, 0.96);
-            color: var(--wiki-text);
-            font-size: 0.92rem;
-            line-height: 1.65;
-        }
-
-        .ymyl-disclaimer strong {
-            color: var(--wiki-highlight-strong);
-        }
-
-        /* Callout banner & interactive trigram lookup widget */
-        .wiki-callout-bar {
-            margin: 1rem 0 1.5rem;
-            padding: 0.9rem 1.15rem;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(255, 249, 242, 0.96) 0%, rgba(243, 231, 215, 0.85) 100%);
-            border: 1px solid var(--wiki-border-strong);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
-        .wiki-callout-bar__text {
-            font-size: 0.95rem;
-            color: var(--wiki-text);
-            font-weight: 600;
-        }
-
-        .wiki-callout-bar__actions {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-
-        .wiki-callout-btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.42rem 0.95rem;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1px solid var(--wiki-border-strong);
-            background: var(--wiki-surface);
-            color: var(--wiki-accent-strong);
-        }
-
-        .wiki-callout-btn:hover {
-            background: var(--wiki-accent-soft);
-            color: var(--wiki-highlight);
-            text-decoration: none;
-        }
-
-        .wiki-callout-btn--primary {
-            background: var(--wiki-highlight);
-            border-color: var(--wiki-highlight);
-            color: #fff9f2 !important;
-        }
-
-        .wiki-callout-btn--primary:hover {
-            background: var(--wiki-highlight-strong);
-            border-color: var(--wiki-highlight-strong);
-            color: #fffdf9 !important;
-        }
-
-        .wiki-inline-tool-card {
-            margin: 1.75rem 0;
-            padding: 1.2rem 1.35rem;
-            border-radius: 16px;
-            background: linear-gradient(135deg, rgba(255, 249, 242, 0.96) 0%, rgba(243, 231, 215, 0.88) 100%);
-            border: 1px solid var(--wiki-border-strong);
-            box-shadow: 0 10px 24px rgba(64, 1, 1, 0.05);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .wiki-inline-tool-card__body {
-            flex: 1 1 320px;
-        }
-
-        .wiki-inline-tool-card__eyebrow {
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            color: var(--wiki-highlight);
-            margin-bottom: 0.25rem;
-        }
-
-        .wiki-inline-tool-card__title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--wiki-text);
-            margin: 0 0 0.25rem;
-            line-height: 1.4;
-        }
-
-        .wiki-inline-tool-card__desc {
-            font-size: 0.9rem;
-            color: var(--wiki-muted);
-            margin: 0;
-            line-height: 1.55;
-        }
-
-        .wiki-inline-tool-card__actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            align-items: center;
-        }
-
-        .main-content .wiki-callout-btn {
-            color: var(--wiki-accent-strong);
-            text-decoration: none;
-        }
-
-        .main-content .wiki-callout-btn:hover {
-            color: var(--wiki-highlight);
-            text-decoration: none;
-        }
-
-        .trigram-calc-widget {
-            margin: 1.75rem 0;
-            padding: 1.5rem;
-            border: 1px solid var(--wiki-border-strong);
-            border-radius: 18px;
-            background: linear-gradient(135deg, rgba(255, 253, 249, 0.98) 0%, rgba(247, 242, 232, 0.9) 100%);
-            box-shadow: 0 12px 28px rgba(64, 1, 1, 0.06);
-        }
-
-        .trigram-calc-widget__title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--wiki-text);
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .trigram-calc-widget__desc {
-            font-size: 0.92rem;
-            color: var(--wiki-muted);
-            margin-bottom: 1.25rem;
-            line-height: 1.65;
-        }
-
-        .trigram-calc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .trigram-calc-label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--wiki-accent-strong);
-            margin-bottom: 0.35rem;
-        }
-
-        .trigram-calc-select {
-            width: 100%;
-            padding: 0.6rem 0.75rem;
-            font-size: 0.95rem;
-            border: 1px solid var(--wiki-border-strong);
-            border-radius: 10px;
-            background: var(--wiki-surface);
-            color: var(--wiki-text);
-            outline: none;
-        }
-
-        .trigram-calc-select:focus {
-            border-color: var(--wiki-highlight);
-            box-shadow: 0 0 0 3px var(--wiki-highlight-soft);
-        }
-
-        .trigram-calc-result {
-            background: var(--wiki-surface);
-            border: 1px solid var(--wiki-border);
-            border-radius: 14px;
-            padding: 1.25rem;
-            text-align: center;
-        }
-
-        .trigram-symbol {
-            font-size: 3rem;
-            line-height: 1;
-            color: var(--wiki-highlight);
-            margin-bottom: 0.6rem;
-        }
-
-        .trigram-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--wiki-text);
-            margin-bottom: 0.5rem;
-        }
-
-        .trigram-desc {
-            font-size: 0.95rem;
-            color: var(--wiki-muted);
-            margin-bottom: 1.1rem;
-            line-height: 1.65;
-        }
-
-        .trigram-calc-actions {
-            display: flex;
-            gap: 0.75rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .trigram-btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.6rem 1.25rem;
-            border-radius: 999px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .trigram-detail-link {
-            background: var(--wiki-highlight);
-            color: #fff9f2 !important;
-            border: 1px solid var(--wiki-highlight);
-        }
-
-        .trigram-detail-link:hover {
-            background: var(--wiki-highlight-strong);
-            border-color: var(--wiki-highlight-strong);
-            color: #fffdf9 !important;
-            text-decoration: none;
-        }
-
-        .trigram-secondary-link {
-            background: var(--wiki-accent-soft);
-            color: var(--wiki-accent-strong) !important;
-            border: 1px solid var(--wiki-border-strong);
-        }
-
-        .trigram-secondary-link:hover {
-            background: var(--wiki-surface-strong);
-            color: var(--wiki-highlight) !important;
-            text-decoration: none;
-        }
-
-        .site-cta {
-            max-width: 1200px;
-            margin: 2rem auto 0;
-            padding: 0 2rem;
-        }
-
-        .site-cta-card {
-            background: linear-gradient(135deg, rgba(255, 249, 242, 0.96) 0%, rgba(240, 229, 211, 0.88) 100%);
-            border: 1px solid rgba(217, 201, 175, 0.95);
-            border-radius: 22px;
-            padding: 1.65rem;
-            box-shadow: 0 18px 36px rgba(64, 1, 1, 0.08);
-        }
-
-        .site-cta-card--light {
-            background: rgba(255, 253, 249, 0.9);
-            border-color: rgba(201, 178, 141, 0.8);
-            box-shadow: 0 14px 30px rgba(64, 1, 1, 0.05);
-        }
-
-        .site-cta-eyebrow {
-            display: inline-block;
-            margin-bottom: 0.5rem;
-            color: var(--wiki-highlight);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .site-cta-card h3 {
-            margin-top: 0;
-            margin-bottom: 0.75rem;
-            color: var(--wiki-text);
-        }
-
-        .site-cta-card p {
-            margin: 0 0 1rem;
-            color: var(--wiki-muted);
-        }
-
-        .site-cta-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .site-cta-links a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-            padding: 0 1.1rem;
-            background: rgba(255, 253, 249, 0.92);
-            border: 1px solid rgba(201, 178, 141, 0.92);
-            border-radius: 999px;
-            text-decoration: none;
-            color: var(--wiki-accent-strong);
-            font-weight: 600;
-        }
-
-        .site-cta-links a:hover {
-            border-color: rgba(142, 91, 47, 0.8);
-            background: var(--wiki-accent-soft);
-            color: var(--wiki-highlight);
-            transform: translateY(-1px);
-        }
-
-        .site-cta-links a[data-cta-role="primary"] {
-            background: var(--wiki-highlight);
-            border-color: var(--wiki-highlight);
-            color: #fff9f2;
-            box-shadow: 0 10px 20px rgba(64, 1, 1, 0.12);
-        }
-
-        .site-cta-links a[data-cta-role="primary"]:hover {
-            background: var(--wiki-highlight-strong);
-            border-color: var(--wiki-highlight-strong);
-            color: #fffdf9;
-        }
-
-        .site-cta-note {
-            font-size: 0.95rem;
-            color: var(--wiki-muted);
-        }
-
-        .site-footer {
-            margin-top: 4rem;
-            padding: 2rem 0;
-            text-align: center;
-            color: var(--wiki-muted);
-            background: rgba(247, 242, 232, 0.92);
-            border-top: 1px solid rgba(217, 201, 175, 0.9);
-            box-shadow: 0 -10px 24px rgba(64, 1, 1, 0.04);
-        }
-
-        .footer-links {
-            margin: 1rem 0;
-        }
-
-        .footer-links a {
-            margin: 0 1rem;
-            color: var(--wiki-accent-strong);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer-links a:hover {
-            color: var(--wiki-highlight);
-        }
-
-        @media (max-width: 768px) {
-            .nav-container {
-                padding: 0 1rem;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .nav-menu {
-                width: 100%;
-                justify-content: flex-start;
-            }
-
-            .breadcrumb {
-                padding: 0.65rem 1rem;
-            }
-
-            .main-content {
-                margin-top: 1.25rem;
-                padding: 1.4rem;
-                border-radius: 22px;
-            }
-
-            .site-cta {
-                padding: 0 1rem;
-            }
-        }
-    </style>
-</head>
-
+{% include head.html %}
 <body>
-    <!-- Navigation -->
-    <nav class="main-nav">
-        <div class="nav-container">
-            <a href="{{ '/' | relative_url }}" class="nav-brand">{{ site.title }}</a>
-            <ul class="nav-menu">
-                <li><a href="{{ '/' | relative_url }}">首页</a></li>
-                <li><a href="{{ '/bazi/' | relative_url }}">八字命理</a></li>
-                <li><a href="{{ '/ziwei/' | relative_url }}">紫微斗数</a></li>
-                <li><a href="{{ '/yijing/' | relative_url }}">周易八卦</a></li>
-                <li><a href="{{ '/theory/' | relative_url }}">理论基础</a></li>
-                <li><a href="{{ '/practice/' | relative_url }}">实践指南</a></li>
-                <li><a href="{{ '/ai/' | relative_url }}">AI玄学</a></li>
-                <li><a href="https://tianjiyao.com/zh" target="_blank" rel="noopener" data-cta-slot="nav-main-site">天机爻主站 ↗</a></li>
-            </ul>
-        </div>
-    </nav>
-    
-    <!-- Breadcrumb -->
-    {% if has_auto_breadcrumbs %}
+    {% include header.html %}
+
+    {% if layout_mode != 'home' and has_auto_breadcrumbs %}
     <nav class="breadcrumb" aria-label="面包屑导航">
         <ol>
             {% if page.breadcrumbs and page.breadcrumbs.size >= 2 %}
-            {% for crumb in page.breadcrumbs %}
-            <li>
-                {% if crumb.url and forloop.last == false %}
-                    <a href="{{ crumb.url | relative_url }}">{{ crumb.name }}</a>
-                {% else %}
-                    {{ crumb.name }}
-                {% endif %}
-            </li>
-            {% endfor %}
+                {% for crumb in page.breadcrumbs %}
+                <li>
+                    {% if crumb.url and forloop.last == false %}<a href="{{ crumb.url | relative_url }}">{{ crumb.name }}</a>
+                    {% else %}{{ crumb.name }}{% endif %}
+                </li>
+                {% endfor %}
             {% elsif is_section_hub and section_name != '' %}
-            <li><a href="{{ '/' | relative_url }}">首页</a></li>
-            <li>{{ section_name }}</li>
+                <li><a href="{{ '/' | relative_url }}">首页</a></li>
+                <li>{{ section_name }}</li>
             {% elsif section_name != '' %}
-            <li><a href="{{ '/' | relative_url }}">首页</a></li>
-            <li><a href="{{ section_url | relative_url }}">{{ section_name }}</a></li>
-            <li>{{ current_page_name }}</li>
+                <li><a href="{{ '/' | relative_url }}">首页</a></li>
+                <li><a href="{{ section_url | relative_url }}">{{ section_name }}</a></li>
+                <li>{{ current_page_name }}</li>
             {% else %}
-            <li><a href="{{ '/' | relative_url }}">首页</a></li>
-            <li>{{ current_page_name }}</li>
+                <li><a href="{{ '/' | relative_url }}">首页</a></li>
+                <li>{{ current_page_name }}</li>
             {% endif %}
         </ol>
     </nav>
     {% endif %}
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="project-name">{{ meta_title | default: site.title }}</div>
-        <p class="project-tagline">{{ page_description }}</p>
-        {% unless suppress_site_cta %}
-        <div class="page-header-cta" style="position: relative; z-index: 1; margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 247, 238, 0.16); border: 1px solid rgba(255, 247, 238, 0.28); padding: 0.45rem 1rem; border-radius: 9999px; font-size: 0.875rem;">
-            <span>💡 查阅知识前已有具体问题或出生时间？</span>
-            <a href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="header-cta-primary" style="color: #fff7ee; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;">
-                {{ cta_primary_label }} →
-            </a>
-        </div>
-        {% endunless %}
-    </section>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        {% if is_health_ymyl %}
-        <aside class="ymyl-disclaimer" role="note" aria-label="医疗与健康边界声明">
-            <strong>重要医疗与健康边界声明：</strong>本页内容仅从中国传统文化与压力节律视角作方法科普，<strong>绝不构成任何医疗诊断、检查替代、手术或用药方案建议，也不构成复工医学评估</strong>。如遇身体不适或面临任何健康与医疗决策，请优先前往正规医疗机构并遵循执业医师意见。详见 <a href="{{ '/about.html' | relative_url }}">编校规范与免责声明</a>。
-        </aside>
-        {% endif %}
-        {% if is_article_page and page.date %}
-        <div class="article-meta-bar">
-            <span>编校：{{ page.author | default: site.author }}</span>
-            <span>发布：{{ page.date | date: "%Y-%m-%d" }}</span>
-            <span>更新：{{ page.last_modified_at | default: page.date | date: "%Y-%m-%d" }}</span>
-            <a href="{{ '/about.html' | relative_url }}">编校规范与免责声明</a>
-        </div>
-        {% endif %}
-        {% assign raw_article_content = content %}
-        {% unless suppress_site_cta or page.path == 'index.md' or raw_article_content contains 'wiki-inline-tool-card' %}
-            {% if raw_article_content contains '<h2' %}
-                {% assign h2_segments = raw_article_content | split: '<h2' %}
-                {% if h2_segments.size >= 3 %}
-                    {% capture inline_tool_card %}
-<aside class="wiki-inline-tool-card" aria-label="在线工具入口">
-    <div class="wiki-inline-tool-card__body">
-        <div class="wiki-inline-tool-card__eyebrow">免费在线验证</div>
-        <div class="wiki-inline-tool-card__title">{{ cta_heading }}</div>
-        <p class="wiki-inline-tool-card__desc">{{ cta_description }}</p>
-    </div>
-    <div class="wiki-inline-tool-card__actions">
-        <a class="wiki-callout-btn wiki-callout-btn--primary" href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="inline-tool-card">{{ cta_primary_label }} →</a>
-        {% if cta_secondary_url != blank and cta_secondary_label != blank %}
-        <a class="wiki-callout-btn" href="{{ cta_secondary_url }}" target="_blank" rel="noopener" data-cta-role="secondary" data-cta-slot="inline-tool-card-secondary">{{ cta_secondary_label }}</a>
-        {% endif %}
-    </div>
-</aside>
-                    {% endcapture %}
-                    {{ h2_segments[0] }}<h2{{ h2_segments[1] }}{{ inline_tool_card }}{% for seg in h2_segments offset:2 %}<h2{{ seg }}{% endfor %}
-                {% else %}
-                    {{ raw_article_content }}
-                {% endif %}
-            {% else %}
-                {{ raw_article_content }}
-            {% endif %}
-        {% else %}
-            {{ raw_article_content }}
-        {% endunless %}
+    {% if layout_mode == 'home' %}
+    <main class="wiki-shell wiki-shell--home">
+        <div class="wiki-prose">{{ content }}</div>
     </main>
-
-    {% unless suppress_site_cta %}
-    <section class="site-cta">
-        <div class="site-cta-card{% if cta_mode == 'light' %} site-cta-card--light{% endif %}">
-            <div class="site-cta-eyebrow">下一步动作</div>
-            <h3>{{ cta_heading }}</h3>
-            <p>{{ cta_description }}</p>
-            <div class="site-cta-links">
-                <a href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="global-cta-primary">{{ cta_primary_label }}</a>
-                {% if cta_secondary_url != blank and cta_secondary_label != blank %}
-                <a href="{{ cta_secondary_url }}" target="_blank" rel="noopener" data-cta-role="secondary" data-cta-slot="global-cta-secondary">{{ cta_secondary_label }}</a>
-                {% endif %}
-            </div>
-            <div class="site-cta-note">站内先学方法，主站再做真实排盘、占断或双人验证。</div>
+    {% elsif layout_mode == 'hub' %}
+    <div class="wiki-shell wiki-shell--hub">
+        {% include sidebar.html %}
+        <div class="wiki-prose">
+            {{ prose_header }}
+            {{ content }}
+            {% include faq-section.html %}
         </div>
-    </section>
-    {% endunless %}
+    </div>
+    {% else %}
+    <div class="wiki-shell wiki-shell--article">
+        {% include sidebar.html %}
+        <main class="wiki-prose">
+            {{ prose_header }}
+            {{ content }}
+            {% include faq-section.html %}
+            {% if prev_item or next_item %}
+            <nav class="wiki-prev-next" aria-label="上下篇导航">
+                {% if prev_item %}
+                <a class="wiki-prev-next__link wiki-prev-next__link--prev" href="{{ prev_item.url | relative_url }}">
+                    <span class="wiki-prev-next__dir">← 上一篇</span>
+                    <span class="wiki-prev-next__title">{{ prev_item.title }}</span>
+                </a>
+                {% else %}<span></span>{% endif %}
+                {% if next_item %}
+                <a class="wiki-prev-next__link wiki-prev-next__link--next" href="{{ next_item.url | relative_url }}">
+                    <span class="wiki-prev-next__dir">下一篇 →</span>
+                    <span class="wiki-prev-next__title">{{ next_item.title }}</span>
+                </a>
+                {% endif %}
+            </nav>
+            {% endif %}
+        </main>
+        {% include toc.html %}
+    </div>
+    {% endif %}
 
-    <!-- Footer -->
+    {% include site-cta.html %}
+
     <footer class="site-footer">
         <div class="footer-links">
             <a href="{{ '/about.html' | relative_url }}">关于与编校规范</a>
             <a href="{{ '/practice/scientific-perspective.html' | relative_url }}">理性边界声明</a>
             <a href="{{ '/feed.xml' | relative_url }}">RSS订阅</a>
+            {% unless suppress_site_cta %}
             <a href="https://tianjiyao.com/zh" target="_blank" rel="noopener" data-cta-slot="footer-main-site">天机爻主站</a>
+            {% endunless %}
         </div>
         <p>&copy; {{ 'now' | date: "%Y" }} 天机爻 Wiki 编辑部. 致力于理性整理与传播中国传统文化知识.</p>
         <p><small>本站内容仅用于传统文化研究与学习参考，不构成医疗、法律或投资建议</small></p>
     </footer>
 
-    <script>
-        (function () {
-            var pageMeta = {
-                path: {{ page.url | default: '/' | jsonify }},
-                type: {{ cta_page_kind | jsonify }},
-                section: {{ section_name | default: '首页' | jsonify }},
-                topic: {{ cta_topic | jsonify }}
-            };
-            var trackedHosts = {
-                'tianjiyao.com': true
-            };
-
-            function isMainSiteLink(link) {
-                try {
-                    var url = new URL(link.href, window.location.origin);
-                    return !!trackedHosts[url.hostname];
-                } catch (error) {
-                    return false;
-                }
-            }
-
-            function inferSlot(link) {
-                if (link.dataset.ctaSlot) {
-                    return link.dataset.ctaSlot;
-                }
-                if (link.closest('.main-nav')) {
-                    return 'nav';
-                }
-                if (link.closest('.site-cta')) {
-                    return 'global-cta';
-                }
-                if (link.closest('.site-footer')) {
-                    return 'footer';
-                }
-                return 'content';
-            }
-
-            function decorateLink(link) {
-                var url = new URL(link.href, window.location.origin);
-                var slot = inferSlot(link);
-
-                if (!url.searchParams.get('utm_source')) {
-                    url.searchParams.set('utm_source', 'wiki');
-                    url.searchParams.set('utm_medium', 'internal-referral');
-                    url.searchParams.set('utm_campaign', pageMeta.type);
-                    url.searchParams.set('utm_content', slot);
-                    url.searchParams.set('utm_term', pageMeta.topic);
-                    url.searchParams.set('wiki_page', pageMeta.path);
-                }
-
-                link.href = url.toString();
-            }
-
-            function trackLinkClick(link) {
-                if (typeof window.gtag !== 'function') {
-                    return;
-                }
-
-                var url = new URL(link.href, window.location.origin);
-                window.gtag('event', 'wiki_main_site_click', {
-                    event_category: 'wiki_to_main_site',
-                    event_label: (link.textContent || '').trim(),
-                    link_url: url.toString(),
-                    cta_slot: inferSlot(link),
-                    cta_target: url.pathname,
-                    page_path: pageMeta.path,
-                    page_type: pageMeta.type,
-                    page_section: pageMeta.section,
-                    cta_topic: pageMeta.topic
-                });
-            }
-
-            function decorateLinks(root) {
-                var container = root || document;
-                container.querySelectorAll('a[href]').forEach(function (link) {
-                    if (!isMainSiteLink(link)) {
-                        return;
-                    }
-
-                    decorateLink(link);
-                    if (!link.dataset.wikiTracked) {
-                        link.dataset.wikiTracked = '1';
-                        link.addEventListener('click', function () {
-                            trackLinkClick(link);
-                        });
-                    }
-                });
-            }
-
-            window.decorateTianjiyaoLinks = decorateLinks;
-            decorateLinks(document);
-        })();
-    </script>
-    
+    <script id="wiki-page-meta" type="application/json">{"path":{{ page.url | default: '/' | jsonify }},"type":{{ cta_page_kind | jsonify }},"section":{{ section_name | default: '首页' | jsonify }},"topic":{{ cta_topic | jsonify }},"suppressSiteCta":{% if suppress_site_cta %}true{% else %}false{% endif %} }</script>
+    <script src="{{ '/assets/js/wiki-core.js' | relative_url }}" defer></script>
 </body>
 </html>

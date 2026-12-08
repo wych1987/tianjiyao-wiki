@@ -517,3 +517,180 @@ test('docs/search.json uses layout: null, pre-filters site.pages safely, and emi
     assert.equal(excludedPath.includes('.md'), false, `${excludedPath} must be filtered out by p.path contains '.md'`);
   }
 });
+
+test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMYL, and CTA contracts', () => {
+  const includesDir = path.join(DOCS_DIR, '_includes');
+  const layoutPath = path.join(DOCS_DIR, '_layouts', 'default.html');
+  const requiredIncludes = [
+    'head.html',
+    'header.html',
+    'sidebar.html',
+    'toc.html',
+    'faq-section.html',
+    'site-cta.html',
+  ];
+
+  for (const name of requiredIncludes) {
+    assert.ok(fs.existsSync(path.join(includesDir, name)), `Missing include: docs/_includes/${name}`);
+  }
+  assert.ok(fs.existsSync(layoutPath), 'Missing docs/_layouts/default.html');
+
+  const layoutSrc = fs.readFileSync(layoutPath, 'utf8');
+  const layoutLineCount = layoutSrc.split(/\r?\n/).length;
+  assert.ok(layoutLineCount < 250, `default.html must be < 250 lines, got ${layoutLineCount}`);
+
+  // Balanced Liquid tags across layout and all includes
+  for (const [label, src] of [
+    ['default.html', layoutSrc],
+    ...requiredIncludes.map((n) => [n, fs.readFileSync(path.join(includesDir, n), 'utf8')]),
+  ]) {
+    const openTags = (src.match(/\{%/g) || []).length;
+    const closeTags = (src.match(/%\}/g) || []).length;
+    assert.equal(openTags, closeTags, `${label} has unbalanced Liquid {% %} tags`);
+    const openVars = (src.match(/\{\{/g) || []).length;
+    const closeVars = (src.match(/\}\}/g) || []).length;
+    assert.equal(openVars, closeVars, `${label} has unbalanced Liquid {{ }} tags`);
+  }
+
+  // default.html shell, CTA, nav, YMYL, meta, script, footer contracts
+  for (const inc of requiredIncludes) {
+    assert.ok(layoutSrc.includes(`{% include ${inc} %}`), `default.html must include ${inc}`);
+  }
+  assert.equal(layoutSrc.includes('page-header-cta'), false, 'default.html must NOT render .page-header-cta');
+  assert.equal(layoutSrc.includes('wiki-inline-tool-card'), false, 'default.html must NOT auto-inject .wiki-inline-tool-card');
+  assert.ok(layoutSrc.includes('wiki-shell--home'), 'default.html missing .wiki-shell--home');
+  assert.ok(layoutSrc.includes('wiki-shell--hub'), 'default.html missing .wiki-shell--hub');
+  assert.ok(layoutSrc.includes('wiki-shell--article'), 'default.html missing .wiki-shell--article');
+  assert.ok(layoutSrc.includes('wiki-prev-next'), 'default.html missing .wiki-prev-next');
+  assert.ok(layoutSrc.includes('ymyl-disclaimer'), 'default.html missing .ymyl-disclaimer');
+  assert.ok(layoutSrc.includes('article-meta-bar'), 'default.html missing .article-meta-bar');
+  assert.ok(layoutSrc.includes('site.data.cta_routes'), 'default.html must resolve CTA routes from site.data.cta_routes');
+  assert.ok(layoutSrc.includes("contains '/zh/learn'"), 'default.html must handle legacy /zh/learn hub override');
+  assert.ok(layoutSrc.includes('site.data.nav.modules'), 'default.html must resolve active_module from site.data.nav.modules');
+  assert.ok(layoutSrc.includes('<script id="wiki-page-meta" type="application/json">'), 'default.html missing #wiki-page-meta');
+  assert.match(layoutSrc, /<script\s+src="\{\{\s*'\/assets\/js\/wiki-core\.js'\s*\|\s*relative_url\s*\}\}"\s+defer><\/script>/);
+  assert.match(layoutSrc, /\{%\s*unless suppress_site_cta\s*%\}[\s\S]*footer-main-site[\s\S]*\{%\s*endunless\s*%\}/, 'Footer external link must be suppressed when suppress_site_cta');
+
+  // head.html contracts
+  const headSrc = fs.readFileSync(path.join(includesDir, 'head.html'), 'utf8');
+  for (const token of [
+    'og:type',
+    'twitter:card',
+    '"@type": "Organization"',
+    '"@type": "WebPage"',
+    '"TechArticle"',
+    '"@type": "BreadcrumbList"',
+    '"@type": "FAQPage"',
+    'rel="canonical"',
+    'application/rss+xml',
+    'apple-touch-icon.png',
+    'G-YY5JFZSDNE',
+    '/assets/css/base.css',
+    '/assets/css/tokens.css',
+    '/assets/css/layout.css',
+    '/assets/css/widgets.css',
+  ]) {
+    assert.ok(headSrc.includes(token), `head.html missing ${token}`);
+  }
+
+  // header.html contracts
+  const headerSrc = fs.readFileSync(path.join(includesDir, 'header.html'), 'utf8');
+  for (const token of [
+    'wiki-header',
+    'wiki-nav',
+    'wiki-brand',
+    'wiki-nav-links',
+    'wiki-nav-link',
+    'wiki-nav-actions',
+    'wiki-search-open',
+    'wiki-drawer-toggle',
+    'wiki-main-dropdown',
+    'wiki-main-dropdown-btn',
+    'wiki-main-dropdown-menu',
+    'site.data.nav.main_site_tools',
+    'wiki-main-dropdown__item',
+    'wiki-main-dropdown__label',
+    'wiki-main-dropdown__desc',
+    'wiki-search-modal',
+    'wiki-search-modal__dialog',
+    'wiki-search-modal__head',
+    'data-search-close',
+    'wiki-search-input',
+    'wiki-search-filters',
+    'wiki-search-results',
+    'wiki-drawer',
+    'wiki-drawer__backdrop',
+    'wiki-drawer__panel',
+    'wiki-drawer__header',
+    'wiki-drawer-close',
+  ]) {
+    assert.ok(headerSrc.includes(token), `header.html missing ${token}`);
+  }
+  assert.match(headerSrc, /id="wiki-main-dropdown-menu"[^>]*\bhidden\b/);
+  assert.match(headerSrc, /id="wiki-search-modal"[^>]*\bhidden\b/);
+  assert.match(headerSrc, /id="wiki-drawer"[^>]*\bhidden\b/);
+  assert.equal(headerSrc.includes('wiki-sidebar'), false, 'header.html (#wiki-drawer) must never use .wiki-sidebar');
+  const dropdownMatches = headerSrc.match(/\{%\s*unless suppress_site_cta\s*%\}[\s\S]*?wiki-main-dropdown[\s\S]*?\{%\s*endunless\s*%\}/);
+  assert.ok(dropdownMatches, 'header.html must guard .wiki-main-dropdown with {% unless suppress_site_cta %}');
+
+  // sidebar.html contracts
+  const sidebarSrc = fs.readFileSync(path.join(includesDir, 'sidebar.html'), 'utf8');
+  for (const token of [
+    '<aside class="wiki-sidebar"',
+    'wiki-sidebar__title',
+    'wiki-sidebar__group',
+    'wiki-sidebar__group-label',
+    'wiki-sidebar__list',
+    'wiki-sidebar__link',
+    'is-active',
+    'wiki-sidebar__badge',
+  ]) {
+    assert.ok(sidebarSrc.includes(token), `sidebar.html missing ${token}`);
+  }
+
+  // toc.html contracts
+  const tocSrc = fs.readFileSync(path.join(includesDir, 'toc.html'), 'utf8');
+  for (const token of [
+    '<aside class="wiki-toc"',
+    'wiki-toc__title',
+    '本页大纲',
+    'id="wiki-toc-list"',
+    'toc-mini-cta',
+    'toc-mini-cta__btn',
+    'data-cta-slot="toc-mini"',
+  ]) {
+    assert.ok(tocSrc.includes(token), `toc.html missing ${token}`);
+  }
+  assert.match(tocSrc, /\{%\s*unless suppress_site_cta\s*%\}[\s\S]*toc-mini-cta[\s\S]*\{%\s*endunless\s*%\}/);
+
+  // faq-section.html contracts
+  const faqSrc = fs.readFileSync(path.join(includesDir, 'faq-section.html'), 'utf8');
+  for (const token of [
+    'wiki-faq-list',
+    'wiki-faq-list__heading',
+    '常见问题解答',
+    'wiki-faq-item',
+    'wiki-faq-item__answer',
+    'page.faqs',
+    "raw_article_content contains '常见问题'",
+    "raw_article_content contains 'FAQ'",
+    'page.hide_auto_faq',
+  ]) {
+    assert.ok(faqSrc.includes(token), `faq-section.html missing ${token}`);
+  }
+
+  // site-cta.html contracts
+  const siteCtaSrc = fs.readFileSync(path.join(includesDir, 'site-cta.html'), 'utf8');
+  for (const token of [
+    'site-cta',
+    'site-cta-card',
+    'site-cta-card--light',
+    "cta_mode == 'light'",
+    "cta_secondary_type == 'internal'",
+    'cta_secondary_url | relative_url',
+  ]) {
+    assert.ok(siteCtaSrc.includes(token), `site-cta.html missing ${token}`);
+  }
+  assert.match(siteCtaSrc, /\{%\s*unless suppress_site_cta\s*%\}[\s\S]*site-cta-card[\s\S]*\{%\s*endunless\s*%\}/);
+  assert.match(siteCtaSrc, /cta_secondary_type == 'internal'[\s\S]*?href="\{\{\s*cta_secondary_url\s*\|\s*relative_url\s*\}\}"(?![^>]*target="_blank")/);
+});

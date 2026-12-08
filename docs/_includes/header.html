@@ -1,0 +1,109 @@
+<header class="wiki-header">
+    <nav class="wiki-nav" aria-label="主导航">
+        <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.title }}</a>
+
+        <ul class="wiki-nav-links">
+            <li>
+                <a href="{{ '/' | relative_url }}" class="wiki-nav-link{% if page.path == 'index.md' %} is-active{% endif %}">首页</a>
+            </li>
+            {% for mod in site.data.nav.modules %}
+            <li>
+                <a href="{{ mod.url | relative_url }}" class="wiki-nav-link{% if section_slug == mod.slug %} is-active{% endif %}">{{ mod.title }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="wiki-nav-actions">
+            <button type="button" id="wiki-search-open" aria-label="打开站内搜索">
+                <span>搜索</span>
+                <kbd class="wiki-kbd">⌘K</kbd>
+            </button>
+
+            {% unless suppress_site_cta %}
+            <div class="wiki-main-dropdown">
+                <button type="button" id="wiki-main-dropdown-btn" aria-expanded="false" aria-controls="wiki-main-dropdown-menu" aria-haspopup="true">
+                    主站工具 ▾
+                </button>
+                <div id="wiki-main-dropdown-menu" hidden role="menu">
+                    {% for tool in site.data.nav.main_site_tools %}
+                    <a class="wiki-main-dropdown__item" href="{{ tool.url }}" target="_blank" rel="noopener" role="menuitem" data-cta-slot="{{ tool.slot | default: 'nav-dropdown' }}" data-tool-id="{{ tool.id }}">
+                        <span class="wiki-main-dropdown__label">{{ tool.label }} ↗</span>
+                        <span class="wiki-main-dropdown__desc">{{ tool.desc }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endunless %}
+
+            <button type="button" id="wiki-drawer-toggle" aria-label="打开导航抽屉" aria-expanded="false" aria-controls="wiki-drawer">☰</button>
+        </div>
+    </nav>
+</header>
+
+<div id="wiki-search-modal" class="wiki-search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="wiki-search-modal__dialog">
+        <div class="wiki-search-modal__head">
+            <input type="search" id="wiki-search-input" placeholder="搜索八字、紫微、六爻、术语或专题..." autocomplete="off" aria-label="搜索 Wiki 内容">
+            <button type="button" data-search-close aria-label="关闭搜索">✕</button>
+        </div>
+        <div id="wiki-search-filters" role="tablist" aria-label="按模块筛选"></div>
+        <div id="wiki-search-results" role="region" aria-live="polite"></div>
+    </div>
+</div>
+
+<div id="wiki-drawer" class="wiki-drawer" hidden role="dialog" aria-modal="true" aria-label="移动端导航">
+    <div class="wiki-drawer__backdrop" data-drawer-close></div>
+    <div class="wiki-drawer__panel">
+        <div class="wiki-drawer__header">
+            <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.title }}</a>
+            <button type="button" id="wiki-drawer-close" aria-label="关闭导航抽屉">✕</button>
+        </div>
+        <nav class="wiki-drawer__nav" aria-label="移动端目录">
+            <div class="wiki-drawer__group">
+                <div class="wiki-drawer__group-label">知识模块</div>
+                <ul class="wiki-drawer__list">
+                    <li><a class="wiki-drawer__link{% if page.path == 'index.md' %} is-active{% endif %}" href="{{ '/' | relative_url }}">首页</a></li>
+                    {% for mod in site.data.nav.modules %}
+                    <li><a class="wiki-drawer__link{% if section_slug == mod.slug %} is-active{% endif %}" href="{{ mod.url | relative_url }}">{{ mod.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            {% if active_module %}
+            <div class="wiki-drawer__group">
+                <div class="wiki-drawer__group-label">{{ active_module.title }}目录</div>
+                {% for grp in active_module.groups %}
+                <div class="wiki-drawer__subgroup">
+                    <div class="wiki-drawer__subgroup-label">{{ grp.label }}</div>
+                    <ul class="wiki-drawer__list">
+                        {% for item in grp.items %}
+                        <li>
+                            <a class="wiki-drawer__link{% if item.path == page.path %} is-active{% endif %}" href="{{ item.url | relative_url }}">
+                                <span>{{ item.title }}</span>
+                                {% if item.level %}<span class="wiki-drawer__badge">{{ item.level }}</span>{% endif %}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% unless suppress_site_cta %}
+            <div class="wiki-drawer__group">
+                <div class="wiki-drawer__group-label">主站实操工具</div>
+                <ul class="wiki-drawer__list">
+                    {% for tool in site.data.nav.main_site_tools %}
+                    <li>
+                        <a class="wiki-drawer__link" href="{{ tool.url }}" target="_blank" rel="noopener" data-cta-slot="drawer-{{ tool.id }}">
+                            <span>{{ tool.label }} ↗</span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endunless %}
+        </nav>
+    </div>
+</div>
