@@ -1,6 +1,6 @@
 <header class="wiki-header">
     <nav class="wiki-nav" aria-label="主导航">
-        <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.title }}</a>
+        <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.short_title | default: '天机爻 Wiki' }}</a>
 
         <ul class="wiki-nav-links">
             <li>
@@ -8,13 +8,14 @@
             </li>
             {% for mod in site.data.nav.modules %}
             <li>
-                <a href="{{ mod.url | relative_url }}" class="wiki-nav-link{% if section_slug == mod.slug %} is-active{% endif %}">{{ mod.title }}</a>
+                <a href="{{ mod.url | relative_url }}" class="wiki-nav-link{% if section_slug == mod.slug %} is-active{% endif %}">{{ mod.short_title | default: mod.title }}</a>
             </li>
             {% endfor %}
         </ul>
 
         <div class="wiki-nav-actions">
-            <button type="button" id="wiki-search-open" aria-label="打开站内搜索">
+            <button type="button" id="wiki-search-open" aria-label="打开站内搜索" aria-expanded="false" aria-controls="wiki-search-modal">
+                <span aria-hidden="true">🔍</span>
                 <span>搜索</span>
                 <kbd class="wiki-kbd">⌘K</kbd>
             </button>
@@ -40,13 +41,13 @@
     </nav>
 </header>
 
-<div id="wiki-search-modal" class="wiki-search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+<div id="wiki-search-modal" class="wiki-search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索" data-search-url="{{ '/search.json' | relative_url }}">
     <div class="wiki-search-modal__dialog">
         <div class="wiki-search-modal__head">
             <input type="search" id="wiki-search-input" placeholder="搜索八字、紫微、六爻、术语或专题..." autocomplete="off" aria-label="搜索 Wiki 内容">
             <button type="button" data-search-close aria-label="关闭搜索">✕</button>
         </div>
-        <div id="wiki-search-filters" role="tablist" aria-label="按模块筛选"></div>
+        <div id="wiki-search-filters" role="group" aria-label="按模块筛选"></div>
         <div id="wiki-search-results" role="region" aria-live="polite"></div>
     </div>
 </div>
@@ -55,7 +56,7 @@
     <div class="wiki-drawer__backdrop" data-drawer-close></div>
     <div class="wiki-drawer__panel">
         <div class="wiki-drawer__header">
-            <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.title }}</a>
+            <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.short_title | default: '天机爻 Wiki' }}</a>
             <button type="button" id="wiki-drawer-close" aria-label="关闭导航抽屉">✕</button>
         </div>
         <nav class="wiki-drawer__nav" aria-label="移动端目录">

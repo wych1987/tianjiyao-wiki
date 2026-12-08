@@ -7,7 +7,13 @@
         <div class="site-cta-links">
             <a href="{{ cta_primary_url }}" target="_blank" rel="noopener" data-cta-role="primary" data-cta-slot="global-cta-primary">{{ cta_primary_label }}</a>
             {% if cta_secondary_url != blank and cta_secondary_label != blank %}
+                {% assign is_internal_secondary = false %}
                 {% if cta_secondary_type == 'internal' %}
+                    {% unless cta_secondary_url contains '://' %}
+                        {% assign is_internal_secondary = true %}
+                    {% endunless %}
+                {% endif %}
+                {% if is_internal_secondary %}
             <a href="{{ cta_secondary_url | relative_url }}" data-cta-role="secondary" data-cta-slot="global-cta-secondary">{{ cta_secondary_label }}</a>
                 {% else %}
             <a href="{{ cta_secondary_url }}" target="_blank" rel="noopener" data-cta-role="secondary" data-cta-slot="global-cta-secondary">{{ cta_secondary_label }}</a>

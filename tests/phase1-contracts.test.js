@@ -687,10 +687,38 @@ test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMY
     'site-cta-card--light',
     "cta_mode == 'light'",
     "cta_secondary_type == 'internal'",
+    "cta_secondary_url contains '://'",
     'cta_secondary_url | relative_url',
   ]) {
     assert.ok(siteCtaSrc.includes(token), `site-cta.html missing ${token}`);
   }
   assert.match(siteCtaSrc, /\{%\s*unless suppress_site_cta\s*%\}[\s\S]*site-cta-card[\s\S]*\{%\s*endunless\s*%\}/);
   assert.match(siteCtaSrc, /cta_secondary_type == 'internal'[\s\S]*?href="\{\{\s*cta_secondary_url\s*\|\s*relative_url\s*\}\}"(?![^>]*target="_blank")/);
+
+  // Fix Round 1 regression assertions
+  assert.ok(headerSrc.includes("site.short_title | default: '天机爻 Wiki'"), 'header.html must use site.short_title for brand');
+  assert.ok(headerSrc.includes('mod.short_title | default: mod.title'), 'header.html must use mod.short_title for nav links');
+  assert.match(headerSrc, /id="wiki-search-open"[^>]*aria-expanded="false"[^>]*aria-controls="wiki-search-modal"/);
+  assert.match(headerSrc, /id="wiki-search-filters"[^>]*role="group"/);
+  assert.match(headerSrc, /id="wiki-search-modal"[^>]*data-search-url=/);
+
+  assert.ok(layoutSrc.includes("layout_mode == 'hub' or active_module == nil"), 'default.html must route active_module == nil (about/404) out of 3-col article grid');
+  assert.ok(layoutSrc.includes('wiki-shell--solo'), 'default.html must add wiki-shell--solo when active_module is nil');
+  assert.match(layoutSrc, /wiki-shell--hub[\s\S]*?<main class="wiki-prose">/, 'hub mode must use <main class="wiki-prose">');
+  assert.equal(layoutSrc.includes('<span></span>'), false, 'default.html must not emit empty <span></span> spacer in .wiki-prev-next');
+  assert.match(layoutSrc, /elsif page\.cta_secondary_url != blank[\s\S]*?page\.cta_secondary_type \| default: 'external'/);
+
+  assert.ok(tocSrc.includes('<ul id="wiki-toc-list"></ul>'), 'toc.html must use <ul id="wiki-toc-list"></ul> inside <nav>');
+
+  const layoutCss = fs.readFileSync(path.join(DOCS_DIR, 'assets', 'css', 'layout.css'), 'utf8');
+  for (const cssToken of [
+    '.wiki-drawer__list',
+    '.wiki-drawer__link',
+    '.wiki-drawer__badge',
+    '.wiki-shell > .wiki-sidebar',
+    '.wiki-shell--hub.wiki-shell--solo',
+    '.wiki-prev-next__link--next:only-child',
+  ]) {
+    assert.ok(layoutCss.includes(cssToken), `layout.css missing ${cssToken}`);
+  }
 });

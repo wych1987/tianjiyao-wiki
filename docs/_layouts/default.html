@@ -48,16 +48,21 @@
 {% assign cta_description = page.cta_description | default: fallback_route.cta_description %}
 {% assign cta_primary_url = page.cta_primary_url | default: fallback_route.cta_primary_url %}
 {% assign cta_primary_label = page.cta_primary_label | default: fallback_route.cta_primary_label %}
-{% assign cta_secondary_type = page.cta_secondary_type | default: fallback_route.cta_secondary_type | default: 'external' %}
-{% assign cta_secondary_url = page.cta_secondary_url | default: fallback_route.cta_secondary_url %}
-{% assign cta_secondary_label = page.cta_secondary_label | default: fallback_route.cta_secondary_label %}
-{% assign cta_topic = page.cta_topic | default: fallback_route.cta_topic | default: section_slug | default: 'general' %}
-{% assign cta_mode = page.cta_mode | default: fallback_route.cta_mode | default: 'standard' %}
 {% if layout_mode == 'hub' and page.cta_secondary_url contains '/zh/learn' and exact_route.cta_secondary_type == 'internal' %}
-    {% assign cta_secondary_type = exact_route.cta_secondary_type %}
     {% assign cta_secondary_url = exact_route.cta_secondary_url %}
     {% assign cta_secondary_label = exact_route.cta_secondary_label %}
+    {% assign cta_secondary_type = exact_route.cta_secondary_type %}
+{% elsif page.cta_secondary_url != blank %}
+    {% assign cta_secondary_url = page.cta_secondary_url %}
+    {% assign cta_secondary_label = page.cta_secondary_label | default: fallback_route.cta_secondary_label %}
+    {% assign cta_secondary_type = page.cta_secondary_type | default: 'external' %}
+{% else %}
+    {% assign cta_secondary_url = fallback_route.cta_secondary_url %}
+    {% assign cta_secondary_label = page.cta_secondary_label | default: fallback_route.cta_secondary_label %}
+    {% assign cta_secondary_type = fallback_route.cta_secondary_type | default: 'external' %}
 {% endif %}
+{% assign cta_topic = page.cta_topic | default: fallback_route.cta_topic | default: section_slug | default: 'general' %}
+{% assign cta_mode = page.cta_mode | default: fallback_route.cta_mode | default: 'standard' %}
 {% assign active_module = nil %}
 {% if section_slug != '' %}
     {% for mod in site.data.nav.modules %}
@@ -136,14 +141,14 @@
     <main class="wiki-shell wiki-shell--home">
         <div class="wiki-prose">{{ content }}</div>
     </main>
-    {% elsif layout_mode == 'hub' %}
-    <div class="wiki-shell wiki-shell--hub">
+    {% elsif layout_mode == 'hub' or active_module == nil %}
+    <div class="wiki-shell wiki-shell--hub{% unless active_module %} wiki-shell--solo{% endunless %}">
         {% include sidebar.html %}
-        <div class="wiki-prose">
+        <main class="wiki-prose">
             {{ prose_header }}
             {{ content }}
             {% include faq-section.html %}
-        </div>
+        </main>
     </div>
     {% else %}
     <div class="wiki-shell wiki-shell--article">
@@ -159,7 +164,7 @@
                     <span class="wiki-prev-next__dir">← 上一篇</span>
                     <span class="wiki-prev-next__title">{{ prev_item.title }}</span>
                 </a>
-                {% else %}<span></span>{% endif %}
+                {% endif %}
                 {% if next_item %}
                 <a class="wiki-prev-next__link wiki-prev-next__link--next" href="{{ next_item.url | relative_url }}">
                     <span class="wiki-prev-next__dir">下一篇 →</span>
