@@ -283,6 +283,138 @@
     text-decoration: none;
 }
 
+/* Interactive problem-to-system router widget */
+.system-router__fallback {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+    color: var(--wiki-muted);
+}
+
+.system-router__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.system-router__label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.5rem;
+}
+
+.system-router__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.system-router__pill {
+    appearance: none;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    padding: 0.48rem 0.95rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.system-router__pill:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.system-router__pill:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.system-router__pill.is-active,
+.system-router__pill[aria-checked="true"] {
+    background: var(--wiki-highlight);
+    border-color: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.system-router__result {
+    text-align: left;
+}
+
+.system-router__badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.system-router__badge--ymyl {
+    background: rgba(166, 65, 65, 0.12);
+    color: var(--wiki-highlight-strong);
+}
+
+.system-router__result-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--wiki-text);
+    margin-bottom: 0.45rem;
+}
+
+.system-router__result-reason {
+    margin: 0 0 0.95rem;
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: var(--wiki-muted);
+}
+
+.system-router__warning {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    border-left: 4px solid var(--wiki-accent-strong);
+    background: rgba(247, 242, 232, 0.85);
+    color: var(--wiki-text);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.system-router__disclaimer {
+    margin-bottom: 1rem;
+}
+
+.system-router__steps-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.55rem;
+}
+
+.system-router__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.system-router__actions {
+    margin-top: 1rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--wiki-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
 /* FAQ Accordion Section */
 .wiki-faq-list {
     margin: 2rem 0 0;

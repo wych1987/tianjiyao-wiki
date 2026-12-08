@@ -725,8 +725,15 @@ test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMY
 
 test('Task 5: homepage portal, bagua dedup, YMYL inline scrub, link fixes, root theme, and dead binary cleanup', () => {
   // 1. docs/index.md portal structure & layout_mode + Kramdown safety
-  const { fm: homeFm, body: homeBody } = parseFrontmatter(path.join(DOCS_DIR, 'index.md'));
+  const expandWidgetIncludes = (body) =>
+    body.replace(/\{%\s*include\s+(widgets\/[^\s%]+)\s*%\}/g, (_, relInclude) =>
+      fs.readFileSync(path.join(DOCS_DIR, '_includes', relInclude), 'utf8')
+    );
+
+  const { fm: homeFm, body: rawHomeBody } = parseFrontmatter(path.join(DOCS_DIR, 'index.md'));
+  const homeBody = expandWidgetIncludes(rawHomeBody);
   assert.equal(homeFm.layout_mode, 'home', 'docs/index.md must set layout_mode: home');
+  assert.ok(rawHomeBody.includes('{% include widgets/system-router.html %}'), 'docs/index.md must include widgets/system-router.html');
   assert.ok(homeBody.includes('wiki-module-grid'), 'docs/index.md body must contain .wiki-module-grid');
   assert.ok(homeBody.includes('wiki-tool-matrix'), 'docs/index.md body must contain .wiki-tool-matrix');
   assert.ok(homeBody.includes('id="wiki-system-router-mount"'), 'docs/index.md body must contain #wiki-system-router-mount');

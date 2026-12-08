@@ -25,17 +25,7 @@ last_modified_at: 2026-12-08
 
 ## 🧭 按你的目标快速选路
 
-<div id="wiki-system-router-mount" data-widget="system-router" markdown="1">
-<div class="trigram-calc-widget" markdown="1">
-<div class="trigram-calc-widget__title" markdown="span">🧭 **不知道先看哪套体系？** 按你当下最关心的问题直接进入对应路径</div>
-
-- **看长期结构与大运节律**：[八字命理中心](bazi/index.md) · [紫微斗数中心](ziwei/index.md)
-- **看眼前具体事件与抉择**：[周易六爻中心](yijing/index.md) · [体系选择指南](practice/system-selection-guide.md)
-- **看关系互动与双人合盘**：[婚姻关系专题导航](practice/marriage-topic-navigation.md)
-- **先确认科学性与使用边界**：[命理的科学性与边界](practice/scientific-perspective.md)
-
-</div>
-</div>
+{% include widgets/system-router.html %}
 
 ## 📚 六大知识模块（160 篇体系化内容）
 
