@@ -7,25 +7,25 @@
         bazi: {
             title: '八字排盘工具',
             desc: '输入出生时间，一键生成四柱八字、十神与大运流年',
-            href: 'https://tianjiyao.com/bazi',
+            href: 'https://tianjiyao.com/zh/bazi',
             cta: '立即免费排盘 →'
         },
         ziwei: {
             title: '紫微斗数星盘',
             desc: '在线排出十二宫星曜分布、庙旺落陷与四化飞星',
-            href: 'https://tianjiyao.com/ziwei',
+            href: 'https://tianjiyao.com/zh/ziwei',
             cta: '打开紫微星盘 →'
         },
         liuyao: {
             title: '六爻在线起卦',
             desc: '支持铜钱、数字与时间起卦，自动装卦纳甲六亲',
-            href: 'https://tianjiyao.com/liuyao',
+            href: 'https://tianjiyao.com/zh/ai-divination',
             cta: '立即在线起卦 →'
         },
         hepan: {
             title: '双人合盘 / 合婚测算',
             desc: '查看双方命盘五行互补、关系张力与流年互动',
-            href: 'https://tianjiyao.com/hepan',
+            href: 'https://tianjiyao.com/zh/hepan',
             cta: '前往合盘测算 →'
         }
     };
@@ -34,8 +34,10 @@
         { id: 'all', label: '全部' },
         { id: 'bazi', label: '八字' },
         { id: 'ziwei', label: '紫微' },
-        { id: 'liuyao', label: '六爻' },
-        { id: 'hepan', label: '合盘' }
+        { id: 'yijing', label: '周易' },
+        { id: 'theory', label: '理论' },
+        { id: 'practice', label: '实践' },
+        { id: 'ai', label: 'AI' }
     ];
 
     function normalizeFaqText(faq) {
@@ -131,7 +133,14 @@
 
     function matchesSectionFilter(item, normalizedFilter) {
         if (!normalizedFilter) return true;
-        var candidates = [item.section, item.sectionKey, item.section_key, item.category];
+        var candidates = [
+            item.section_slug,
+            item.sectionSlug,
+            item.section,
+            item.sectionKey,
+            item.section_key,
+            item.category
+        ];
         return candidates.some(function (val) {
             return val && String(val).trim().toLowerCase() === normalizedFilter;
         });
@@ -462,10 +471,28 @@
         return banner;
     }
 
+    function sanitizeResultUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return '#';
+        var trimmed = rawUrl.trim();
+        if (!trimmed) return '#';
+        if (trimmed.charAt(0) === '/' && trimmed.charAt(1) !== '/') {
+            return trimmed;
+        }
+        try {
+            var parsed = new URL(trimmed);
+            if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                return trimmed;
+            }
+        } catch (_) {
+            return '#';
+        }
+        return '#';
+    }
+
     function createSearchResultNode(item) {
         var link = document.createElement('a');
         link.className = 'wiki-search-result';
-        link.href = item.url || '#';
+        link.href = sanitizeResultUrl(item.url);
 
         var titleEl = document.createElement('div');
         titleEl.className = 'wiki-search-result__title';
@@ -537,7 +564,8 @@
         var outcome = searchItems(items, query, searchState.activeFilter);
         var meta = readPageMeta();
 
-        if (outcome.intentToolBanner && meta.suppressSiteCta !== true) {
+        var showIntentBanner = Boolean(outcome.intentToolBanner && meta.suppressSiteCta !== true);
+        if (showIntentBanner) {
             var banner = createIntentBanner(outcome.intentToolBanner);
             if (banner) {
                 resultsEl.appendChild(banner);
@@ -557,14 +585,15 @@
 
         decorateLinks(resultsEl);
 
+        var trackedIntentTool = showIntentBanner ? outcome.intentToolBanner : 'none';
         if (shouldTrackImmediate) {
             if (searchState.trackTimer) {
                 clearTimeout(searchState.trackTimer);
                 searchState.trackTimer = null;
             }
-            emitSearchQuery(query, outcome.results.length, outcome.intentToolBanner);
+            emitSearchQuery(query, outcome.results.length, trackedIntentTool);
         } else {
-            scheduleSearchTrack(query, outcome.results.length, outcome.intentToolBanner);
+            scheduleSearchTrack(query, outcome.results.length, trackedIntentTool);
         }
     }
 
@@ -627,10 +656,24 @@
         if (!modal) return;
 
         document.querySelectorAll('[data-search-close]').forEach(function (closeEl) {
-            closeEl.addEventListener('click', function () {
+            var isBackdropContainer =
+                closeEl === modal ||
+                (typeof closeEl.querySelector === 'function' && Boolean(closeEl.querySelector('.wiki-search-modal__dialog')));
+            closeEl.addEventListener('click', function (e) {
+                if (isBackdropContainer && e && e.target !== closeEl) {
+                    return;
+                }
                 closeSearch();
             });
         });
+
+        if (!modal.hasAttribute('data-search-close')) {
+            modal.addEventListener('click', function (e) {
+                if (e && e.target === modal) {
+                    closeSearch();
+                }
+            });
+        }
 
         if (filtersEl && filtersEl.children.length === 0) {
             DEFAULT_FILTERS.forEach(function (f) {

@@ -51,14 +51,17 @@ test('scoreSearchItem ranks exact title above prefix/substring, keywords, faqs, 
     assert.equal(summaryScore, 2);
 });
 
-test('searchItems filters by sectionFilter, sorts descending, and detects intentToolBanner', () => {
+test('searchItems filters by section_slug across all 6 modules, sorts descending, and detects intentToolBanner', () => {
     const { searchItems } = loadPureExports();
 
     const items = [
-        { title: '紫微排盘基础', section: 'ziwei', keywords: ['排盘'], summary: '紫微命盘', url: '/ziwei/pan/' },
-        { title: '八字基础总览', section: 'bazi', keywords: ['排盘'], summary: '算八字先学干支', url: '/bazi/intro/' },
-        { title: '排盘', section: 'bazi', keywords: ['四柱'], summary: '四柱八字排盘', url: '/bazi/paipan/' },
-        { title: '六爻起卦指南', section: 'liuyao', keywords: ['起卦'], summary: '铜钱占卜', url: '/liuyao/qigua/' }
+        { title: '紫微排盘基础', section: '紫微斗数', section_slug: 'ziwei', keywords: ['排盘'], summary: '紫微命盘', url: '/ziwei/pan/' },
+        { title: '八字基础总览', section: '八字命理', section_slug: 'bazi', keywords: ['排盘'], summary: '算八字先学干支', url: '/bazi/intro/' },
+        { title: '排盘', section: '八字命理', section_slug: 'bazi', keywords: ['四柱'], summary: '四柱八字排盘', url: '/bazi/paipan/' },
+        { title: '周易起卦指南', section: '周易', section_slug: 'yijing', keywords: ['起卦', '核心'], summary: '铜钱占卜核心', url: '/yijing/qigua/' },
+        { title: '五行生克核心理论', section: '核心理论', section_slug: 'theory', keywords: ['核心'], summary: '阴阳五行基础', url: '/theory/wuxing/' },
+        { title: '命理实战案例核心', section: '实战应用', section_slug: 'practice', keywords: ['核心'], summary: '流年断事实践', url: '/practice/case/' },
+        { title: 'AI 辅助核心方法', section: 'AI占卜', section_slug: 'ai', keywords: ['核心'], summary: 'AI 排盘与起卦', url: '/ai/prompt/' }
     ];
 
     const filteredBazi = searchItems(items, '排盘', 'bazi');
@@ -67,11 +70,17 @@ test('searchItems filters by sectionFilter, sorts descending, and detects intent
     assert.equal(filteredBazi.results[0].url, '/bazi/paipan/');
     assert.equal(filteredBazi.results[1].url, '/bazi/intro/');
 
+    assert.deepEqual(searchItems(items, '排盘', 'ziwei').results.map((r) => r.section_slug), ['ziwei']);
+    assert.deepEqual(searchItems(items, '核心', 'yijing').results.map((r) => r.section_slug), ['yijing']);
+    assert.deepEqual(searchItems(items, '核心', 'theory').results.map((r) => r.section_slug), ['theory']);
+    assert.deepEqual(searchItems(items, '核心', 'practice').results.map((r) => r.section_slug), ['practice']);
+    assert.deepEqual(searchItems(items, '核心', 'ai').results.map((r) => r.section_slug), ['ai']);
+
     const allSections = searchItems(items, '排盘', 'all');
-    assert.equal(allSections.results.length, 3);
+    assert.equal(allSections.results.length, 4);
 
     const noFilter = searchItems(items, '排盘');
-    assert.equal(noFilter.results.length, 3);
+    assert.equal(noFilter.results.length, 4);
 
     assert.equal(searchItems(items, '算八字', 'all').intentToolBanner, 'bazi');
     assert.equal(searchItems(items, '四柱', 'all').intentToolBanner, 'bazi');
@@ -408,8 +417,9 @@ function createFakeDom({ pageMeta = {}, suppressSiteCta = false, searchIndex = [
     drawer.appendChild(drawerLink);
     body.appendChild(drawer);
 
-    const searchModal = new FakeElement('div', { id: 'wiki-search-modal', hidden: true });
-    const searchBackdrop = new FakeElement('div', { class: 'wiki-search-modal__backdrop', 'data-search-close': '' });
+    const searchModal = new FakeElement('div', { id: 'wiki-search-modal', class: 'wiki-search-modal', hidden: true, 'data-search-close': '' });
+    const searchDialog = new FakeElement('div', { class: 'wiki-search-modal__dialog' });
+    const searchCloseBtn = new FakeElement('button', { class: 'wiki-search-modal__close', 'data-search-close': '', textContent: '×' });
     const searchInput = new FakeElement('input', { id: 'wiki-search-input' });
     const searchFilters = new FakeElement('div', { id: 'wiki-search-filters' });
     const filterAll = new FakeElement('button', { class: 'wiki-search-filter-btn is-active', 'data-section': 'all', textContent: '全部' });
@@ -417,10 +427,11 @@ function createFakeDom({ pageMeta = {}, suppressSiteCta = false, searchIndex = [
     searchFilters.appendChild(filterAll);
     searchFilters.appendChild(filterBazi);
     const searchResults = new FakeElement('div', { id: 'wiki-search-results' });
-    searchModal.appendChild(searchBackdrop);
-    searchModal.appendChild(searchInput);
-    searchModal.appendChild(searchFilters);
-    searchModal.appendChild(searchResults);
+    searchDialog.appendChild(searchCloseBtn);
+    searchDialog.appendChild(searchInput);
+    searchDialog.appendChild(searchFilters);
+    searchDialog.appendChild(searchResults);
+    searchModal.appendChild(searchDialog);
     body.appendChild(searchModal);
 
     const prose = new FakeElement('article', { class: 'wiki-prose' });
@@ -520,7 +531,8 @@ function createFakeDom({ pageMeta = {}, suppressSiteCta = false, searchIndex = [
         elements: {
             searchOpenBtn,
             searchModal,
-            searchBackdrop,
+            searchDialog,
+            searchCloseBtn,
             searchInput,
             searchFilters,
             filterBazi,
@@ -651,10 +663,12 @@ test('browser runtime TOC scroll-spy skips aside/nav/widget headings, deduplicat
     });
 });
 
-test('browser runtime search modal lazy-fetches /search.json once, handles shortcuts, emits wiki_search_query, and respects suppressSiteCta', async () => {
+test('browser runtime search modal lazy-fetches /search.json once, guards backdrop/URLs, emits /zh/ intent banners, and respects suppressSiteCta', async () => {
     const sampleIndex = [
-        { title: '八字排盘', section: 'bazi', keywords: ['排盘'], faqs: [], summary: '快速排盘', url: '/bazi/paipan/' },
-        { title: '紫微排盘', section: 'ziwei', keywords: ['排盘'], faqs: [], summary: '星盘排盘', url: '/ziwei/paipan/' }
+        { title: '八字排盘', section: '八字命理', section_slug: 'bazi', keywords: ['排盘'], faqs: [], summary: '快速排盘', url: '/bazi/paipan/' },
+        { title: '紫微排盘', section: '紫微斗数', section_slug: 'ziwei', keywords: ['排盘'], faqs: [], summary: '星盘排盘', url: '/ziwei/paipan/' },
+        { title: '危险链接测试', section: '周易', section_slug: 'yijing', keywords: ['起卦'], faqs: [], summary: 'XSS过滤', url: 'javascript:alert(1)' },
+        { title: '合盘测试', section: '实战应用', section_slug: 'practice', keywords: ['合婚'], faqs: [], summary: '双人合盘', url: '//evil.com/phish' }
     ];
 
     await withFakeBrowser({ suppressSiteCta: false, searchIndex: sampleIndex }, async ({ doc, fetchCalls, gtagEvents, elements }) => {
@@ -663,9 +677,16 @@ test('browser runtime search modal lazy-fetches /search.json once, handles short
         assert.equal(elements.searchModal.hidden, false);
         assert.deepEqual(fetchCalls, ['/search.json']);
 
+        // Clicking inside dialog/input must NOT close modal even when modal has data-search-close
+        elements.searchInput.click();
+        elements.searchDialog.click();
+        assert.equal(elements.searchModal.hidden, false);
+
         elements.searchInput.value = '排盘';
         elements.searchInput.dispatchEvent({ type: 'input' });
-        assert.ok(elements.searchResults.querySelector('.wiki-search-intent-banner'));
+        const baziBannerLink = elements.searchResults.querySelector('.wiki-search-intent-banner a');
+        assert.ok(baziBannerLink);
+        assert.ok(baziBannerLink.href.startsWith('https://tianjiyao.com/zh/bazi'));
         assert.equal(elements.searchResults.querySelectorAll('.wiki-search-result').length, 2);
 
         elements.filterBazi.click();
@@ -679,6 +700,29 @@ test('browser runtime search modal lazy-fetches /search.json once, handles short
         assert.equal(searchEvents[0].params.result_count, 1);
         assert.equal(searchEvents[0].params.intent_tool, 'bazi');
 
+        // Verify remaining intent banner URLs start with https://tianjiyao.com/zh/ and unsafe result URLs sanitize to '#'
+        elements.searchFilters.querySelector('.wiki-search-filter-btn').click(); // reset to 'all'
+        const intentChecks = [
+            { query: '紫微排盘', expectedPrefix: 'https://tianjiyao.com/zh/ziwei' },
+            { query: '起卦', expectedPrefix: 'https://tianjiyao.com/zh/ai-divination' },
+            { query: '合婚', expectedPrefix: 'https://tianjiyao.com/zh/hepan' }
+        ];
+        intentChecks.forEach(({ query, expectedPrefix }) => {
+            elements.searchInput.value = query;
+            elements.searchInput.dispatchEvent({ type: 'input' });
+            const bannerLink = elements.searchResults.querySelector('.wiki-search-intent-banner a');
+            assert.ok(bannerLink, `expected banner for ${query}`);
+            assert.ok(bannerLink.href.startsWith(expectedPrefix), `${bannerLink.href} should start with ${expectedPrefix}`);
+        });
+
+        elements.searchInput.value = '起卦';
+        elements.searchInput.dispatchEvent({ type: 'input' });
+        assert.equal(elements.searchResults.querySelector('.wiki-search-result').getAttribute('href'), '#');
+
+        elements.searchInput.value = '合婚';
+        elements.searchInput.dispatchEvent({ type: 'input' });
+        assert.equal(elements.searchResults.querySelector('.wiki-search-result').getAttribute('href'), '#');
+
         doc.dispatchEvent({ type: 'keydown', key: 'Escape' });
         assert.equal(elements.searchModal.hidden, true);
 
@@ -687,28 +731,70 @@ test('browser runtime search modal lazy-fetches /search.json once, handles short
         assert.equal(elements.searchModal.hidden, false);
         assert.deepEqual(fetchCalls, ['/search.json']);
 
-        elements.searchBackdrop.click();
+        // Clicking backdrop directly (target === searchModal) closes modal
+        elements.searchModal.click();
         assert.equal(elements.searchModal.hidden, true);
 
         doc.dispatchEvent({ type: 'keydown', key: 'k', metaKey: true });
         await new Promise((r) => setTimeout(r, 10));
         assert.equal(elements.searchModal.hidden, false);
-        elements.searchBackdrop.click();
+        elements.searchCloseBtn.click();
+        assert.equal(elements.searchModal.hidden, true);
     });
 
-    await withFakeBrowser({ suppressSiteCta: true, searchIndex: sampleIndex }, async ({ elements }) => {
+    await withFakeBrowser({ suppressSiteCta: true, searchIndex: sampleIndex }, async ({ gtagEvents, elements }) => {
         elements.searchOpenBtn.click();
         await new Promise((r) => setTimeout(r, 10));
         elements.searchInput.value = '排盘';
-        elements.searchInput.dispatchEvent({ type: 'input' });
+        elements.searchInput.dispatchEvent({ type: 'keydown', key: 'Enter' });
         assert.equal(elements.searchResults.querySelector('.wiki-search-intent-banner'), null);
         assert.equal(elements.searchResults.querySelectorAll('.wiki-search-result').length, 2);
-        elements.searchBackdrop.click();
+        const suppressedEvents = gtagEvents.filter((e) => e.eventName === 'wiki_search_query');
+        assert.equal(suppressedEvents.length, 1);
+        assert.equal(suppressedEvents[0].params.intent_tool, 'none');
+        elements.searchModal.click();
         assert.equal(elements.searchModal.hidden, true);
     });
 });
 
-test('browser runtime defers init until DOMContentLoaded when readyState is loading and populates empty search filters', async () => {
+test('browser runtime search modal without data-search-close still closes on backdrop click and ignores dialog clicks', async () => {
+    const prevWindow = global.window;
+    const prevDocument = global.document;
+    const prevFetch = global.fetch;
+    const prevIO = global.IntersectionObserver;
+
+    const env = createFakeDom();
+    env.elements.searchModal.removeAttribute('data-search-close');
+    env.doc.readyState = 'loading';
+    global.window = env.win;
+    global.document = env.doc;
+    global.fetch = env.fetchFn;
+    global.IntersectionObserver = class {
+        observe() {}
+        disconnect() {}
+    };
+
+    try {
+        loadPureExports();
+        env.doc.dispatchEvent({ type: 'DOMContentLoaded' });
+        env.elements.searchOpenBtn.click();
+        await new Promise((r) => setTimeout(r, 10));
+        assert.equal(env.elements.searchModal.hidden, false);
+
+        env.elements.searchDialog.click();
+        assert.equal(env.elements.searchModal.hidden, false);
+
+        env.elements.searchModal.click();
+        assert.equal(env.elements.searchModal.hidden, true);
+    } finally {
+        global.window = prevWindow;
+        global.document = prevDocument;
+        global.fetch = prevFetch;
+        global.IntersectionObserver = prevIO;
+    }
+});
+
+test('browser runtime defers init until DOMContentLoaded when readyState is loading and populates all 6 module filters', async () => {
     const prevWindow = global.window;
     const prevDocument = global.document;
     const prevFetch = global.fetch;
@@ -730,7 +816,10 @@ test('browser runtime defers init until DOMContentLoaded when readyState is load
         assert.equal(env.elements.h2A.id, '');
         env.doc.dispatchEvent({ type: 'DOMContentLoaded' });
         assert.equal(env.elements.h2A.id, '核心规则');
-        assert.ok(env.elements.searchFilters.querySelectorAll('.wiki-search-filter-btn').length >= 4);
+        const renderedFilterIds = env.elements.searchFilters
+            .querySelectorAll('.wiki-search-filter-btn')
+            .map((btn) => btn.getAttribute('data-section'));
+        assert.deepEqual(renderedFilterIds, ['all', 'bazi', 'ziwei', 'yijing', 'theory', 'practice', 'ai']);
     } finally {
         global.window = prevWindow;
         global.document = prevDocument;
