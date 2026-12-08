@@ -41,6 +41,8 @@ last_modified_at: 2026-12-06
 4. 安六神
 5. 定世应并检查伏神
 
+<figure><img src="/assets/images/diagram-najia-structure.svg" alt="六爻纳甲装卦五步结构图：定八宫、纳干支、配六亲、安六神与定世应伏神" width="800" height="400" loading="lazy" decoding="async"><figcaption>图：六爻纳甲装卦标准五步流程、内外卦结构与关键校验规则示意</figcaption></figure>
+
 ## 二、八宫与纳甲的理解框架
 
 六十四卦分属八宫，八宫既是归类方式，也是六亲安配的参照基准。判断六亲时，不是直接看问事对象，而是先看“本宫五行是什么”。

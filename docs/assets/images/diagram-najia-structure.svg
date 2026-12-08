@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="六爻纳甲装卦五步结构图：定八宫、纳干支、配六亲、安六神与定世应伏神">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="398" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="36" font-size="21" font-weight="700" fill="#400101">六爻纳甲装卦标准五步结构图</text>
+
+    <!-- 5 Steps Flow -->
+    <rect x="28" y="56" width="132" height="114" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="94" y="80" font-size="14.5" font-weight="700" fill="#a64141">① 定八宫五行</text>
+    <text x="94" y="106" font-size="12" fill="#400101">先查所属卦宫</text>
+    <text x="94" y="128" font-size="12" fill="#400101">本宫定「我」基准</text>
+    <text x="94" y="150" font-size="11.5" fill="#8e5b2f">例：水雷屯属坎水</text>
+
+    <line x1="162" y1="113" x2="178" y2="113" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="182" y="56" width="132" height="114" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="248" y="80" font-size="14.5" font-weight="700" fill="#400101">② 阳顺阴逆纳支</text>
+    <text x="248" y="106" font-size="12" fill="#400101">分内外卦装干支</text>
+    <text x="248" y="128" font-size="12" fill="#400101">阳卦顺·阴卦逆</text>
+    <text x="248" y="150" font-size="11.5" fill="#8e5b2f">乾子寅辰·坤未巳卯</text>
+
+    <line x1="316" y1="113" x2="332" y2="113" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="336" y="56" width="132" height="114" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="402" y="80" font-size="14.5" font-weight="700" fill="#400101">③ 配五类六亲</text>
+    <text x="402" y="106" font-size="12" fill="#400101">以本宫五行为我</text>
+    <text x="402" y="128" font-size="12" fill="#400101">生我父母·克我官鬼</text>
+    <text x="402" y="150" font-size="11.5" fill="#8e5b2f">我生子孙·我克妻财</text>
+
+    <line x1="470" y1="113" x2="486" y2="113" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="490" y="56" width="132" height="114" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="556" y="80" font-size="14.5" font-weight="700" fill="#400101">④ 按日干安六神</text>
+    <text x="556" y="106" font-size="12" fill="#400101">自初爻向上顺排</text>
+    <text x="556" y="128" font-size="12" fill="#400101">甲乙青龙·丙丁雀</text>
+    <text x="556" y="150" font-size="11.5" fill="#8e5b2f">修饰过程风格细节</text>
+
+    <line x1="624" y1="113" x2="640" y2="113" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="644" y="56" width="128" height="114" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="708" y="80" font-size="14.5" font-weight="700" fill="#a64141">⑤ 定世应与伏神</text>
+    <text x="708" y="106" font-size="12" fill="#400101">世爻为己·应爻为彼</text>
+    <text x="708" y="128" font-size="12" fill="#400101">用神缺则寻伏神</text>
+    <text x="708" y="150" font-size="11.5" fill="#a64141">原位之爻称为飞神</text>
+
+    <line x1="28" y1="186" x2="772" y2="186" stroke="#d9c9af" stroke-width="1.5"/>
+
+    <!-- Bottom Left: 6-line diagram sample -->
+    <rect x="28" y="202" width="368" height="176" rx="12" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="212" y="226" font-size="14.5" font-weight="700" fill="#400101">成盘六爻分层结构示意（外卦 + 内卦）</text>
+    <g font-size="12" fill="#400101">
+      <text x="86" y="252">上爻（外）</text><text x="176" y="252">玄武</text><text x="256" y="252">戌土 父母</text><text x="342" y="252" fill="#8e5b2f">世/应位</text>
+      <text x="86" y="274">五爻（外）</text><text x="176" y="274">白虎</text><text x="256" y="274">申金 兄弟</text><text x="342" y="274" fill="#8e5b2f">君位</text>
+      <text x="86" y="296">四爻（外）</text><text x="176" y="296">腾蛇</text><text x="256" y="296">午火 官鬼</text><text x="342" y="296" fill="#8e5b2f">门户</text>
+      <text x="86" y="318">三爻（内）</text><text x="176" y="318">勾陈</text><text x="256" y="318">辰土 父母</text><text x="342" y="318" fill="#a64141">例：飞神</text>
+      <text x="86" y="340">二爻（内）</text><text x="176" y="340">朱雀</text><text x="256" y="340">寅木 妻财</text><text x="342" y="340" fill="#a64141">例：世爻</text>
+      <text x="86" y="362">初爻（内）</text><text x="176" y="362">青龙</text><text x="256" y="362">子水 子孙</text><text x="342" y="362" fill="#8e5b2f">起始位</text>
+    </g>
+
+    <!-- Bottom Right: Key Verification Rules -->
+    <rect x="412" y="202" width="360" height="176" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="592" y="226" font-size="14.5" font-weight="700" fill="#400101">装卦关键校验规则</text>
+    <g text-anchor="start" font-size="12.5" fill="#400101">
+      <text x="430" y="256">1. 八宫本宫五行决定「我」，切忌误用世爻定六亲</text>
+      <text x="430" y="284">2. 阳卦（乾坎艮震）顺纳阳支；阴卦（巽离坤兑）逆纳阴支</text>
+      <text x="430" y="312">3. 六神仅修饰象义气质，不可越过用神旺衰直接定吉凶</text>
+      <text x="430" y="340">4. 用神不上卦时，从本宫首卦对应爻位借出「伏神」</text>
+      <text x="430" y="364" fill="#a64141">5. 伏神透出受飞神生克与月日扶抑共同决定能否得用</text>
+    </g>
+  </g>
+</svg>

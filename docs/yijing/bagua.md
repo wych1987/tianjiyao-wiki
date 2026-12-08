@@ -58,6 +58,8 @@ last_modified_at: 2026-12-06
 3. 创造了"卦气说"，将八卦与时节变化紧密结合
 4. 发展了"爻位说"，明确了各爻的位置象征意义
 
+<figure><img src="/assets/images/diagram-bagua-orders.svg" alt="先天八卦（体·对待）与后天八卦（用·流行）方位对照图" width="800" height="400" loading="lazy" decoding="async"><figcaption>图：先天八卦（伏羲·阴阳对待）与后天八卦（文王·时节流行）传统方位对照</figcaption></figure>
+
 ### 先天八卦与后天八卦的区别
 
 **表1：先天八卦与后天八卦对比**

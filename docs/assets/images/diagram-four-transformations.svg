@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="紫微斗数十干四化流转：生年、大限、流年三层引动与禄权科忌四象结构图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="398" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="36" font-size="21" font-weight="700" fill="#400101">紫微斗数十干四化流转：三层引动与禄权科忌四象</text>
+
+    <!-- Top: 3-Layer Dynamic Trigger -->
+    <rect x="34" y="56" width="212" height="84" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="140" y="82" font-size="16" font-weight="700" fill="#400101">生年四化（先天底盘）</text>
+    <text x="140" y="105" font-size="12.5" fill="#400101">出生年干定终身天赋与执念</text>
+    <text x="140" y="126" font-size="12" fill="#8e5b2f">定体 · 空间格局基准</text>
+
+    <line x1="248" y1="98" x2="290" y2="98" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="270" y="88" font-size="12" font-weight="700" fill="#8e5b2f">引动</text>
+
+    <rect x="294" y="56" width="212" height="84" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="400" y="82" font-size="16" font-weight="700" fill="#400101">大限四化（十年阶段）</text>
+    <text x="400" y="105" font-size="12.5" fill="#400101">当前大限宫干定十年重心</text>
+    <text x="400" y="126" font-size="12" fill="#8e5b2f">转机 · 十年大运趋势</text>
+
+    <line x1="508" y1="98" x2="550" y2="98" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="530" y="88" font-size="12" font-weight="700" fill="#8e5b2f">触发</text>
+
+    <rect x="554" y="56" width="212" height="84" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="2"/>
+    <text x="660" y="82" font-size="16" font-weight="700" fill="#a64141">流年四化（当岁应期）</text>
+    <text x="660" y="105" font-size="12.5" fill="#400101">流年天干定当年具体事件</text>
+    <text x="660" y="126" font-size="12" fill="#a64141">应期 · 叠盘交汇显象</text>
+
+    <line x1="34" y1="158" x2="766" y2="158" stroke="#d9c9af" stroke-width="1.5"/>
+
+    <!-- Middle: 4 Transformations Cycle -->
+    <text x="400" y="182" font-size="15" font-weight="700" fill="#8e5b2f">四化气化四象循环（元亨利贞 · 四季流转）</text>
+
+    <rect x="34" y="198" width="164" height="90" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="116" y="224" font-size="16" font-weight="700" fill="#8e5b2f">化禄 · 春生</text>
+    <text x="116" y="247" font-size="12.5" fill="#400101">机缘 · 财禄 · 生发顺遂</text>
+    <text x="116" y="271" font-size="12" font-weight="700" fill="#a64141">甲干示例：廉贞化禄</text>
+
+    <line x1="200" y1="243" x2="218" y2="243" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="222" y="198" width="164" height="90" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="304" y="224" font-size="16" font-weight="700" fill="#a64141">化权 · 夏长</text>
+    <text x="304" y="247" font-size="12.5" fill="#400101">权力 · 掌控 · 行动争胜</text>
+    <text x="304" y="271" font-size="12" font-weight="700" fill="#a64141">甲干示例：破军化权</text>
+
+    <line x1="388" y1="243" x2="406" y2="243" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="410" y="198" width="164" height="90" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="492" y="224" font-size="16" font-weight="700" fill="#400101">化科 · 秋收</text>
+    <text x="492" y="247" font-size="12.5" fill="#400101">名声 · 贵人 · 文墨解厄</text>
+    <text x="492" y="271" font-size="12" font-weight="700" fill="#a64141">甲干示例：武曲化科</text>
+
+    <line x1="576" y1="243" x2="594" y2="243" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="598" y="198" width="168" height="90" rx="12" fill="#f3e7d7" stroke="#400101" stroke-width="1.5"/>
+    <text x="682" y="224" font-size="16" font-weight="700" fill="#400101">化忌 · 冬藏</text>
+    <text x="682" y="247" font-size="12.5" fill="#400101">收敛 · 执念 · 阻碍变动</text>
+    <text x="682" y="271" font-size="12" font-weight="700" fill="#a64141">甲干示例：太阳化忌</text>
+
+    <!-- Bottom: Rule Box -->
+    <rect x="34" y="306" width="732" height="72" rx="12" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="400" y="334" font-size="15" font-weight="700" fill="#400101">甲干飞星口诀示例：「甲廉破武阳」（廉贞禄 · 破军权 · 武曲科 · 太阳忌）</text>
+    <text x="400" y="360" font-size="13" fill="#8e5b2f">三层叠盘法则：以生年四化为主体，观大限四化转机，再以流年四化落宫交汇定具体吉凶应期</text>
+  </g>
+</svg>

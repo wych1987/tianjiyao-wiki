@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="八字天干五合四冲与地支六合三合三会六冲相刑相穿相害总览图">
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="36" font-size="21" font-weight="700" fill="#400101">八字天干地支合冲刑害作用关系总览</text>
+
+    <!-- Row 1: Heavenly Stems -->
+    <rect x="34" y="56" width="424" height="106" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="246" y="80" font-size="15.5" font-weight="700" fill="#400101">天干五合（化气需得令 · 有根 · 无破）</text>
+    <text x="246" y="106" font-size="13.5" fill="#400101">甲己合土 ｜ 乙庚合金 ｜ 丙辛合水</text>
+    <text x="246" y="130" font-size="13.5" fill="#400101">丁壬合木 ｜ 戊癸合火</text>
+    <text x="246" y="151" font-size="12" fill="#8e5b2f">无令无根多论合绊不轻论化 · 遇多干争合主牵扯</text>
+
+    <rect x="474" y="56" width="292" height="106" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="620" y="80" font-size="15.5" font-weight="700" fill="#a64141">天干四冲（同性相克）</text>
+    <text x="620" y="106" font-size="14" font-weight="700" fill="#400101">甲庚相冲 ｜ 乙辛相冲</text>
+    <text x="620" y="130" font-size="14" font-weight="700" fill="#400101">丙壬相冲 ｜ 丁癸相冲</text>
+    <text x="620" y="151" font-size="12" fill="#8e5b2f">戊己居中不列四冲 · 主明面冲突与更替</text>
+
+    <line x1="34" y1="176" x2="766" y2="176" stroke="#d9c9af" stroke-width="1.5"/>
+
+    <!-- Row 2: Earthly Branches Combinations -->
+    <rect x="34" y="190" width="232" height="106" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="150" y="214" font-size="15.5" font-weight="700" fill="#400101">地支六合（配对羁绊）</text>
+    <text x="150" y="240" font-size="13" fill="#400101">子丑合土 · 寅亥合木</text>
+    <text x="150" y="262" font-size="13" fill="#400101">卯戌合火 · 辰酉合金</text>
+    <text x="150" y="284" font-size="13" fill="#400101">巳申合水 · 午未合土</text>
+
+    <rect x="284" y="190" width="232" height="106" rx="12" fill="#faf5ec" stroke="#a64141" stroke-width="1.8"/>
+    <text x="400" y="214" font-size="15.5" font-weight="700" fill="#a64141">地支三合（四正成局）</text>
+    <text x="400" y="240" font-size="13" fill="#400101">申子辰水局 · 亥卯未木局</text>
+    <text x="400" y="262" font-size="13" fill="#400101">寅午戌火局 · 巳酉丑金局</text>
+    <text x="400" y="284" font-size="12" fill="#8e5b2f">生旺库齐聚，得令透干最改旺衰</text>
+
+    <rect x="534" y="190" width="232" height="106" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="650" y="214" font-size="15.5" font-weight="700" fill="#400101">地支三会（一方专旺）</text>
+    <text x="650" y="240" font-size="13" fill="#400101">亥子丑北方水 · 寅卯辰东方木</text>
+    <text x="650" y="262" font-size="13" fill="#400101">巳午未南方火 · 申酉戌西方金</text>
+    <text x="650" y="284" font-size="12" fill="#8e5b2f">三支同聚一季，气势最专</text>
+
+    <!-- Row 3: Earthly Branches Conflicts -->
+    <rect x="34" y="310" width="232" height="88" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="150" y="334" font-size="15.5" font-weight="700" fill="#a64141">地支六冲（对宫激荡）</text>
+    <text x="150" y="358" font-size="13" fill="#400101">子午冲 · 丑未冲 · 寅申冲</text>
+    <text x="150" y="380" font-size="13" fill="#400101">卯酉冲 · 辰戌冲 · 巳亥冲</text>
+
+    <rect x="284" y="310" width="232" height="88" rx="12" fill="#f3e7d7" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="400" y="334" font-size="15.5" font-weight="700" fill="#400101">地支相刑（规则磨擦）</text>
+    <text x="400" y="358" font-size="13" fill="#400101">寅巳申三刑 · 丑戌未三刑</text>
+    <text x="400" y="380" font-size="13" fill="#400101">子卯相刑 · 辰午酉亥自刑</text>
+
+    <rect x="534" y="310" width="232" height="88" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="650" y="334" font-size="15.5" font-weight="700" fill="#400101">相穿相害（暗耗牵掣）</text>
+    <text x="650" y="358" font-size="13" fill="#400101">子未害 · 丑午害 · 寅巳害</text>
+    <text x="650" y="380" font-size="13" fill="#400101">卯辰害 · 申亥害 · 酉戌害</text>
+  </g>
+</svg>

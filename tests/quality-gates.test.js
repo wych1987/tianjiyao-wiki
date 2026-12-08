@@ -414,3 +414,122 @@ test('Phase 3 Wave 1: 22 hubs, complete indexes, practice guides, glossary, case
     `docs/about.md must have >= 3 valid internal links, got ${validAboutInternalLinks.length}`
   );
 });
+
+test('Phase 3 Wave 2 SVGs: 6 diagrams exist, satisfy SVG contracts, and are embedded in target docs', () => {
+  const auditMod = require('../tools/audit-seo-ctr.js');
+
+  const WAVE2_SVG_EMBEDS = [
+    { svg: 'diagram-four-transformations.svg', doc: 'ziwei/four-transformations.md' },
+    { svg: 'diagram-ganzhi-relations.svg', doc: 'bazi/ganzhi-relations.md' },
+    { svg: 'diagram-najia-structure.svg', doc: 'yijing/najia-system.md' },
+    { svg: 'diagram-bagua-orders.svg', doc: 'yijing/bagua.md' },
+    { svg: 'diagram-system-decision.svg', doc: 'practice/system-selection-guide.md' },
+    { svg: 'diagram-ai-rag-pipeline.svg', doc: 'ai/ai-knowledge-base-workflow.md' },
+  ];
+
+  for (const { svg, doc } of WAVE2_SVG_EMBEDS) {
+    const svgPath = path.join(DOCS_DIR, 'assets', 'images', svg);
+    assert.equal(fs.existsSync(svgPath), true, `Missing Wave 2 SVG: ${svg}`);
+
+    const stat = fs.statSync(svgPath);
+    assert.ok(stat.size > 0 && stat.size < 15 * 1024, `${svg} must be < 15KB, got ${stat.size} bytes`);
+
+    const svgText = fs.readFileSync(svgPath, 'utf8');
+    assert.ok(/\bviewBox="0 0 800 \d+"/.test(svgText), `${svg} must define viewBox="0 0 800 H"`);
+    assert.ok(/\brole="img"/.test(svgText), `${svg} must define role="img"`);
+    const ariaMatch = svgText.match(/\baria-label="([^"]+)"/);
+    assert.ok(ariaMatch && ariaMatch[1].trim().length > 0, `${svg} must define explicit non-empty aria-label`);
+    assert.equal(/<script\b/i.test(svgText), false, `${svg} must not contain <script`);
+
+    const strippedNs = svgText.replace(/\bxmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '');
+    assert.equal(/https?:\/\//i.test(strippedNs), false, `${svg} must not contain external http references`);
+
+    const docPath = path.join(DOCS_DIR, doc);
+    const docRaw = fs.readFileSync(docPath, 'utf8');
+    const escapedSvg = svg.replace(/\./g, '\\.');
+    const embedRe = new RegExp(
+      `<figure>\\s*<img\\b[^>]*\\bsrc="/assets/images/${escapedSvg}"[^>]*\\bloading="lazy"[^>]*>\\s*<figcaption>[\\s\\S]+?</figcaption>\\s*</figure>`
+    );
+    assert.ok(embedRe.test(docRaw), `${doc} must embed ${svg} via <figure><img ... loading="lazy" ...><figcaption>...</figcaption></figure>`);
+  }
+
+  assert.equal(
+    auditMod.auditDoc(path.join(DOCS_DIR, 'ziwei/four-transformations.md')).score,
+    100,
+    'docs/ziwei/four-transformations.md must keep 100/100 score after SVG embed'
+  );
+  assert.equal(
+    auditMod.auditDoc(path.join(DOCS_DIR, 'practice/system-selection-guide.md')).score,
+    100,
+    'docs/practice/system-selection-guide.md must keep 100/100 score after SVG embed'
+  );
+});
+
+test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metadata, CTR, and YMYL contracts', () => {
+  const auditMod = require('../tools/audit-seo-ctr.js');
+  const DocumentAnalyzer = require('../analyze-docs.js');
+  const analyzer = new DocumentAnalyzer(DOCS_DIR);
+
+  const WAVE2_MODULES = ['bazi', 'ziwei', 'theory'];
+  const HUB_FILES = new Set(['index.md', 'complete-index.md']);
+
+  for (const mod of WAVE2_MODULES) {
+    const modDir = path.join(DOCS_DIR, mod);
+    const allMdFiles = glob.sync('*.md', { cwd: modDir, nodir: true }).sort();
+    assert.ok(allMdFiles.length > 0, `Expected markdown docs in docs/${mod}/`);
+
+    let scoreSum = 0;
+    for (const file of allMdFiles) {
+      const relPath = `${mod}/${file}`;
+      const absPath = path.join(modDir, file);
+      const audit = auditMod.auditDoc(absPath);
+      assert.ok(audit && !audit.error, `${relPath} must parse without YAML errors`);
+      scoreSum += audit.score;
+
+      if (HUB_FILES.has(file)) continue;
+
+      const raw = fs.readFileSync(absPath, 'utf8');
+      const parsed = analyzer.parseDocument(raw, relPath);
+      const fm = parsed.frontmatter || {};
+      const bodyChars = auditMod.countBodyNonWsChars(raw);
+
+      assert.ok(bodyChars >= 1800, `${relPath} bodyCharCount must be >= 1800, got ${bodyChars}`);
+      assert.ok(
+        typeof fm.seo_title === 'string' && fm.seo_title.trim().length > 0,
+        `${relPath} must define non-empty seo_title`
+      );
+      assert.ok(Array.isArray(fm.faqs) && fm.faqs.length >= 2, `${relPath} must define >= 2 faqs`);
+      assert.equal(audit.hasLevel, true, `${relPath} must define non-empty level`);
+      assert.equal(audit.hasReadTime, true, `${relPath} must define non-empty read_time`);
+      assert.equal(audit.hasTopTable, true, `${relPath} must have a top-120-line markdown table`);
+      assert.equal(audit.ymylBodyClean, true, `${relPath} must have ymylBodyClean === true`);
+
+      for (const fw of auditMod.FORBIDDEN_WORDS) {
+        assert.equal(raw.includes(fw), false, `${relPath} must not contain forbidden word "${fw}"`);
+      }
+    }
+
+    const avgScore = scoreSum / allMdFiles.length;
+    assert.ok(
+      avgScore >= 90,
+      `docs/${mod}/ average auditDoc score must be >= 90, got ${avgScore.toFixed(2)}`
+    );
+  }
+
+  for (const priRel of auditMod.PRIORITY_DOCS) {
+    const absPri = path.join(ROOT, priRel);
+    assert.equal(
+      auditMod.auditDoc(absPri).score,
+      100,
+      `PRIORITY_DOC ${priRel} must remain 100/100`
+    );
+  }
+
+  const tenGodsRaw = fs.readFileSync(path.join(DOCS_DIR, 'bazi/ten-gods.md'), 'utf8');
+  const tenGodsParsed = analyzer.parseDocument(tenGodsRaw, 'bazi/ten-gods.md');
+  assert.equal(
+    tenGodsParsed.hasDuplicateBottomSections,
+    false,
+    'docs/bazi/ten-gods.md must have no duplicate bottom link block'
+  );
+});

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="术数可信 RAG 管线（教学参考基线）：自然语言输入、排盘引擎校验、分级检索、引用溯源降级与边界声明">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="398" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="34" font-size="21" font-weight="700" fill="#400101">术数可信 RAG 管线架构示意（教学参考基线）</text>
+    <text x="400" y="58" font-size="12.5" fill="#8e5b2f">将确定性排盘校验与分级知识检索解耦，防止大模型直接编造干支、星曜或医疗建议</text>
+
+    <!-- 5 Pipeline Stages -->
+    <rect x="28" y="80" width="134" height="164" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="95" y="106" font-size="14" font-weight="700" fill="#400101">① 自然语言输入</text>
+    <line x1="42" y1="118" x2="148" y2="118" stroke="#d9c9af" stroke-width="1"/>
+    <text x="95" y="142" font-size="12" fill="#400101">意图与体系识别</text>
+    <text x="95" y="166" font-size="12" fill="#400101">抽取生辰/出生地</text>
+    <text x="95" y="190" font-size="12" fill="#a64141">医疗YMYL前置拦截</text>
+    <text x="95" y="224" font-size="11" fill="#8e5b2f">结构化入参校验</text>
+
+    <line x1="164" y1="162" x2="178" y2="162" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="182" y="80" width="134" height="164" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="249" y="106" font-size="14" font-weight="700" fill="#a64141">② 排盘引擎校验</text>
+    <line x1="196" y1="118" x2="302" y2="118" stroke="#d9c9af" stroke-width="1"/>
+    <text x="249" y="142" font-size="12" fill="#400101">真太阳时与节气换算</text>
+    <text x="249" y="166" font-size="12" fill="#400101">代码算出干支/四化</text>
+    <text x="249" y="190" font-size="12" fill="#a64141">严禁模型手算排盘</text>
+    <text x="249" y="224" font-size="11" fill="#8e5b2f">确定性盘面JSON</text>
+
+    <line x1="318" y1="162" x2="332" y2="162" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="336" y="80" width="134" height="164" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="403" y="106" font-size="14" font-weight="700" fill="#400101">③ 源文档分级检索</text>
+    <line x1="350" y1="118" x2="456" y2="118" stroke="#d9c9af" stroke-width="1"/>
+    <text x="403" y="142" font-size="12" fill="#400101">L1 古籍原典条文</text>
+    <text x="403" y="166" font-size="12" fill="#400101">L2 站内结构知识库</text>
+    <text x="403" y="190" font-size="12" fill="#400101">L3 已标注案例规则</text>
+    <text x="403" y="224" font-size="11" fill="#8e5b2f">向量+图谱+规则混检</text>
+
+    <line x1="472" y1="162" x2="486" y2="162" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="490" y="80" width="134" height="164" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="557" y="106" font-size="14" font-weight="700" fill="#400101">④ 溯源与置信降级</text>
+    <line x1="504" y1="118" x2="610" y2="118" stroke="#d9c9af" stroke-width="1"/>
+    <text x="557" y="142" font-size="12" fill="#400101">逐条绑定知识引用</text>
+    <text x="557" y="166" font-size="12" fill="#400101">冲突规则交叉核验</text>
+    <text x="557" y="190" font-size="12" fill="#a64141">缺证据/缺时辰降级</text>
+    <text x="557" y="224" font-size="11" fill="#8e5b2f">拒答或转人工复核</text>
+
+    <line x1="626" y1="162" x2="640" y2="162" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="644" y="80" width="128" height="164" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="708" y="106" font-size="14" font-weight="700" fill="#a64141">⑤ 输出与边界声明</text>
+    <line x1="658" y1="118" x2="758" y2="118" stroke="#d9c9af" stroke-width="1"/>
+    <text x="708" y="142" font-size="12" fill="#400101">展示依据与来源</text>
+    <text x="708" y="166" font-size="12" fill="#400101">说明适用条件差异</text>
+    <text x="708" y="190" font-size="12" fill="#a64141">附医疗/决策红线</text>
+    <text x="708" y="224" font-size="11" fill="#8e5b2f">非宿命论参考建议</text>
+
+    <!-- Bottom Guardrail Panel -->
+    <rect x="28" y="266" width="744" height="110" rx="12" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="400" y="294" font-size="14.5" font-weight="700" fill="#400101">教学参考基线三大护栏（不可用于替代专业医疗或金融决策）</text>
+    <line x1="50" y1="306" x2="750" y2="306" stroke="#d9c9af" stroke-width="1"/>
+    <text x="155" y="332" font-size="13" font-weight="700" fill="#8e5b2f">1. 计算确定性</text>
+    <text x="155" y="356" font-size="12" fill="#400101">节气、真太阳时与四柱星曜由引擎算出</text>
+    <text x="400" y="332" font-size="13" font-weight="700" fill="#8e5b2f">2. 引用可溯源</text>
+    <text x="400" y="356" font-size="12" fill="#400101">原典、规则与案例分层隔离并可回查</text>
+    <text x="645" y="332" font-size="13" font-weight="700" fill="#a64141">3. 置信可降级</text>
+    <text x="645" y="356" font-size="12" fill="#400101">证据不足或触及高风险红线时主动降级</text>
+  </g>
+</svg>

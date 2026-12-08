@@ -39,6 +39,8 @@ last_modified_at: 2026-12-08
 
 {% include widgets/system-router.html %}
 
+<figure><img src="/assets/images/diagram-system-decision.svg" alt="八字、紫微斗数与六爻体系选型决策树：按时间精度、问题周期与决策焦点分流，并标注健康医疗红线" width="800" height="400" loading="lazy" decoding="async"><figcaption>图：八字、紫微斗数与六爻跨体系选型决策树（含时间精度、周期分流与医疗红线）</figcaption></figure>
+
 ## 一、先记住三句话
 
 1. 八字更适合看长期结构、承载力和运势主轴

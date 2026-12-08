@@ -14,6 +14,8 @@ last_modified_at: 2026-03-22
 
 这条工作流回答的是：传统命理知识怎样从散乱文本，变成可查询、可约束、可复核的系统输出。
 
+<figure><img src="/assets/images/diagram-ai-rag-pipeline.svg" alt="术数可信 RAG 管线（教学参考基线）：自然语言输入、排盘引擎校验、分级检索、引用溯源降级与边界声明" width="800" height="400" loading="lazy" decoding="async"><figcaption>图：术数可信 RAG 管线架构示意（教学参考基线，含确定性排盘校验与溯源降级护栏）</figcaption></figure>
+
 ## 一、为什么 AI 命理离不开知识库工作流
 
 因为命理知识有三个特点：

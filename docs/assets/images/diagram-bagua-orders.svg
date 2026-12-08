@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="先天八卦（体·对待）与后天八卦（用·流行）方位对照图">
+  <rect x="1" y="1" width="798" height="398" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="34" font-size="21" font-weight="700" fill="#400101">先天八卦（体·对待）与后天八卦（用·流行）方位对照</text>
+
+    <!-- Left Panel: Xian Tian Ba Gua -->
+    <rect x="26" y="50" width="362" height="306" rx="14" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="207" y="74" font-size="16" font-weight="700" fill="#400101">先天八卦（伏羲 · 阴阳对待）</text>
+
+    <circle cx="207" cy="218" r="46" fill="#f3e7d7" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="207" y="212" font-size="14" font-weight="700" fill="#400101">先天为体</text>
+    <text x="207" y="232" font-size="11.5" fill="#8e5b2f">乾南坤北 · 离东坎西</text>
+
+    <rect x="166" y="92" width="82" height="40" rx="8" fill="#fffdf9" stroke="#a64141" stroke-width="1.5"/>
+    <text x="207" y="110" font-size="13.5" font-weight="700" fill="#a64141">南 · 乾 ☰</text>
+    <text x="207" y="126" font-size="11" fill="#400101">数1 · 金</text>
+
+    <rect x="166" y="304" width="82" height="40" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="207" y="322" font-size="13.5" font-weight="700" fill="#400101">北 · 坤 ☷</text>
+    <text x="207" y="338" font-size="11" fill="#8e5b2f">数8 · 土</text>
+
+    <rect x="46" y="198" width="82" height="40" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="87" y="216" font-size="13.5" font-weight="700" fill="#400101">东 · 离 ☲</text>
+    <text x="87" y="232" font-size="11" fill="#8e5b2f">数3 · 火</text>
+
+    <rect x="286" y="198" width="82" height="40" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="327" y="216" font-size="13.5" font-weight="700" fill="#400101">西 · 坎 ☵</text>
+    <text x="327" y="232" font-size="11" fill="#8e5b2f">数6 · 水</text>
+
+    <rect x="66" y="136" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="107" y="154" font-size="13" font-weight="700" fill="#400101">东南 · 兑 ☱</text>
+    <text x="107" y="170" font-size="11" fill="#8e5b2f">数2 · 金</text>
+
+    <rect x="266" y="136" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="307" y="154" font-size="13" font-weight="700" fill="#400101">西南 · 巽 ☴</text>
+    <text x="307" y="170" font-size="11" fill="#8e5b2f">数5 · 木</text>
+
+    <rect x="66" y="260" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="107" y="278" font-size="13" font-weight="700" fill="#400101">东北 · 震 ☳</text>
+    <text x="107" y="294" font-size="11" fill="#8e5b2f">数4 · 木</text>
+
+    <rect x="266" y="260" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="307" y="278" font-size="13" font-weight="700" fill="#400101">西北 · 艮 ☶</text>
+    <text x="307" y="294" font-size="11" fill="#8e5b2f">数7 · 土</text>
+
+    <!-- Right Panel: Hou Tian Ba Gua -->
+    <rect x="412" y="50" width="362" height="306" rx="14" fill="#f7f2e8" stroke="#a64141" stroke-width="1.5"/>
+    <text x="593" y="74" font-size="16" font-weight="700" fill="#a64141">后天八卦（文王 · 时节流行）</text>
+
+    <circle cx="593" cy="218" r="46" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="593" y="212" font-size="14" font-weight="700" fill="#a64141">后天为用</text>
+    <text x="593" y="232" font-size="11.5" fill="#400101">离南坎北 · 震东兑西</text>
+
+    <rect x="552" y="92" width="82" height="40" rx="8" fill="#fffdf9" stroke="#a64141" stroke-width="1.5"/>
+    <text x="593" y="110" font-size="13.5" font-weight="700" fill="#a64141">南 · 离 ☲</text>
+    <text x="593" y="126" font-size="11" fill="#400101">洛9 · 火</text>
+
+    <rect x="552" y="304" width="82" height="40" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="593" y="322" font-size="13.5" font-weight="700" fill="#400101">北 · 坎 ☵</text>
+    <text x="593" y="338" font-size="11" fill="#8e5b2f">洛1 · 水</text>
+
+    <rect x="432" y="198" width="82" height="40" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="473" y="216" font-size="13.5" font-weight="700" fill="#400101">东 · 震 ☳</text>
+    <text x="473" y="232" font-size="11" fill="#8e5b2f">洛3 · 木</text>
+
+    <rect x="672" y="198" width="82" height="40" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="713" y="216" font-size="13.5" font-weight="700" fill="#400101">西 · 兑 ☱</text>
+    <text x="713" y="232" font-size="11" fill="#8e5b2f">洛7 · 金</text>
+
+    <rect x="452" y="136" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="493" y="154" font-size="13" font-weight="700" fill="#400101">东南 · 巽 ☴</text>
+    <text x="493" y="170" font-size="11" fill="#8e5b2f">洛4 · 木</text>
+
+    <rect x="652" y="136" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="693" y="154" font-size="13" font-weight="700" fill="#400101">西南 · 坤 ☷</text>
+    <text x="693" y="170" font-size="11" fill="#8e5b2f">洛2 · 土</text>
+
+    <rect x="452" y="260" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="493" y="278" font-size="13" font-weight="700" fill="#400101">东北 · 艮 ☶</text>
+    <text x="493" y="294" font-size="11" fill="#8e5b2f">洛8 · 土</text>
+
+    <rect x="652" y="260" width="82" height="40" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="693" y="278" font-size="13" font-weight="700" fill="#400101">西北 · 乾 ☰</text>
+    <text x="693" y="294" font-size="11" fill="#8e5b2f">洛6 · 金</text>
+
+    <!-- Footer -->
+    <text x="400" y="382" font-size="12.5" fill="#8e5b2f">读图规制：传统古图「上南下北、左东右西」｜ 实占排盘、方位罗盘与时节五行多取后天八卦</text>
+  </g>
+</svg>
