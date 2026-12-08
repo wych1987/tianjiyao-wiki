@@ -722,3 +722,66 @@ test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMY
     assert.ok(layoutCss.includes(cssToken), `layout.css missing ${cssToken}`);
   }
 });
+
+test('Task 5: homepage portal, bagua dedup, YMYL inline scrub, link fixes, root theme, and dead binary cleanup', () => {
+  // 1. docs/index.md portal structure & layout_mode
+  const { fm: homeFm, body: homeBody } = parseFrontmatter(path.join(DOCS_DIR, 'index.md'));
+  assert.equal(homeFm.layout_mode, 'home', 'docs/index.md must set layout_mode: home');
+  assert.ok(homeBody.includes('wiki-module-grid'), 'docs/index.md body must contain .wiki-module-grid');
+  assert.ok(homeBody.includes('wiki-tool-matrix'), 'docs/index.md body must contain .wiki-tool-matrix');
+  assert.ok(homeBody.includes('id="wiki-system-router-mount"'), 'docs/index.md body must contain #wiki-system-router-mount');
+
+  // 2. docs/yijing/bagua.md removes duplicate .wiki-callout-bar while preserving .trigram-calc-widget
+  const baguaSrc = fs.readFileSync(path.join(DOCS_DIR, 'yijing', 'bagua.md'), 'utf8');
+  assert.equal(baguaSrc.includes('<div class="wiki-callout-bar">'), false, 'docs/yijing/bagua.md must NOT contain <div class="wiki-callout-bar">');
+  assert.ok(baguaSrc.includes('trigram-calc-widget'), 'docs/yijing/bagua.md must keep .trigram-calc-widget');
+
+  // 3. None of the 15 is_health_ymyl files contain tianjiyao.com in Markdown body, and health-divination.md clears promotional CTA frontmatter
+  const allDocs = getPublishableDocs();
+  let ymylCount = 0;
+  for (const relPath of allDocs) {
+    const { fm, body } = parseFrontmatter(path.join(DOCS_DIR, relPath));
+    if (isHealthYmyl(relPath, fm)) {
+      ymylCount += 1;
+      assert.equal(
+        body.includes('tianjiyao.com'),
+        false,
+        `YMYL doc ${relPath} must NOT contain tianjiyao.com in Markdown body`
+      );
+    }
+  }
+  assert.equal(ymylCount, 15, 'Expected exactly 15 is_health_ymyl files');
+
+  const { fm: healthDivFm } = parseFrontmatter(path.join(DOCS_DIR, 'yijing', 'health-divination.md'));
+  assert.equal(healthDivFm.hide_site_cta, true, 'docs/yijing/health-divination.md must set hide_site_cta: true');
+  for (const promoKey of ['cta_heading', 'cta_description', 'cta_primary_url', 'cta_primary_label', 'cta_secondary_url', 'cta_secondary_label']) {
+    assert.equal(healthDivFm[promoKey], undefined, `docs/yijing/health-divination.md must not define promotional ${promoKey}`);
+  }
+
+  // 4. docs/about.md and docs/ziwei/stars.md use valid relative .md links
+  const aboutSrc = fs.readFileSync(path.join(DOCS_DIR, 'about.md'), 'utf8');
+  assert.ok(aboutSrc.includes('practice/scientific-perspective.md'), 'docs/about.md must link practice/scientific-perspective.md');
+  assert.equal(aboutSrc.includes('practice/scientific-perspective.html'), false, 'docs/about.md must not link .html');
+
+  const starsSrc = fs.readFileSync(path.join(DOCS_DIR, 'ziwei', 'stars.md'), 'utf8');
+  assert.ok(starsSrc.includes('../about.md'), 'docs/ziwei/stars.md must link ../about.md');
+  assert.equal(starsSrc.includes('](/about.html)'), false, 'docs/ziwei/stars.md must not link /about.html');
+
+  // 5. Root index.html uses parchment/burgundy tokens and NOT #155799
+  const rootIndexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  for (const hex of ['#f4efe2', '#400101', '#a64141', '#8e5b2f']) {
+    assert.ok(rootIndexHtml.includes(hex), `index.html missing theme token ${hex}`);
+  }
+  assert.equal(rootIndexHtml.includes('#155799'), false, 'index.html must NOT contain #155799');
+
+  // 6. No file in docs/ outside assets/ or _site/ exceeds 500KB (512000 bytes)
+  const nonAssetFiles = glob.sync('**/*', {
+    cwd: DOCS_DIR,
+    nodir: true,
+    ignore: ['assets/**', '_site/**', 'node_modules/**'],
+  });
+  for (const relPath of nonAssetFiles) {
+    const size = fs.statSync(path.join(DOCS_DIR, relPath)).size;
+    assert.ok(size <= 512000, `docs/${relPath} exceeds 500KB (${size} bytes)`);
+  }
+});

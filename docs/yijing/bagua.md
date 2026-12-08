@@ -27,15 +27,6 @@ last_modified_at: 2026-12-06
 
 # 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
 
-<div class="wiki-callout-bar">
-  <span class="wiki-callout-bar__text">💡 正在查找卦象或推演具体问题？可直接体验在线工具：</span>
-  <div class="wiki-callout-bar__actions">
-    <a class="wiki-callout-btn wiki-callout-btn--primary" href="https://tianjiyao.com/zh/64-gua" target="_blank" rel="noopener">查 64 卦图解</a>
-    <a class="wiki-callout-btn" href="https://tianjiyao.com/zh/ai-divination" target="_blank" rel="noopener">六爻在线起卦</a>
-    <a class="wiki-callout-btn" href="https://tianjiyao.com/zh" target="_blank" rel="noopener">访问天机爻主站</a>
-  </div>
-</div>
-
 > **八卦取象速记口诀**：  
 > **乾三连 (☰)**，**坤六断 (☷)**；**震仰盂 (☳)**，**艮覆碗 (☶)**；  
 > **离中虚 (☲)**，**坎中满 (☵)**；**兑上缺 (☱)**，**巽下断 (☴)**。  
