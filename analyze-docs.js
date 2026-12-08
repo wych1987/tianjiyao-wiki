@@ -10,104 +10,337 @@ const glob = require('glob');
 const chalk = require('chalk');
 const yaml = require('yaml');
 
+function countBodyNonWsChars(rawContent) {
+    let text = String(rawContent || '');
+    const fmMatch = text.match(/^---\r?\n(?:[\s\S]*?\r?\n)?---\r?\n?([\s\S]*)$/);
+    if (fmMatch) {
+        text = fmMatch[1];
+    }
+    text = text
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/\{%-?\s*include\b[\s\S]*?-?%\}/g, '')
+        .replace(/\s+/g, '');
+    return text.length;
+}
+
+function isHealthYmyl(relPath, fm = {}) {
+    const p = String(relPath || '');
+    return (
+        p.includes('health') ||
+        p.includes('medical') ||
+        p.includes('recovery') ||
+        p.includes('burnout') ||
+        p.includes('stress') ||
+        p.includes('return-to-work') ||
+        fm.cta_topic === 'health' ||
+        fm.cta_topic === 'medical-boundary'
+    );
+}
+
+function stripFencedCodeBlocks(markdown) {
+    const lines = String(markdown || '').split(/\r?\n/);
+    const kept = [];
+    let openFenceChar = null;
+    let openFenceLen = 0;
+
+    for (const line of lines) {
+        const trimmed = line.trim();
+        if (!openFenceChar) {
+            const openMatch = trimmed.match(/^(`{3,}|~{3,})/);
+            if (openMatch) {
+                openFenceChar = openMatch[1][0];
+                openFenceLen = openMatch[1].length;
+                continue;
+            }
+            kept.push(line);
+        } else {
+            const closeRegex = new RegExp(`^\\${openFenceChar}{${openFenceLen},}\\s*$`);
+            if (closeRegex.test(trimmed)) {
+                openFenceChar = null;
+                openFenceLen = 0;
+            }
+        }
+    }
+
+    return kept.join('\n');
+}
+
+function isIgnoredOrExternalHref(href) {
+    const trimmed = String(href || '').trim();
+    return (
+        !trimmed ||
+        trimmed.startsWith('#') ||
+        /^(https?:|mailto:|tel:|javascript:|\/\/)/i.test(trimmed)
+    );
+}
+
 class DocumentAnalyzer {
     constructor(docsPath = 'docs') {
         this.docsPath = docsPath;
     }
 
     /**
-     * 分析文档元数据
+     * 解析单篇 Markdown 文档（剥离 frontmatter 与 ```/~~~ 围栏代码块）
      */
-    analyzeMetadata(content) {
-        const metadata = {
-            hasYamlFrontMatter: false,
-            title: null,
-            description: null,
-            keywords: [],
-            breadcrumbs: [],
-            wordCount: content.length,
-            charCount: content.replace(/\s/g, '').length,
-            headings: [],
-            links: [],
-            images: []
-        };
+    parseDocument(content, relPath = '') {
+        const raw = String(content || '');
+        let hasYamlFrontMatter = false;
+        let frontmatter = {};
+        let body = raw;
 
-        // 解析YAML front matter
-        if (content.startsWith('---')) {
+        const fmMatch = raw.match(/^---\r?\n([\s\S]*?\r?\n)?---\r?\n?([\s\S]*)$/);
+        if (fmMatch) {
+            hasYamlFrontMatter = true;
+            body = fmMatch[2] || '';
             try {
-                const endMarker = content.indexOf('---', 3);
-                if (endMarker !== -1) {
-                    const yamlContent = content.substring(3, endMarker);
-                    const yamlData = yaml.parse(yamlContent);
-                    
-                    metadata.hasYamlFrontMatter = true;
-                    metadata.title = yamlData.title || null;
-                    metadata.description = yamlData.description || null;
-                    metadata.keywords = yamlData.keywords || [];
-                    metadata.breadcrumbs = yamlData.breadcrumbs || [];
-                }
+                const rawFm = fmMatch[1] || '';
+                frontmatter = (rawFm.trim() ? yaml.parse(rawFm) : {}) || {};
             } catch (error) {
-                // YAML解析失败
+                frontmatter = {};
             }
         }
 
-        // 分析标题结构
-        const lines = content.split('\n');
-        let inCodeBlock = false;
-        for (const line of lines) {
-            if (line.trim().startsWith('```')) {
-                inCodeBlock = !inCodeBlock;
-                continue;
-            }
+        const cleanBody = stripFencedCodeBlocks(body);
 
-            if (inCodeBlock) {
-                continue;
-            }
-
+        const headings = [];
+        for (const line of cleanBody.split('\n')) {
             const match = line.match(/^(#{1,6})\s+(.+)$/);
             if (match) {
-                metadata.headings.push({
+                headings.push({
                     level: match[1].length,
                     text: match[2].trim()
                 });
             }
         }
 
-        // 分析链接
+        const bottomLinkHeadings = headings.filter((h) =>
+            /^(?:[一二三四五六七八九十\d]+[、.\s]*)?(?:📚\s*)?(?:相关链接|相关阅读)\s*$/.test(h.text)
+        );
+        const hasDuplicateBottomSections = bottomLinkHeadings.length > 1;
+
+        const links = [];
         const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
         let linkMatch;
-        while ((linkMatch = linkRegex.exec(content)) !== null) {
-            metadata.links.push({
+        while ((linkMatch = linkRegex.exec(cleanBody)) !== null) {
+            if (linkMatch.index > 0 && cleanBody[linkMatch.index - 1] === '!') {
+                continue;
+            }
+            const rawUrl = linkMatch[2].trim().split(/\s+/)[0];
+            links.push({
                 text: linkMatch[1],
-                url: linkMatch[2],
-                isInternal: !linkMatch[2].startsWith('http')
+                url: rawUrl,
+                isInternal: !isIgnoredOrExternalHref(rawUrl)
             });
         }
 
-        // 分析图片
+        const images = [];
         const imageRegex = /!\[([^\]]*)\]\(([^)]+)\)/g;
         let imageMatch;
-        while ((imageMatch = imageRegex.exec(content)) !== null) {
-            metadata.images.push({
+        while ((imageMatch = imageRegex.exec(cleanBody)) !== null) {
+            images.push({
                 alt: imageMatch[1],
-                src: imageMatch[2]
+                src: imageMatch[2].trim().split(/\s+/)[0]
             });
         }
 
-        return metadata;
+        const bodyCharCount = countBodyNonWsChars(raw);
+        const isYmyl = isHealthYmyl(relPath, frontmatter);
+        const ymylBodyClean = !isYmyl || !/tianjiyao\.com/i.test(body);
+
+        return {
+            hasYamlFrontMatter,
+            frontmatter,
+            body,
+            title: frontmatter.title || null,
+            description: frontmatter.description || null,
+            keywords: Array.isArray(frontmatter.keywords) ? frontmatter.keywords : [],
+            breadcrumbs: Array.isArray(frontmatter.breadcrumbs) ? frontmatter.breadcrumbs : [],
+            wordCount: raw.length,
+            charCount: raw.replace(/\s/g, '').length,
+            bodyCharCount,
+            headings,
+            links,
+            images,
+            hasDuplicateBottomSections,
+            bottomLinkHeadingsCount: bottomLinkHeadings.length,
+            isYmyl,
+            ymylBodyClean
+        };
+    }
+
+    /**
+     * 分析文档元数据（兼容原有接口）
+     */
+    analyzeMetadata(content, relPath = '') {
+        const parsed = this.parseDocument(content, relPath);
+        return {
+            hasYamlFrontMatter: parsed.hasYamlFrontMatter,
+            frontmatter: parsed.frontmatter,
+            title: parsed.title,
+            description: parsed.description,
+            keywords: parsed.keywords,
+            breadcrumbs: parsed.breadcrumbs,
+            wordCount: parsed.wordCount,
+            charCount: parsed.charCount,
+            bodyCharCount: parsed.bodyCharCount,
+            headings: parsed.headings,
+            links: parsed.links,
+            images: parsed.images,
+            hasDuplicateBottomSections: parsed.hasDuplicateBottomSections,
+            bottomLinkHeadingsCount: parsed.bottomLinkHeadingsCount,
+            isYmyl: parsed.isYmyl,
+            ymylBodyClean: parsed.ymylBodyClean
+        };
+    }
+
+    /**
+     * 统一内部链接解析器：
+     * - 忽略外链 http(s): / mailto: / #anchor / tel: / javascript:
+     * - 剥离 #anchor 与 ?query
+     * - 以 / 开头相对于 docsPath 解析，否则相对于源文件所在目录解析
+     * - 规范化尾部 / -> /index.md，支持 .html -> .md / /index.md 映射
+     * - 确认目标文件存在于 docsPath 内
+     */
+    resolveInternalLinkTarget(sourceFilePath, href) {
+        if (isIgnoredOrExternalHref(href)) {
+            return {
+                href,
+                ignored: true,
+                isInternal: false,
+                exists: true,
+                resolvedPath: null,
+                relativePath: null
+            };
+        }
+
+        const withoutAnchor = String(href).trim().split('#')[0].split('?')[0].trim();
+        if (!withoutAnchor) {
+            return {
+                href,
+                ignored: true,
+                isInternal: false,
+                exists: true,
+                resolvedPath: null,
+                relativePath: null
+            };
+        }
+
+        let cleanHref = withoutAnchor;
+        try {
+            cleanHref = decodeURIComponent(withoutAnchor);
+        } catch (_) {
+            // keep original if malformed URI sequence
+        }
+
+        const docsRoot = path.resolve(this.docsPath);
+        let sourceAbs;
+        if (path.isAbsolute(sourceFilePath)) {
+            sourceAbs = sourceFilePath;
+        } else if (fs.existsSync(path.resolve(docsRoot, sourceFilePath))) {
+            sourceAbs = path.resolve(docsRoot, sourceFilePath);
+        } else if (fs.existsSync(path.resolve(sourceFilePath))) {
+            sourceAbs = path.resolve(sourceFilePath);
+        } else {
+            sourceAbs = path.resolve(docsRoot, sourceFilePath);
+        }
+
+        const baseTarget = cleanHref.startsWith('/')
+            ? path.resolve(docsRoot, cleanHref.replace(/^\/+/, ''))
+            : path.resolve(path.dirname(sourceAbs), cleanHref);
+
+        const insideDocs = baseTarget === docsRoot || baseTarget.startsWith(docsRoot + path.sep);
+        if (!insideDocs) {
+            return {
+                href,
+                ignored: false,
+                isInternal: true,
+                exists: false,
+                resolvedPath: null,
+                relativePath: null
+            };
+        }
+
+        const candidates = [];
+        if (cleanHref.endsWith('/') || baseTarget === docsRoot) {
+            candidates.push(path.join(baseTarget, 'index.md'));
+            candidates.push(path.join(baseTarget, 'index.html'));
+        } else if (cleanHref.endsWith('.html')) {
+            candidates.push(baseTarget);
+            candidates.push(baseTarget.replace(/\.html$/, '.md'));
+            candidates.push(path.join(baseTarget.replace(/\.html$/, ''), 'index.md'));
+        } else if (!path.extname(cleanHref)) {
+            candidates.push(baseTarget);
+            candidates.push(baseTarget + '.md');
+            candidates.push(path.join(baseTarget, 'index.md'));
+        } else {
+            candidates.push(baseTarget);
+        }
+
+        const hit = candidates.find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
+        if (hit) {
+            return {
+                href,
+                ignored: false,
+                isInternal: true,
+                exists: true,
+                resolvedPath: hit,
+                relativePath: path.relative(docsRoot, hit).split(path.sep).join('/')
+            };
+        }
+
+        const fallback = candidates[0] || baseTarget;
+        return {
+            href,
+            ignored: false,
+            isInternal: true,
+            exists: false,
+            resolvedPath: fallback,
+            relativePath: path.relative(docsRoot, fallback).split(path.sep).join('/')
+        };
+    }
+
+    /**
+     * 检查 docs/ 下非 assets/ 目录中超过 500KB 的文件
+     */
+    findOversizedRootAssets(maxBytes = 500 * 1024) {
+        const docsRoot = path.resolve(this.docsPath);
+        if (!fs.existsSync(docsRoot)) return [];
+
+        const allFiles = glob.sync('**/*', { cwd: docsRoot, nodir: true });
+        const oversized = [];
+        for (const rel of allFiles) {
+            const normalized = rel.split(path.sep).join('/');
+            if (normalized.startsWith('assets/') || normalized.startsWith('_site/')) {
+                continue;
+            }
+            const fullPath = path.join(docsRoot, rel);
+            const size = fs.statSync(fullPath).size;
+            if (size > maxBytes) {
+                oversized.push({
+                    path: normalized,
+                    size,
+                    sizeKB: Math.round(size / 1024)
+                });
+            }
+        }
+        return oversized;
     }
 
     /**
      * 分析单个文档
      */
     async analyzeDocument(filePath) {
-        const content = await fs.readFile(filePath, 'utf8');
-        const relativePath = path.relative(this.docsPath, filePath);
-        const metadata = this.analyzeMetadata(content);
+        const absPath = path.resolve(filePath);
+        const docsRoot = path.resolve(this.docsPath);
+        const content = await fs.readFile(absPath, 'utf8');
+        const rawRel = path.relative(docsRoot, absPath).split(path.sep).join('/');
+        const isInsideDocs = Boolean(rawRel) && !rawRel.startsWith('..') && !path.isAbsolute(rawRel);
+        const relativePath = isInsideDocs ? rawRel : path.basename(absPath);
+        const metadata = this.analyzeMetadata(content, relativePath);
 
         return {
             path: relativePath,
-            fullPath: filePath,
+            fullPath: absPath,
             ...metadata
         };
     }
@@ -120,7 +353,13 @@ class DocumentAnalyzer {
         console.log('='.repeat(50));
 
         // 查找所有markdown文件
-        const files = glob.sync(path.join(this.docsPath, '**/*.md'));
+        const files = glob.sync(path.join(this.docsPath, '**/*.md'), {
+            ignore: [
+                path.join(this.docsPath, '_layouts/**'),
+                path.join(this.docsPath, '_includes/**'),
+                path.join(this.docsPath, '_site/**')
+            ]
+        });
         const excludePatterns = [
             'README.md',
             'SEO_IMPLEMENTATION_GUIDE.md',
@@ -146,13 +385,13 @@ class DocumentAnalyzer {
 
         // 统计信息
         this.generateStatistics(analyses);
-        
+
         // 质量检查
         this.generateQualityReport(analyses);
-        
+
         // SEO分析
         this.generateSEOReport(analyses);
-        
+
         // 结构分析
         this.generateStructureReport(analyses);
 
@@ -181,19 +420,21 @@ class DocumentAnalyzer {
             });
 
         // 文档大小统计
-        const sizes = analyses.map(doc => doc.charCount);
-        const avgSize = sizes.reduce((sum, size) => sum + size, 0) / sizes.length;
-        const maxSize = Math.max(...sizes);
-        const minSize = Math.min(...sizes);
+        const sizes = analyses.map(doc => doc.bodyCharCount);
+        const avgSize = sizes.length ? sizes.reduce((sum, size) => sum + size, 0) / sizes.length : 0;
+        const maxSize = sizes.length ? Math.max(...sizes) : 0;
+        const minSize = sizes.length ? Math.min(...sizes) : 0;
 
-        console.log(chalk.yellow('\n文档大小统计:'));
-        console.log(`  平均大小: ${Math.round(avgSize)} 字符`);
+        console.log(chalk.yellow('\n正文非空白字符统计:'));
+        console.log(`  平均正文长度: ${Math.round(avgSize)} 字符`);
         console.log(`  最大文档: ${maxSize} 字符`);
         console.log(`  最小文档: ${minSize} 字符`);
 
         // 标题统计
         const headingCounts = analyses.map(doc => doc.headings.length);
-        const avgHeadings = headingCounts.reduce((sum, count) => sum + count, 0) / headingCounts.length;
+        const avgHeadings = headingCounts.length
+            ? headingCounts.reduce((sum, count) => sum + count, 0) / headingCounts.length
+            : 0;
 
         console.log(chalk.yellow('\n标题结构统计:'));
         console.log(`  平均标题数: ${Math.round(avgHeadings)}`);
@@ -232,7 +473,7 @@ class DocumentAnalyzer {
             }
 
             // 检查内容长度
-            if (doc.charCount < 500) {
+            if (doc.bodyCharCount < 500) {
                 docIssues.push('内容过短');
             }
 
@@ -333,8 +574,7 @@ class DocumentAnalyzer {
         console.log(chalk.blue('\n🏗️  结构分析'));
         console.log('-'.repeat(30));
 
-        // 链接分析
-        const allLinks = analyses.flatMap(doc => 
+        const allLinks = analyses.flatMap(doc =>
             doc.links.map(link => ({
                 source: doc.path,
                 ...link
@@ -348,18 +588,26 @@ class DocumentAnalyzer {
         console.log(`  内部链接: ${internalLinks.length}`);
         console.log(`  外部链接: ${externalLinks.length}`);
 
-        // 检查断链
+        // 检查断链（使用统一链接解析器）
         const brokenLinks = [];
+        const linkedDocs = new Set();
+
         for (const link of internalLinks) {
-            const targetPath = path.resolve(path.dirname(path.join(this.docsPath, link.source)), link.url);
-            if (!fs.existsSync(targetPath)) {
-                brokenLinks.push(link);
+            const resolved = this.resolveInternalLinkTarget(link.source, link.url);
+            if (resolved.ignored) continue;
+            if (!resolved.exists) {
+                brokenLinks.push({
+                    ...link,
+                    resolvedTarget: resolved.relativePath
+                });
+            } else if (resolved.relativePath) {
+                linkedDocs.add(resolved.relativePath);
             }
         }
 
         if (brokenLinks.length > 0) {
             console.log(chalk.red(`\n❌ 发现 ${brokenLinks.length} 个断链:`));
-            brokenLinks.slice(0, 5).forEach(link => {
+            brokenLinks.slice(0, 10).forEach(link => {
                 console.log(chalk.red(`  ${link.source} -> ${link.url}`));
             });
         } else {
@@ -367,11 +615,6 @@ class DocumentAnalyzer {
         }
 
         // 孤立文档检查
-        const linkedDocs = new Set(internalLinks.map(link => {
-            const targetPath = path.resolve(path.dirname(path.join(this.docsPath, link.source)), link.url);
-            return path.relative(this.docsPath, targetPath);
-        }));
-
         const orphanDocs = analyses.filter(doc => !linkedDocs.has(doc.path) && doc.path !== 'index.md');
 
         if (orphanDocs.length > 0) {
@@ -382,13 +625,67 @@ class DocumentAnalyzer {
         } else {
             console.log(chalk.green('\n✅ 所有文档都有链接关联'));
         }
+
+        // <1800 字符薄弱文档检查（排除 about.md）
+        const thinDocs = analyses.filter(doc => doc.path !== 'about.md' && doc.bodyCharCount < 1800);
+        if (thinDocs.length > 0) {
+            console.log(chalk.yellow(`\n⚠️  正文 < 1,800 字符薄弱文档（不含 about.md）: ${thinDocs.length} 篇`));
+        } else {
+            console.log(chalk.green('\n✅ 所有知识文档正文均 >= 1,800 字符'));
+        }
+
+        // 底部重复链接区块检查
+        const duplicateBottomSections = analyses.filter(doc => doc.hasDuplicateBottomSections);
+        if (duplicateBottomSections.length > 0) {
+            console.log(chalk.yellow(`\n⚠️  发现 ${duplicateBottomSections.length} 个文档含重复底部链接区块:`));
+            duplicateBottomSections.forEach(doc => {
+                console.log(chalk.yellow(`  ${doc.path}`));
+            });
+        } else {
+            console.log(chalk.green('\n✅ 未发现重复底部链接区块'));
+        }
+
+        // YMYL 正文外链合规性检查
+        const ymylViolations = analyses.filter(doc => doc.isYmyl && !doc.ymylBodyClean);
+        if (ymylViolations.length > 0) {
+            console.log(chalk.red(`\n❌ 发现 ${ymylViolations.length} 个 YMYL 健康文档正文含 tianjiyao.com 外链:`));
+            ymylViolations.forEach(doc => {
+                console.log(chalk.red(`  ${doc.path}`));
+            });
+        } else {
+            console.log(chalk.green('\n✅ YMYL 健康边界文档正文无主站外链'));
+        }
+
+        // 非 assets/ 目录超大文件检查 (> 500KB)
+        const oversizedRootAssets = this.findOversizedRootAssets();
+        if (oversizedRootAssets.length > 0) {
+            console.log(chalk.yellow(`\n⚠️  发现 ${oversizedRootAssets.length} 个非 assets/ 超 500KB 文件:`));
+            oversizedRootAssets.forEach(file => {
+                console.log(chalk.yellow(`  ${file.path} (${file.sizeKB} KB)`));
+            });
+        } else {
+            console.log(chalk.green('\n✅ 未发现非 assets/ 目录超 500KB 文件'));
+        }
+
+        return {
+            brokenLinks,
+            orphanDocs,
+            thinDocs,
+            duplicateBottomSections,
+            ymylViolations,
+            oversizedRootAssets
+        };
     }
 }
+
+DocumentAnalyzer.countBodyNonWsChars = countBodyNonWsChars;
+DocumentAnalyzer.isHealthYmyl = isHealthYmyl;
+DocumentAnalyzer.stripFencedCodeBlocks = stripFencedCodeBlocks;
 
 // 运行分析
 async function runAnalysis() {
     const analyzer = new DocumentAnalyzer('docs');
-    
+
     try {
         await analyzer.generateReport();
         console.log(chalk.blue('\n✅ 分析完成！'));
