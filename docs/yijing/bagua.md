@@ -1,11 +1,11 @@
 ---
 layout: default
-title: 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
-description: 高清八卦图解与五行对照表：速查乾坤震巽坎离艮兑卦象符号、朱熹取象口诀、先天八卦与后天八卦方位差异，并支持在线上下卦配对查64卦与起卦。
+title: 先天八卦图与后天八卦图
+description: 速查先天八卦图与后天八卦图。两图均按上南下北、左东右西标注八个方位和卦象，附方位口诀、五行对照表与六十四卦查询。
 keywords: [ 八卦, 八卦图, 先天八卦, 后天八卦, 先天八卦图, 后天八卦图, 八卦方位, 八卦图解析, 八卦口诀, 八卦卦象, 乾坤震巽坎离艮兑, 八卦五行对照表 ]
 author: 天机爻 Wiki 编辑部
 date: 2026-11-18
-seo_title: 八卦图解大全：先天后天八卦方位、口诀与五行对照
+seo_title: 先天八卦图与后天八卦图｜方位与卦象对照
 image: /assets/images/bagua-og.png
 faqs:
   - question: 八卦是哪八卦？各自的卦象符号和速记口诀是什么？
@@ -16,16 +16,28 @@ faqs:
     answer: 五行归属上，乾兑属金，震巽属木，坎属水，离属火，坤艮属土。先天卦数为“乾一、兑二、离三、震四、巽五、坎六、艮七、坤八”；后天洛书九宫数为“坎一、坤二、震三、巽四、中五、乾六、兑七、艮八、离九”。家庭人伦上，乾为父、坤为母，震长男、坎中男、艮少男，巽长女、离中女、兑少女。
   - question: 八卦是怎么演变成易经六十四卦的？怎么快速查卦？
     answer: 八个三爻经卦（乾坤震巽坎离艮兑）两两上下重叠（8×8=64），下方三爻称内卦（下卦），上方三爻称外卦（上卦），组合成六画的易经六十四卦。您可直接使用本页顶部的“易经64卦快速配对推演器”选定上下卦即时查出对应卦名、卦辞与白话详解。
-cta_heading: 想把八卦和 64 卦连起来看？直接去主站查卦或在线起卦
-cta_description: 这页系统讲解先天八卦、后天八卦与卦象方位；如果你想从具体卦名或当前问题直接入手，主站 64 卦总览与六爻在线起卦更直接。
-cta_primary_url: https://tianjiyao.com/zh/64-gua
-cta_primary_label: 去看 64 卦总览
-cta_secondary_url: https://tianjiyao.com/zh/ai-divination
-cta_secondary_label: 直接去在线起卦
-last_modified_at: 2026-12-06
+hide_site_cta: true
+last_modified_at: 2026-12-12
 ---
 
-# 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
+# 先天八卦图与后天八卦图
+
+两图都按上南下北、左东右西排列。找准同一个方位，就能对照先天与后天各是什么卦。
+
+<div class="bagua-direction-figures" id="bagua-directions">
+  <figure>
+    <a href="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" aria-label="查看先天八卦方位大图">
+      <img src="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" alt="先天八卦图。东南兑、南乾、西南巽、东离、西坎、东北震、北坤、西北艮。" width="720" height="720" fetchpriority="high" decoding="async">
+    </a>
+    <figcaption><strong>先天八卦方位图</strong>乾在南、坤在北，离在东、坎在西。</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" aria-label="查看后天八卦方位大图">
+      <img src="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" alt="后天八卦图。东南巽、南离、西南坤、东震、西兑、东北艮、北坎、西北乾。" width="720" height="720" decoding="async">
+    </a>
+    <figcaption><strong>后天八卦方位图</strong>离在南、坎在北，震在东、兑在西。</figcaption>
+  </figure>
+</div>
 
 <div class="wiki-callout-bar">
   <span class="wiki-callout-bar__text">💡 正在查找卦象或推演具体问题？可直接体验在线工具：</span>
@@ -40,8 +52,6 @@ last_modified_at: 2026-12-06
 > **乾三连 (☰)**，**坤六断 (☷)**；**震仰盂 (☳)**，**艮覆碗 (☶)**；  
 > **离中虚 (☲)**，**坎中满 (☵)**；**兑上缺 (☱)**，**巽下断 (☴)**。  
 > 先天八卦重在**空间平衡**（乾南坤北、离东坎西），后天八卦重在**时节流转**（离南坎北、震东兑西）。
-
-<img src="/assets/images/bagua-og.png" alt="八卦方位图解与符号对照" width="1200" height="630" loading="eager" decoding="async">
 
 如果你想先弄清“先天八卦、后天八卦、卦数和 64 卦是什么关系”，可以先去 [主站 64 卦总览](https://tianjiyao.com/zh/64-gua) 看卦名、卦象和白话解读，再回来补八卦的底层结构；如果你遇到具体事情想推演卦象，也可以直接使用 [六爻在线起卦](https://tianjiyao.com/zh/ai-divination)。
 
@@ -323,17 +333,9 @@ last_modified_at: 2026-12-06
 
 ## 五、八卦方位系统
 
-### 先天八卦方位图
+可在[页首两张方位图](#bagua-directions)查对八个方位。
 
-```
-        乾
-        南
-         
-离 东        西 坎
-         
-        坤
-        北
-```
+### 先天八卦的方位
 
 先天八卦方位体现了宇宙的本然秩序：
 - 乾天在上居南，坤地在下居北
@@ -341,17 +343,7 @@ last_modified_at: 2026-12-06
 - 兑泽东南，艮山西北
 - 震雷东北，巽风西南
 
-### 后天八卦方位图
-
-```
-        离
-        南
-         
-震 东        西 兑
-         
-        坎
-        北
-```
+### 后天八卦的方位
 
 后天八卦方位体现了万物的流行变化：
 - 离火在南象征光明

@@ -699,6 +699,33 @@
             box-shadow: 0 16px 36px rgba(64, 1, 1, 0.08);
         }
 
+        .bagua-direction-figures {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+            gap: 1.25rem;
+            margin: 1.25rem 0 1.75rem;
+        }
+
+        .bagua-direction-figures figure {
+            margin: 0;
+        }
+
+        .bagua-direction-figures img {
+            display: block;
+            width: 100%;
+        }
+
+        .bagua-direction-figures figcaption {
+            margin-top: 0.65rem;
+            color: var(--wiki-muted);
+            font-size: 0.95rem;
+        }
+
+        .bagua-direction-figures figcaption strong {
+            display: block;
+            color: var(--wiki-text);
+        }
+
         .article-meta-bar {
             display: flex;
             flex-wrap: wrap;
