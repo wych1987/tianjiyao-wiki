@@ -24,7 +24,7 @@ cta_primary_url: https://tianjiyao.com/zh/64-gua
 cta_primary_label: 去看 64 卦总览
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接去在线起卦
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-15
 hide_auto_faq: true
 ---
 
@@ -35,7 +35,22 @@ hide_auto_faq: true
 > **离中虚 (☲)**，**坎中满 (☵)**；**兑上缺 (☱)**，**巽下断 (☴)**。  
 > 先天八卦重在**空间平衡**（乾南坤北、离东坎西），后天八卦重在**时节流转**（离南坎北、震东兑西）。
 
-<img src="/assets/images/bagua-og.png" alt="八卦方位图解与符号对照" width="1200" height="630" loading="eager" decoding="async">
+两图均按上南下北、左东右西排列，对照同一方位即可看清先天与后天各对应哪一卦。
+
+<div class="bagua-direction-figures" id="bagua-directions">
+  <figure>
+    <a href="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" aria-label="查看先天八卦方位大图">
+      <img src="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" alt="先天八卦图。东南兑、南乾、西南巽、东离、西坎、东北震、北坤、西北艮。" width="720" height="720" fetchpriority="high" decoding="async">
+    </a>
+    <figcaption><strong>先天八卦方位图</strong>乾在南、坤在北，离在东、坎在西。</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" aria-label="查看后天八卦方位大图">
+      <img src="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" alt="后天八卦图。东南巽、南离、西南坤、东震、西兑、东北艮、北坎、西北乾。" width="720" height="720" decoding="async">
+    </a>
+    <figcaption><strong>后天八卦方位图</strong>离在南、坎在北，震在东、兑在西。</figcaption>
+  </figure>
+</div>
 
 如果你想先弄清“先天八卦、后天八卦、卦数和 64 卦是什么关系”，可以先去 [主站 64 卦总览](https://tianjiyao.com/zh/64-gua) 看卦名、卦象和白话解读，再回来补八卦的底层结构；如果你遇到具体事情想推演卦象，也可以直接使用 [六爻在线起卦](https://tianjiyao.com/zh/ai-divination)。
 
@@ -268,17 +283,9 @@ hide_auto_faq: true
 
 ## 五、八卦方位系统
 
-### 先天八卦方位图
+可在[页首两张方位图](#bagua-directions)直观查对八个方位。
 
-```
-        乾
-        南
-         
-离 东        西 坎
-         
-        坤
-        北
-```
+### 先天八卦的方位
 
 先天八卦方位体现了宇宙的本然秩序：
 - 乾天在上居南，坤地在下居北
@@ -286,17 +293,7 @@ hide_auto_faq: true
 - 兑泽东南，艮山西北
 - 震雷东北，巽风西南
 
-### 后天八卦方位图
-
-```
-        离
-        南
-         
-震 东        西 兑
-         
-        坎
-        北
-```
+### 后天八卦的方位
 
 后天八卦方位体现了万物的流行变化：
 - 离火在南象征光明
