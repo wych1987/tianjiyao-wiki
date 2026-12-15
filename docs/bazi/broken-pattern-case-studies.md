@@ -13,7 +13,7 @@ cta_heading: 破格转运命例看到这里，下一步就该回主站看自己�
 cta_description: 这页负责讲结构失衡、大运放大与阶段修复怎样在命例里展开；如果你想先把自己的四柱、主轴和阶段变化放回命盘看，主站八字页更适合先入门。如果你还想继续按主题筛选阅读，也可以先回知识库。
 cta_primary_url: https://tianjiyao.com/zh/bazi
 cta_primary_label: 去主站看八字排盘
-cta_secondary_url: https://tianjiyao.com/zh/learn
+cta_secondary_url: https://tianjiyao.com/zh/bazi
 cta_secondary_label: 先回知识库
 faqs:
   - question: 什么是八字“破格”？原局成格的人是不是也可能在大运里遭遇破格？

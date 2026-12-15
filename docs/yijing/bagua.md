@@ -2,7 +2,9 @@
 layout: default
 title: 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
 description: 高清八卦图解与五行对照表：速查乾坤震巽坎离艮兑卦象符号、朱熹取象口诀、先天八卦与后天八卦方位差异，并支持在线上下卦配对查64卦与起卦。
-keywords: [ 八卦, 八卦图, 先天八卦, 后天八卦, 先天八卦图, 后天八卦图, 八卦方位, 八卦图解析, 八卦口诀, 八卦卦象, 乾坤震巽坎离艮兑, 八卦五行对照表 ]
+keywords: [ 八卦, 先天八卦, 后天八卦, 八卦方位, 八卦口诀, 八卦卦象, 八卦五行对照表 ]
+level: 入门
+read_time: "12分钟"
 author: 天机爻 Wiki 编辑部
 date: 2026-11-18
 seo_title: 八卦图解大全：先天后天八卦方位、口诀与五行对照
@@ -22,7 +24,7 @@ cta_primary_url: https://tianjiyao.com/zh/64-gua
 cta_primary_label: 去看 64 卦总览
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接去在线起卦
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-08
 ---
 
 # 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表

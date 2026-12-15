@@ -4,6 +4,8 @@ title: 六爻入门速查全解：起卦记录、六亲装卦、八宫世应与�
 seo_title: 六爻入门速查表：起卦装卦口诀与世应解卦全解
 description: 周易六爻入门速查：一文看懂三枚铜钱起卦记录、八宫寻世认应口诀、浑天甲子装卦、日干安六神对照表与用神断卦四步法，附免费在线起卦工具。
 keywords: [ 六爻入门, 六爻起卦方法, 六爻装卦速查表, 六亲生克, 天干安六神, 八宫世应口诀, 用神取用, 六爻排盘顺序 ]
+level: 入门
+read_time: "21分钟"
 author: 天机爻 Wiki 编辑部
 date: 2025-11-06
 faqs:
@@ -24,7 +26,7 @@ cta_primary_label: 去六爻在线排盘
 cta_secondary_url: https://tianjiyao.com/zh/64-gua
 cta_secondary_label: 查看六十四卦总览
 cta_topic: liuyao-casting
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-08
 ---
 
 # 六爻入门速查全解：起卦记录、六亲装卦、八宫世应与解卦顺序

@@ -9,7 +9,7 @@ read_time: "5分钟"
 author: 天机爻 Wiki 编辑部
 date: 2026-03-28
 cta_topic: bazi-index
-seo_title: 八字完整索引：四柱、十神到命例学习路
+seo_title: 八字完整索引：四柱、十神到命例学习路线
 cta_heading: 想先把八字学习顺序走一遍？直接去主站八字页
 cta_description: 这页负责整理八字模块目录；如果你想先看真实命盘里四柱、五行、十神和下一步阅读方向，主站八字页更适合先入门，再回来按索引深读。
 cta_primary_url: https://tianjiyao.com/zh/bazi

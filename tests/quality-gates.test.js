@@ -533,3 +533,173 @@ test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metada
     'docs/bazi/ten-gods.md must have no duplicate bottom link block'
   );
 });
+
+test('Phase 3 Wave 3: all 162 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
+  const auditMod = require('../tools/audit-seo-ctr.js');
+  const DocumentAnalyzer = require('../analyze-docs.js');
+  const analyzer = new DocumentAnalyzer(DOCS_DIR);
+
+  const relFiles = glob
+    .sync('**/*.md', {
+      cwd: DOCS_DIR,
+      nodir: true,
+      ignore: ['**/README.md', '**/SEO_*.md', '_layouts/**', '_includes/**', '_site/**'],
+    })
+    .sort();
+  const absFiles = relFiles.map((rel) => path.join(DOCS_DIR, rel));
+  assert.equal(absFiles.length, 162, `Expected exactly 162 markdown docs in docs/, got ${absFiles.length}`);
+
+  const failures = [];
+  const WAVE3_MODULES = new Set(['ai', 'practice', 'yijing']);
+  const ALL_MODULES = ['ai', 'practice', 'yijing', 'bazi', 'ziwei', 'theory'];
+  const moduleScores = Object.fromEntries(ALL_MODULES.map((m) => [m, []]));
+  const allScores = [];
+  const ymylAudits = [];
+
+  for (let i = 0; i < relFiles.length; i++) {
+    const relPath = relFiles[i];
+    const absPath = absFiles[i];
+    const raw = fs.readFileSync(absPath, 'utf8');
+    const parsed = analyzer.parseDocument(raw, relPath);
+    const fm = parsed.frontmatter || {};
+    const audit = auditMod.auditDoc(absPath);
+
+    if (!audit || audit.error) {
+      failures.push(`${relPath}: auditDoc failed (${audit ? audit.error : 'null'})`);
+      continue;
+    }
+
+    allScores.push(audit.score);
+    if (moduleScores[audit.module]) {
+      moduleScores[audit.module].push(audit.score);
+    }
+
+    if (relPath !== 'about.md') {
+      const bodyChars = auditMod.countBodyNonWsChars(raw);
+      if (bodyChars < 1800) {
+        failures.push(`thin doc (< 1800 chars): ${relPath} (${bodyChars})`);
+      }
+    }
+
+    if (raw.includes('/zh/learn')) {
+      failures.push(`legacy /zh/learn URL found in ${relPath}`);
+    }
+
+    if (audit.isYmyl) {
+      ymylAudits.push({ relPath, audit, parsed });
+    }
+
+    const topDir = relPath.includes('/') ? relPath.split('/')[0] : '';
+    const isWave3Target =
+      WAVE3_MODULES.has(topDir) || relPath === 'index.md' || relPath === 'about.md';
+
+    if (isWave3Target) {
+      if (!(typeof fm.seo_title === 'string' && fm.seo_title.trim().length > 0)) {
+        failures.push(`${relPath}: missing non-empty seo_title`);
+      }
+      if (!(Array.isArray(fm.faqs) && fm.faqs.length >= 2)) {
+        failures.push(`${relPath}: faqs.length < 2 (${Array.isArray(fm.faqs) ? fm.faqs.length : 0})`);
+      }
+      if (!audit.hasLevel) {
+        failures.push(`${relPath}: missing non-empty level`);
+      }
+      if (!audit.hasReadTime) {
+        failures.push(`${relPath}: missing non-empty read_time`);
+      }
+      if (!audit.hasTopTable) {
+        failures.push(`${relPath}: missing top-120-line markdown table (hasTopTable !== true)`);
+      }
+      if (!audit.ymylBodyClean) {
+        failures.push(`${relPath}: ymylBodyClean !== true`);
+      }
+      for (const fw of auditMod.FORBIDDEN_WORDS) {
+        if (raw.includes(fw)) {
+          failures.push(`${relPath}: contains forbidden word "${fw}"`);
+        }
+      }
+    }
+  }
+
+  // yijing/bagua.md keywords count check (3..10)
+  const baguaRaw = fs.readFileSync(path.join(DOCS_DIR, 'yijing/bagua.md'), 'utf8');
+  const baguaParsed = analyzer.parseDocument(baguaRaw, 'yijing/bagua.md');
+  const baguaKwCount = Array.isArray(baguaParsed.keywords) ? baguaParsed.keywords.length : 0;
+  if (baguaKwCount < 3 || baguaKwCount > 10) {
+    failures.push(`yijing/bagua.md keywords.length must be 3..10, got ${baguaKwCount}`);
+  }
+
+  // Exact 15 isHealthYmyl files with clean body prose
+  if (ymylAudits.length !== 15) {
+    failures.push(`Expected exactly 15 isHealthYmyl files across docs/, got ${ymylAudits.length}`);
+  }
+  for (const { relPath, audit, parsed } of ymylAudits) {
+    if (!audit.ymylBodyClean || /tianjiyao\.com/i.test(parsed.body)) {
+      failures.push(`YMYL doc ${relPath} contains tianjiyao.com URL in body prose`);
+    }
+  }
+
+  // Module average scores >= 90
+  for (const mod of ALL_MODULES) {
+    const scores = moduleScores[mod];
+    const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+    if (avg < 90) {
+      failures.push(`module ${mod}/ average auditDoc score ${avg.toFixed(2)} < 90`);
+    }
+  }
+
+  // Site-wide average >= 85
+  const siteAvg = allScores.length ? allScores.reduce((a, b) => a + b, 0) / allScores.length : 0;
+  if (siteAvg < 85) {
+    failures.push(`site-wide average auditDoc score ${siteAvg.toFixed(2)} < 85`);
+  }
+
+  // All 10 PRIORITY_DOCS score 100/100
+  for (const priRel of auditMod.PRIORITY_DOCS) {
+    const priScore = auditMod.auditDoc(path.join(ROOT, priRel)).score;
+    if (priScore !== 100) {
+      failures.push(`PRIORITY_DOC ${priRel} score ${priScore} !== 100`);
+    }
+  }
+
+  // DocumentAnalyzer structural checks
+  const originalLog = console.log;
+  console.log = () => {};
+  let analyses;
+  let structure;
+  try {
+    analyses = await analyzer.generateReport();
+    structure = analyzer.generateStructureReport(analyses);
+  } finally {
+    console.log = originalLog;
+  }
+
+  const duplicateBottomDocs = structure.duplicateBottomSections;
+  if (analyses.length !== 162) {
+    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 162`);
+  }
+  if (structure.brokenLinks.length !== 0) {
+    failures.push(`DocumentAnalyzer brokenLinks.length === ${structure.brokenLinks.length}`);
+  }
+  if (structure.orphanDocs.length !== 0) {
+    failures.push(
+      `DocumentAnalyzer orphanDocs.length === ${structure.orphanDocs.length} (${structure.orphanDocs.map((d) => d.path).join(', ')})`
+    );
+  }
+  if (duplicateBottomDocs.length !== 0) {
+    failures.push(
+      `DocumentAnalyzer duplicateBottomDocs.length === ${duplicateBottomDocs.length} (${duplicateBottomDocs.map((d) => d.path).join(', ')})`
+    );
+  }
+  if (structure.oversizedRootAssets.length !== 0) {
+    failures.push(`DocumentAnalyzer oversizedRootAssets.length === ${structure.oversizedRootAssets.length}`);
+  }
+  if (structure.thinDocs.length !== 0) {
+    failures.push(`DocumentAnalyzer thinDocs.length === ${structure.thinDocs.length}`);
+  }
+
+  assert.equal(
+    failures.length,
+    0,
+    `Phase 3 Wave 3 quality gate failures (${failures.length}):\n- ${failures.join('\n- ')}`
+  );
+});
