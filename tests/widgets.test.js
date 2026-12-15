@@ -217,6 +217,7 @@ function createMockDomEnv() {
             if (name === 'id') this.id = strVal;
             else if (name === 'class') this.className = strVal;
             else if (name === 'type') this.type = strVal;
+            else if (name === 'value') this.value = strVal;
             else if (name === 'hidden') this.hidden = true;
             else if (name.startsWith('data-')) {
                 const camel = name.slice(5).replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
@@ -696,8 +697,14 @@ function createBaziMockDomEnv() {
         'data-widget': 'jiazi-lookup',
         'data-base-url': '/wiki/'
     });
+    const branchesMount = new BaziElement('div', {
+        class: 'bazi-branches-widget trigram-calc-widget',
+        'data-widget': 'bazi-branches',
+        'data-base-url': '/wiki/'
+    });
     body.appendChild(tengodMount);
     body.appendChild(jiaziMount);
+    body.appendChild(branchesMount);
 
     const document = {
         readyState: 'complete',
@@ -728,7 +735,7 @@ function createBaziMockDomEnv() {
         }
     };
 
-    return { tengodMount, jiaziMount, document, windowObj, decoratedCalls, trackedEvents };
+    return { tengodMount, jiaziMount, branchesMount, document, windowObj, decoratedCalls, trackedEvents };
 }
 
 test('calcTenGod handles all 10x10 stem pairs, classical edge cases, and invalid stems', () => {
@@ -1198,6 +1205,7 @@ function createZiweiMockDomEnv() {
             this.id = '';
             this.hidden = false;
             this.type = '';
+            this.value = '';
             this.tabIndex = 0;
 
             Object.entries(attrs).forEach(([k, v]) => this.setAttribute(k, v));
@@ -1232,6 +1240,7 @@ function createZiweiMockDomEnv() {
             if (name === 'id') this.id = strVal;
             else if (name === 'class') this.className = strVal;
             else if (name === 'type') this.type = strVal;
+            else if (name === 'value') this.value = strVal;
             else if (name === 'hidden') this.hidden = true;
             else if (name.startsWith('data-')) {
                 const camel = name.slice(5).replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
@@ -1339,8 +1348,14 @@ function createZiweiMockDomEnv() {
         'data-widget': 'ziwei-sihua',
         'data-base-url': '/wiki/'
     });
+    const starsMount = new ZiweiElement('div', {
+        class: 'ziwei-stars-widget trigram-calc-widget',
+        'data-widget': 'ziwei-stars',
+        'data-base-url': '/wiki/'
+    });
     body.appendChild(palacesMount);
     body.appendChild(sihuaMount);
+    body.appendChild(starsMount);
 
     const document = {
         readyState: 'complete',
@@ -1371,7 +1386,7 @@ function createZiweiMockDomEnv() {
         }
     };
 
-    return { palacesMount, sihuaMount, document, windowObj, decoratedCalls, trackedEvents };
+    return { palacesMount, sihuaMount, starsMount, document, windowObj, decoratedCalls, trackedEvents };
 }
 
 test('getSanfangSizheng computes canonical 12-palace ring, invariants for 0..11, and rejects invalid inputs', () => {
@@ -1655,6 +1670,471 @@ test('ziwei-palaces and ziwei-sihua Jekyll partials satisfy Kramdown safety and 
     for (const [relDoc, includeTag] of embeds) {
         const docContent = fs.readFileSync(path.join(DOCS_ROOT, relDoc), 'utf8');
         assert.ok(docContent.includes(includeTag), `${relDoc} must embed ${includeTag}`);
+    }
+});
+
+// ============================================================================
+// New Widgets: Bazi Branch Relations (bazi-branches) & Ziwei Stars (ziwei-stars)
+// ============================================================================
+
+test('analyzeBranchRelations matches docs/theory/earthly-branches.md hidden stems and detects all classical relations', () => {
+    const { analyzeBranchRelations, BRANCHES } = loadBaziToolsModule();
+
+    // Verify all 12 branches hidden stems match docs/theory/earthly-branches.md table verbatim
+    const branchDoc = fs.readFileSync(path.join(DOCS_ROOT, 'theory', 'earthly-branches.md'), 'utf8');
+    const rowRe = /^\|\s*\*\*([子丑寅卯辰巳午未申酉戌亥])\*\*\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*(?:无|\*\*([^*]+)\*\*)\s*\|\s*(?:无|\*\*([^*]+)\*\*)\s*\|/gm;
+    const docHiddenMap = new Map();
+    let rowMatch;
+    while ((rowMatch = rowRe.exec(branchDoc)) !== null) {
+        const expectedStems = [rowMatch[2].trim()];
+        if (rowMatch[3]) expectedStems.push(rowMatch[3].trim());
+        if (rowMatch[4]) expectedStems.push(rowMatch[4].trim());
+        docHiddenMap.set(rowMatch[1], expectedStems);
+    }
+    assert.equal(docHiddenMap.size, 12, 'Expected 12 hidden-stem rows in earthly-branches.md');
+
+    for (let i = 0; i < BRANCHES.length; i += 2) {
+        const pair = [BRANCHES[i], BRANCHES[i + 1]];
+        const res = analyzeBranchRelations(pair);
+        assert.equal(res.ok, true);
+        assert.equal(res.error, null);
+        for (const detail of res.branchDetails) {
+            const actualList = detail.hiddenStems.map((h) => h.stem + h.element);
+            assert.deepEqual(actualList, docHiddenMap.get(detail.branch), `Hidden stems mismatch for ${detail.branch}`);
+            assert.equal(detail.mainQi, docHiddenMap.get(detail.branch)[0]);
+        }
+    }
+
+    // All 6 Liuhe + transformation elements
+    const expectedLiuhe = [
+        ['子', '丑', '土'],
+        ['寅', '亥', '木'],
+        ['卯', '戌', '火'],
+        ['辰', '酉', '金'],
+        ['巳', '申', '水'],
+        ['午', '未', '土']
+    ];
+    for (const [b1, b2, elem] of expectedLiuhe) {
+        const res = analyzeBranchRelations([b1, b2]);
+        assert.equal(res.ok, true);
+        assert.equal(res.relations.liuhe.length, 1, `Expected 1 liuhe for ${b1}${b2}`);
+        assert.equal(res.relations.liuhe[0].element, elem);
+    }
+
+    // All 4 Sanhe complete (and suppress partials)
+    const expectedSanhe = [
+        ['申子辰', '水'],
+        ['寅午戌', '火'],
+        ['亥卯未', '木'],
+        ['巳酉丑', '金']
+    ];
+    for (const [str, elem] of expectedSanhe) {
+        const res = analyzeBranchRelations(str);
+        assert.equal(res.ok, true);
+        assert.equal(res.relations.sanheComplete.length, 1, `Expected complete sanhe for ${str}`);
+        assert.equal(res.relations.sanheComplete[0].element, elem);
+        assert.equal(res.relations.sanhePartial.length, 0, `Complete sanhe ${str} must not duplicate partials`);
+    }
+
+    // All 12 Sanhe partials (生半合 / 墓半合 / 拱合)
+    const expectedPartials = [
+        ['申子', '水', '半合'],
+        ['子辰', '水', '半合'],
+        ['申辰', '水', '拱合'],
+        ['寅午', '火', '半合'],
+        ['午戌', '火', '半合'],
+        ['寅戌', '火', '拱合'],
+        ['亥卯', '木', '半合'],
+        ['卯未', '木', '半合'],
+        ['亥未', '木', '拱合'],
+        ['巳酉', '金', '半合'],
+        ['酉丑', '金', '半合'],
+        ['巳丑', '金', '拱合']
+    ];
+    for (const [pair, elem, kind] of expectedPartials) {
+        const res = analyzeBranchRelations(pair);
+        assert.equal(res.ok, true);
+        assert.equal(res.relations.sanheComplete.length, 0);
+        assert.equal(res.relations.sanhePartial.length, 1, `Expected 1 partial for ${pair}`);
+        assert.equal(res.relations.sanhePartial[0].element, elem);
+        assert.equal(res.relations.sanhePartial[0].kind, kind);
+    }
+
+    // All 4 Sanhui complete
+    const expectedSanhui = [
+        ['寅卯辰', '木', '东方'],
+        ['巳午未', '火', '南方'],
+        ['申酉戌', '金', '西方'],
+        ['亥子丑', '水', '北方']
+    ];
+    for (const [str, elem, dir] of expectedSanhui) {
+        const res = analyzeBranchRelations(str);
+        assert.equal(res.ok, true);
+        assert.equal(res.relations.sanhui.length, 1);
+        assert.equal(res.relations.sanhui[0].element, elem);
+        assert.equal(res.relations.sanhui[0].direction, dir);
+    }
+
+    // All 6 Liuchong
+    for (const pair of ['子午', '丑未', '寅申', '卯酉', '辰戌', '巳亥']) {
+        const res = analyzeBranchRelations(pair);
+        assert.equal(res.ok, true);
+        assert.equal(res.relations.liuchong.length, 1, `Expected liuchong for ${pair}`);
+    }
+
+    // All 6 Liuhai
+    for (const pair of ['子未', '丑午', '寅巳', '卯辰', '申亥', '酉戌']) {
+        const res = analyzeBranchRelations(pair);
+        assert.equal(res.ok, true);
+        assert.equal(res.relations.hai.length, 1, `Expected liuhai for ${pair}`);
+    }
+
+    // All 4 Xing categories: 无礼, 无恩 (complete & partial), 恃势 (complete & partial), 自刑
+    const wuli = analyzeBranchRelations('子卯');
+    assert.equal(wuli.relations.xing[0].category, '无礼之刑');
+
+    const wuenFull = analyzeBranchRelations('寅巳申');
+    assert.equal(wuenFull.relations.xing.length, 1);
+    assert.equal(wuenFull.relations.xing[0].category, '无恩之刑');
+    assert.equal(wuenFull.relations.xing[0].isComplete, true);
+
+    const wuenPart = analyzeBranchRelations('寅巳');
+    assert.equal(wuenPart.relations.xing[0].category, '无恩之刑');
+    assert.equal(wuenPart.relations.xing[0].isComplete, false);
+
+    const shishiFull = analyzeBranchRelations('丑戌未');
+    assert.equal(shishiFull.relations.xing.length, 1);
+    assert.equal(shishiFull.relations.xing[0].category, '恃势之刑');
+    assert.equal(shishiFull.relations.xing[0].isComplete, true);
+
+    for (const selfPair of ['辰辰', '午午', '酉酉', '亥亥', '辰辰辰']) {
+        const selfRes = analyzeBranchRelations(selfPair);
+        assert.equal(selfRes.ok, true);
+        assert.equal(selfRes.relations.xing.length, 1, `Expected 1 self-xing for ${selfPair}`);
+        assert.equal(selfRes.relations.xing[0].category, '自刑');
+    }
+
+    // Complex 4-branch presets & calm pair & delimiter parsing
+    const fourBirth = analyzeBranchRelations('寅申巳亥');
+    assert.equal(fourBirth.ok, true);
+    assert.equal(fourBirth.relations.liuhe.length, 2);
+    assert.equal(fourBirth.relations.liuchong.length, 2);
+    assert.equal(fourBirth.relations.hai.length, 2);
+    assert.equal(fourBirth.relations.xing.length, 1);
+    assert.ok(fourBirth.advice.items.length >= 3);
+
+    const fourCardinals = analyzeBranchRelations('子午卯酉');
+    assert.equal(fourCardinals.ok, true);
+    assert.equal(fourCardinals.relations.liuchong.length, 2);
+    assert.equal(fourCardinals.relations.xing[0].category, '无礼之刑');
+
+    const fourTombs = analyzeBranchRelations('辰戌丑未');
+    assert.equal(fourTombs.ok, true);
+    assert.equal(fourTombs.relations.liuchong.length, 2);
+    assert.equal(fourTombs.relations.xing[0].category, '恃势之刑');
+
+    const delimited = analyzeBranchRelations('寅, 午、戌');
+    assert.equal(delimited.ok, true);
+    assert.deepEqual(delimited.branches, ['寅', '午', '戌']);
+    assert.equal(delimited.relations.sanheComplete[0].element, '火');
+
+    const calm = analyzeBranchRelations(['子', '寅']);
+    assert.equal(calm.ok, true);
+    assert.equal(calm.counts.total, 0);
+    assert.ok(calm.advice.summary.includes('平稳'));
+
+    // Invalid inputs
+    for (const bad of [null, undefined, '', '   ', '子', ['子'], ['子', '丑', '寅', '卯', '辰'], '子丑寅卯辰', '子甲', ['子', ''], 123]) {
+        const badRes = analyzeBranchRelations(bad);
+        assert.equal(badRes.ok, false, `Input ${JSON.stringify(bad)} must return ok: false`);
+        assert.equal(typeof badRes.error, 'string');
+        assert.ok(badRes.error.length > 0);
+    }
+});
+
+test('browser DOM init for bazi-branches enforces safe DOM, labels, base-url, decorateLinks, trackEvent, and error states', () => {
+    const src = fs.readFileSync(BAZI_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'bazi-tools.js must not use innerHTML');
+
+    const { branchesMount, document, windowObj, decoratedCalls, trackedEvents } = createBaziMockDomEnv();
+    const prevDoc = global.document;
+    const prevWin = global.window;
+
+    global.document = document;
+    global.window = windowObj;
+    try {
+        const exported = loadBaziToolsModule();
+        assert.ok(windowObj.BaziTools, 'window.BaziTools alias must be registered');
+        assert.equal(typeof windowObj.BaziTools.analyzeBranchRelations, 'function');
+        assert.equal(typeof windowObj.TianjiyaoBaziTools.analyzeBranchRelations, 'function');
+
+        assert.equal(branchesMount.getAttribute('data-initialized'), 'true');
+        assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+
+        const resultEl = branchesMount.querySelector('.bazi-branches__result');
+        assert.ok(resultEl);
+        assert.equal(resultEl.getAttribute('aria-live'), 'polite');
+        assert.ok(decoratedCalls.includes(resultEl), 'decorateLinks must run on branch result');
+
+        // Guard prevents double-init
+        const snapshot = branchesMount.children.slice();
+        exported.initBaziTools();
+        assert.deepEqual(branchesMount.children, snapshot);
+
+        // Accessible labels for all 4 branch slots
+        const slots = branchesMount.querySelectorAll('[data-branches-slot]');
+        const labels = branchesMount.querySelectorAll('label');
+        assert.equal(slots.length, 4);
+        for (const slot of slots) {
+            const slotId = slot.getAttribute('id');
+            assert.ok(slotId && labels.some((lbl) => lbl.getAttribute('for') === slotId));
+        }
+
+        // Base-url prefixing & main-site CTAs
+        const wikiLinks = branchesMount.querySelectorAll('.bazi-branches__wiki-link');
+        assert.ok(wikiLinks.length >= 2);
+        assert.ok(wikiLinks.every((a) => a.href.startsWith('/wiki/')));
+        const ctaLinks = branchesMount.querySelectorAll('.bazi-branches__cta');
+        assert.ok(ctaLinks.some((a) => a.href === 'https://tianjiyao.com/zh/bazi'));
+
+        // Click preset 子午卯酉
+        const presetBtn = branchesMount.querySelector('[data-branches-preset="子午卯酉"]');
+        assert.ok(presetBtn);
+        presetBtn.click();
+        assert.ok(resultEl.textContent.includes('子午冲'));
+        assert.ok(resultEl.textContent.includes('卯酉冲'));
+        assert.ok(resultEl.textContent.includes('无礼之刑'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].name, 'wiki_widget_interact');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'bazi-branches');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'preset:子午卯酉');
+
+        // Select 3 branches 申子辰 -> 三合水局
+        slots[0].value = '申';
+        slots[1].value = '子';
+        slots[2].value = '辰';
+        slots[3].value = '';
+        slots[2].dispatchEvent({ type: 'change' });
+        assert.ok(resultEl.textContent.includes('申子辰三合水局'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'select:申子辰');
+
+        // Clear button triggers role="alert" validation gracefully
+        const clearBtn = branchesMount.querySelector('[data-branches-clear]');
+        assert.ok(clearBtn);
+        clearBtn.click();
+        const errAlert = branchesMount.querySelector('[role="alert"]');
+        assert.ok(errAlert && errAlert.textContent.includes('至少需要 2 个地支'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'clear');
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('filterZiweiStars covers 14 major + 6 sha stars and filters accurately across group, element, typeTag, and query', () => {
+    const { ZIWEI_STARS_DATA, filterZiweiStars } = loadZiweiToolsModule();
+
+    assert.equal(ZIWEI_STARS_DATA.length, 20);
+    const VALID_GROUPS = new Set(['紫微星系', '天府星系', '六煞星']);
+    const VALID_TYPES = new Set(['领导型', '开创型', '支援型', '合作型', '煞星']);
+
+    const groupCounts = { '紫微星系': 0, '天府星系': 0, '六煞星': 0 };
+    for (const star of ZIWEI_STARS_DATA) {
+        assert.ok(typeof star.name === 'string' && star.name.length > 0);
+        assert.ok(VALID_GROUPS.has(star.group), `Invalid group for ${star.name}`);
+        groupCounts[star.group] += 1;
+        assert.ok(typeof star.element === 'string' && star.element.length > 0);
+        assert.ok(VALID_TYPES.has(star.typeTag), `Invalid typeTag for ${star.name}`);
+        assert.ok(typeof star.brightnessNote === 'string' && star.brightnessNote.length > 10);
+        assert.ok(typeof star.traits === 'string' && star.traits.length > 10);
+        assert.ok(Array.isArray(star.dualCombos) && star.dualCombos.length >= 2);
+        assert.ok(typeof star.caution === 'string' && star.caution.length > 10);
+        assert.ok(typeof star.detailPath === 'string' && star.detailPath.startsWith('/ziwei/'));
+        if (star.group === '紫微星系') assert.equal(star.detailPath, '/ziwei/ziwei-star-series.html');
+        if (star.group === '天府星系') assert.equal(star.detailPath, '/ziwei/tianfu-star-series.html');
+        if (star.group === '六煞星') assert.equal(star.detailPath, '/ziwei/sha-stars-analysis.html');
+
+        const mdPath = path.join(DOCS_ROOT, star.detailPath.slice(1).replace(/\.html$/, '.md'));
+        assert.ok(fs.existsSync(mdPath), `detailPath ${star.detailPath} for ${star.name} must resolve to existing doc`);
+    }
+    assert.equal(groupCounts['紫微星系'], 6);
+    assert.equal(groupCounts['天府星系'], 8);
+    assert.equal(groupCounts['六煞星'], 6);
+
+    // Unfiltered returns all 20 without mutating source
+    const all = filterZiweiStars();
+    assert.equal(all.length, 20);
+    all[0].dualCombos.push('mutated');
+    assert.equal(ZIWEI_STARS_DATA[0].dualCombos.includes('mutated'), false);
+
+    assert.equal(filterZiweiStars({ group: '紫微星系' }).length, 6);
+    assert.equal(filterZiweiStars({ group: '天府星系' }).length, 8);
+    assert.equal(filterZiweiStars({ group: '六煞星' }).length, 6);
+
+    assert.ok(filterZiweiStars({ element: '土' }).map((s) => s.name).includes('紫微'));
+    assert.ok(filterZiweiStars({ element: '土' }).map((s) => s.name).includes('天府'));
+    assert.deepEqual(filterZiweiStars({ element: '己土' }).map((s) => s.name), ['紫微']);
+
+    assert.deepEqual(filterZiweiStars({ typeTag: '领导型' }).map((s) => s.name), ['紫微', '武曲', '天府', '天相']);
+    assert.deepEqual(filterZiweiStars({ typeTag: '开创型' }).map((s) => s.name), ['廉贞', '贪狼', '七杀', '破军']);
+    assert.deepEqual(filterZiweiStars({ typeTag: '支援型' }).map((s) => s.name), ['天机', '太阳', '巨门']);
+    assert.deepEqual(filterZiweiStars({ typeTag: '合作型' }).map((s) => s.name), ['天同', '太阴', '天梁']);
+    assert.equal(filterZiweiStars({ typeTag: '煞星' }).length, 6);
+
+    // Combined + keyword search
+    assert.deepEqual(
+        filterZiweiStars({ group: '天府星系', typeTag: '开创型' }).map((s) => s.name),
+        ['贪狼', '七杀', '破军']
+    );
+    assert.ok(filterZiweiStars({ query: '火贪' }).some((s) => s.name === '火星'));
+    assert.ok(filterZiweiStars({ query: '财库' }).some((s) => s.name === '天府'));
+    assert.deepEqual(filterZiweiStars({ query: '不存在的星曜xyz' }), []);
+});
+
+test('browser DOM init for ziwei-stars enforces safe DOM, filters, inspector, base-url, decorateLinks, and trackEvent', () => {
+    const src = fs.readFileSync(ZIWEI_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'ziwei-tools.js must not use innerHTML');
+
+    const { starsMount, document, windowObj, decoratedCalls, trackedEvents } = createZiweiMockDomEnv();
+    const prevDoc = global.document;
+    const prevWin = global.window;
+
+    global.document = document;
+    global.window = windowObj;
+    try {
+        const exported = loadZiweiToolsModule();
+        assert.ok(windowObj.ZiweiTools, 'window.ZiweiTools alias must be registered');
+        assert.equal(typeof windowObj.ZiweiTools.filterZiweiStars, 'function');
+        assert.ok(Array.isArray(windowObj.ZiweiTools.ZIWEI_STARS_DATA));
+
+        assert.equal(starsMount.getAttribute('data-initialized'), 'true');
+        assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+
+        const detailEl = starsMount.querySelector('.ziwei-stars__detail');
+        assert.ok(detailEl);
+        assert.equal(detailEl.getAttribute('aria-live'), 'polite');
+        assert.ok(decoratedCalls.includes(detailEl), 'decorateLinks must run on star detail panel');
+
+        // Guard prevents double-init
+        const snapshot = starsMount.children.slice();
+        exported.initZiweiTools();
+        assert.deepEqual(starsMount.children, snapshot);
+
+        // Initial 20 cards & accessible search label
+        const initialCards = starsMount.querySelectorAll('[data-ziwei-star]');
+        assert.equal(initialCards.length, 20);
+        const searchInput = starsMount.querySelector('[data-ziwei-stars-query]');
+        const searchLabel = starsMount.querySelector('label');
+        assert.ok(searchInput && searchLabel && searchLabel.getAttribute('for') === searchInput.getAttribute('id'));
+        assert.ok(detailEl.textContent.includes('紫微'));
+
+        // Base-url prefixing & main-site CTAs
+        const wikiLinks = starsMount.querySelectorAll('.ziwei-stars__wiki-link');
+        assert.ok(wikiLinks.length >= 2);
+        assert.ok(wikiLinks.every((a) => a.href.startsWith('/wiki/')));
+        const ctaLinks = starsMount.querySelectorAll('.ziwei-stars__cta');
+        assert.ok(ctaLinks.some((a) => a.href === 'https://tianjiyao.com/zh/ziwei/xingyao'));
+
+        // Click group filter pill 六煞星
+        const shaPill = starsMount.querySelector('[data-ziwei-stars-group="六煞星"]');
+        assert.ok(shaPill);
+        shaPill.click();
+        assert.equal(shaPill.getAttribute('aria-checked'), 'true');
+        assert.equal(starsMount.querySelectorAll('[data-ziwei-star]').length, 6);
+        assert.ok(detailEl.textContent.includes('擎羊'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].name, 'wiki_widget_interact');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'ziwei-stars');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'group:六煞星');
+
+        // Keyboard arrow navigation on group pill
+        shaPill.dispatchEvent({ type: 'keydown', key: 'Home', preventDefault() {} });
+        const allGroupPill = starsMount.querySelector('[data-ziwei-stars-group="all"]');
+        assert.equal(allGroupPill.getAttribute('aria-checked'), 'true');
+        assert.equal(document.activeElement, allGroupPill);
+        assert.equal(starsMount.querySelectorAll('[data-ziwei-star]').length, 20);
+
+        // Click star card 火星 -> updates inspector
+        const huoCard = starsMount.querySelector('[data-ziwei-star="火星"]');
+        assert.ok(huoCard);
+        huoCard.click();
+        assert.equal(starsMount.querySelector('[data-ziwei-star="火星"]').getAttribute('aria-pressed'), 'true');
+        assert.ok(detailEl.textContent.includes('火贪格'));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'star:火星');
+
+        // Unmatched search shows empty panel + hides detail; reset restores all 20 and focuses searchInput
+        searchInput.value = '不存在的星曜xyz';
+        searchInput.dispatchEvent({ type: 'input' });
+        assert.equal(starsMount.querySelectorAll('[data-ziwei-star]').length, 0);
+        const emptyEl = starsMount.querySelector('.ziwei-stars__empty');
+        assert.equal(emptyEl.hidden, false);
+        assert.equal(detailEl.hidden, true);
+
+        const resetBtn = starsMount.querySelector('[data-ziwei-stars-reset]');
+        assert.ok(resetBtn);
+        resetBtn.click();
+        assert.equal(searchInput.value, '');
+        assert.equal(document.activeElement, searchInput);
+        assert.equal(emptyEl.hidden, true);
+        assert.equal(detailEl.hidden, false);
+        assert.equal(starsMount.querySelectorAll('[data-ziwei-star]').length, 20);
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'reset');
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('branch-relations and ziwei-stars Jekyll partials satisfy Kramdown safety and link only to existing docs', () => {
+    const partials = [
+        { file: 'widgets/branch-relations.html', widget: 'bazi-branches', script: '/assets/js/bazi-tools.js' },
+        { file: 'widgets/ziwei-stars.html', widget: 'ziwei-stars', script: '/assets/js/ziwei-tools.js' }
+    ];
+
+    for (const p of partials) {
+        const fullPath = path.join(DOCS_ROOT, '_includes', p.file);
+        assert.ok(fs.existsSync(fullPath), `Missing partial: ${fullPath}`);
+        const raw = fs.readFileSync(fullPath, 'utf8');
+        assert.ok(raw.includes(`data-widget="${p.widget}"`), `${p.file} missing data-widget="${p.widget}"`);
+        assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'), `${p.file} missing data-base-url`);
+        assert.ok(raw.includes('markdown="1"'), `${p.file} must declare markdown="1"`);
+        assert.ok(raw.includes(p.script), `${p.file} must load ${p.script}`);
+        assert.equal((raw.match(/\{%/g) || []).length, (raw.match(/%\}/g) || []).length);
+        assert.equal((raw.match(/\{\{/g) || []).length, (raw.match(/\}\}/g) || []).length);
+
+        const lines = raw.split(/\r?\n/);
+        let divDepth = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+            const line = lines[i];
+            const opens = (line.match(/<div\b/g) || []).length;
+            const closes = (line.match(/<\/div>/g) || []).length;
+            assert.equal(/^ {3,}/.test(line), false, `${p.file} line ${i + 1} must use at most 2 spaces indent`);
+            if (divDepth > 0) {
+                assert.notEqual(line.trim(), '', `${p.file} line ${i + 1} must not have blank lines inside div`);
+            }
+            divDepth = Math.max(0, divDepth + opens - closes);
+        }
+
+        // Verify every fallback link resolves to a real markdown document in docs/
+        const hrefRe = /\{\{\s*'([^']+\.html)'\s*\|\s*relative_url\s*\}\}/g;
+        let hm;
+        const foundLinks = [];
+        while ((hm = hrefRe.exec(raw)) !== null) {
+            foundLinks.push(hm[1]);
+            const targetMd = path.join(DOCS_ROOT, hm[1].slice(1).replace(/\.html$/, '.md'));
+            assert.ok(fs.existsSync(targetMd), `${p.file} fallback link ${hm[1]} must resolve to existing doc`);
+        }
+        if (p.widget === 'bazi-branches') {
+            assert.ok(foundLinks.includes('/theory/earthly-branches.html'));
+            assert.ok(foundLinks.includes('/bazi/ganzhi-relations.html'));
+        } else if (p.widget === 'ziwei-stars') {
+            assert.ok(foundLinks.includes('/ziwei/stars.html'));
+            assert.ok(foundLinks.includes('/ziwei/ziwei-star-series.html'));
+            assert.ok(foundLinks.includes('/ziwei/tianfu-star-series.html'));
+            assert.ok(foundLinks.includes('/ziwei/sha-stars-analysis.html'));
+        }
     }
 });
 

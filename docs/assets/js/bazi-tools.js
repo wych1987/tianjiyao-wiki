@@ -260,6 +260,8 @@
         if (typeof window === 'undefined') return;
         if (window.TianjiyaoWiki && typeof window.TianjiyaoWiki.decorateLinks === 'function') {
             window.TianjiyaoWiki.decorateLinks(container);
+        } else if (window.WikiCore && typeof window.WikiCore.decorateLinks === 'function') {
+            window.WikiCore.decorateLinks(container);
         } else if (typeof window.decorateTianjiyaoLinks === 'function') {
             window.decorateTianjiyaoLinks(container);
         }
@@ -273,6 +275,8 @@
         };
         if (window.TianjiyaoWiki && typeof window.TianjiyaoWiki.trackEvent === 'function') {
             window.TianjiyaoWiki.trackEvent('wiki_widget_interact', payload);
+        } else if (window.WikiCore && typeof window.WikiCore.trackEvent === 'function') {
+            window.WikiCore.trackEvent('wiki_widget_interact', payload);
         } else if (typeof window.gtag === 'function') {
             window.gtag('event', 'wiki_widget_interact', payload);
         }
@@ -853,6 +857,918 @@
         runYearLookup(false);
     }
 
+    // ------------------------------------------------------------------------
+    // Earthly Branch Relations Analyzer (六合 / 三合 / 三会 / 六冲 / 相害 / 相刑 / 藏干)
+    // ------------------------------------------------------------------------
+
+    var BRANCH_META = {
+        '子': {
+            branch: '子',
+            zodiac: '鼠',
+            element: '水',
+            polarity: '阳（体阳用阴）',
+            note: '正北坎水，冬至一阳生，纯阴癸水凝聚',
+            hiddenStems: [
+                { stem: '癸', element: '水', role: '本气' }
+            ]
+        },
+        '丑': {
+            branch: '丑',
+            zodiac: '牛',
+            element: '土',
+            polarity: '阴',
+            note: '季冬湿土（金库），寒土蓄水兼藏余金',
+            hiddenStems: [
+                { stem: '己', element: '土', role: '本气' },
+                { stem: '癸', element: '水', role: '中气' },
+                { stem: '辛', element: '金', role: '余气' }
+            ]
+        },
+        '寅': {
+            branch: '寅',
+            zodiac: '虎',
+            element: '木',
+            polarity: '阳',
+            note: '孟春阳木（火长生），木生火长生之地',
+            hiddenStems: [
+                { stem: '甲', element: '木', role: '本气' },
+                { stem: '丙', element: '火', role: '中气' },
+                { stem: '戊', element: '土', role: '余气' }
+            ]
+        },
+        '卯': {
+            branch: '卯',
+            zodiac: '兔',
+            element: '木',
+            polarity: '阴',
+            note: '仲春正东纯木，草木繁茂气机专一',
+            hiddenStems: [
+                { stem: '乙', element: '木', role: '本气' }
+            ]
+        },
+        '辰': {
+            branch: '辰',
+            zodiac: '龙',
+            element: '土',
+            polarity: '阳',
+            note: '季春湿土（水库），水土交融蓄水养木',
+            hiddenStems: [
+                { stem: '戊', element: '土', role: '本气' },
+                { stem: '乙', element: '木', role: '中气' },
+                { stem: '癸', element: '水', role: '余气' }
+            ]
+        },
+        '巳': {
+            branch: '巳',
+            zodiac: '蛇',
+            element: '火',
+            polarity: '阴（体阴用阳）',
+            note: '孟夏初炎（金长生），阳气升腾兼藏庚金',
+            hiddenStems: [
+                { stem: '丙', element: '火', role: '本气' },
+                { stem: '戊', element: '土', role: '中气' },
+                { stem: '庚', element: '金', role: '余气' }
+            ]
+        },
+        '午': {
+            branch: '午',
+            zodiac: '马',
+            element: '火',
+            polarity: '阳',
+            note: '仲夏正南烈火，火土同宫丁己相依',
+            hiddenStems: [
+                { stem: '丁', element: '火', role: '本气' },
+                { stem: '己', element: '土', role: '中气' }
+            ]
+        },
+        '未': {
+            branch: '未',
+            zodiac: '羊',
+            element: '土',
+            polarity: '阴',
+            note: '季夏燥土（木库），带火余热而蓄乙木',
+            hiddenStems: [
+                { stem: '己', element: '土', role: '本气' },
+                { stem: '丁', element: '火', role: '中气' },
+                { stem: '乙', element: '木', role: '余气' }
+            ]
+        },
+        '申': {
+            branch: '申',
+            zodiac: '猴',
+            element: '金',
+            polarity: '阳',
+            note: '孟秋刚金（水长生），秋肃锋锐壬水长生',
+            hiddenStems: [
+                { stem: '庚', element: '金', role: '本气' },
+                { stem: '壬', element: '水', role: '中气' },
+                { stem: '戊', element: '土', role: '余气' }
+            ]
+        },
+        '酉': {
+            branch: '酉',
+            zodiac: '鸡',
+            element: '金',
+            polarity: '阴',
+            note: '仲秋正西纯金，温润肃降辛金汇聚',
+            hiddenStems: [
+                { stem: '辛', element: '金', role: '本气' }
+            ]
+        },
+        '戌': {
+            branch: '戌',
+            zodiac: '狗',
+            element: '土',
+            polarity: '阳',
+            note: '季秋燥土（火库），金气余存而封藏丁火',
+            hiddenStems: [
+                { stem: '戊', element: '土', role: '本气' },
+                { stem: '辛', element: '金', role: '中气' },
+                { stem: '丁', element: '火', role: '余气' }
+            ]
+        },
+        '亥': {
+            branch: '亥',
+            zodiac: '猪',
+            element: '水',
+            polarity: '阴（体阴用阳）',
+            note: '孟冬寒水（木长生），大水奔流暗涵甲木',
+            hiddenStems: [
+                { stem: '壬', element: '水', role: '本气' },
+                { stem: '甲', element: '木', role: '中气' }
+            ]
+        }
+    };
+
+    var LIUHE_RULES = [
+        { branches: ['子', '丑'], element: '土', label: '子丑合土', note: '寒土蓄水，天干透戊己易化土；水势过旺时易论湿泥合拌。' },
+        { branches: ['寅', '亥'], element: '木', label: '寅亥合木', note: '水木相生之生合，合化有力；水过旺无火土则防木浮。' },
+        { branches: ['卯', '戌'], element: '火', label: '卯戌合火', note: '木火相吸，卯木引动戌中丁火，化火须看夏月或透丙丁。' },
+        { branches: ['辰', '酉'], element: '金', label: '辰酉合金', note: '湿土生金，刚柔相济；得秋令或透庚辛金气显明。' },
+        { branches: ['巳', '申'], element: '水', label: '巳申合水', note: '刑中带合（亦带克制），关系常先合后变或合作伴随磨合。' },
+        { branches: ['午', '未'], element: '土', label: '午未合土', note: '火土同源相吸，午火生未土，化气偏暖燥；化火或化土视透干与月令而定。' }
+    ];
+
+    var SANHE_RULES = [
+        {
+            branches: ['申', '子', '辰'],
+            element: '水',
+            label: '申子辰三合水局',
+            summary: '申（长生）+ 子（帝旺）+ 辰（墓库）三元齐聚，汇聚智慧、流动与远行变通之水势。',
+            partials: [
+                { pair: ['申', '子'], missing: '辰', kind: '半合', label: '申子半合水', note: '长生配帝旺（生半合），水气生发较强。' },
+                { pair: ['子', '辰'], missing: '申', kind: '半合', label: '子辰半合水', note: '帝旺配墓库（墓半合），水归库藏，力度次于生半合。' },
+                { pair: ['申', '辰'], missing: '子', kind: '拱合', label: '申辰拱合水', note: '缺中神「子」之拱合，须待大运或流年遇子水引动方能成局。' }
+            ]
+        },
+        {
+            branches: ['寅', '午', '戌'],
+            element: '火',
+            label: '寅午戌三合火局',
+            summary: '寅（长生）+ 午（帝旺）+ 戌（墓库）三元齐聚，汇聚热情、文明礼乐与名望升腾之火势。',
+            partials: [
+                { pair: ['寅', '午'], missing: '戌', kind: '半合', label: '寅午半合火', note: '长生配帝旺（生半合），木生火势明旺。' },
+                { pair: ['午', '戌'], missing: '寅', kind: '半合', label: '午戌半合火', note: '帝旺配墓库（墓半合），火归燥库，余热厚实。' },
+                { pair: ['寅', '戌'], missing: '午', kind: '拱合', label: '寅戌拱合火', note: '缺中神「午」之拱合，待岁运逢午火填空引化成局。' }
+            ]
+        },
+        {
+            branches: ['亥', '卯', '未'],
+            element: '木',
+            label: '亥卯未三合木局',
+            summary: '亥（长生）+ 卯（帝旺）+ 未（墓库）三元齐聚，汇聚生长、仁厚、文教艺术与条达之木势。',
+            partials: [
+                { pair: ['亥', '卯'], missing: '未', kind: '半合', label: '亥卯半合木', note: '长生配帝旺（生半合），水生木气蓬勃。' },
+                { pair: ['卯', '未'], missing: '亥', kind: '半合', label: '卯未半合木', note: '帝旺配墓库（墓半合），木制土气而守局。' },
+                { pair: ['亥', '未'], missing: '卯', kind: '拱合', label: '亥未拱合木', note: '缺中神「卯」之拱合，须待卯运或卯年引动成势。' }
+            ]
+        },
+        {
+            branches: ['巳', '酉', '丑'],
+            element: '金',
+            label: '巳酉丑三合金局',
+            summary: '巳（长生）+ 酉（帝旺）+ 丑（墓库）三元齐聚，汇聚刚锐、果断、义气与财器成型之金势。',
+            partials: [
+                { pair: ['巳', '酉'], missing: '丑', kind: '半合', label: '巳酉半合金', note: '长生配帝旺（生半合），火炼金气凝聚。' },
+                { pair: ['酉', '丑'], missing: '巳', kind: '半合', label: '酉丑半合金', note: '帝旺配墓库（墓半合），湿土养金稳固。' },
+                { pair: ['巳', '丑'], missing: '酉', kind: '拱合', label: '巳丑拱合金', note: '缺中神「酉」之拱合，遇酉运酉年引动方成金局。' }
+            ]
+        }
+    ];
+
+    var SANHUI_RULES = [
+        { branches: ['寅', '卯', '辰'], element: '木', direction: '东方', label: '寅卯辰三会东方木', summary: '汇集春季孟仲季三月全气，木气专旺雄厚，强于三合局。' },
+        { branches: ['巳', '午', '未'], element: '火', direction: '南方', label: '巳午未三会南方火', summary: '汇集夏季孟仲季三月全气，炎上火势专一，极易改写原局调候与旺衰。' },
+        { branches: ['申', '酉', '戌'], element: '金', direction: '西方', label: '申酉戌三会西方金', summary: '汇集秋季孟仲季三月全气，肃杀刚锐金气纯厚，主导裁断与收敛。' },
+        { branches: ['亥', '子', '丑'], element: '水', direction: '北方', label: '亥子丑三会北方水', summary: '汇集冬季孟仲季三月全气，寒水汇聚奔流，需看火土调候承托。' }
+    ];
+
+    var LIUCHONG_RULES = [
+        { branches: ['子', '午'], elementRelation: '水克火', label: '子午冲', mediation: '木', summary: '正北水冲正南火，水火激荡，主心境情绪起伏、居所与工作环境变迁。' },
+        { branches: ['丑', '未'], elementRelation: '湿燥土相冲', label: '丑未冲', mediation: '金', summary: '东北金库冲西南木库，兼带丑未相刑，多涉不动产、仓储与人际隐性矛盾。' },
+        { branches: ['寅', '申'], elementRelation: '金克木', label: '寅申冲', mediation: '水', summary: '四驿马金木相击，主道路奔波、岗位调动、出行或筋骨手足擦碰。' },
+        { branches: ['卯', '酉'], elementRelation: '金克木', label: '卯酉冲', mediation: '水', summary: '正东冲正西（门户桃花相冲），多涉契约分合、人际是非或情感波动。' },
+        { branches: ['辰', '戌'], elementRelation: '湿燥土相冲', label: '辰戌冲', mediation: '金', summary: '水库火库相冲开库，多主迁移换岗、房产交割，冲开用神库亦主突破转机。' },
+        { branches: ['巳', '亥'], elementRelation: '水克火', label: '巳亥冲', mediation: '木', summary: '驿马水火相冲，心思多虑奔波，易因助人反生口舌纠葛。' }
+    ];
+
+    var LIUHAI_RULES = [
+        { branches: ['子', '未'], label: '子未害', summary: '未土冲丑破子丑之合，主暗中掣肘、事与愿违或亲近关系误解。' },
+        { branches: ['丑', '午'], label: '丑午害', summary: '午火破未并害午未/子丑之气，火土湿燥相碍，主劳碌耐心损耗。' },
+        { branches: ['寅', '巳'], label: '寅巳害', summary: '寅木与巳火相生中带刑害，合作易先热后冷，须防利益边界不清。' },
+        { branches: ['卯', '辰'], label: '卯辰害', summary: '卯木克辰土并破辰酉合，主内部别扭、计划卡顿或文书琐碎摩擦。' },
+        { branches: ['申', '亥'], label: '申亥害', summary: '金水相生中藏穿害，言语沟通易生隔阂，表面客气而实难交心。' },
+        { branches: ['酉', '戌'], label: '酉戌害', summary: '燥土脆金且破卯戌合，主情绪敏感挑剔、关系疏离或合作散淡。' }
+    ];
+
+    var SELF_XING_META = {
+        '辰': '辰见辰为自刑，湿土重叠易思虑压抑、固执不宣或反复纠结。',
+        '午': '午见午为自刑，炎火叠炽易急躁上火、过度自责或自我施压。',
+        '酉': '酉见酉为自刑，金气过锐易追求完美苛责自己、人际敏感。',
+        '亥': '亥见亥为自刑，寒水重叠易多愁善感、犹豫内耗或过度退让。'
+    };
+
+    function parseBranchInput(input) {
+        var rawTokens = [];
+        if (Array.isArray(input)) {
+            for (var i = 0; i < input.length; i += 1) {
+                if (typeof input[i] !== 'string') {
+                    return { ok: false, error: '地支输入仅支持有效中文地支字符（子丑寅卯辰巳午未申酉戌亥）' };
+                }
+                var tok = input[i].trim();
+                if (!tok) {
+                    return { ok: false, error: '地支列表中包含空项，请选择 2 至 4 个有效十二地支' };
+                }
+                if (BRANCHES.indexOf(tok) === -1) {
+                    return { ok: false, error: '包含无效地支「' + tok + '」，仅支持十二地支：子丑寅卯辰巳午未申酉戌亥' };
+                }
+                rawTokens.push(tok);
+            }
+        } else if (typeof input === 'string') {
+            var compact = input.replace(/[\s,，、·/|+\-]+/g, '');
+            if (!compact) {
+                return { ok: false, error: '请选择或输入 2 至 4 个十二地支（子丑寅卯辰巳午未申酉戌亥）' };
+            }
+            var chars = Array.from(compact);
+            for (var j = 0; j < chars.length; j += 1) {
+                var ch = chars[j];
+                if (BRANCHES.indexOf(ch) === -1) {
+                    return { ok: false, error: '包含无效地支「' + ch + '」，仅支持十二地支：子丑寅卯辰巳午未申酉戌亥' };
+                }
+                rawTokens.push(ch);
+            }
+        } else {
+            return { ok: false, error: '请选择或输入 2 至 4 个十二地支（子丑寅卯辰巳午未申酉戌亥）' };
+        }
+
+        if (rawTokens.length < 2) {
+            return { ok: false, error: '地支关系分析至少需要 2 个地支（当前仅 ' + rawTokens.length + ' 个）' };
+        }
+        if (rawTokens.length > 4) {
+            return { ok: false, error: '地支组合最多支持 4 个地支（对应四柱年、月、日、时支）' };
+        }
+
+        return { ok: true, branches: rawTokens };
+    }
+
+    function hasAllBranches(presentMap, list) {
+        for (var i = 0; i < list.length; i += 1) {
+            if (!presentMap[list[i]]) return false;
+        }
+        return true;
+    }
+
+    function formatHiddenText(hiddenStems) {
+        return hiddenStems.map(function (h) {
+            return h.stem + h.element + '（' + h.role + '）';
+        }).join(' · ');
+    }
+
+    function buildBranchAdvice(relations, branchCount) {
+        var items = [];
+        var hasCombine = relations.sanhui.length > 0 || relations.sanheComplete.length > 0 || relations.sanhePartial.length > 0 || relations.liuhe.length > 0;
+        var hasTension = relations.liuchong.length > 0 || relations.xing.length > 0 || relations.hai.length > 0;
+
+        if (hasCombine) {
+            items.push('合化判定边界：见到六合、三合或三会时，「合」与「合化」须分开看。只有合化五行得月令支持且天干透出引化之气（无强力冲破），才论气势真正转化；否则多按「合聚、牵制或合绊」参断。');
+        }
+
+        if (relations.liuchong.length > 0) {
+            var mediations = [];
+            relations.liuchong.forEach(function (chong) {
+                if (chong.mediation && mediations.indexOf(chong.mediation) === -1) {
+                    mediations.push(chong.mediation);
+                }
+            });
+            var medNote = mediations.length > 0
+                ? '若冲克剧烈，原局或岁运常见以「' + mediations.join(' / ') + '」五行通关疏导（如水木火金土顺生），或借旁支六合呈「贪合忘冲」缓解正面碰撞。'
+                : '同类墓库相冲重点看库中所藏本气、余气是否冲开为用。';
+            items.push('六冲辩证与化解：六冲本质是「动、开、散、转折」，冲去忌神反主破局立新，冲动用神根基才须防波动。' + medNote);
+        }
+
+        if (relations.xing.length > 0 || relations.hai.length > 0) {
+            items.push('刑害隐性摩擦：相刑主内部别扭、规章压力与自我纠结（自刑重心态调节）；六害主暗中掣肘与沟通误解。实务中宜拉长决策验证周期，减少意气摩擦，并看天干透出十神是否有印星化煞或食伤舒泄。');
+        }
+
+        if (hasCombine && hasTension) {
+            items.push('合冲刑害并见顺序：当组合内同时出现合局与冲刑（如寅申巳亥、子午卯酉类多气交织），切忌单凭一条口诀下断语，应按「月令三会三合 → 紧贴与隔位力量 → 合冲解救 → 日主用神喜忌」逐层裁定。');
+        }
+
+        if (!hasCombine && !hasTension) {
+            items.push('气机平稳提示：当前所选 ' + branchCount + ' 个地支之间无直接六合、三合、三会、六冲、相刑或六害，各自按本气与藏干独立发挥作用，可重点观察相邻地支五行生克及天干通根透出。');
+        }
+
+        items.push('全局准绳：任何地支合冲刑害均属中性结构触发机制，最终吉凶必须回到整盘日主强弱、月令司令与用神喜忌判断。');
+
+        var summary;
+        if (hasCombine && hasTension) {
+            summary = '合冲刑害交织：既有会合聚气，又含冲刑害张力，须分清紧贴隔位与喜忌主次。';
+        } else if (hasCombine) {
+            summary = '以会合聚气为主：需结合月令与透干判断是「真合化」还是「合而不化/合绊」。';
+        } else if (hasTension) {
+            summary = '以冲刑害引动为主：重点辨别被冲刑之字属用神还是忌神，并用通关或调候缓和。';
+        } else {
+            summary = '地支关系平稳：无直接刑冲合害，重在考察各自本气通根与邻支生克。';
+        }
+
+        return {
+            summary: summary,
+            items: items
+        };
+    }
+
+    /**
+     * Analyze 2 to 4 Earthly Branches for Six Harmonies, Triad Combinations,
+     * Seasonal Assemblies, Six Clashes, Six Harms, Punishments, and Hidden Stems.
+     *
+     * @param {string|string[]} input
+     * @returns {object}
+     */
+    function analyzeBranchRelations(input) {
+        var parsed = parseBranchInput(input);
+        if (!parsed.ok) {
+            return { ok: false, error: parsed.error };
+        }
+
+        var branches = parsed.branches;
+        var countMap = {};
+        var uniqueBranches = [];
+        branches.forEach(function (b) {
+            countMap[b] = (countMap[b] || 0) + 1;
+            if (uniqueBranches.indexOf(b) === -1) {
+                uniqueBranches.push(b);
+            }
+        });
+
+        var branchDetails = uniqueBranches.map(function (b) {
+            var meta = BRANCH_META[b];
+            var mainQiObj = meta.hiddenStems[0];
+            return {
+                branch: meta.branch,
+                count: countMap[b],
+                zodiac: meta.zodiac,
+                element: meta.element,
+                polarity: meta.polarity,
+                note: meta.note,
+                mainQi: mainQiObj.stem + mainQiObj.element,
+                hiddenStems: meta.hiddenStems.map(function (h) {
+                    return { stem: h.stem, element: h.element, role: h.role };
+                }),
+                hiddenText: formatHiddenText(meta.hiddenStems)
+            };
+        });
+
+        var sanhui = [];
+        SANHUI_RULES.forEach(function (rule) {
+            if (hasAllBranches(countMap, rule.branches)) {
+                sanhui.push({
+                    branches: rule.branches.slice(),
+                    element: rule.element,
+                    direction: rule.direction,
+                    label: rule.label,
+                    summary: rule.summary
+                });
+            }
+        });
+
+        var sanheComplete = [];
+        var sanhePartial = [];
+        SANHE_RULES.forEach(function (rule) {
+            if (hasAllBranches(countMap, rule.branches)) {
+                sanheComplete.push({
+                    branches: rule.branches.slice(),
+                    element: rule.element,
+                    label: rule.label,
+                    summary: rule.summary
+                });
+            } else {
+                rule.partials.forEach(function (part) {
+                    if (hasAllBranches(countMap, part.pair)) {
+                        sanhePartial.push({
+                            branches: part.pair.slice(),
+                            missingBranch: part.missing,
+                            element: rule.element,
+                            kind: part.kind,
+                            label: part.label,
+                            summary: part.note
+                        });
+                    }
+                });
+            }
+        });
+
+        var liuhe = [];
+        LIUHE_RULES.forEach(function (rule) {
+            if (hasAllBranches(countMap, rule.branches)) {
+                liuhe.push({
+                    branches: rule.branches.slice(),
+                    element: rule.element,
+                    label: rule.label,
+                    summary: rule.note
+                });
+            }
+        });
+
+        var liuchong = [];
+        LIUCHONG_RULES.forEach(function (rule) {
+            if (hasAllBranches(countMap, rule.branches)) {
+                liuchong.push({
+                    branches: rule.branches.slice(),
+                    elementRelation: rule.elementRelation,
+                    mediation: rule.mediation,
+                    label: rule.label,
+                    summary: rule.summary
+                });
+            }
+        });
+
+        var xing = [];
+        if (hasAllBranches(countMap, ['子', '卯'])) {
+            xing.push({
+                branches: ['子', '卯'],
+                category: '无礼之刑',
+                isComplete: true,
+                label: '子卯相刑（无礼之刑）',
+                summary: '水木相生中失礼越界，多主情感伦常分寸、沟通直率伤和或水多木漂。'
+            });
+        }
+
+        if (hasAllBranches(countMap, ['寅', '巳', '申'])) {
+            xing.push({
+                branches: ['寅', '巳', '申'],
+                category: '无恩之刑',
+                isComplete: true,
+                label: '寅巳申三刑（无恩之刑）',
+                summary: '三支齐聚成无恩之刑，刚烈交错，易现好心生怨、文书出行与人事争执。'
+            });
+        } else {
+            if (hasAllBranches(countMap, ['寅', '巳'])) {
+                xing.push({
+                    branches: ['寅', '巳'],
+                    category: '无恩之刑',
+                    isComplete: false,
+                    label: '寅巳相刑（无恩之刑两支相见）',
+                    summary: '寅巳相刑兼带寅巳穿害，热心助人反易生嫌隙或合作内耗。'
+                });
+            }
+            if (hasAllBranches(countMap, ['巳', '申'])) {
+                xing.push({
+                    branches: ['巳', '申'],
+                    category: '无恩之刑',
+                    isComplete: false,
+                    label: '巳申相刑（无恩之刑兼巳申合）',
+                    summary: '巳申刑中带合，既相吸引合作又互相制约摩擦，宜明确权责。'
+                });
+            }
+        }
+
+        if (hasAllBranches(countMap, ['丑', '戌', '未'])) {
+            xing.push({
+                branches: ['丑', '戌', '未'],
+                category: '恃势之刑',
+                isComplete: true,
+                label: '丑戌未三刑（恃势之刑）',
+                summary: '三库土全聚成恃势之刑，固执互不相让，多涉房产契约、资金与管理摩擦。'
+            });
+        } else {
+            if (hasAllBranches(countMap, ['丑', '戌'])) {
+                xing.push({
+                    branches: ['丑', '戌'],
+                    category: '恃势之刑',
+                    isComplete: false,
+                    label: '丑戌相刑（恃势之刑两支相见）',
+                    summary: '湿土燥土相刑，固执守旧与细节摩擦较多，注意契约条款核对。'
+                });
+            }
+            if (hasAllBranches(countMap, ['戌', '未'])) {
+                xing.push({
+                    branches: ['戌', '未'],
+                    category: '恃势之刑',
+                    isComplete: false,
+                    label: '戌未相刑（恃势之刑两支相见）',
+                    summary: '火库木库燥土相刑，气机偏燥，易因立场强硬引发僵持。'
+                });
+            }
+            if (hasAllBranches(countMap, ['丑', '未'])) {
+                xing.push({
+                    branches: ['丑', '未'],
+                    category: '恃势之刑',
+                    isComplete: false,
+                    label: '丑未相刑（恃势之刑兼丑未冲）',
+                    summary: '丑未既冲且刑，库气激荡，易因不动产或人际旧事再生波折。'
+                });
+            }
+        }
+
+        ['辰', '午', '酉', '亥'].forEach(function (selfBranch) {
+            if (countMap[selfBranch] >= 2) {
+                xing.push({
+                    branches: [selfBranch, selfBranch],
+                    category: '自刑',
+                    isComplete: true,
+                    count: countMap[selfBranch],
+                    label: selfBranch + selfBranch + '自刑',
+                    summary: SELF_XING_META[selfBranch]
+                });
+            }
+        });
+
+        var hai = [];
+        LIUHAI_RULES.forEach(function (rule) {
+            if (hasAllBranches(countMap, rule.branches)) {
+                hai.push({
+                    branches: rule.branches.slice(),
+                    label: rule.label,
+                    summary: rule.summary
+                });
+            }
+        });
+
+        var relations = {
+            sanhui: sanhui,
+            sanheComplete: sanheComplete,
+            sanhePartial: sanhePartial,
+            liuhe: liuhe,
+            liuchong: liuchong,
+            xing: xing,
+            hai: hai
+        };
+
+        var counts = {
+            sanhui: sanhui.length,
+            sanheComplete: sanheComplete.length,
+            sanhePartial: sanhePartial.length,
+            liuhe: liuhe.length,
+            liuchong: liuchong.length,
+            xing: xing.length,
+            hai: hai.length,
+            total: sanhui.length + sanheComplete.length + sanhePartial.length + liuhe.length + liuchong.length + xing.length + hai.length
+        };
+
+        return {
+            ok: true,
+            branches: branches.slice(),
+            uniqueBranches: uniqueBranches,
+            branchDetails: branchDetails,
+            relations: relations,
+            counts: counts,
+            advice: buildBranchAdvice(relations, branches.length),
+            error: null
+        };
+    }
+
+    var branchWidgetSeq = 0;
+
+    function createBranchRelationGroup(titleText, toneClass, items) {
+        var box = document.createElement('div');
+        box.className = 'bazi-branches__group bazi-branches__group--' + toneClass;
+
+        var title = document.createElement('div');
+        title.className = 'bazi-branches__group-title';
+        title.textContent = titleText;
+        box.appendChild(title);
+
+        var list = document.createElement('ul');
+        list.className = 'bazi-branches__rel-list';
+        items.forEach(function (item) {
+            var li = document.createElement('li');
+            li.className = 'bazi-branches__rel-item';
+
+            var head = document.createElement('div');
+            head.className = 'bazi-branches__rel-label';
+            head.textContent = item.label;
+            if (item.element) {
+                head.textContent += '（合化：' + item.element + '）';
+            } else if (item.elementRelation) {
+                head.textContent += '（' + item.elementRelation + '）';
+            }
+
+            var desc = document.createElement('div');
+            desc.className = 'bazi-branches__rel-desc';
+            desc.textContent = item.summary;
+
+            li.appendChild(head);
+            li.appendChild(desc);
+            list.appendChild(li);
+        });
+        box.appendChild(list);
+        return box;
+    }
+
+    function renderBranchRelationsResult(resultEl, res, baseUrl) {
+        var nodes = [];
+
+        if (!res || !res.ok) {
+            var errBox = document.createElement('div');
+            errBox.className = 'jiazi-lookup__error bazi-branches__error';
+            errBox.setAttribute('role', 'alert');
+            errBox.textContent = (res && res.error) ? res.error : '请选择 2 至 4 个有效十二地支。';
+            nodes.push(errBox);
+
+            var hint = document.createElement('p');
+            hint.className = 'jiazi-lookup__error-hint';
+            hint.textContent = '提示：可先点击上方「寅申巳亥」「子午卯酉」「辰戌丑未」等典型预设，或至少在两个下拉框中选择地支（如：子 + 丑、寅 + 午 + 戌）。';
+            nodes.push(hint);
+
+            var errLinks = createActionLinks(
+                [
+                    { title: '十二地支与藏干全解', url: '/theory/earthly-branches.html' },
+                    { title: '干支合冲刑害顺序', url: '/bazi/ganzhi-relations.html' }
+                ],
+                [
+                    { label: '免费排八字看四柱地支', url: 'https://tianjiyao.com/zh/bazi' }
+                ],
+                baseUrl,
+                'bazi-branches__wiki-link',
+                'bazi-branches__cta',
+                'widget-bazi-branches'
+            );
+            nodes.push(errLinks[0], errLinks[1]);
+            resultEl.replaceChildren.apply(resultEl, nodes);
+            decorateWidgetLinks(resultEl);
+            return;
+        }
+
+        var badge = document.createElement('div');
+        badge.className = 'bazi-branches__badge';
+        badge.textContent = '当前分析组合：' + res.branches.join(' · ') + '（共 ' + res.branches.length + ' 支 · 检出 ' + res.counts.total + ' 项作用）';
+        nodes.push(badge);
+
+        var summaryLine = document.createElement('div');
+        summaryLine.className = 'bazi-branches__summary';
+        summaryLine.textContent = res.advice.summary;
+        nodes.push(summaryLine);
+
+        var hiddenSection = document.createElement('div');
+        hiddenSection.className = 'bazi-branches__hidden-section';
+        var hiddenTitle = document.createElement('div');
+        hiddenTitle.className = 'bazi-branches__section-label';
+        hiddenTitle.textContent = '所选地支本气与藏干明细';
+        hiddenSection.appendChild(hiddenTitle);
+
+        var cardsGrid = document.createElement('div');
+        cardsGrid.className = 'bazi-branches__cards';
+        res.branchDetails.forEach(function (detail) {
+            var card = document.createElement('div');
+            card.className = 'bazi-branches__card';
+
+            var cardHead = document.createElement('div');
+            cardHead.className = 'bazi-branches__card-head';
+            cardHead.textContent = detail.branch + '（' + detail.zodiac + ' · ' + detail.element + '）' + (detail.count > 1 ? ' ×' + detail.count : '');
+
+            var cardMain = document.createElement('div');
+            cardMain.className = 'bazi-branches__card-main';
+            cardMain.textContent = '本气：' + detail.mainQi + ' · ' + detail.polarity;
+
+            var cardHidden = document.createElement('div');
+            cardHidden.className = 'bazi-branches__card-hidden';
+            cardHidden.textContent = '藏干：' + detail.hiddenText;
+
+            card.appendChild(cardHead);
+            card.appendChild(cardMain);
+            card.appendChild(cardHidden);
+            cardsGrid.appendChild(card);
+        });
+        hiddenSection.appendChild(cardsGrid);
+        nodes.push(hiddenSection);
+
+        var rels = res.relations;
+        var relGrid = document.createElement('div');
+        relGrid.className = 'bazi-branches__groups';
+        if (rels.sanhui.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('三会方局（季气专旺）', 'harmony', rels.sanhui));
+        }
+        if (rels.sanheComplete.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('三合局（完整成局）', 'harmony', rels.sanheComplete));
+        }
+        if (rels.sanhePartial.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('半合 / 拱合', 'harmony', rels.sanhePartial));
+        }
+        if (rels.liuhe.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('地支六合与合化五行', 'harmony', rels.liuhe));
+        }
+        if (rels.liuchong.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('地支六冲（变动与对击）', 'clash', rels.liuchong));
+        }
+        if (rels.xing.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('地支相刑（无礼 / 无恩 / 恃势 / 自刑）', 'clash', rels.xing));
+        }
+        if (rels.hai.length > 0) {
+            relGrid.appendChild(createBranchRelationGroup('地支相害 / 六穿', 'clash', rels.hai));
+        }
+
+        if (relGrid.children.length > 0) {
+            nodes.push(relGrid);
+        } else {
+            var calmEl = document.createElement('div');
+            calmEl.className = 'bazi-branches__calm';
+            calmEl.textContent = '所选地支之间暂未构成直接六合、三合、三会、六冲、相刑或六害，以各自本气藏干与邻位五行生克为主。';
+            nodes.push(calmEl);
+        }
+
+        var adviceBox = document.createElement('div');
+        adviceBox.className = 'bazi-branches__advice';
+        adviceBox.setAttribute('role', 'note');
+        var adviceTitle = document.createElement('div');
+        adviceTitle.className = 'bazi-branches__advice-title';
+        adviceTitle.textContent = '实战判断与化解提示';
+        adviceBox.appendChild(adviceTitle);
+
+        var adviceList = document.createElement('ul');
+        adviceList.className = 'bazi-branches__advice-list';
+        res.advice.items.forEach(function (tip) {
+            var li = document.createElement('li');
+            li.textContent = tip;
+            adviceList.appendChild(li);
+        });
+        adviceBox.appendChild(adviceList);
+        nodes.push(adviceBox);
+
+        var linkRows = createActionLinks(
+            [
+                { title: '十二地支与藏干全解', url: '/theory/earthly-branches.html' },
+                { title: '八字干支合冲刑害', url: '/bazi/ganzhi-relations.html' },
+                { title: '用神喜忌与调候通关', url: '/bazi/yongshen-tiaohou.html' }
+            ],
+            [
+                { label: '免费排八字看地支作用', url: 'https://tianjiyao.com/zh/bazi' },
+                { label: '四柱八字排盘计算器', url: 'https://tianjiyao.com/zh/bazi/four-pillars-calculator' }
+            ],
+            baseUrl,
+            'bazi-branches__wiki-link',
+            'bazi-branches__cta',
+            'widget-bazi-branches'
+        );
+        nodes.push(linkRows[0], linkRows[1]);
+
+        resultEl.replaceChildren.apply(resultEl, nodes);
+        decorateWidgetLinks(resultEl);
+    }
+
+    function initBranchRelationsWidget(widget) {
+        if (!widget || widget.getAttribute('data-initialized') === 'true') return;
+        widget.setAttribute('data-initialized', 'true');
+        branchWidgetSeq += 1;
+
+        var uid = 'branches-' + branchWidgetSeq;
+        var baseUrl = widget.getAttribute('data-base-url') || '/';
+
+        var titleEl = document.createElement('div');
+        titleEl.className = 'trigram-calc-widget__title';
+        titleEl.textContent = '🔀 地支刑冲会合速查器（2–4 支组合分析）';
+
+        var descEl = document.createElement('p');
+        descEl.className = 'trigram-calc-widget__desc';
+        descEl.textContent = '选择 2 至 4 个十二地支（对应四柱年、月、日、时支或岁运流年引动），实时查清六合、三合、三会、六冲、相刑、六害、藏干与化解建议。';
+
+        var controlsEl = document.createElement('div');
+        controlsEl.className = 'bazi-branches__controls';
+
+        var presetsWrap = document.createElement('div');
+        presetsWrap.className = 'bazi-branches__presets-wrap';
+        var presetsLabel = document.createElement('div');
+        presetsLabel.className = 'bazi-branches__label';
+        presetsLabel.textContent = '经典地支组合预设';
+        presetsWrap.appendChild(presetsLabel);
+
+        var presetsRow = document.createElement('div');
+        presetsRow.className = 'bazi-branches__presets';
+
+        var PRESETS = [
+            { value: '寅申巳亥', label: '寅申巳亥（四生驿马）' },
+            { value: '子午卯酉', label: '子午卯酉（四正桃花）' },
+            { value: '辰戌丑未', label: '辰戌丑未（四墓库）' },
+            { value: '申子辰', label: '申子辰（三合水局）' },
+            { value: '寅卯辰', label: '寅卯辰（三会木方）' },
+            { value: '辰辰', label: '辰辰（自刑示例）' }
+        ];
+
+        var slotSelects = [];
+        var SLOT_LABELS = ['第 1 支（如年支）', '第 2 支（如月支）', '第 3 支（如日支/可选）', '第 4 支（如时支/可选）'];
+        var DEFAULT_BRANCHES = ['寅', '申', '巳', '亥'];
+
+        PRESETS.forEach(function (preset) {
+            var pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.className = 'bazi-branches__preset';
+            pBtn.setAttribute('data-branches-preset', preset.value);
+            pBtn.textContent = preset.label;
+            pBtn.addEventListener('click', function () {
+                var chars = Array.from(preset.value);
+                for (var s = 0; s < slotSelects.length; s += 1) {
+                    slotSelects[s].value = chars[s] || '';
+                }
+                runBranchAnalysis(true, 'preset:' + preset.value);
+            });
+            presetsRow.appendChild(pBtn);
+        });
+        presetsWrap.appendChild(presetsRow);
+        controlsEl.appendChild(presetsWrap);
+
+        var slotsGrid = document.createElement('div');
+        slotsGrid.className = 'bazi-branches__slots';
+
+        SLOT_LABELS.forEach(function (slotText, idx) {
+            var field = document.createElement('div');
+            field.className = 'bazi-branches__slot';
+
+            var label = document.createElement('label');
+            label.className = 'bazi-branches__slot-label';
+            label.setAttribute('for', uid + '-slot-' + idx);
+            label.textContent = slotText;
+
+            var select = document.createElement('select');
+            select.setAttribute('id', uid + '-slot-' + idx);
+            select.className = 'bazi-branches__select trigram-calc-select';
+            select.setAttribute('data-branches-slot', String(idx));
+
+            var emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.textContent = '— 未选 / 留空 —';
+            select.appendChild(emptyOpt);
+
+            BRANCHES.forEach(function (b, bIdx) {
+                var opt = document.createElement('option');
+                opt.value = b;
+                opt.textContent = b + '（' + ZODIACS[bIdx] + ' · ' + BRANCH_ELEMENTS[bIdx] + '）';
+                select.appendChild(opt);
+            });
+            select.value = DEFAULT_BRANCHES[idx] || '';
+
+            select.addEventListener('change', function () {
+                var chosen = collectSelectedBranches();
+                runBranchAnalysis(true, 'select:' + (chosen.join('') || 'empty'));
+            });
+
+            slotSelects.push(select);
+            field.appendChild(label);
+            field.appendChild(select);
+            slotsGrid.appendChild(field);
+        });
+        controlsEl.appendChild(slotsGrid);
+
+        var toolbar = document.createElement('div');
+        toolbar.className = 'bazi-branches__toolbar';
+        var clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'bazi-branches__clear';
+        clearBtn.setAttribute('data-branches-clear', '1');
+        clearBtn.textContent = '清空重选（至少选 2 支）';
+        clearBtn.addEventListener('click', function () {
+            slotSelects.forEach(function (sel) {
+                sel.value = '';
+            });
+            runBranchAnalysis(true, 'clear');
+        });
+        toolbar.appendChild(clearBtn);
+        controlsEl.appendChild(toolbar);
+
+        var resultEl = document.createElement('div');
+        resultEl.className = 'bazi-branches__result trigram-calc-result';
+        resultEl.setAttribute('aria-live', 'polite');
+
+        function collectSelectedBranches() {
+            var out = [];
+            slotSelects.forEach(function (sel) {
+                var val = String(sel.value || '').trim();
+                if (val) out.push(val);
+            });
+            return out;
+        }
+
+        function runBranchAnalysis(shouldTrack, actionName) {
+            var selected = collectSelectedBranches();
+            var res = analyzeBranchRelations(selected);
+            renderBranchRelationsResult(resultEl, res, baseUrl);
+            if (shouldTrack) {
+                emitInteractEvent('bazi-branches', actionName || ('branches:' + selected.join('')));
+            }
+        }
+
+        widget.replaceChildren(titleEl, descEl, controlsEl, resultEl);
+        runBranchAnalysis(false);
+    }
+
     function initBaziTools() {
         if (typeof document === 'undefined') return;
         var tengodWidgets = document.querySelectorAll('[data-widget="bazi-tengod"]');
@@ -863,6 +1779,10 @@
         for (var j = 0; j < jiaziWidgets.length; j += 1) {
             initJiaziLookupWidget(jiaziWidgets[j]);
         }
+        var branchWidgets = document.querySelectorAll('[data-widget="bazi-branches"]');
+        for (var k = 0; k < branchWidgets.length; k += 1) {
+            initBranchRelationsWidget(branchWidgets[k]);
+        }
     }
 
     var publicApi = {
@@ -872,9 +1792,11 @@
         ELEMENTS: ELEMENTS,
         JIAZI_CYCLE: JIAZI_CYCLE,
         LICHUN_NOTE: LICHUN_NOTE,
+        BRANCH_META: BRANCH_META,
         calcTenGod: calcTenGod,
         lookupJiaziByYear: lookupJiaziByYear,
         lookupJiaziByStemBranch: lookupJiaziByStemBranch,
+        analyzeBranchRelations: analyzeBranchRelations,
         initBaziTools: initBaziTools
     };
 
@@ -884,6 +1806,7 @@
 
     if (typeof window !== 'undefined') {
         window.TianjiyaoBaziTools = publicApi;
+        window.BaziTools = publicApi;
     }
 
     if (typeof document !== 'undefined') {

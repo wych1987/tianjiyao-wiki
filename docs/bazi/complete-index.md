@@ -35,54 +35,67 @@ last_modified_at: 2026-12-08
 
 | 模块分组 | 包含篇数 | 核心解决的问题 | 推荐起点 |
 |:---|:---|:---|:---|
-| **基础概念层** | 5 篇 | 四柱排法、五行生克与十神关系语义 | [八字命理入门教程](introduction.md) |
-| **核心方法层** | 6 篇 | 日主旺衰、用神调候、格局成败与大运流年 | [日主旺衰判断](day-master-strength.md) |
-| **专题应用层** | 4 篇 | 财运事业、婚姻感情、合婚与体质健康 | [财运与事业判断](wealth-career-analysis.md) |
-| **命例训练层** | 6 篇 | 婚姻、财运、事业、健康及特殊/破格案例 | [命例分析方法](case-methodology.md) |
+| **基础概念层** | 5 篇 | 四柱排法、五行生克、干支语义与十神基础定位 | [八字命理入门教程](introduction.md) |
+| **核心方法与精讲** | 9 篇 | 日主旺衰、用神调候、十神组合、特殊格真假、神煞边界与岁运 | [日主旺衰判断](day-master-strength.md)、[十神经典组合精讲](tengod-combinations.html) |
+| **专题应用层** | 4 篇 | 财运事业、婚姻感情、合婚与体质压力节律 | [财运与事业判断](wealth-career-analysis.md) |
+| **命例训练层** | 6 篇 | 婚姻、财运、事业、健康及特殊/破格案例实盘复盘 | [命例分析方法](case-methodology.md) |
 | **问答与总览** | 2 篇 | 高频疑问快速排除与全局路线串联 | [八字命理常见问题](faq.md) |
 
-这页把八字模块现有内容按“基础概念 → 核心方法 → 专题应用 → 命例训练 → FAQ 与跨模块延伸”的方式重新组织，目标是让你知道每一页在整个模块里承担什么角色。
+这页把八字模块现有内容按“基础概念 → 核心方法与精讲 → 专题应用 → 命例训练 → FAQ 与跨模块延伸”的方式重新组织，目标是让你清楚每一页解决什么具体卡点、前后衔接哪几篇，以及何时适合配合交互速查工具做验证。
+
+## 常见学习卡点与专题快速定位表
+
+| 读盘遇到卡点 | 对应核心难点 | 直接跳转精读页面 | 配套验证工具 / 延伸 |
+|:---|:---|:---|:---|
+| **起运岁数、立春与晚子时总算混** | 混淆农历初一与节气交界，或顺逆排方向弄反 | [四柱排盘规则](four-pillars.md)、[大运流年分析](luck-cycles.md) | 对照主站排盘验证交节时刻 |
+| **背了十神名词但不会看组合生克** | 把“伤官”“七杀”单独贴标签，忽略护官、制杀链条 | [十神经典组合精讲](tengod-combinations.html) | 搭配 [事业命例专题](career-case-studies.md) |
+| **分不清真从格、假从格与普通身弱** | 看见身弱财官多就直接判从，忽略近身禄刃根 | [八字特殊格局全解](special-patterns-guide.html)、[日主旺衰判断](day-master-strength.md) | 搭配 [特殊格命例专题](special-pattern-case-studies.md) |
+| **看见桃花、羊刃、空亡就慌张乱断** | 脱离十神喜忌和用神旺衰，把神煞当成独立吉凶 | [八字神煞系统辩证指南](shensha-system.html) | 搭配 [干支合冲刑害总论](ganzhi-relations.md) |
+| **地支同时出现合冲刑害不知谁先算** | 抓不住月令提纲权重与“合解冲/冲开合”顺序 | [干支合冲刑害总论](ganzhi-relations.md) | 页内含**地支刑冲会合速查器** |
 
 ## 一、先看哪一类内容
 
-1. 想先把四柱和五行底盘看清，先读基础页
-2. 想建立判断顺序，先读旺衰、取用和命例方法页
-3. 想直接进入婚姻、财富、健康等主题，读专题页
-4. 想通过案例训练手感，读命例页
-5. 想快速查答，读 FAQ
+1. 想先把四柱、节气和五行底盘看清，先读基础概念页，确保排盘无误
+2. 想建立规范的读盘顺序，先读旺衰、用神调候、十神组合与格局境界页
+3. 想直接进入婚姻、财富、事业、健康等主题，读专题应用页并严格区分生活规划与非医疗边界
+4. 想通过正反案例训练实盘手感，先过一遍命例方法，再按主题精读六类命例页
+5. 想查具体术语或排除常见误区，读 FAQ 并借助模块内嵌交互小工具核对
 
-## 二、基础概念页
+## 二、基础概念页（打牢排盘与生克底座）
 
-1. [八字命理入门教程](introduction.md)
-2. [四柱排盘规则](four-pillars.md)
-3. [五行生克与平衡逻辑](five-elements.md)
-4. [十神体系详解](ten-gods.md)
-5. [十神象意框架](../theory/shishen-xiangyi-framework.md)
+1. [八字命理入门教程](introduction.md) — 建立四柱时空框架、阴阳五行与入门学习总览
+2. [四柱排盘规则](four-pillars.md) — 详解立春换年、节气分月、五虎遁/五鼠遁与真太阳时校准
+3. [五行生克与平衡逻辑](five-elements.md) — 掌握金木水火土生克制化、偏枯失衡与基础气候概念
+4. [十神体系详解](ten-gods.md) — 阐明比劫、食伤、财星、官杀、印星定义及页内十神速查工具
+5. [十神象意框架](../theory/shishen-xiangyi-framework.md) — 将十神符号还原为人物关系、现实资源、规则责任与表达方式
 
-## 三、核心方法页
+## 三、核心方法与专题精讲页（九大核心抓手）
 
-1. [日主旺衰判断](day-master-strength.md)
-2. [用神喜忌与调候通关](yongshen-tiaohou.md)
-3. [五行格局判断](pattern-analysis.md)
-4. [干支合冲刑害总论](ganzhi-relations.md)
-5. [大运流年分析](luck-cycles.md)
-6. [命例分析方法](case-methodology.md)
+1. [日主旺衰判断](day-master-strength.md) — 按月令、通根、透干、合会与寒暖五步权衡日主承载力
+2. [用神喜忌与调候通关](yongshen-tiaohou.md) — 厘清扶抑、调候、通关与病药四法取用顺序，避开缺啥补啥误区
+3. [五行格局判断](pattern-analysis.md) — 解析月令立格五步流程、八大正格护卫与破格救应原理
+4. [十神经典组合精讲](tengod-combinations.html) — 精讲伤官配印、食神制杀、官印相生等七大组合与破格转化
+5. [八字特殊格局全解](special-patterns-guide.html) — 用三步边界检查划清从财、从杀、从儿、专旺与化气格真伪
+6. [干支合冲刑害总论](ganzhi-relations.md) — 厘清天干五合与地支刑冲会合的作用次序（附地支关系速查器）
+7. [八字神煞系统辩证指南](shensha-system.html) — 规范天乙贵人、驿马、桃花、羊刃、空亡查法与实战权重
+8. [大运流年分析](luck-cycles.md) — 掌握顺逆起运折算、大运十年主轴、岁运并临与流年应期断法
+9. [命例分析方法](case-methodology.md) — 统一“定旺衰 → 立格局 → 取用神 → 验大运”的复盘报告结构
 
-## 四、专题应用页
+## 四、专题应用页（将结构落回现实场景）
 
-1. [财运与事业判断](wealth-career-analysis.md)
-2. [婚姻感情判断](marriage-analysis.md)
-3. [八字合婚方法](compatibility-analysis.md)
-4. [健康判断](health-analysis.md)
+1. [财运与事业判断](wealth-career-analysis.md) — 对比官印、杀印、食伤生财、财多身弱与比劫夺财的职业财富路径
+2. [婚姻感情判断](marriage-analysis.md) — 从配偶星清浊、日支夫妻宫稳态与大运应期看懂关系节奏
+3. [八字合婚方法](compatibility-analysis.md) — 评估双方五行互补、日柱互动与同步大运节奏，避免生肖冲克单断
+4. [健康判断](health-analysis.md) — 从五行寒暖偏枯与长期负荷觉察作息节奏（严格坚持非医疗定位）
 
-## 五、命例训练页
+## 五、命例训练页（六类正反实盘拆解）
 
-1. [婚姻命例专题](marriage-case-studies.md)
-2. [财运命例专题](wealth-case-studies.md)
-3. [事业命例专题](career-case-studies.md)
-4. [健康命例专题](health-case-studies.md)
-5. [特殊格命例专题](special-pattern-case-studies.md)
-6. [破格与转运命例专题](broken-pattern-case-studies.md)
+1. [婚姻命例专题](marriage-case-studies.md) — 拆解晚婚印重、财多身弱、官杀混杂与合解日支冲的关系演进
+2. [财运命例专题](wealth-case-studies.md) — 辨析食伤变现、财多压身、比劫分财与身旺冲开财库的真实差别
+3. [事业命例专题](career-case-studies.md) — 训练官印稳进、杀印攻坚、食伤输出与羊刃驾杀的赛道判断
+4. [健康命例专题](health-case-studies.md) — 以非医疗教学视角复盘寒湿、燥热、压身与耗神下的压力节律
+5. [特殊格命例专题](special-pattern-case-studies.md) — 借同构命盘对照真从、假从、合而不化与专旺格破局临界
+6. [破格与转运命例专题](broken-pattern-case-studies.md) — 演示原局病点如何被岁运放大，又如何因调候与救应而转稳
 
 ## 六、FAQ 与模块入口
 
@@ -96,11 +109,12 @@ last_modified_at: 2026-12-08
 建议顺序：
 
 1. [八字命理入门教程](introduction.md)
-2. [十神体系详解](ten-gods.md)
+2. [十神体系详解](ten-gods.md) 与 [十神经典组合精讲](tengod-combinations.html)
 3. [日主旺衰判断](day-master-strength.md)
 4. [用神喜忌与调候通关](yongshen-tiaohou.md)
-5. [命例分析方法](case-methodology.md)
-6. [八字命理常见问题](faq.md)
+5. [五行格局判断](pattern-analysis.md) 与 [八字特殊格局全解](special-patterns-guide.html)
+6. [八字神煞系统辩证指南](shensha-system.html) 与 [命例分析方法](case-methodology.md)
+7. [八字命理常见问题](faq.md)
 
 ### 2. 想直接进入高频主题
 
@@ -122,6 +136,9 @@ last_modified_at: 2026-12-08
 ## 九、相关阅读
 
 1. [八字命理学习中心：四柱、十神与命例分析](index.md)
-2. [八字命理常见问题](faq.md)
-3. [命理学习地图：八字、紫微、六爻进阶路线](../practice/learning-map.md)
-4. [体系选择指南：什么问题该用八字、紫微还是六爻](../practice/system-selection-guide.md)
+2. [十神经典组合精讲：伤官配印、食神制杀与官印相生](tengod-combinations.html)
+3. [八字特殊格局全解：从格、专旺与化气格真假边界](special-patterns-guide.html)
+4. [八字神煞系统辩证指南：天乙贵人、驿马与空亡查法](shensha-system.html)
+5. [八字命理常见问题](faq.md)
+6. [命理学习地图：八字、紫微、六爻进阶路线](../practice/learning-map.md)
+7. [体系选择指南：什么问题该用八字、紫微还是六爻](../practice/system-selection-guide.md)

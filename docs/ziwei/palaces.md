@@ -48,7 +48,9 @@ faqs:
 | **福德宫** | 情绪恢复、精神享受与内在安全感 | 财帛（对宫）、夫妻、迁移 | [福德宫专题](fortune-palace-analysis.md) |
 | **父母宫** | 原生家庭、长辈支持与权威互动 | 疾厄（对宫）、交友、子女 | [父母宫专题](parents-palace-analysis.md) |
 
-<figure><img src="/assets/images/diagram-ziwei-sanfang.svg" alt="紫微斗数十二宫位分布与三方四正联动示意图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：紫微斗数十二宫位盘式与“三方四正”联动结构示意</figcaption></figure>
+> **遇到没有十四主星的“空宫”怎么办？** 绝大多数命盘都有 1 到 4 个空宫，并不代表“一无所有”。请按“只借对宫正星、不借辅煞、保留本宫实有辅煞并按本宫天干飞星”的法则判读，详参 [紫微空宫与借星安宫全解](empty-palace-guide.html)。
+
+<figure><img src="/assets/images/diagram-ziwei-sanfang.svg" alt="紫微斗数十二宫位分布与三方四正联动示意图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：紫微十二宫位盘式与“三方四正”联动结构示意</figcaption></figure>
 
 {% include widgets/ziwei-palaces.html %}
 
@@ -239,10 +241,12 @@ faqs:
 - **四正**：本宫加上对宫形成180度关系
 - **举例说明**：命宫的三方为财帛宫、官禄宫，四正为迁移宫
 
-### 对宫影响：
-- **命宫与迁移宫**：内在自我与外在表现的对应
-- **夫妻宫与官禄宫**：感情生活与事业发展的平衡
-- **财帛宫与福德宫**：物质追求与精神享受的协调
+### 对宫影响与空宫借星原则：
+- **命宫与迁移宫**：内在自我与外在表现的对应（若其中一宫为空宫，向对宫借正星参照，详见[命宫专题](life-palace-analysis.md)与[迁移宫专题](travel-palace-analysis.md)）
+- **夫妻宫与官禄宫**：感情生活与事业发展的平衡（详参[夫妻宫与官禄宫专题](marriage-career-palaces.md)）
+- **财帛宫与福德宫**：物质追求与精神享受的协调（详参[财帛宫专题](wealth-palace-analysis.md)与[福德宫专题](fortune-palace-analysis.md)）
+- **兄友、子田与父疾三线**：分别掌管平辈合作现金流（[兄弟宫](siblings-palace-analysis.md)/[交友宫](friendship-palace-analysis.md)）、不动产沉淀与创意输出（[田宅宫](property-palace-analysis.md)/[子女宫](children-palace-analysis.md)）、长辈权威与身心节律（[父母宫](parents-palace-analysis.md)/[疾厄宫](health-palace-analysis.md)）
+- **空宫借星三原则**：当任意宫位无十四主星坐守时，只借对宫十四正星不借辅煞；先重本宫实有的禄存、六吉或[六煞与空劫](sha-stars-analysis.html)；飞星四化必须严格使用空宫本宫天干，完整实盘演练见 [紫微空宫与借星安宫全解](empty-palace-guide.html)。
 
 十二宫位交互呼应的法则，本质上是把单宫放在全局气数场中考察，是紫微斗数动态推演的核心。
 
@@ -288,6 +292,9 @@ faqs:
 ## 📚 相关阅读
 
 - [紫微斗数学习中心](./index.md)
+- [紫微空宫与借星安宫全解](empty-palace-guide.html)
 - [紫微斗数星曜体系](./stars.md)
+- [紫微星系六主星详解](ziwei-star-series.html) & [天府星系八主星详解](tianfu-star-series.html)
+- [紫微六煞星与空劫详解](sha-stars-analysis.html)
+- [三方四正与对宫体系](./sanfang-sizheng.md)
 - [八字命理学习](../bazi/index.md)
-- [AI与传统玄学](../ai/ai-introduction.md)

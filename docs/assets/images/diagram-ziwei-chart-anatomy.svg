@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="紫微十二宫星盘骨架与双星系流转示意图：展示十二地支固定宫位、命身双宫示例、三方四正连线及紫微逆行六星与天府顺行八星流转">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="30" font-size="20" font-weight="700" fill="#400101">紫微斗数十二宫星盘骨架与双星系流转</text>
+
+    <!-- Outer 12-Palace Square Grid (4x4 ring: cell 186x84) -->
+    <!-- Row 0: 巳 午 未 申 -->
+    <rect x="28" y="46" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="34" y="52" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="46" y="65" font-size="11" font-weight="700" fill="#8e5b2f">巳</text>
+    <text x="121" y="84" font-size="15" font-weight="700" fill="#400101">田宅宫</text>
+    <text x="121" y="106" font-size="11.5" fill="#6a5240">家宅资产 · 居住环境</text>
+
+    <rect x="214" y="46" width="186" height="84" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.8"/>
+    <rect x="220" y="52" width="24" height="18" rx="4" fill="#8e5b2f"/>
+    <text x="232" y="65" font-size="11" font-weight="700" fill="#fffdf9">午</text>
+    <rect x="348" y="52" width="44" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="370" y="65" font-size="10.5" font-weight="700" fill="#8e5b2f">三合</text>
+    <text x="307" y="86" font-size="15.5" font-weight="700" fill="#400101">官禄宫</text>
+    <text x="307" y="108" font-size="11.5" fill="#8e5b2f">事业平台 · 行动方式</text>
+
+    <rect x="400" y="46" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="406" y="52" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="418" y="65" font-size="11" font-weight="700" fill="#8e5b2f">未</text>
+    <text x="493" y="84" font-size="15" font-weight="700" fill="#400101">交友宫</text>
+    <text x="493" y="106" font-size="11.5" fill="#6a5240">同僚人脉 · 协作外缘</text>
+
+    <rect x="586" y="46" width="186" height="84" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <rect x="592" y="52" width="24" height="18" rx="4" fill="#a64141"/>
+    <text x="604" y="65" font-size="11" font-weight="700" fill="#fffdf9">申</text>
+    <rect x="720" y="52" width="44" height="18" rx="4" fill="#a64141"/>
+    <text x="742" y="65" font-size="10.5" font-weight="700" fill="#fffdf9">对宫</text>
+    <text x="679" y="86" font-size="15.5" font-weight="700" fill="#a64141">迁移宫</text>
+    <text x="679" y="108" font-size="11.5" fill="#400101">外在际遇 · 冲照命宫</text>
+
+    <!-- Row 1: 辰 (left), 酉 (right) -->
+    <rect x="28" y="130" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="34" y="136" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="46" y="149" font-size="11" font-weight="700" fill="#8e5b2f">辰</text>
+    <text x="121" y="168" font-size="15" font-weight="700" fill="#400101">福德宫</text>
+    <text x="121" y="190" font-size="11.5" fill="#6a5240">精神心境 · 福报耐力</text>
+
+    <rect x="586" y="130" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="592" y="136" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="604" y="149" font-size="11" font-weight="700" fill="#8e5b2f">酉</text>
+    <text x="679" y="168" font-size="15" font-weight="700" fill="#400101">疾厄宫</text>
+    <text x="679" y="190" font-size="11.5" fill="#6a5240">体质承压 · 身心负荷</text>
+
+    <!-- Row 2: 卯 (left), 戌 (right) -->
+    <rect x="28" y="214" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="34" y="220" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="46" y="233" font-size="11" font-weight="700" fill="#8e5b2f">卯</text>
+    <text x="121" y="252" font-size="15" font-weight="700" fill="#400101">父母宫</text>
+    <text x="121" y="274" font-size="11.5" fill="#6a5240">长辈师承 · 制度文书</text>
+
+    <rect x="586" y="214" width="186" height="84" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <rect x="592" y="220" width="24" height="18" rx="4" fill="#a64141"/>
+    <text x="604" y="233" font-size="11" font-weight="700" fill="#fffdf9">戌</text>
+    <rect x="698" y="220" width="66" height="18" rx="4" fill="#a64141"/>
+    <text x="731" y="233" font-size="10.5" font-weight="700" fill="#fffdf9">三合·身宫</text>
+    <text x="679" y="254" font-size="15.5" font-weight="700" fill="#a64141">财帛宫</text>
+    <text x="679" y="276" font-size="11.5" fill="#400101">理财求财 · 后天身重心</text>
+
+    <!-- Row 3: 寅 丑 子 亥 -->
+    <rect x="28" y="298" width="186" height="84" fill="#a64141" stroke="#400101" stroke-width="2"/>
+    <rect x="34" y="304" width="24" height="18" rx="4" fill="#fffdf9"/>
+    <text x="46" y="317" font-size="11" font-weight="700" fill="#a64141">寅</text>
+    <rect x="148" y="304" width="58" height="18" rx="4" fill="#400101"/>
+    <text x="177" y="317" font-size="10.5" font-weight="700" fill="#fffdf9">命宫起点</text>
+    <text x="121" y="338" font-size="16" font-weight="700" fill="#fffdf9">命宫（本宫）</text>
+    <text x="121" y="360" font-size="11.5" fill="#fdeceb">先天主轴 · 逆时针起盘</text>
+
+    <rect x="214" y="298" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="220" y="304" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="232" y="317" font-size="11" font-weight="700" fill="#8e5b2f">丑</text>
+    <text x="307" y="336" font-size="15" font-weight="700" fill="#400101">兄弟宫</text>
+    <text x="307" y="358" font-size="11.5" fill="#6a5240">手足平辈 · 资金现金</text>
+
+    <rect x="400" y="298" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="406" y="304" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="418" y="317" font-size="11" font-weight="700" fill="#8e5b2f">子</text>
+    <text x="493" y="336" font-size="15" font-weight="700" fill="#400101">夫妻宫</text>
+    <text x="493" y="358" font-size="11.5" fill="#6a5240">亲密伴侣 · 合作契约</text>
+
+    <rect x="586" y="298" width="186" height="84" fill="#fffdf9" stroke="#c9b28d" stroke-width="1.2"/>
+    <rect x="592" y="304" width="24" height="18" rx="4" fill="#f3e7d7"/>
+    <text x="604" y="317" font-size="11" font-weight="700" fill="#8e5b2f">亥</text>
+    <text x="679" y="336" font-size="15" font-weight="700" fill="#400101">子女宫</text>
+    <text x="679" y="358" font-size="11.5" fill="#6a5240">子嗣产出 · 桃花园地</text>
+
+    <!-- Center Box Background & Sanfang Sizheng Lines -->
+    <rect x="214" y="130" width="372" height="168" fill="#faf5ec" stroke="#c9b28d" stroke-width="1.2"/>
+    <path d="M 214 298 L 307 130 L 586 256 Z" fill="none" stroke="#8e5b2f" stroke-width="1.8" stroke-dasharray="5 3"/>
+    <line x1="214" y1="298" x2="586" y2="130" stroke="#a64141" stroke-width="2" stroke-dasharray="6 3"/>
+    <circle cx="214" cy="298" r="4.5" fill="#400101"/>
+    <circle cx="307" cy="130" r="4" fill="#8e5b2f"/>
+    <circle cx="586" cy="256" r="4" fill="#a64141"/>
+    <circle cx="586" cy="130" r="4" fill="#a64141"/>
+
+    <!-- Center Summary Legend Overlay -->
+    <rect x="234" y="142" width="332" height="144" rx="10" fill="#fffdf9" fill-opacity="0.96" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="400" y="161" font-size="13.5" font-weight="700" fill="#400101">中宫：双星系流转与命身定盘法则</text>
+    <text x="400" y="177" font-size="10.5" fill="#8e5b2f">紫微 ↔ 天府 对「寅—申」轴斜对称安星</text>
+
+    <rect x="244" y="185" width="150" height="72" rx="7" fill="#fdeceb" stroke="#a64141" stroke-width="1"/>
+    <text x="319" y="201" font-size="11.5" font-weight="700" fill="#a64141">紫微星系（六星 · 逆行）</text>
+    <text x="319" y="219" font-size="11" fill="#400101">紫微 → 天机 → (空一)</text>
+    <text x="319" y="235" font-size="11" fill="#400101">太阳 → 武曲 → 天同</text>
+    <text x="319" y="250" font-size="11" fill="#400101">→ (空二) → 廉贞</text>
+
+    <rect x="406" y="185" width="150" height="72" rx="7" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="481" y="201" font-size="11.5" font-weight="700" fill="#8e5b2f">天府星系（八星 · 顺行）</text>
+    <text x="481" y="219" font-size="11" fill="#400101">天府 → 太阴 → 贪狼</text>
+    <text x="481" y="235" font-size="11" fill="#400101">巨门 → 天相 → 天梁</text>
+    <text x="481" y="250" font-size="11" fill="#400101">七杀 → (空三) → 破军</text>
+
+    <text x="400" y="276" font-size="10.5" fill="#400101">命身双宫：寅起正月顺数生月，起子时逆数定命、顺数定身</text>
+
+    <!-- Counter-clockwise Palace Sequence Arrows on Bottom Border -->
+    <path d="M 206 340 L 222 340" fill="none" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M 392 340 L 408 340" fill="none" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M 578 340 L 594 340" fill="none" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Footer Note -->
+    <text x="400" y="404" font-size="11.5" fill="#6a5240">示例：农历五月辰时生人（命宫在寅、身寄财帛戌），虚线示三方四正联动；身宫必落命/财/官/迁/福/夫六宫之一</text>
+  </g>
+</svg>

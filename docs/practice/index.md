@@ -41,7 +41,23 @@ last_modified_at: 2026-12-08
 | **选体系与规划路线** | [体系选择指南](system-selection-guide.md)、[统一学习地图](learning-map.md) | 确认问题该用八字、紫微还是六爻，规划阶段阅读顺序 |
 | **按现实主题检索** | [专题导航中心](topic-navigation-center.md)、[婚姻关系完整索引](relationship-complete-index.md)、[财富事业完整索引](wealth-career-complete-index.md) | 按婚姻、职业财富或健康边界主题直达方法页与案例 |
 | **查词与看案例** | [命理术语总表](glossary-index.md)、[命例库索引](case-library.md) | 跨体系快速检索核心概念，按难度与主题复盘实战案例 |
+| **深入单一体系专精** | [十神经典组合](../bazi/tengod-combinations.html)、[紫微空宫借星](../ziwei/empty-palace-guide.html)、[京房八宫全解](../yijing/eight-palaces-overview.html) | 打通八字制衡、紫微借星折扣与六爻定宫寻世核心关口 |
 | **工具、边界与自学** | [工具资源](tools-resources.md)、[命理的科学性与边界](scientific-perspective.md)、[自学指南](self-learning.md) | 选择真太阳时排盘工具、理解理性边界与反面误区 |
+
+## 🧭 交互式体系分流器（System Router）
+
+如果你刚进入实践区，还不确定眼前的问题应该先用八字、紫微、六爻还是合盘工具，可以直接使用下方**交互式体系分流器**：按你的问题周期与出生时辰精度点选，即可一键匹配对应学习路线与主站实操入口；完整原理与三盘同参演练可进一步查看[体系选择指南](system-selection-guide.md)。
+
+{% include widgets/system-router.html %}
+
+## 🗺️ 分阶段学习与实战进阶指南
+
+| 学习阶段 | 核心目标 | 实践区推荐入口 | 跨模块深耕专题直达 |
+|:---|:---|:---|:---|
+| **第一阶段：定边界与选入口** | 区分长期结构、关系场域与短期事件，避开认知偏差 | [体系选择指南](system-selection-guide.md)、[命理的科学性与边界](scientific-perspective.md) | [统一学习地图](learning-map.md) |
+| **第二阶段：跨体系术语与比较** | 打通八字干支、紫微宫星与六爻世应，防止概念混用 | [八字与紫微对比](bazi-ziwei-comparison.md)、[命理术语总表](glossary-index.md) | [十神经典组合精讲](../bazi/tengod-combinations.html) |
+| **第三阶段：单专题深水区突破** | 掌握空宫借星折扣、京房八宫寻世与十神破格红线 | [跨体系综合判断常见问题](cross-system-faq.md)、[常见误区](common-mistakes.md) | [紫微空宫借星全解](../ziwei/empty-palace-guide.html)、[京房八宫全解](../yijing/eight-palaces-overview.html) |
+| **第四阶段：现实决策沙盘推演** | 把三盘同参应用到婚姻合盘、跳槽、创业与复盘日志 | [综合关系匹配](comprehensive-compatibility-analysis.md)、[综合财富事业判断](comprehensive-wealth-career-analysis.md) | [命例库索引](case-library.md)、[工具资源](tools-resources.md) |
 
 ## 📚 核心内容
 

@@ -250,6 +250,8 @@
         if (typeof window === 'undefined') return;
         if (window.TianjiyaoWiki && typeof window.TianjiyaoWiki.decorateLinks === 'function') {
             window.TianjiyaoWiki.decorateLinks(container);
+        } else if (window.WikiCore && typeof window.WikiCore.decorateLinks === 'function') {
+            window.WikiCore.decorateLinks(container);
         } else if (typeof window.decorateTianjiyaoLinks === 'function') {
             window.decorateTianjiyaoLinks(container);
         }
@@ -263,6 +265,8 @@
         };
         if (window.TianjiyaoWiki && typeof window.TianjiyaoWiki.trackEvent === 'function') {
             window.TianjiyaoWiki.trackEvent('wiki_widget_interact', payload);
+        } else if (window.WikiCore && typeof window.WikiCore.trackEvent === 'function') {
+            window.WikiCore.trackEvent('wiki_widget_interact', payload);
         } else if (typeof window.gtag === 'function') {
             window.gtag('event', 'wiki_widget_interact', payload);
         }
@@ -663,6 +667,672 @@
         selectStem(selectedStem, false, false);
     }
 
+    // ------------------------------------------------------------------------
+    // Ziwei 14 Major Stars + 6 Sha Stars Filter & Inspector
+    // ------------------------------------------------------------------------
+
+    var ZIWEI_STARS_DATA = [
+        // 紫微星系（6 星）
+        {
+            name: '紫微',
+            group: '紫微星系',
+            element: '己土',
+            typeTag: '领导型',
+            brightnessNote: '午宫入庙气势最盛，寅申巳亥旺地次之；独坐或处弱地最重三方左辅、右弼会照。',
+            traits: '北斗帝座主星，象征统筹全局、担当责任、重视体面与秩序威严，擅长协调资源并居于核心决策位。',
+            dualCombos: ['紫微天府（寅申同宫·紫府同宫）', '紫微破军（丑未同宫·开拓兼统筹）', '紫微七杀（巳亥同宫·威权果决）', '紫微天相（辰戌同宫·稳重掌印）', '紫微贪狼（卯酉同宫·才艺与欲求并见）'],
+            caution: '《紫微斗数全书》强调「紫微帝座，以辅为用」；若孤坐无左辅右弼夹辅且遇重煞，易流于主观固执或孤高难合。',
+            detailPath: '/ziwei/ziwei-star-series.html'
+        },
+        {
+            name: '天机',
+            group: '紫微星系',
+            element: '乙木',
+            typeTag: '支援型',
+            brightnessNote: '子午辰戌庙旺思维澄澈敏锐，寅申与太阴同宫成机月同梁底盘；巳亥偏奔波多变。',
+            traits: '智慧策划之星，善于联想推演、拆解方案与信息流转，反应敏捷、适应力强，适合幕僚策划与专业研发。',
+            dualCombos: ['天机太阴（寅申同宫·机月同梁）', '天机巨门（卯酉同宫·口才与思辨）', '天机天梁（辰戌同宫·善荫朝纲策划）'],
+            caution: '天机怕化忌或同见空劫火铃，容易思虑过度、方案频繁摇摆或执行断层。',
+            detailPath: '/ziwei/ziwei-star-series.html'
+        },
+        {
+            name: '太阳',
+            group: '紫微星系',
+            element: '丙火',
+            typeTag: '支援型',
+            brightnessNote: '寅卯辰巳午（白天位）庙旺光热充沛；戌亥子（夜晚位）落陷，较耗心神付出。',
+            traits: '博爱外显之星，重原则是非、公共形象与主动担当，富有感染力与号召度，越到公开舞台越能释放能量。',
+            dualCombos: ['太阳太阴（丑未同宫·日月同临）', '太阳巨门（寅申同宫·驱暗助口才传播）', '太阳天梁（卯酉同宫·阳梁昌禄基础）'],
+            caution: '太阳极看重落宫庙陷与昼夜生时；落陷逢化忌时，易现操劳付出多而回馈吃力之感。',
+            detailPath: '/ziwei/ziwei-star-series.html'
+        },
+        {
+            name: '武曲',
+            group: '紫微星系',
+            element: '辛金',
+            typeTag: '领导型',
+            brightnessNote: '辰戌丑未四墓库庙旺最利财帛实业；巳亥偏孤刚，宜见禄存、天府或化禄润泽。',
+            traits: '财帛执行之星，性格刚毅果决、讲究结果与规则效率，重实干、金融理财与量化落地能力。',
+            dualCombos: ['武曲天府（子午同宫·财库稳守）', '武曲贪狼（丑未同宫·先磨砺后成器）', '武曲天相（寅申同宫·稳重掌财）', '武曲七杀（卯酉同宫·刚锐攻坚）', '武曲破军（巳亥同宫·破旧立新）'],
+            caution: '武曲属金带孤克性，忌逢化忌与擎羊火星同度，容易因节奏过急引发财务或人际硬碰硬。',
+            detailPath: '/ziwei/ziwei-star-series.html'
+        },
+        {
+            name: '天同',
+            group: '紫微星系',
+            element: '壬水',
+            typeTag: '合作型',
+            brightnessNote: '卯巳亥入庙温润平和，寅申与天梁同宫多得庇荫；午宫弱势需防拖延或情绪受扰。',
+            traits: '福德调和之星，性格温和宽厚、重生活质感与人际融洽度，兼具亲和协调与艺术审美天分。',
+            dualCombos: ['天同太阴（子午同宫·水澄桂萼/洞庭秋水）', '天同巨门（丑未同宫·先磨合后舒展）', '天同天梁（寅申同宫·荫福聚格）'],
+            caution: '古诀言「天同不畏煞，反怕无动力而安逸」，适当历练或吉化推动更易成事；化忌主心理郁结。',
+            detailPath: '/ziwei/ziwei-star-series.html'
+        },
+        {
+            name: '廉贞',
+            group: '紫微星系',
+            element: '丁火',
+            typeTag: '开创型',
+            brightnessNote: '寅申旺地利公关统筹与制度推进；卯酉巳亥偏激荡，须细察同度主星与四化流向。',
+            traits: '次桃花兼囚星，重原则界限、荣誉自尊与审美张力，兼具公关魅力与严谨法纪秩序意识。',
+            dualCombos: ['廉贞天府（辰戌同宫·刚柔兼济）', '廉贞贪狼（巳亥同宫·才艺社交并发）', '廉贞天相（子午同宫·守纪协调）', '廉贞七杀（丑未同宫·果敢拼搏）', '廉贞破军（卯酉同宫·突破变革）'],
+            caution: '廉贞最忌化忌或会羊陀火星，易诱发合约纠纷、情感执念或情绪张力过载，宜守规避险。',
+            detailPath: '/ziwei/ziwei-star-series.html'
+        },
+        // 天府星系（8 星）
+        {
+            name: '天府',
+            group: '天府星系',
+            element: '戊土',
+            typeTag: '领导型',
+            brightnessNote: '十二宫多呈庙旺得地（丑未略平），成色关键不在亮度而在「逢禄存化禄」抑或「空露」。',
+            traits: '南斗财库之主，重资源沉淀、稳健守成、风控管理与包容气度，擅长搭建长期可持续架构。',
+            dualCombos: ['紫微天府（寅申同宫·紫府同宫）', '武曲天府（子午同宫·库星稳守）', '廉贞天府（辰戌同宫·刚毅守库）'],
+            caution: '天府不忌常规小煞，却极怕「空露」（无禄星而逢地空地劫），易出现外表体面而现金流偏薄。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '太阴',
+            group: '天府星系',
+            element: '癸水',
+            typeTag: '合作型',
+            brightnessNote: '酉戌亥子（夜晚位）庙旺清朗；卯辰巳（白天位）落陷，易劳心奔波且重内在安全感。',
+            traits: '母星兼田宅财富星，敏锐细腻、重细节品质与长线资产积累，具备极强共情力与幕后整理能力。',
+            dualCombos: ['天同太阴（子午同宫）', '太阳太阴（丑未同宫·日月同临）', '天机太阴（寅申同宫·机月同梁）'],
+            caution: '太阴落陷逢化忌、铃星或陀罗时，容易因过度敏感、顾虑过多或家宅琐务产生心理内耗。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '贪狼',
+            group: '天府星系',
+            element: '甲木',
+            typeTag: '开创型',
+            brightnessNote: '辰戌丑未四墓库入庙稳固（贪居墓库）；巳亥、寅申偏浮，得化禄或火铃同度变化显著。',
+            traits: '正桃花兼才艺欲望之星（木兼癸水），交际面广、多才多艺、敏锐善变，极富商业嗅觉与跨界魅力。',
+            dualCombos: ['武曲贪狼（丑未同宫）', '紫微贪狼（卯酉同宫）', '廉贞贪狼（巳亥同宫）', '火贪 / 铃贪格（配火星或铃星主突发机遇）'],
+            caution: '贪狼逢化忌或混杂过多桃花煞曜，易流于贪多分散、目标失焦；配科权或自律框架则能化欲为才。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '巨门',
+            group: '天府星系',
+            element: '癸水',
+            typeTag: '支援型',
+            brightnessNote: '子午寅申辰旺地口才严密、洞察深邃；戌亥巳弱势易多疑消耗，极喜太阳同照驱暗。',
+            traits: '暗星兼口舌思辨之星，善于深挖细节、质疑求真与专业表达，契合研究、教研、法律、咨询与传播。',
+            dualCombos: ['太阳巨门（寅申同宫·光照驱暗）', '天机巨门（卯酉同宫·机巨思辨）', '天同巨门（丑未同宫·表达与共情磨合）'],
+            caution: '巨门最畏化忌与陀罗，易因言语直锐引发口舌误解或独自钻牛角尖；见化禄反主口才生财。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '天相',
+            group: '天府星系',
+            element: '壬水',
+            typeTag: '领导型',
+            brightnessNote: '寅申子午辰戌庙旺得地，高度依赖对宫及相邻两宫的「夹宫」与天府呼应（府相朝垣）。',
+            traits: '印星兼协调辅佐之星，重视公平契约、礼法仪态与组织协同，天生适合枢纽统筹与专业幕僚。',
+            dualCombos: ['武曲天相（寅申同宫）', '紫微天相（辰戌同宫）', '廉贞天相（子午同宫）'],
+            caution: '天相通常不直接涉生年四化（仅部分古派庚干作天相忌），极怕擎羊与化忌形成「刑忌夹印」受掣。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '天梁',
+            group: '天府星系',
+            element: '戊土',
+            typeTag: '合作型',
+            brightnessNote: '子午寅卯辰未庙旺端稳清贵，巳亥申多变动风波；极喜化科清名，逢化禄反需慎防琐务缠身。',
+            traits: '荫星兼监管督导之星，讲究正义准则、经验传承与逢凶化吉，适合医疗、教育、审计风控与顾问。',
+            dualCombos: ['天同天梁（寅申同宫·荫福聚）', '太阳天梁（卯酉同宫·阳梁昌禄基础）', '天机天梁（辰戌同宫·善荫朝纲）'],
+            caution: '天梁自带「先经考验后显庇荫」特性，过刚易显挑剔说教；天梁化禄时反而容易多管闲事或招人情波折。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '七杀',
+            group: '天府星系',
+            element: '庚金',
+            typeTag: '开创型',
+            brightnessNote: '寅申子午庙旺气势宏阔（七杀朝斗/仰斗），卯酉辰戌偏冲激；绝无四化，重在吉辅制衡。',
+            traits: '将星主杀伐决断，魄力十足、独当一面、敢闯高压硬仗，适合拓荒破局、运营攻坚与竞技赛道。',
+            dualCombos: ['武曲七杀（卯酉同宫）', '紫微七杀（巳亥同宫）', '廉贞七杀（丑未同宫）'],
+            caution: '七杀性格刚烈带孤克，若缺紫微、禄存或吉辅调和而又叠羊陀火铃，易因硬碰硬带来高折损。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        {
+            name: '破军',
+            group: '天府星系',
+            element: '癸水',
+            typeTag: '开创型',
+            brightnessNote: '子午庙旺最利改革开局（英星入庙）；寅申巳亥与主星同度变动幅度大，喜见紫微或禄存镇守。',
+            traits: '耗星主先破后立，颠覆陈规、勇于重构秩序、行动力大开大合，在转型期与创意破冰中最具锐度。',
+            dualCombos: ['紫微破军（丑未同宫）', '廉贞破军（卯酉同宫）', '武曲破军（巳亥同宫）'],
+            caution: '破军凡事「先耗后成」，若遇化忌或空劫而无稳健资源底座，容易推翻过快、试错成本偏高。',
+            detailPath: '/ziwei/tianfu-star-series.html'
+        },
+        // 六煞星（6 星）
+        {
+            name: '擎羊',
+            group: '六煞星',
+            element: '庚金',
+            typeTag: '煞星',
+            brightnessNote: '辰戌丑未四墓库入庙，主果断抗压、攻坚克难；子午卯酉落陷则锋芒毕露、易伤人和。',
+            traits: '刑伤硬阻之煞，主正面冲突、立断行事、竞争锐气与开刀外伤类象，制化得当则为极强突破动力。',
+            dualCombos: ['羊陀夹禄 / 羊陀夹忌（永居禄存前后）', '刑忌夹印（与化忌夹天相）', '会七杀/武曲（强化果决执行）'],
+            caution: '擎羊发力直接刚硬，宜把锐气投入专业竞赛或运动释放，避免人际沟通与契约条款上正面硬撞。',
+            detailPath: '/ziwei/sha-stars-analysis.html'
+        },
+        {
+            name: '陀罗',
+            group: '六煞星',
+            element: '辛金',
+            typeTag: '煞星',
+            brightnessNote: '辰戌丑未四墓库入庙能化滞为专精耐力；寅申巳亥落陷易见反复拖延、原地打转。',
+            traits: '暗滞磨合之煞，主纠结拖拉、暗中阻滞与反复拉锯，正面则能转化为精工细磨、死磕到底的韧劲。',
+            dualCombos: ['羊陀夹制（与擎羊夹禄存或化忌）', '会巨门/太阴（加重内心反刍纠结）', '配天梁/天机（适于慢工深耕）'],
+            caution: '陀罗最忌「拖延耗散」，建议借助外在时间节点、清单复盘与客观伙伴提醒来打断内耗循环。',
+            detailPath: '/ziwei/sha-stars-analysis.html'
+        },
+        {
+            name: '火星',
+            group: '六煞星',
+            element: '丙火',
+            typeTag: '煞星',
+            brightnessNote: '寅午戌庙旺火气明快（配合贪狼常论火贪格）；亥子丑水地或巳酉申易显躁动起伏。',
+            traits: '急爆突击之煞，主突发变化、行动力迅疾、脾气来得快去得快，常在关键节点瞬间加速事件兑现。',
+            dualCombos: ['火贪格（火星同贪狼，主突发奇谋机遇）', '火铃夹命（与铃星夹宫，节奏紧迫）', '会廉贞/七杀（行动力陡增亦防急躁）'],
+            caution: '火星考验情绪刹车与风控习惯，重大财务或关系决定宜先冷静缓冲再拍板，忌冲动加码。',
+            detailPath: '/ziwei/sha-stars-analysis.html'
+        },
+        {
+            name: '铃星',
+            group: '六煞星',
+            element: '丁火',
+            typeTag: '煞星',
+            brightnessNote: '寅午戌及巳午庙旺较有章法（配贪狼成铃贪格）；亥子卯酉易生闷烧焦虑或暗中记挂。',
+            traits: '阴火闷烧之煞，主隐忍张力、持续焦虑、记挂细节与深层危机意识，耐力比火星更长久。',
+            dualCombos: ['铃贪格（铃星同贪狼，主深谋爆发）', '火铃夹命（双火夹宫高压节奏）', '会天机/巨门（易思虑紧绷或浅眠）'],
+            caution: '铃星重「持续心弦紧绷」，不宜长期把压力闷在心里，需要稳定的作息节律与坦诚沟通出口。',
+            detailPath: '/ziwei/sha-stars-analysis.html'
+        },
+        {
+            name: '地空',
+            group: '六煞星',
+            element: '丁火',
+            typeTag: '煞星',
+            brightnessNote: '少论传统庙陷（巳午略稳），核心看落宫性质：落命福多灵感超脱，落财田重实利打折。',
+            traits: '精神虚耗之煞，主跳脱常规、理想主义、灵光奇想与预期落差，非常契合创意、哲学、设计研发。',
+            dualCombos: ['空劫夹命（与地劫夹宫，半空折翅象）', '会天机/贪狼（非标创意极强）', '入财帛天府（防天府空露）'],
+            caution: '地空主「构想宏大但落地折损」，适合技术、内容、咨询等轻资产模式，谨慎参与高杠杆重投入。',
+            detailPath: '/ziwei/sha-stars-analysis.html'
+        },
+        {
+            name: '地劫',
+            group: '六煞星',
+            element: '丙火',
+            typeTag: '煞星',
+            brightnessNote: '重落宫位置与吉辅救应；坐守财帛、官禄或田宅时，易见阶段性收支波动或路线改道。',
+            traits: '现实折损之煞，主半途生变、收获打折、物质波动与破惯性重塑，促使人脱离陈旧路径另辟蹊径。',
+            dualCombos: ['空劫同宫或夹命（浪里行舟）', '会破军/七杀（旧局出清更彻底）', '见禄存/化禄（可缓和实利折损）'],
+            caution: '地劫提醒「为现实波动留安全垫」，重大合作与资金安排需预留备用方案，避免孤注一掷。',
+            detailPath: '/ziwei/sha-stars-analysis.html'
+        }
+    ];
+
+    /**
+     * Filter the 14 Ziwei major stars and 6 Sha stars by group, element, typeTag, and keyword query.
+     *
+     * @param {{group?: string, element?: string, typeTag?: string, query?: string}} [criteria]
+     * @returns {Array<object>}
+     */
+    function filterZiweiStars(criteria) {
+        var opts = criteria && typeof criteria === 'object' ? criteria : {};
+        var groupFilter = typeof opts.group === 'string' ? opts.group.trim() : 'all';
+        var elemFilter = typeof opts.element === 'string' ? opts.element.trim() : 'all';
+        var typeFilter = typeof opts.typeTag === 'string' ? opts.typeTag.trim() : 'all';
+        var query = typeof opts.query === 'string' ? opts.query.trim().toLowerCase() : '';
+
+        return ZIWEI_STARS_DATA.filter(function (star) {
+            if (groupFilter && groupFilter !== 'all' && groupFilter !== '全部') {
+                if (star.group !== groupFilter) return false;
+            }
+            if (elemFilter && elemFilter !== 'all' && elemFilter !== '全部' && elemFilter !== '全部五行') {
+                if (star.element !== elemFilter && star.element.indexOf(elemFilter) === -1) return false;
+            }
+            if (typeFilter && typeFilter !== 'all' && typeFilter !== '全部' && typeFilter !== '全部类型') {
+                if (star.typeTag !== typeFilter) return false;
+            }
+            if (query) {
+                var haystack = [
+                    star.name,
+                    star.group,
+                    star.element,
+                    star.typeTag,
+                    star.brightnessNote,
+                    star.traits,
+                    star.dualCombos.join(' '),
+                    star.caution
+                ].join(' ').toLowerCase();
+                if (haystack.indexOf(query) === -1) return false;
+            }
+            return true;
+        }).map(function (star) {
+            return {
+                name: star.name,
+                group: star.group,
+                element: star.element,
+                typeTag: star.typeTag,
+                brightnessNote: star.brightnessNote,
+                traits: star.traits,
+                dualCombos: star.dualCombos.slice(),
+                caution: star.caution,
+                detailPath: star.detailPath
+            };
+        });
+    }
+
+    function setElementHidden(el, shouldHide) {
+        el.hidden = !!shouldHide;
+        if (shouldHide) {
+            el.setAttribute('hidden', '');
+            el.classList.add('hidden');
+        } else {
+            el.removeAttribute('hidden');
+            el.classList.remove('hidden');
+        }
+    }
+
+    function createStarMetaBadge(cls, text) {
+        var span = document.createElement('span');
+        span.className = 'ziwei-stars__meta-chip ' + cls;
+        span.textContent = text;
+        return span;
+    }
+
+    var ziweiStarsWidgetSeq = 0;
+
+    function initZiweiStarsWidget(widget) {
+        if (!widget || widget.getAttribute('data-initialized') === 'true') return;
+        widget.setAttribute('data-initialized', 'true');
+        ziweiStarsWidgetSeq += 1;
+
+        var uid = 'ziwei-stars-' + ziweiStarsWidgetSeq;
+        var baseUrl = widget.getAttribute('data-base-url') || '/';
+
+        var state = {
+            group: 'all',
+            element: 'all',
+            typeTag: 'all',
+            query: '',
+            selectedName: ZIWEI_STARS_DATA[0].name
+        };
+
+        var titleEl = document.createElement('div');
+        titleEl.className = 'trigram-calc-widget__title';
+        titleEl.textContent = '🌟 紫微十四主星与六煞星速查器';
+
+        var descEl = document.createElement('p');
+        descEl.className = 'trigram-calc-widget__desc';
+        descEl.textContent = '按星系（紫微星系 / 天府星系 / 六煞星）、五行属性、性格类型或关键词筛选，点击星曜卡片即可查看庙旺要点、核心特质、经典双星组合与读盘避坑。';
+
+        var controlsEl = document.createElement('div');
+        controlsEl.className = 'ziwei-stars__controls';
+
+        // Search input
+        var searchRow = document.createElement('div');
+        searchRow.className = 'wiki-filter__search-row';
+        var searchLabel = document.createElement('label');
+        searchLabel.className = 'wiki-filter__label';
+        searchLabel.setAttribute('for', uid + '-query');
+        searchLabel.textContent = '关键词搜索（星名、双星组合、性格或象义）';
+        var searchInput = document.createElement('input');
+        searchInput.type = 'search';
+        searchInput.setAttribute('id', uid + '-query');
+        searchInput.className = 'wiki-filter__input ziwei-stars__search';
+        searchInput.setAttribute('data-ziwei-stars-query', '1');
+        searchInput.setAttribute('placeholder', '如：杀破狼、紫府、财库、桃花、空劫...');
+        searchRow.appendChild(searchLabel);
+        searchRow.appendChild(searchInput);
+        controlsEl.appendChild(searchRow);
+
+        var filterSpecs = [
+            {
+                key: 'group',
+                label: '按星系筛选',
+                attr: 'data-ziwei-stars-group',
+                options: [
+                    { value: 'all', label: '全部星系' },
+                    { value: '紫微星系', label: '紫微星系' },
+                    { value: '天府星系', label: '天府星系' },
+                    { value: '六煞星', label: '六煞星' }
+                ]
+            },
+            {
+                key: 'element',
+                label: '按五行筛选',
+                attr: 'data-ziwei-stars-element',
+                options: [
+                    { value: 'all', label: '全部五行' },
+                    { value: '木', label: '木' },
+                    { value: '火', label: '火' },
+                    { value: '土', label: '土' },
+                    { value: '金', label: '金' },
+                    { value: '水', label: '水' }
+                ]
+            },
+            {
+                key: 'typeTag',
+                label: '按类型标签筛选',
+                attr: 'data-ziwei-stars-type',
+                options: [
+                    { value: 'all', label: '全部类型' },
+                    { value: '领导型', label: '领导型' },
+                    { value: '开创型', label: '开创型' },
+                    { value: '支援型', label: '支援型' },
+                    { value: '合作型', label: '合作型' },
+                    { value: '煞星', label: '煞星' }
+                ]
+            }
+        ];
+
+        var pillGroupRegistry = {};
+
+        filterSpecs.forEach(function (spec) {
+            var wrap = document.createElement('div');
+            wrap.className = 'ziwei-stars__filter-group';
+
+            var groupLabel = document.createElement('div');
+            groupLabel.className = 'ziwei-stars__filter-label';
+            groupLabel.textContent = spec.label;
+            wrap.appendChild(groupLabel);
+
+            var row = document.createElement('div');
+            row.className = 'ziwei-stars__pills';
+            row.setAttribute('role', 'radiogroup');
+            row.setAttribute('aria-label', spec.label);
+
+            var buttons = [];
+            spec.options.forEach(function (opt, idx) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ziwei-stars__pill';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute(spec.attr, opt.value);
+                btn.textContent = opt.label;
+                setRadioButtonState(btn, opt.value === state[spec.key], 'is-active');
+
+                btn.addEventListener('click', function () {
+                    selectFilterOption(spec, opt.value, false, true);
+                });
+
+                bindRadioKeyNavigation(btn, idx, spec.options.length, function (nextIdx) {
+                    selectFilterOption(spec, spec.options[nextIdx].value, true, true);
+                });
+
+                buttons.push(btn);
+                row.appendChild(btn);
+            });
+
+            pillGroupRegistry[spec.key] = { spec: spec, buttons: buttons };
+            wrap.appendChild(row);
+            controlsEl.appendChild(wrap);
+        });
+
+        var statusBar = document.createElement('div');
+        statusBar.className = 'ziwei-stars__status-row';
+        var statusEl = document.createElement('div');
+        statusEl.className = 'ziwei-stars__status';
+        statusEl.setAttribute('aria-live', 'polite');
+        statusBar.appendChild(statusEl);
+        controlsEl.appendChild(statusBar);
+
+        var gridEl = document.createElement('div');
+        gridEl.className = 'ziwei-stars__grid';
+
+        var emptyEl = document.createElement('div');
+        emptyEl.className = 'ziwei-stars__empty wiki-filter-empty';
+        setElementHidden(emptyEl, true);
+        var emptyText = document.createElement('p');
+        emptyText.className = 'wiki-filter-empty__text';
+        emptyText.textContent = '当前筛选条件暂无匹配星曜，请放宽星系、五行或清空搜索词再试。';
+        var resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'wiki-filter-empty__reset ziwei-stars__reset';
+        resetBtn.setAttribute('data-ziwei-stars-reset', '1');
+        resetBtn.textContent = '重置全部筛选';
+        emptyEl.appendChild(emptyText);
+        emptyEl.appendChild(resetBtn);
+
+        var detailEl = document.createElement('div');
+        detailEl.className = 'ziwei-stars__detail trigram-calc-result';
+        detailEl.setAttribute('aria-live', 'polite');
+
+        function syncFilterButtons() {
+            Object.keys(pillGroupRegistry).forEach(function (key) {
+                var entry = pillGroupRegistry[key];
+                entry.buttons.forEach(function (btn) {
+                    var active = btn.getAttribute(entry.spec.attr) === state[key];
+                    setRadioButtonState(btn, active, 'is-active');
+                });
+            });
+        }
+
+        function renderStarDetail(star) {
+            if (!star) {
+                detailEl.replaceChildren();
+                setElementHidden(detailEl, true);
+                return;
+            }
+            setElementHidden(detailEl, false);
+            var nodes = [];
+
+            var header = document.createElement('div');
+            header.className = 'ziwei-stars__detail-header';
+
+            var nameEl = document.createElement('div');
+            nameEl.className = 'ziwei-stars__detail-name';
+            nameEl.textContent = star.name;
+            header.appendChild(nameEl);
+
+            var badges = document.createElement('div');
+            badges.className = 'ziwei-stars__detail-badges';
+            badges.appendChild(createStarMetaBadge('is-group', star.group));
+            badges.appendChild(createStarMetaBadge('is-element', '五行：' + star.element));
+            badges.appendChild(createStarMetaBadge('is-type', star.typeTag));
+            header.appendChild(badges);
+            nodes.push(header);
+
+            var brightness = document.createElement('p');
+            brightness.className = 'ziwei-stars__detail-row';
+            brightness.textContent = '庙旺利陷要点：' + star.brightnessNote;
+            nodes.push(brightness);
+
+            var traits = document.createElement('p');
+            traits.className = 'ziwei-stars__detail-row';
+            traits.textContent = '核心特质与现代映射：' + star.traits;
+            nodes.push(traits);
+
+            var combosWrap = document.createElement('div');
+            combosWrap.className = 'ziwei-stars__combos';
+            var combosLabel = document.createElement('div');
+            combosLabel.className = 'ziwei-stars__combos-label';
+            combosLabel.textContent = '常见双星与格局组合：';
+            combosWrap.appendChild(combosLabel);
+
+            var combosList = document.createElement('ul');
+            combosList.className = 'ziwei-stars__combos-list';
+            star.dualCombos.forEach(function (comboText) {
+                var li = document.createElement('li');
+                li.textContent = comboText;
+                combosList.appendChild(li);
+            });
+            combosWrap.appendChild(combosList);
+            nodes.push(combosWrap);
+
+            var caution = document.createElement('div');
+            caution.className = 'ziwei-stars__caution';
+            caution.setAttribute('role', 'note');
+            caution.textContent = '读盘避坑与制化提醒：' + star.caution;
+            nodes.push(caution);
+
+            var wikiItems = [
+                {
+                    title: star.group + '专题详解',
+                    url: star.detailPath
+                }
+            ];
+            [
+                { title: '十四主星解析', url: '/ziwei/stars.html' },
+                { title: '紫微星系六主星', url: '/ziwei/ziwei-star-series.html' },
+                { title: '天府星系八主星', url: '/ziwei/tianfu-star-series.html' },
+                { title: '六煞星与空劫制化', url: '/ziwei/sha-stars-analysis.html' }
+            ].forEach(function (item) {
+                if (!wikiItems.some(function (existing) { return existing.url === item.url; })) {
+                    wikiItems.push(item);
+                }
+            });
+
+            var linkRows = createActionLinks(
+                wikiItems.slice(0, 3),
+                [
+                    { label: '前往主站看十四主星', url: 'https://tianjiyao.com/zh/ziwei/xingyao' },
+                    { label: '免费排紫微命盘', url: 'https://tianjiyao.com/zh/ziwei' }
+                ],
+                baseUrl,
+                'ziwei-stars__wiki-link',
+                'ziwei-stars__cta',
+                'widget-ziwei-stars'
+            );
+            nodes.push(linkRows[0], linkRows[1]);
+
+            detailEl.replaceChildren.apply(detailEl, nodes);
+            decorateWidgetLinks(detailEl);
+        }
+
+        function updateView(shouldTrack, actionName) {
+            var matched = filterZiweiStars({
+                group: state.group,
+                element: state.element,
+                typeTag: state.typeTag,
+                query: state.query
+            });
+
+            statusEl.textContent = '当前显示 ' + matched.length + ' / ' + ZIWEI_STARS_DATA.length + ' 颗星曜';
+
+            if (matched.length === 0) {
+                gridEl.replaceChildren();
+                setElementHidden(emptyEl, false);
+                renderStarDetail(null);
+            } else {
+                setElementHidden(emptyEl, true);
+                var activeStar = null;
+                for (var i = 0; i < matched.length; i += 1) {
+                    if (matched[i].name === state.selectedName) {
+                        activeStar = matched[i];
+                        break;
+                    }
+                }
+                if (!activeStar) {
+                    activeStar = matched[0];
+                    state.selectedName = activeStar.name;
+                }
+
+                var cards = matched.map(function (star) {
+                    var isActive = star.name === activeStar.name;
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'ziwei-stars__card' + (star.group === '六煞星' ? ' is-sha' : '') + (isActive ? ' is-active' : '');
+                    btn.setAttribute('data-ziwei-star', star.name);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+
+                    var nameSpan = document.createElement('span');
+                    nameSpan.className = 'ziwei-stars__card-name';
+                    nameSpan.textContent = star.name;
+
+                    var metaSpan = document.createElement('span');
+                    metaSpan.className = 'ziwei-stars__card-meta';
+                    metaSpan.textContent = star.element + ' · ' + star.typeTag;
+
+                    btn.appendChild(nameSpan);
+                    btn.appendChild(metaSpan);
+
+                    btn.addEventListener('click', function () {
+                        state.selectedName = star.name;
+                        updateView(true, 'star:' + star.name);
+                    });
+
+                    return btn;
+                });
+
+                gridEl.replaceChildren.apply(gridEl, cards);
+                renderStarDetail(activeStar);
+            }
+
+            if (shouldTrack) {
+                emitInteractEvent('ziwei-stars', actionName);
+            }
+        }
+
+        function selectFilterOption(spec, value, shouldFocus, shouldTrack) {
+            state[spec.key] = value;
+            syncFilterButtons();
+            if (shouldFocus) {
+                var reg = pillGroupRegistry[spec.key];
+                var idx = -1;
+                for (var i = 0; i < spec.options.length; i += 1) {
+                    if (spec.options[i].value === value) {
+                        idx = i;
+                        break;
+                    }
+                }
+                if (idx !== -1 && reg && reg.buttons[idx] && typeof reg.buttons[idx].focus === 'function') {
+                    reg.buttons[idx].focus();
+                }
+            }
+            updateView(shouldTrack, spec.key + ':' + value);
+        }
+
+        searchInput.addEventListener('input', function () {
+            state.query = String(searchInput.value || '');
+            updateView(true, 'query:' + state.query.trim());
+        });
+
+        resetBtn.addEventListener('click', function () {
+            state.group = 'all';
+            state.element = 'all';
+            state.typeTag = 'all';
+            state.query = '';
+            searchInput.value = '';
+            state.selectedName = ZIWEI_STARS_DATA[0].name;
+            syncFilterButtons();
+            updateView(true, 'reset');
+            if (typeof searchInput.focus === 'function') {
+                searchInput.focus();
+            }
+        });
+
+        widget.replaceChildren(titleEl, descEl, controlsEl, gridEl, emptyEl, detailEl);
+        updateView(false, 'init');
+    }
+
     function initZiweiTools() {
         if (typeof document === 'undefined') return;
         var palaceWidgets = document.querySelectorAll('[data-widget="ziwei-palaces"]');
@@ -673,14 +1343,20 @@
         for (var j = 0; j < sihuaWidgets.length; j += 1) {
             initZiweiSihuaWidget(sihuaWidgets[j]);
         }
+        var starWidgets = document.querySelectorAll('[data-widget="ziwei-stars"]');
+        for (var k = 0; k < starWidgets.length; k += 1) {
+            initZiweiStarsWidget(starWidgets[k]);
+        }
     }
 
     var publicApi = {
         PALACES: PALACES,
         STEMS: STEMS,
         SIHUA_TABLE: SIHUA_TABLE,
+        ZIWEI_STARS_DATA: ZIWEI_STARS_DATA,
         getSanfangSizheng: getSanfangSizheng,
         getSihuaByStem: getSihuaByStem,
+        filterZiweiStars: filterZiweiStars,
         initZiweiTools: initZiweiTools
     };
 
@@ -690,6 +1366,7 @@
 
     if (typeof window !== 'undefined') {
         window.TianjiyaoZiweiTools = publicApi;
+        window.ZiweiTools = publicApi;
     }
 
     if (typeof document !== 'undefined') {

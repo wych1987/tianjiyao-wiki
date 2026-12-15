@@ -45,9 +45,9 @@ last_modified_at: 2026-12-08
 | 学习阶段 | 核心任务与关注点 | 推荐优先阅读 | 阶段通关标准 |
 |:---|:---|:---|:---|
 | **第 1 阶段：立盘筑底** | 理解天干地支、四柱构成、节气换柱与五行生克 | [八字命理入门教程](introduction.md) | 能核对年柱立春、月柱节气与真太阳时边界 |
-| **第 2 阶段：关系映射** | 掌握十神生克定位及象意落地，避免机械贴标签 | [十神体系详解](ten-gods.md)、[十神象意框架](../theory/shishen-xiangyi-framework.md) | 能把十神翻译为人物、资源、压力与表达方式 |
+| **第 2 阶段：关系映射** | 掌握十神生克定位、经典组合制化及象意落地，避免贴标签 | [十神体系详解](ten-gods.md)、[十神经典组合精讲](tengod-combinations.html)、[十神象意框架](../theory/shishen-xiangyi-framework.md) | 能区分单神含义与伤官配印、食神制杀等成败链条 |
 | **第 3 阶段：强弱取用** | 判断月令、通根、透干权重，理解扶抑、调候与通关 | [日主旺衰判断](day-master-strength.md)、[用神喜忌与调候通关](yongshen-tiaohou.md) | 能分清普通扶抑格与气候调候优先级 |
-| **第 4 阶段：格局与岁运** | 识别正格变格、干支合冲刑害与大运流年引动 | [五行格局判断](pattern-analysis.md)、[大运流年分析](luck-cycles.md) | 能区分原局静态结构与大运动态触发窗口 |
+| **第 4 阶段：格局与岁运** | 识别正格变格边界、干支合冲、神煞辅助与大运流年引动 | [五行格局判断](pattern-analysis.md)、[八字特殊格局全解](special-patterns-guide.html)、[大运流年分析](luck-cycles.md)、[八字神煞系统辩证指南](shensha-system.html) | 能划清真从假从边界并区分原局结构与岁运应期 |
 | **第 5 阶段：专题与验证** | 进入婚姻、财业、健康专题及正反命例复盘 | [命例分析方法](case-methodology.md)、[八字完整索引](complete-index.md) | 能按统一模板拆解命例并主动排查误判边界 |
 
 如果你只想先抓最短学习路径，可以先记住这四步：先看四柱和五行，再看十神和旺衰取用，再继续到格局、大运和专题判断，最后再用命例验证。按这个顺序走，通常比零散翻页更容易建立手感。
@@ -85,6 +85,9 @@ last_modified_at: 2026-12-08
 
 ### ⚡ 进阶专题
 - **[五行格局判断](pattern-analysis.md)** - 正格与变格的识别方法
+- **[十神经典组合精讲](tengod-combinations.html)** - 伤官配印、食神制杀、官印相生与破格转化边界
+- **[八字特殊格局全解](special-patterns-guide.html)** - 从财、从杀、从儿、专旺与化气格真假三步校验
+- **[八字神煞系统辩证指南](shensha-system.html)** - 天乙贵人、驿马、桃花、羊刃、空亡查法与“十神为体、神煞为用”原则
 - **[大运流年分析](luck-cycles.md)** - 时间维度的运势变化
 - **[干支合冲刑害总论](ganzhi-relations.md)** - 天干地支作用关系的专业判断次序
 - **[财运与事业判断](wealth-career-analysis.md)** - 从财星、官杀、食伤与承载力综合理解职业与财富
@@ -147,8 +150,12 @@ last_modified_at: 2026-12-08
 
 - [八字命理入门教程](./introduction.md)
 - [十神体系详解](./ten-gods.md)
+- [十神经典组合精讲](./tengod-combinations.html)
 - [日主旺衰判断](./day-master-strength.md)
 - [用神喜忌与调候通关](./yongshen-tiaohou.md)
+- [五行格局判断](./pattern-analysis.md)
+- [八字特殊格局全解](./special-patterns-guide.html)
+- [八字神煞系统辩证指南](./shensha-system.html)
 - [十神象意框架](../theory/shishen-xiangyi-framework.md)
 - [十神象意误判案例](../theory/shishen-xiangyi-misjudgment-cases.md)
 - [干支合冲刑害总论](./ganzhi-relations.md)

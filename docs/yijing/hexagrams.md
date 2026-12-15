@@ -41,6 +41,35 @@ hide_auto_faq: true
 
 {% include widgets/hexagram-calc.html %}
 
+<figure><img src="/assets/images/diagram-hexagram-evolution.svg" alt="太极八卦至六十四卦重卦、八宫世应与错综互转换图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：太极八卦演化六十四卦、京房八宫世应与错综互变卦路径</figcaption></figure>
+
+## 🧭 京房八宫与重点单卦精讲专题直达
+
+查完 64 卦基本卦名与八宫定位后，如果你想深入研究六十四卦的分宫规律、盛衰转换节点与难局破局心法，可直接进入以下五篇专题深读：
+
+<div class="wiki-module-grid" markdown="1">
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[京房八宫六十四卦体系全解](eight-palaces-overview.html)</div>
+<div class="wiki-module-card__summary" markdown="span">一图看懂八纯卦、一至五世、游魂归魂演化规律与 30 秒定宫寻世口诀，打通六亲五行基准。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[乾卦与坤卦精讲](qian-kun-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">拆解元亨利贞、潜龙勿用到亢龙有悔、履霜坚冰至与用九用六，附六爻与梅花实战案例。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[泰卦与否卦精讲](tai-pi-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">精析地天泰与天地否的盛衰互根（泰极否来、否极泰来）、互卦暗线与进退守成时机。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[水火既济与火水未济精讲](jiji-weiji-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">深度对比“全当位却初吉终乱”与“全不当位却生生不息”的收尾防患与启新法则。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[屯卦、蒙卦与蹇卦精讲](tun-meng-jian-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">对比易经三大坎险难局卦的底层差异，覆盖冷启动破局、跨行求教与遇阻蓄势决策。</div>
+</div>
+</div>
+
 ## 一、六十四卦的形成原理
 
 ### 八卦相重的数学原理
@@ -522,6 +551,7 @@ hide_auto_faq: true
 
 掌握了六十四卦的基本结构与象意后，建议结合以下内容深入研习与实践：
 
+- **京房八宫定宫寻世全解**：精读 [京房八宫六十四卦体系全解](./eight-palaces-overview.html) 与 [乾坤/泰否/既济未济/屯蒙蹇五大精讲专题](./qian-kun-hexagrams.html)，掌握单卦深层结构与动变应用。
 - **六爻实战起卦与装卦**：参考 [周易六爻起卦与装卦入门教程](./liuyao.md)，学习如何从铜钱起卦装入天干地支与六神。
 - **分类用神与断卦应期**：查阅 [六爻占卜断卦方法全解](./divination-methods.md)，学习世应生克、用神旺衰与事情应验日期判定。
 - **提问心法与规范**：参考 [六爻重复问卦与提问规范](./repeated-divination-guidelines.md)，了解如何收敛提问边界。

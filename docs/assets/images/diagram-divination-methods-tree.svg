@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="周易四大起卦法选择决策树：铜钱六爻、梅花易数、时间数字起卦与大衍筮法的场景分流及核心对比">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="31" font-size="20" font-weight="700" fill="#400101">周易四大起卦法选择决策树</text>
+
+    <!-- Root Node -->
+    <rect x="130" y="46" width="540" height="36" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="400" y="69" font-size="13.5" font-weight="700" fill="#400101">起卦前提：明确具体所问 · 心神专注 · 遵守「一事一卦，不重占」</text>
+
+    <!-- Tier 1 Splits -->
+    <path d="M 320 82 L 320 94 L 208 94 L 208 104" fill="none" stroke="#8e5b2f" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 480 82 L 480 94 L 592 94 L 592 104" fill="none" stroke="#8e5b2f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <rect x="24" y="108" width="368" height="34" rx="8" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="208" y="130" font-size="13" font-weight="700" fill="#400101">路线 A：深究事件成败吉凶 · 捕捉当下心念</text>
+
+    <rect x="408" y="108" width="368" height="34" rx="8" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="592" y="130" font-size="13" font-weight="700" fill="#400101">路线 B：无专用硬币 · 或重庄严礼仪定大势</text>
+
+    <!-- Tier 2 Splits -->
+    <path d="M 160 142 L 160 152 L 112 152 L 112 162" fill="none" stroke="#a64141" stroke-width="1.6" marker-end="url(#arrowRed)"/>
+    <path d="M 256 142 L 256 152 L 304 152 L 304 162" fill="none" stroke="#8e5b2f" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 544 142 L 544 152 L 496 152 L 496 162" fill="none" stroke="#8e5b2f" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <path d="M 640 142 L 640 152 L 688 152 L 688 162" fill="none" stroke="#8e5b2f" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+    <!-- Card 1: 铜钱六爻 -->
+    <rect x="24" y="166" width="176" height="214" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="112" y="191" font-size="15.5" font-weight="700" fill="#a64141">铜钱六爻法</text>
+    <rect x="38" y="200" width="148" height="22" rx="6" fill="#a64141"/>
+    <text x="112" y="215" font-size="11" font-weight="700" fill="#fffdf9">事象精细 ＋ 用神旺衰</text>
+    <text x="112" y="242" font-size="12" fill="#400101">三枚铜钱连摇六次</text>
+    <text x="112" y="261" font-size="12" fill="#400101">自下而上记录老少阴阳</text>
+    <text x="112" y="280" font-size="12" fill="#400101">装纳甲六亲定世应动变</text>
+    <line x1="40" y1="294" x2="184" y2="294" stroke="#e4c2be" stroke-width="1"/>
+    <rect x="36" y="304" width="152" height="20" rx="5" fill="#fffdf9" stroke="#a64141" stroke-width="0.9"/>
+    <text x="112" y="318" font-size="11" fill="#a64141">适用：求职/婚恋/求财/官非</text>
+    <rect x="36" y="329" width="152" height="20" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="0.9"/>
+    <text x="112" y="343" font-size="11" fill="#400101">优势：可精断成败与应期</text>
+    <text x="112" y="368" font-size="11" font-weight="700" fill="#8e5b2f">工具：三枚硬币 · 约3分钟</text>
+
+    <!-- Card 2: 梅花易数 -->
+    <rect x="216" y="166" width="176" height="214" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="304" y="191" font-size="15.5" font-weight="700" fill="#400101">梅花易数法</text>
+    <rect x="230" y="200" width="148" height="22" rx="6" fill="#8e5b2f"/>
+    <text x="304" y="215" font-size="11" font-weight="700" fill="#fffdf9">突发心念 ＋ 体用生克</text>
+    <text x="304" y="242" font-size="12" fill="#400101">取物象/方位/声音/字数</text>
+    <text x="304" y="261" font-size="12" fill="#400101">先天数除8起上下卦</text>
+    <text x="304" y="280" font-size="12" fill="#400101">总数除6取一动爻判体用</text>
+    <line x1="232" y1="294" x2="376" y2="294" stroke="#d9c9af" stroke-width="1"/>
+    <rect x="228" y="304" width="152" height="20" rx="5" fill="#fffdf9" stroke="#8e5b2f" stroke-width="0.9"/>
+    <text x="304" y="318" font-size="11" fill="#8e5b2f">适用：突发灵机 · 即时快断</text>
+    <rect x="228" y="329" width="152" height="20" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="0.9"/>
+    <text x="304" y="343" font-size="11" fill="#400101">优势：重本互变卦五行生克</text>
+    <text x="304" y="368" font-size="11" font-weight="700" fill="#8e5b2f">工具：观象起心动念 · 极快</text>
+
+    <!-- Card 3: 时间/数字起卦 -->
+    <rect x="408" y="166" width="176" height="214" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="496" y="191" font-size="15.5" font-weight="700" fill="#400101">时间 / 数字起卦</text>
+    <rect x="422" y="200" width="148" height="22" rx="6" fill="#8e5b2f"/>
+    <text x="496" y="215" font-size="11" font-weight="700" fill="#fffdf9">无工具便携 · 随时排盘</text>
+    <text x="496" y="242" font-size="12" fill="#400101">取当下年月日时序数</text>
+    <text x="496" y="261" font-size="12" fill="#400101">或随心报两组至三组数字</text>
+    <text x="496" y="280" font-size="12" fill="#400101">分别除8成卦 · 合除6定爻</text>
+    <line x1="424" y1="294" x2="568" y2="294" stroke="#d9c9af" stroke-width="1"/>
+    <rect x="420" y="304" width="152" height="20" rx="5" fill="#fffdf9" stroke="#8e5b2f" stroke-width="0.9"/>
+    <text x="496" y="318" font-size="11" fill="#8e5b2f">适用：旅途外出 · 线上提问</text>
+    <rect x="420" y="329" width="152" height="20" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="0.9"/>
+    <text x="496" y="343" font-size="11" fill="#400101">优势：可转装六爻或断梅花</text>
+    <text x="496" y="368" font-size="11" font-weight="700" fill="#8e5b2f">工具：零道具 · 1分钟成卦</text>
+
+    <!-- Card 4: 大衍筮法 -->
+    <rect x="600" y="166" width="176" height="214" rx="12" fill="#f3e7d7" stroke="#400101" stroke-width="1.5"/>
+    <text x="688" y="191" font-size="15.5" font-weight="700" fill="#400101">大衍筮法（古法）</text>
+    <rect x="614" y="200" width="148" height="22" rx="6" fill="#400101"/>
+    <text x="688" y="215" font-size="11" font-weight="700" fill="#fffdf9">宏大议题 · 礼仪定调</text>
+    <text x="688" y="242" font-size="12" fill="#400101">五十根蓍草「其用四十九」</text>
+    <text x="688" y="261" font-size="12" fill="#400101">分二 · 挂一 · 揲四 · 归奇</text>
+    <text x="688" y="280" font-size="12" fill="#400101">三变成一爻 · 十八变成卦</text>
+    <line x1="616" y1="294" x2="760" y2="294" stroke="#d9c9af" stroke-width="1"/>
+    <rect x="612" y="304" width="152" height="20" rx="5" fill="#fffdf9" stroke="#400101" stroke-width="0.9"/>
+    <text x="688" y="318" font-size="11" fill="#400101">适用：岁运大势 · 修心决策</text>
+    <rect x="612" y="329" width="152" height="20" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="0.9"/>
+    <text x="688" y="343" font-size="11" fill="#400101">优势：以周易卦爻辞断义理</text>
+    <text x="688" y="368" font-size="11" font-weight="700" fill="#8e5b2f">工具：五十筹策 · 15-20分</text>
+
+    <!-- Footer -->
+    <text x="400" y="403" font-size="11.5" fill="#6a5240">实操建议：日常具体问事首选「铜钱六爻」；无硬币可用「时间/数字起卦」再按纳甲六爻或梅花体用断法切入</text>
+  </g>
+</svg>

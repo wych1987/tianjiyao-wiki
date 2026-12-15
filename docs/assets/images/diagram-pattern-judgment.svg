@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="八字格局取用五步判定流程图：看月令透干、分正格外格、定用神相神、检刑冲破格与查岁运救应">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="32" font-size="20" font-weight="700" fill="#400101">八字格局取用五步判定流程</text>
+
+    <!-- Row 1: Step 1 -> Step 2 -> Step 3 -->
+    <rect x="30" y="50" width="228" height="118" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="44" y="60" width="60" height="22" rx="6" fill="#8e5b2f"/>
+    <text x="74" y="75" font-size="11.5" font-weight="700" fill="#fffdf9">STEP 1</text>
+    <text x="176" y="76" font-size="14.5" font-weight="700" fill="#400101">月令主气与透干</text>
+    <line x1="44" y1="90" x2="244" y2="90" stroke="#d9c9af" stroke-width="1"/>
+    <text x="144" y="110" font-size="12" fill="#400101">1. 先看月令本气是否透干</text>
+    <text x="144" y="130" font-size="12" fill="#400101">2. 本气不透取中余气透者</text>
+    <text x="144" y="150" font-size="11.5" fill="#8e5b2f">均不透则径取月令本气立格</text>
+
+    <line x1="260" y1="109" x2="282" y2="109" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="286" y="50" width="228" height="118" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="300" y="60" width="60" height="22" rx="6" fill="#8e5b2f"/>
+    <text x="330" y="75" font-size="11.5" font-weight="700" fill="#fffdf9">STEP 2</text>
+    <text x="432" y="76" font-size="14.5" font-weight="700" fill="#400101">分正格与外格</text>
+    <line x1="300" y1="90" x2="500" y2="90" stroke="#d9c9af" stroke-width="1"/>
+    <text x="400" y="110" font-size="12" font-weight="700" fill="#400101">正格（八格）：官杀/财/印/食伤</text>
+    <text x="400" y="130" font-size="12" fill="#400101">外格：弱极无依取「从格」</text>
+    <text x="400" y="150" font-size="11.5" fill="#8e5b2f">一气专旺取「曲直/炎上等格」</text>
+
+    <line x1="516" y1="109" x2="538" y2="109" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="542" y="50" width="228" height="118" rx="12" fill="#faf5ec" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="556" y="60" width="60" height="22" rx="6" fill="#a64141"/>
+    <text x="586" y="75" font-size="11.5" font-weight="700" fill="#fffdf9">STEP 3</text>
+    <text x="688" y="76" font-size="14.5" font-weight="700" fill="#a64141">定用神与相神</text>
+    <line x1="556" y1="90" x2="756" y2="90" stroke="#d9c9af" stroke-width="1"/>
+    <text x="656" y="110" font-size="12" fill="#400101">分清成格「用神」与护卫「相神」</text>
+    <text x="656" y="130" font-size="12" font-weight="700" fill="#8e5b2f">官印相生 · 杀印相生 · 食神制杀</text>
+    <text x="656" y="150" font-size="11.5" fill="#a64141">伤官配印 · 财旺生官（顺用/逆用）</text>
+
+    <!-- Connector from Step 3 down to Step 4 -->
+    <path d="M 656 168 L 656 182 L 206 182 L 206 196" fill="none" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+    <!-- Row 2: Step 4 -> Step 5 -->
+    <rect x="30" y="200" width="352" height="110" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <rect x="46" y="210" width="60" height="22" rx="6" fill="#a64141"/>
+    <text x="76" y="225" font-size="11.5" font-weight="700" fill="#fffdf9">STEP 4</text>
+    <text x="236" y="226" font-size="14.5" font-weight="700" fill="#a64141">检破格（刑冲克害与忌神）</text>
+    <line x1="46" y1="240" x2="366" y2="240" stroke="#e4c2be" stroke-width="1"/>
+    <text x="206" y="261" font-size="12.5" fill="#400101">• 正官见伤官 / 官杀混杂 / 印绶遇财星破印</text>
+    <text x="206" y="281" font-size="12.5" fill="#400101">• 财格逢比劫夺财 / 食神遇枭神夺食</text>
+    <text x="206" y="300" font-size="11.5" fill="#a64141">• 月令提纲遭六冲三刑或合化改气破局</text>
+
+    <line x1="384" y1="255" x2="414" y2="255" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="418" y="200" width="352" height="110" rx="12" fill="#f3e7d7" stroke="#8e5b2f" stroke-width="1.6"/>
+    <rect x="434" y="210" width="60" height="22" rx="6" fill="#400101"/>
+    <text x="464" y="225" font-size="11.5" font-weight="700" fill="#fffdf9">STEP 5</text>
+    <text x="624" y="226" font-size="14.5" font-weight="700" fill="#400101">查原局与岁运救应</text>
+    <line x1="434" y1="240" x2="754" y2="240" stroke="#d9c9af" stroke-width="1"/>
+    <text x="594" y="261" font-size="12.5" fill="#400101">• <tspan font-weight="700">有破有救</tspan>：如伤官见官而透印制伤护官</text>
+    <text x="594" y="281" font-size="12.5" fill="#400101">• <tspan font-weight="700">败中有成</tspan>：财多坏印得比劫分财卫印</text>
+    <text x="594" y="300" font-size="11.5" fill="#8e5b2f">• 行运喜护用制忌，大忌岁运再冲破相神</text>
+
+    <!-- Bottom Quick Reference Strip -->
+    <rect x="30" y="324" width="740" height="78" rx="12" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="400" y="346" font-size="13.5" font-weight="700" fill="#400101">格局成败速查口诀：顺用护成 · 逆用制化</text>
+    <text x="215" y="369" font-size="12" fill="#400101">正官/财/印（顺用）：喜生扶护卫 · 忌伤/劫/财破</text>
+    <text x="585" y="369" font-size="12" fill="#400101">七杀/伤官/枭（逆用）：喜制伏化泄 · 忌助凶攻身</text>
+    <text x="400" y="390" font-size="11.5" fill="#8e5b2f">变格总则：从格与专旺格「顺其旺势为喜用，逆犯旺神即破格」</text>
+  </g>
+</svg>

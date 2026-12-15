@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="八字大运起运计算、顺逆行法则与岁运并临推演图：含阳男阴女顺行阴男阳女逆行、天数除三折算及原局大运流年三层引动">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="32" font-size="20" font-weight="700" fill="#400101">八字大运起运计算、顺逆行法则与岁运并临推演</text>
+
+    <!-- Row 1: Direction + Age Formula -->
+    <rect x="28" y="48" width="350" height="106" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="203" y="70" font-size="14.5" font-weight="700" fill="#400101">一、大运顺逆法则（年干阴阳 × 性别）</text>
+    <rect x="42" y="80" width="322" height="30" rx="6" fill="#fffdf9" stroke="#a64141" stroke-width="1.2"/>
+    <text x="203" y="100" font-size="12.5" fill="#400101"><tspan font-weight="700" fill="#a64141">阳男阴女 → 顺行</tspan>（甲丙戊庚壬男 / 乙丁己辛癸女）</text>
+    <rect x="42" y="116" width="322" height="30" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="203" y="136" font-size="12.5" fill="#400101"><tspan font-weight="700" fill="#8e5b2f">阴男阳女 → 逆行</tspan>（乙丁己辛癸男 / 甲丙戊庚壬女）</text>
+
+    <line x1="380" y1="101" x2="412" y2="101" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="396" y="92" font-size="11" font-weight="700" fill="#8e5b2f">定节</text>
+
+    <rect x="416" y="48" width="356" height="106" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="594" y="70" font-size="14.5" font-weight="700" fill="#400101">二、起运年龄推算（按「节」不按「气」）</text>
+    <rect x="432" y="80" width="324" height="28" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="594" y="99" font-size="13" font-weight="700" fill="#a64141">起运岁数 ＝ 距最近节令天数 ÷ 3</text>
+    <text x="594" y="124" font-size="11" fill="#400101">顺数至下一节、逆数至上一节（3天=1岁 · 1天=4月 · 1时辰=10天）</text>
+    <text x="594" y="143" font-size="11.5" fill="#8e5b2f">例：阳男距立夏 20 天 → 20 ÷ 3 ≈ 6 岁 8 个月起运</text>
+
+    <!-- Row 2: Decade Luck Cycles inheriting Month Pillar -->
+    <rect x="28" y="168" width="744" height="104" rx="12" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="400" y="190" font-size="14.5" font-weight="700" fill="#400101">三、十年一大运接管月柱（以月柱「甲子」为例 · 前5年重天干 · 后5年重地支）</text>
+
+    <!-- Forward chain -->
+    <rect x="44" y="202" width="76" height="26" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="82" y="219" font-size="12" font-weight="700" fill="#a64141">顺排示例</text>
+    <rect x="134" y="202" width="104" height="26" rx="6" fill="#fffdf9" stroke="#400101" stroke-width="1.4"/>
+    <text x="186" y="219" font-size="12.5" font-weight="700" fill="#400101">月柱：甲子</text>
+    <line x1="240" y1="215" x2="262" y2="215" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="266" y="202" width="104" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="318" y="219" font-size="12.5" fill="#400101">一运：乙丑</text>
+    <line x1="372" y1="215" x2="394" y2="215" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="398" y="202" width="104" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="450" y="219" font-size="12.5" fill="#400101">二运：丙寅</text>
+    <line x1="504" y1="215" x2="526" y2="215" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="530" y="202" width="104" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="582" y="219" font-size="12.5" fill="#400101">三运：丁卯</text>
+    <line x1="636" y1="215" x2="658" y2="215" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="662" y="202" width="94" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="709" y="219" font-size="12.5" fill="#400101">四运：戊辰</text>
+
+    <!-- Backward chain -->
+    <rect x="44" y="236" width="76" height="26" rx="6" fill="#f3e7d7" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="82" y="253" font-size="12" font-weight="700" fill="#8e5b2f">逆排示例</text>
+    <rect x="134" y="236" width="104" height="26" rx="6" fill="#fffdf9" stroke="#400101" stroke-width="1.4"/>
+    <text x="186" y="253" font-size="12.5" font-weight="700" fill="#400101">月柱：甲子</text>
+    <line x1="240" y1="249" x2="262" y2="249" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="266" y="236" width="104" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="318" y="253" font-size="12.5" fill="#400101">一运：癸亥</text>
+    <line x1="372" y1="249" x2="394" y2="249" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="398" y="236" width="104" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="450" y="253" font-size="12.5" fill="#400101">二运：壬戌</text>
+    <line x1="504" y1="249" x2="526" y2="249" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="530" y="236" width="104" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="582" y="253" font-size="12.5" fill="#400101">三运：辛酉</text>
+    <line x1="636" y1="249" x2="658" y2="249" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="662" y="236" width="94" height="26" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="709" y="253" font-size="12.5" fill="#400101">四运：庚申</text>
+
+    <!-- Row 3: 3-Layer Trigger + Suiyun Binglin -->
+    <rect x="28" y="286" width="136" height="114" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="96" y="310" font-size="15" font-weight="700" fill="#400101">原局八字</text>
+    <text x="96" y="331" font-size="12" font-weight="700" fill="#8e5b2f">命如车 · 静态底盘</text>
+    <text x="96" y="356" font-size="11.5" fill="#400101">定日主旺衰格局</text>
+    <text x="96" y="376" font-size="11.5" fill="#400101">分清喜用与忌神</text>
+
+    <text x="176" y="348" font-size="18" font-weight="700" fill="#8e5b2f">×</text>
+
+    <rect x="188" y="286" width="136" height="114" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="256" y="310" font-size="15" font-weight="700" fill="#400101">十年大运</text>
+    <text x="256" y="331" font-size="12" font-weight="700" fill="#8e5b2f">运如路 · 阶段主轴</text>
+    <text x="256" y="356" font-size="11.5" fill="#400101">改变五行力量天平</text>
+    <text x="256" y="376" font-size="11.5" fill="#400101">定十年大势顺逆</text>
+
+    <text x="336" y="348" font-size="18" font-weight="700" fill="#a64141">×</text>
+
+    <rect x="348" y="286" width="136" height="114" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="416" y="310" font-size="15" font-weight="700" fill="#a64141">当年流年</text>
+    <text x="416" y="331" font-size="12" font-weight="700" fill="#a64141">年如天气 · 应期</text>
+    <text x="416" y="356" font-size="11.5" fill="#400101">太岁干支引动冲合</text>
+    <text x="416" y="376" font-size="11.5" fill="#400101">触发当年具体事件</text>
+
+    <line x1="486" y1="343" x2="508" y2="343" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+    <rect x="512" y="286" width="260" height="114" rx="12" fill="#f3e7d7" stroke="#a64141" stroke-width="1.8"/>
+    <text x="642" y="307" font-size="14" font-weight="700" fill="#a64141">岁运交汇两大高敏信号</text>
+    <rect x="524" y="316" width="236" height="36" rx="7" fill="#fffdf9" stroke="#a64141" stroke-width="1.2"/>
+    <text x="642" y="331" font-size="12" font-weight="700" fill="#a64141">岁运并临（大运干支 ＝ 流年干支）</text>
+    <text x="642" y="346" font-size="11" fill="#400101">五行倍增：为喜用则跃升，为忌神防变动</text>
+    <rect x="524" y="357" width="236" height="36" rx="7" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="642" y="372" font-size="12" font-weight="700" fill="#400101">天克地冲（天干相克 ＋ 地支六冲）</text>
+    <text x="642" y="387" font-size="11" fill="#6a5240">如庚子运逢甲午年：多主迁居、转轨冲动</text>
+  </g>
+</svg>

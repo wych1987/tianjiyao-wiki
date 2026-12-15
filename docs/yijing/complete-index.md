@@ -33,8 +33,9 @@ last_modified_at: 2026-12-08
 
 | 模块分组 | 包含篇数 | 核心掌握目标 | 推荐入口 |
 |:---|:---|:---|:---|
-| **基础概念层** | 5 篇 | 八卦万物类象、六十四卦全表与起卦方法 | [六爻占卜入门](liuyao.md)、[64 卦详解](hexagrams.md) |
-| **核心方法层** | 3 篇 | 纳甲装卦、取用神顺序、动变冲合与解卦技巧 | [六爻纳甲装卦体系](najia-system.md)、[六爻断卦核心法则](duan-gua-rules.md) |
+| **基础概念层** | 5 篇 | 八卦万物类象、六十四卦全表与四大起卦法选择 | [六爻占卜入门](liuyao.md)、[64 卦详解](hexagrams.md)、[起卦与断卦方法](divination-methods.md) |
+| **核心方法层** | 4 篇 | 京房八宫定宫寻世、纳甲装卦、取用神顺序与动变冲合 | [京房八宫体系全解](eight-palaces-overview.html)、[六爻纳甲装卦体系](najia-system.md)、[六爻断卦核心法则](duan-gua-rules.md) |
+| **重点卦精讲层** | 4 篇 | 乾坤用九用六、泰否盛衰转换、既济未济收尾、屯蒙蹇破局 | [乾坤精讲](qian-kun-hexagrams.html)、[泰否精讲](tai-pi-hexagrams.html)、[既济未济精讲](jiji-weiji-hexagrams.html)、[屯蒙蹇精讲](tun-meng-jian-hexagrams.html) |
 | **分类占断层** | 9 篇 | 婚恋、求财、事业、健康、考试、失物、诉讼、出行 | [六爻分类占断总论](classified-divination.md) |
 | **应期与实战** | 3 篇 | 旬空月破应期规则、消息应与实战案例复盘 | [六爻应期判断](response-timing.md)、[六爻实战案例](practical-cases.md) |
 | **规范与延伸** | 4 篇 | 高频疑问、一事一卦提问规范与 AI 辅助应用 | [六爻重复问卦与提问规范](repeated-divination-guidelines.md) |
@@ -59,11 +60,19 @@ last_modified_at: 2026-12-08
 4. [64 卦详解](hexagrams.md)
 5. [占卜方法与技巧](divination-methods.md)
 
-## 三、核心方法页
+## 三、核心方法与重点单卦精讲页
 
-1. [六爻纳甲装卦体系](najia-system.md)
-2. [六爻断卦核心法则](duan-gua-rules.md)
-3. [卦象解读技巧](interpretation.md)
+### 核心方法层（装卦、八宫与断卦顺序）
+1. [京房八宫六十四卦体系全解](eight-palaces-overview.html) —— 打通八纯、一至五世、游魂归魂与 30 秒定宫寻世口诀
+2. [六爻纳甲装卦体系](najia-system.md) —— 掌握内卦外卦纳支、六亲基准、日干起六神与飞伏神规则
+3. [六爻断卦核心法则](duan-gua-rules.md) —— 固定“定用神 → 察世应 → 辨日月旺衰 → 查动变冲合 → 推应期”七步顺序
+4. [卦象解读技巧](interpretation.md) —— 训练互卦、错卦、综卦及由象入理的现实表达
+
+### 重点对比卦精讲专题（经义 + 纳甲 + 梅花实盘）
+1. [乾卦与坤卦精讲：元亨利贞、潜龙勿用、履霜坚冰至与用九用六占断实务](qian-kun-hexagrams.html) —— 解析乾坤六爻推进阶段、六静卦与全动爻断法
+2. [泰卦与否卦精讲：地天泰与天地否的盛衰转换、进退守成与六爻拆解](tai-pi-hexagrams.html) —— 拆解“泰中藏归妹、否中藏渐”与“泰变大畜 / 否之泰”实占抉择
+3. [水火既济与火水未济精讲：盛极防患与终局启新法则全解](jiji-weiji-hexagrams.html) —— 对比“全当位初吉终乱”与“全不当位生生不息”，适配交付收尾与考证冲刺
+4. [屯卦、蒙卦与蹇卦精讲：破局起步、启蒙试错与受阻蓄势决策指南](tun-meng-jian-hexagrams.html) —— 精准区分三大带坎水难局卦的不同解法（建侯冷启动 vs 拜师求教 vs 退止转轨）
 
 ## 四、分类占断页
 
@@ -96,23 +105,34 @@ last_modified_at: 2026-12-08
 
 建议顺序：
 
-1. [六爻占卜入门](liuyao.md)
-2. [六爻纳甲装卦体系](najia-system.md)
-3. [六爻断卦核心法则](duan-gua-rules.md)
-4. [六爻分类占断总论](classified-divination.md)
-5. [六爻应期判断](response-timing.md)
-6. [六爻与周易常见问题](faq.md)
+1. [六爻占卜入门](liuyao.md) —— 先掌握三枚铜钱掷卦记录与基本六亲六神
+2. [京房八宫六十四卦体系全解](eight-palaces-overview.html) —— 练熟任意重卦 30 秒定宫位与寻世应
+3. [六爻纳甲装卦体系](najia-system.md) —— 补全纳地支、定六亲与查伏神飞神步骤
+4. [六爻断卦核心法则](duan-gua-rules.md) —— 固定取用神、看月建日辰、辨动变生克的判断流程
+5. [六爻分类占断总论](classified-divination.md) —— 区分婚恋、求财、事业、考试、出行等专题取用差异
+6. [六爻应期判断](response-timing.md) —— 训练动静合冲、旬空出空与远近应期抓手
+7. [六爻与周易常见问题](faq.md) —— 扫清入门常见混淆概念
 
 ### 2. 想直接解决具体问题
 
-1. 起卦前先读 [六爻重复问卦与提问规范](repeated-divination-guidelines.md)，先把问题收敛成一件事
-2. 关系题先看 [六爻婚姻感情占断](marriage-divination.md)
-3. 财富事业题先看 [六爻求财与投资占断](wealth-divination.md) 和 [六爻事业与求职占断](career-divination.md)
-4. 其他现实题可直接进考试、官司、失物、出行这些分类页
+1. 起卦前先读 [六爻重复问卦与提问规范](repeated-divination-guidelines.md)，先把问题收敛成一件事，切忌同一焦虑反复重占
+2. 关系题先看 [六爻婚姻感情占断](marriage-divination.md)，分清男问妻财、女问官鬼与世应互动
+3. 财富事业题先看 [六爻求财与投资占断](wealth-divination.md) 和 [六爻事业与求职占断](career-divination.md)，避开“只看财官不看世爻能否接住与父母流程”误区
+4. 遇到开局混乱、学习迷茫、盛衰转折或项目收尾卡点，可对照 [乾坤](qian-kun-hexagrams.html)、[泰否](tai-pi-hexagrams.html)、[既济未济](jiji-weiji-hexagrams.html)、[屯蒙蹇](tun-meng-jian-hexagrams.html) 四组精讲专题找行动参照
+5. 其他现实题可直接进考试、官司、失物、出行这些分类页（健康题需严格遵守现代临床诊疗优先边界）
 
-### 3. 想练时间判断
+### 3. 想练时间判断与案例校准
 
-先读 [六爻应期判断](response-timing.md)，再用 [六爻应期案例专题](response-timing-cases.md) 做校准，会比直接背日期规则更稳。
+先读 [六爻应期判断](response-timing.md)，再用 [六爻应期案例专题](response-timing-cases.md) 把“消息应、动作应、结果应、出空应、冲开应、阶段成熟应”拆开演练，最后结合 [六爻实战案例](practical-cases.md) 对照装卦与事后反馈，会比直接背日期规则更稳。
+
+### 4. 分阶段学习自检对照表（避免“背了术语却断不准”）
+
+| 学习阶段 | 建议重点阅读篇目 | 阶段自检过关标准 | 常见卡点与排查去向 |
+|:---|:---|:---|:---|
+| **阶段一：能正确起卦与认卦** | [八卦详解](bagua.md)、[64 卦详解](hexagrams.md)、[起卦与断卦方法](divination-methods.md) | 知道何时选用铜钱六爻或梅花易数，能把上下卦与动爻记录无误 | 分不清老阳老阴与少阳少阴 → 回看 [六爻占卜入门](liuyao.md) 掷卦速查表 |
+| **阶段二：能独立手工装卦** | [京房八宫体系全解](eight-palaces-overview.html)、[六爻纳甲装卦体系](najia-system.md) | 拿到任意本卦能定出所属宫位、世应、六亲、六神与伏神 | 六亲安错（误用世爻五行作“我”） → 核对本宫五行基准规则 |
+| **阶段三：能按顺序断出成败** | [六爻断卦核心法则](duan-gua-rules.html)、[纳甲类象框架](../theory/najia-xiangyi-framework.md) | 能说出月建、日辰、动爻、变爻（回头生克/进退）各自的作用权限 | 误把变爻直接拿去生克旁爻 → 复查 [纳甲类象误判案例](../theory/najia-xiangyi-misjudgment-cases.md) |
+| **阶段四：能落地分类与推期** | 九大分类占断 + [六爻应期判断](response-timing.md) + 四组单卦精讲 | 能用四句话写清：用神旺衰、世应态度、最大阻力、应期抓手 | 只问结果不拆消息应与定局应 → 精读 [六爻应期案例专题](response-timing-cases.md) |
 
 ## 八、与其他模块怎么接
 
