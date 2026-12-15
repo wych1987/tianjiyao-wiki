@@ -27,6 +27,7 @@ cta_secondary_url: https://tianjiyao.com/zh/64-gua
 cta_secondary_label: 查看六十四卦总览
 cta_topic: liuyao-casting
 last_modified_at: 2026-12-08
+hide_auto_faq: true
 ---
 
 # 六爻入门速查全解：起卦记录、六亲装卦、八宫世应与解卦顺序

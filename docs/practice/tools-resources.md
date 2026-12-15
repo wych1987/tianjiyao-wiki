@@ -24,6 +24,7 @@ cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 去主站六爻起卦
 cta_topic: tools-resources
 last_modified_at: 2026-12-08
+hide_auto_faq: true
 ---
 
 # 命理学习工具与资源：排盘工具、书单与资料库

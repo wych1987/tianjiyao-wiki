@@ -1051,8 +1051,33 @@ test('browser DOM init for bazi-tengod and jiazi-lookup enforces safe DOM, base-
         assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'jiazi-lookup');
         assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'year:1984');
 
-        // Out-of-range year error
+        // Partial year typing ("19") must not insert role="alert" on input; commit events must emit role="alert"
         const yearInput = jiaziMount.querySelector('[data-jiazi-year]');
+        const yearSubmitBtn = jiaziMount.querySelector('[data-jiazi-year-submit]');
+        yearInput.value = '19';
+        yearInput.dispatchEvent({ type: 'input' });
+        assert.equal(jiaziMount.querySelector('[role="alert"]'), null, 'Partial year input "19" must not emit role="alert"');
+
+        yearInput.value = '19';
+        yearInput.dispatchEvent({ type: 'change' });
+        const partialChangeErr = jiaziMount.querySelector('[role="alert"]');
+        assert.ok(partialChangeErr && partialChangeErr.getAttribute('role') === 'alert');
+
+        yearInput.value = '19';
+        yearInput.dispatchEvent({ type: 'input' });
+        assert.equal(jiaziMount.querySelector('[role="alert"]'), null);
+        yearInput.dispatchEvent({ type: 'keydown', key: 'Enter', preventDefault() {} });
+        const partialEnterErr = jiaziMount.querySelector('[role="alert"]');
+        assert.ok(partialEnterErr && partialEnterErr.getAttribute('role') === 'alert');
+
+        yearInput.value = '19';
+        yearInput.dispatchEvent({ type: 'input' });
+        assert.equal(jiaziMount.querySelector('[role="alert"]'), null);
+        yearSubmitBtn.click();
+        const partialSubmitErr = jiaziMount.querySelector('[role="alert"]');
+        assert.ok(partialSubmitErr && partialSubmitErr.getAttribute('role') === 'alert');
+
+        // Out-of-range year error
         yearInput.value = '1850';
         yearInput.dispatchEvent({ type: 'change' });
         const yearErr = jiaziMount.querySelector('.jiazi-lookup__error');
@@ -2005,16 +2030,21 @@ test('hexagram-lookup v2 DOM renders 6-line diagram, palace meta, transform jump
 
         const upSelect = mount.querySelector('.trigram-up-select');
         const downSelect = mount.querySelector('.trigram-down-select');
+        const resultEl = mount.querySelector('.trigram-calc-result');
         const symbolEl = mount.querySelector('.trigram-symbol');
         const titleEl = mount.querySelector('.trigram-title');
         const descEl = mount.querySelector('.trigram-desc');
         const detailLink = mount.querySelector('.trigram-detail-link');
+        const secondaryLink = mount.querySelector('.trigram-secondary-link');
         const linesEl = mount.querySelector('.trigram-lines');
         const palaceMetaEl = mount.querySelector('.trigram-palace-meta');
         const transformsEl = mount.querySelector('.trigram-transforms');
 
-        assert.ok(upSelect && downSelect && symbolEl && titleEl && descEl && detailLink);
+        assert.ok(upSelect && downSelect && resultEl && symbolEl && titleEl && descEl && detailLink && secondaryLink);
         assert.ok(linesEl && palaceMetaEl && transformsEl);
+        assert.equal(resultEl.getAttribute('aria-live'), 'polite');
+        assert.equal(detailLink.getAttribute('data-cta-slot'), 'widget-hexagram');
+        assert.equal(secondaryLink.getAttribute('data-cta-slot'), 'widget-hexagram');
 
         // Accessible labels associated with selects
         const labels = mount.querySelectorAll('label');
@@ -2235,9 +2265,10 @@ test('list-filter DOM toggles data-filter-item/group visibility, preserves headi
         assert.equal(emptyEl.hidden, false);
         assert.ok(statusEl.textContent.includes('0'));
 
-        // Click empty-state reset button -> restores all
+        // Click empty-state reset button -> restores all and returns focus to searchInput
         emptyResetBtn.click();
         assert.equal(searchInput.value, '');
+        assert.equal(document.activeElement, searchInput);
         assert.equal(itemRizhu.hidden, false);
         assert.equal(itemMinggong.hidden, false);
         assert.equal(groupBazi.hidden, false);

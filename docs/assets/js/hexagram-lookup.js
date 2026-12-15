@@ -379,6 +379,9 @@
 
         var resultEl = document.createElement('div');
         resultEl.className = 'trigram-calc-result';
+        if (!resultEl.getAttribute('aria-live')) {
+            resultEl.setAttribute('aria-live', 'polite');
+        }
 
         var symbolEl = document.createElement('div');
         symbolEl.className = 'trigram-symbol';
@@ -428,6 +431,7 @@
         detailLink.className = 'trigram-btn trigram-detail-link';
         detailLink.setAttribute('target', '_blank');
         detailLink.setAttribute('rel', 'noopener noreferrer');
+        detailLink.setAttribute('data-cta-slot', 'widget-hexagram');
         detailLink.textContent = '查看该卦白话详解与爻辞 →';
 
         var secondaryLink = document.createElement('a');
@@ -435,6 +439,7 @@
         secondaryLink.href = 'https://tianjiyao.com/zh/ai-divination';
         secondaryLink.setAttribute('target', '_blank');
         secondaryLink.setAttribute('rel', 'noopener noreferrer');
+        secondaryLink.setAttribute('data-cta-slot', 'widget-hexagram');
         secondaryLink.textContent = '针对眼前问题在线起卦 →';
 
         actionsEl.appendChild(detailLink);

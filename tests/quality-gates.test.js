@@ -556,6 +556,16 @@ test('Phase 3 Wave 3: all 162 docs satisfy whole-site depth, CTR, YMYL, link, an
   const allScores = [];
   const ymylAudits = [];
 
+  const faqPartial = fs.readFileSync(path.join(DOCS_DIR, '_includes/faq-section.html'), 'utf8');
+  const defaultLayout = fs.readFileSync(path.join(DOCS_DIR, '_layouts/default.html'), 'utf8');
+  if (
+    !faqPartial.includes('{% unless page.hide_auto_faq %}') ||
+    !faqPartial.includes('<section class="wiki-faq-list"') ||
+    !defaultLayout.includes('{% include faq-section.html %}')
+  ) {
+    failures.push('faq-section.html / default.html does not visibly render <section class="wiki-faq-list"> when hide_auto_faq is unset');
+  }
+
   for (let i = 0; i < relFiles.length; i++) {
     const relPath = relFiles[i];
     const absPath = absFiles[i];
@@ -585,6 +595,25 @@ test('Phase 3 Wave 3: all 162 docs satisfy whole-site depth, CTR, YMYL, link, an
       failures.push(`legacy /zh/learn URL found in ${relPath}`);
     }
 
+    for (const fw of auditMod.FORBIDDEN_WORDS) {
+      if (raw.includes(fw)) {
+        failures.push(`${relPath}: contains forbidden word "${fw}"`);
+      }
+    }
+
+    // FAQPage visibility parity: every doc with faqs.length > 0 must either
+    // set hide_auto_faq: true on a genuine FAQ/inline-FAQ page OR render <section class="wiki-faq-list">.
+    if (Array.isArray(fm.faqs) && fm.faqs.length > 0) {
+      const hasGenuineFaqHeading = /^#+\s*.*(?:常见问题|FAQ)/m.test(parsed.body);
+      if (fm.hide_auto_faq === true) {
+        if (!relPath.endsWith('faq.md') && !hasGenuineFaqHeading) {
+          failures.push(`${relPath}: hide_auto_faq: true requires a genuine # ...常见问题 / # ...FAQ heading or *faq.md filename`);
+        }
+      } else if (fm.layout && fm.layout !== 'default') {
+        failures.push(`${relPath}: faqs.length > 0 without hide_auto_faq: true must use default layout to render <section class="wiki-faq-list">`);
+      }
+    }
+
     if (audit.isYmyl) {
       ymylAudits.push({ relPath, audit, parsed });
     }
@@ -612,9 +641,43 @@ test('Phase 3 Wave 3: all 162 docs satisfy whole-site depth, CTR, YMYL, link, an
       if (!audit.ymylBodyClean) {
         failures.push(`${relPath}: ymylBodyClean !== true`);
       }
-      for (const fw of auditMod.FORBIDDEN_WORDS) {
-        if (raw.includes(fw)) {
-          failures.push(`${relPath}: contains forbidden word "${fw}"`);
+    }
+  }
+
+  // Bazi WuHuDun (年干->月柱) & WuShuDun (日干->时柱) 4-pillar chart validator across docs/bazi/*.md
+  const STEMS = '甲乙丙丁戊己庚辛壬癸';
+  const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+  const PILLAR_RE = `[${STEMS}][${BRANCHES}]`;
+  const CHART_RE = new RegExp(
+    `(?<![${STEMS}${BRANCHES}])(${PILLAR_RE})\\s+(${PILLAR_RE})\\s+(${PILLAR_RE})\\s+(${PILLAR_RE})(?![${STEMS}${BRANCHES}])`,
+    'g'
+  );
+  const baziFiles = relFiles.filter((rel) => rel.startsWith('bazi/'));
+  for (const relPath of baziFiles) {
+    const lines = fs.readFileSync(path.join(DOCS_DIR, relPath), 'utf8').split(/\r?\n/);
+    for (let idx = 0; idx < lines.length; idx++) {
+      CHART_RE.lastIndex = 0;
+      let m;
+      while ((m = CHART_RE.exec(lines[idx])) !== null) {
+        const [, yearP, monthP, dayP, hourP] = m;
+        for (const [label, gz] of [['年柱', yearP], ['月柱', monthP], ['日柱', dayP], ['时柱', hourP]]) {
+          const sIdx = STEMS.indexOf(gz[0]);
+          const bIdx = BRANCHES.indexOf(gz[1]);
+          if (sIdx % 2 !== bIdx % 2) {
+            failures.push(`${relPath}:${idx + 1} ${label} "${gz}" violates GanZhi yin-yang parity`);
+          }
+        }
+        const yinMonthStemIdx = ((STEMS.indexOf(yearP[0]) % 5) * 2 + 2) % 10;
+        const monthOffset = (BRANCHES.indexOf(monthP[1]) - 2 + 12) % 12;
+        const expectedMonthStem = STEMS[(yinMonthStemIdx + monthOffset) % 10];
+        if (monthP[0] !== expectedMonthStem) {
+          failures.push(`${relPath}:${idx + 1} "${m[0]}" violates WuHuDun (expected month stem ${expectedMonthStem}, got ${monthP[0]})`);
+        }
+        const ziHourStemIdx = ((STEMS.indexOf(dayP[0]) % 5) * 2) % 10;
+        const hourOffset = BRANCHES.indexOf(hourP[1]);
+        const expectedHourStem = STEMS[(ziHourStemIdx + hourOffset) % 10];
+        if (hourP[0] !== expectedHourStem) {
+          failures.push(`${relPath}:${idx + 1} "${m[0]}" violates WuShuDun (expected hour stem ${expectedHourStem}, got ${hourP[0]})`);
         }
       }
     }

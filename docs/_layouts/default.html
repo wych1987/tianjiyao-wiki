@@ -87,10 +87,15 @@
 {% assign raw_article_content = content %}
 {% capture prose_header %}
 {% if is_article_page or current_nav_item %}
-    {% if page.date or current_nav_item %}
+    {% assign meta_level = page.level | default: current_nav_item.level %}
+    {% assign meta_read_time = page.read_time | default: current_nav_item.read_time %}
+    {% if page.date or current_nav_item or meta_level or meta_read_time %}
     <div class="article-meta-bar">
-        {% if current_nav_item.level %}<span>层级：{{ current_nav_item.level }}</span>{% endif %}
-        {% if current_nav_item.read_time %}<span>预计阅读：{{ current_nav_item.read_time }} 分钟</span>{% endif %}
+        {% if meta_level %}<span>层级：{{ meta_level | escape }}</span>{% endif %}
+        {% if meta_read_time %}
+            {% assign meta_read_str = meta_read_time | append: '' %}
+            {% if meta_read_str contains '分钟' %}<span>预计阅读：{{ meta_read_str | escape }}</span>{% else %}<span>预计阅读：{{ meta_read_str | escape }} 分钟</span>{% endif %}
+        {% endif %}
         {% if page.date %}
         <span>编校：{{ page.author | default: site.author }}</span>
         <span>发布：{{ page.date | date: "%Y-%m-%d" }}</span>
@@ -139,7 +144,7 @@
 
     {% if layout_mode == 'home' %}
     <main class="wiki-shell wiki-shell--home">
-        <div class="wiki-prose">{{ content }}</div>
+        <div class="wiki-prose">{{ content }}{% include faq-section.html %}</div>
     </main>
     {% elsif layout_mode == 'hub' or active_module == nil %}
     <div class="wiki-shell wiki-shell--hub{% unless active_module %} wiki-shell--solo{% endunless %}">

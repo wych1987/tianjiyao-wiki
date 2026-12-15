@@ -12,14 +12,14 @@
     {% else %}
         {% assign full_title = site.title %}
     {% endif %}
-    <title>{{ full_title }}</title>
-    <meta name="description" content="{{ page_description }}">
+    <title>{{ full_title | escape }}</title>
+    <meta name="description" content="{{ page_description | escape }}">
     {% if page.keywords and page.keywords.size > 0 %}
-    <meta name="keywords" content="{{ page.keywords | uniq | join: ', ' }}">
+    <meta name="keywords" content="{{ page.keywords | uniq | join: ', ' | escape }}">
     {% elsif site.keywords %}
-    <meta name="keywords" content="{{ site.keywords | uniq | join: ', ' }}">
+    <meta name="keywords" content="{{ site.keywords | uniq | join: ', ' | escape }}">
     {% endif %}
-    <meta name="author" content="{{ page.author | default: site.author }}">
+    <meta name="author" content="{{ page.author | default: site.author | escape }}">
     <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
 
     {% assign resolved_image = '/assets/images/og-home.png' | absolute_url %}
@@ -43,10 +43,10 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="{% if is_article_page %}article{% else %}website{% endif %}">
-    <meta property="og:title" content="{{ full_title }}">
-    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:title" content="{{ full_title | escape }}">
+    <meta property="og:description" content="{{ page_description | escape }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
     <meta property="og:image" content="{{ resolved_image }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -54,8 +54,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ full_title }}">
-    <meta name="twitter:description" content="{{ page_description }}">
+    <meta name="twitter:title" content="{{ full_title | escape }}">
+    <meta name="twitter:description" content="{{ page_description | escape }}">
     <meta name="twitter:image" content="{{ resolved_image }}">
 
     <!-- Structured Data - Organization -->
@@ -222,7 +222,7 @@
     <link rel="canonical" href="{{ page.url | absolute_url }}">
 
     <!-- RSS Feed -->
-    <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">

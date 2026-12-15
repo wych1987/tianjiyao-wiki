@@ -39,6 +39,7 @@ cta_secondary_url: /ziwei/complete-index.html
 cta_secondary_label: 查看紫微完整索引
 cta_topic: ziwei-learning-center
 last_modified_at: 2026-12-08
+hide_auto_faq: true
 ---
 
 # 紫微斗数学习中心：星曜、宫位与命例分析

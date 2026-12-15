@@ -483,7 +483,7 @@
 /* Module Grid & Main-Site Tool Matrix */
 .wiki-module-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 1.15rem;
     margin: 1.5rem 0;
 }
@@ -828,7 +828,7 @@
 
 .jiazi-lookup__controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 1rem;
     margin-bottom: 1.25rem;
 }
@@ -1705,6 +1705,11 @@
 .wiki-filter-empty__reset:hover {
     background: var(--wiki-highlight-strong);
     border-color: var(--wiki-highlight-strong);
+}
+
+.wiki-filter-empty__reset:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
 }
 
 .wiki-filter-card {

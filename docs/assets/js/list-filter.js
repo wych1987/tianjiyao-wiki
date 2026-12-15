@@ -384,6 +384,9 @@
             currentTopic = 'all';
             syncPills();
             applyFilter(true, 'reset');
+            if (searchInput && typeof searchInput.focus === 'function') {
+                searchInput.focus();
+            }
         }
 
         searchInput.addEventListener('input', function () {

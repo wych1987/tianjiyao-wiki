@@ -35,11 +35,7 @@ const VERIFIED_MAIN_SITE_URLS = new Set([
   'https://tianjiyao.com/zh/cases',
 ]);
 
-// Legacy frontmatter overrides that still exist until Phase 3 frontmatter cleanup.
-// cta_routes.yml itself must NEVER reference /zh/learn.
-const LEGACY_ALLOWED_FRONTMATTER_URLS = new Set([
-  'https://tianjiyao.com/zh/learn',
-]);
+// Verified main-site URLs only (cta_routes.yml and frontmatter overrides must NEVER reference /zh/learn).
 
 function parseFrontmatter(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
@@ -348,15 +344,22 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
 
     const resolved = resolveEffectiveCta(relPath, fm, ctaRoutes);
     const isVerifiedPrimary = VERIFIED_MAIN_SITE_URLS.has(resolved.cta_primary_url);
-    const isLegacyFrontmatterOverride =
-      fm.cta_primary_url === resolved.cta_primary_url &&
-      LEGACY_ALLOWED_FRONTMATTER_URLS.has(resolved.cta_primary_url);
-    if (!isVerifiedPrimary && !isLegacyFrontmatterOverride) {
+    if (!isVerifiedPrimary) {
       unresolvedCount += 1;
     }
     assert.ok(
-      isVerifiedPrimary || isLegacyFrontmatterOverride,
+      isVerifiedPrimary,
       `${relPath} resolved unverified cta_primary_url: ${resolved.cta_primary_url}`
+    );
+    assert.equal(
+      String(resolved.cta_primary_url || '').includes('/zh/learn'),
+      false,
+      `${relPath} resolved cta_primary_url must not use /zh/learn`
+    );
+    assert.equal(
+      String(resolved.cta_secondary_url || '').includes('/zh/learn'),
+      false,
+      `${relPath} resolved cta_secondary_url must not use /zh/learn`
     );
     assert.ok(resolved.cta_primary_label, `${relPath} missing cta_primary_label`);
     assert.ok(resolved.cta_heading, `${relPath} missing cta_heading`);
@@ -368,6 +371,19 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
     }
   }
   assert.equal(unresolvedCount, 0);
+
+  for (const baziRel of [
+    'bazi/broken-pattern-case-studies.md',
+    'bazi/ganzhi-relations.md',
+    'bazi/special-pattern-case-studies.md',
+  ]) {
+    const { fm } = parseFrontmatter(path.join(DOCS_DIR, baziRel));
+    const resolved = resolveEffectiveCta(baziRel, fm, ctaRoutes);
+    assert.equal(fm.cta_secondary_type, 'internal', `${baziRel} must set cta_secondary_type: internal`);
+    assert.equal(resolved.cta_secondary_type, 'internal', `${baziRel} resolved cta_secondary_type must be internal`);
+    assert.equal(resolved.cta_secondary_url, '/bazi/complete-index.html', `${baziRel} must resolve secondary CTA to /bazi/complete-index.html`);
+    assert.ok(fs.existsSync(path.join(DOCS_DIR, 'bazi', 'complete-index.md')), 'docs/bazi/complete-index.md must exist');
+  }
 });
 
 test('modular CSS files define design tokens, 3-column shell, widget classes, and zero external @import', () => {
@@ -441,7 +457,7 @@ test('modular CSS files define design tokens, 3-column shell, widget classes, an
     assert.ok(layoutCss.includes(selector), `layout.css missing selector ${selector}`);
   }
 
-  assert.match(layoutCss, /min-width:\s*1200px/, 'layout.css must define >= 1200px desktop breakpoint');
+  assert.match(layoutCss, /max-width:\s*1199px/, 'layout.css must define <= 1199px tablet breakpoint below 1200px desktop');
   assert.match(layoutCss, /260px\s+minmax\(0,\s*760px\)\s+220px/, 'layout.css must define 3-column grid template');
   assert.match(layoutCss, /240px\s+minmax\(0,\s*1fr\)/, 'layout.css must define 2-column tablet grid template');
   assert.match(layoutCss, /max-width:\s*959px/, 'layout.css must define < 960px mobile drawer breakpoint');
@@ -672,12 +688,15 @@ test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMY
     'wiki-faq-item',
     'wiki-faq-item__answer',
     'page.faqs',
-    "raw_article_content contains '常见问题'",
-    "raw_article_content contains 'FAQ'",
-    'page.hide_auto_faq',
+    '{% unless page.hide_auto_faq %}',
+    'faq.question | escape',
+    'faq.answer | escape',
   ]) {
     assert.ok(faqSrc.includes(token), `faq-section.html missing ${token}`);
   }
+  assert.match(layoutSrc, /wiki-shell--home[\s\S]*?\{%\s*include\s+faq-section\.html\s*%\}/, 'default.html home mode must embed faq-section.html');
+  assert.match(layoutSrc, /wiki-shell--hub[\s\S]*?\{%\s*include\s+faq-section\.html\s*%\}/, 'default.html hub mode must embed faq-section.html');
+  assert.match(layoutSrc, /wiki-shell--article[\s\S]*?\{%\s*include\s+faq-section\.html\s*%\}/, 'default.html article mode must embed faq-section.html');
 
   // site-cta.html contracts
   const siteCtaSrc = fs.readFileSync(path.join(includesDir, 'site-cta.html'), 'utf8');

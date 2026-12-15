@@ -25,6 +25,7 @@ cta_primary_label: 去看 64 卦总览
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接去在线起卦
 last_modified_at: 2026-12-08
+hide_auto_faq: true
 ---
 
 # 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表

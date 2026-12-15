@@ -811,6 +811,17 @@
         }
 
         yearInput.addEventListener('input', function () {
+            var trimmed = String(yearInput.value || '').trim();
+            if (!trimmed) {
+                resultEl.replaceChildren();
+                return;
+            }
+            if (trimmed.length < 4) {
+                if (resultEl.querySelector('.jiazi-lookup__error')) {
+                    resultEl.replaceChildren();
+                }
+                return;
+            }
             runYearLookup(false);
         });
         yearInput.addEventListener('change', function () {

@@ -42,51 +42,51 @@ modules:
             title: 八字学习中心
             url: /bazi/
             level: 索引
-            read_time: 10
+            read_time: 6
       - label: 基础概念
         items:
           - path: bazi/introduction.md
             title: 八字命理入门教程
             url: /bazi/introduction.html
             level: 入门
-            read_time: 14
+            read_time: 12
           - path: bazi/four-pillars.md
             title: 四柱八字排盘规则
             url: /bazi/four-pillars.html
             level: 入门
-            read_time: 14
+            read_time: 12
           - path: bazi/five-elements.md
             title: 五行生克与平衡逻辑
             url: /bazi/five-elements.html
             level: 入门
-            read_time: 8
+            read_time: 10
           - path: bazi/ten-gods.md
             title: 十神体系详解
             url: /bazi/ten-gods.html
             level: 入门
-            read_time: 13
+            read_time: 12
       - label: 核心方法
         items:
           - path: bazi/day-master-strength.md
             title: 日主旺衰判断
             url: /bazi/day-master-strength.html
             level: 方法
-            read_time: 5
+            read_time: 10
           - path: bazi/yongshen-tiaohou.md
             title: 用神喜忌与调候通关
             url: /bazi/yongshen-tiaohou.html
             level: 方法
-            read_time: 5
+            read_time: 10
           - path: bazi/pattern-analysis.md
             title: 五行格局判断
             url: /bazi/pattern-analysis.html
             level: 方法
-            read_time: 11
+            read_time: 10
           - path: bazi/ganzhi-relations.md
             title: 干支合冲刑害总论
             url: /bazi/ganzhi-relations.html
             level: 方法
-            read_time: 6
+            read_time: 10
           - path: bazi/luck-cycles.md
             title: 大运流年分析
             url: /bazi/luck-cycles.html
@@ -96,73 +96,73 @@ modules:
             title: 命例分析方法
             url: /bazi/case-methodology.html
             level: 方法
-            read_time: 5
+            read_time: 10
       - label: 专题应用
         items:
           - path: bazi/wealth-career-analysis.md
             title: 财运与事业判断
             url: /bazi/wealth-career-analysis.html
             level: 专题
-            read_time: 6
+            read_time: 10
           - path: bazi/marriage-analysis.md
             title: 婚姻感情判断
             url: /bazi/marriage-analysis.html
             level: 专题
-            read_time: 5
+            read_time: 10
           - path: bazi/compatibility-analysis.md
             title: 八字合婚方法
             url: /bazi/compatibility-analysis.html
             level: 专题
-            read_time: 5
+            read_time: 10
           - path: bazi/health-analysis.md
             title: 健康判断与风险节奏
             url: /bazi/health-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
       - label: 命例训练
         items:
           - path: bazi/marriage-case-studies.md
             title: 婚姻命例专题
             url: /bazi/marriage-case-studies.html
             level: 案例
-            read_time: 5
+            read_time: 10
           - path: bazi/wealth-case-studies.md
             title: 财运命例专题
             url: /bazi/wealth-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: bazi/career-case-studies.md
             title: 事业命例专题
             url: /bazi/career-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: bazi/health-case-studies.md
             title: 健康命例专题
             url: /bazi/health-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: bazi/special-pattern-case-studies.md
             title: 特殊格命例专题
             url: /bazi/special-pattern-case-studies.html
             level: 案例
-            read_time: 5
+            read_time: 10
           - path: bazi/broken-pattern-case-studies.md
             title: 破格与转运命例
             url: /bazi/broken-pattern-case-studies.html
             level: 案例
-            read_time: 6
+            read_time: 10
       - label: FAQ 与完整索引
         items:
           - path: bazi/faq.md
             title: 八字命理常见问题
             url: /bazi/faq.html
             level: 专题
-            read_time: 7
+            read_time: 8
           - path: bazi/complete-index.md
             title: 八字完整索引
             url: /bazi/complete-index.html
             level: 索引
-            read_time: 6
+            read_time: 5
 
   - slug: ziwei
     title: 紫微斗数
@@ -176,14 +176,14 @@ modules:
             title: 紫微斗数学习中心
             url: /ziwei/
             level: 索引
-            read_time: 19
+            read_time: 8
       - label: 基础理解
         items:
           - path: ziwei/stars.md
             title: 十四主星解析
             url: /ziwei/stars.html
             level: 入门
-            read_time: 11
+            read_time: 12
           - path: ziwei/palaces.md
             title: 十二宫位详解
             url: /ziwei/palaces.html
@@ -193,34 +193,34 @@ modules:
             title: 排盘与安星规则
             url: /ziwei/charting-rules.html
             level: 入门
-            read_time: 5
+            read_time: 10
           - path: ziwei/assistant-stars.md
             title: 辅曜煞曜体系
             url: /ziwei/assistant-stars.html
             level: 入门
-            read_time: 4
+            read_time: 10
           - path: ziwei/four-transformations.md
             title: 四化飞星理论
             url: /ziwei/four-transformations.html
             level: 方法
-            read_time: 14
+            read_time: 12
       - label: 结构方法
         items:
           - path: ziwei/sanfang-sizheng.md
             title: 三方四正与对宫体系
             url: /ziwei/sanfang-sizheng.html
             level: 方法
-            read_time: 5
+            read_time: 10
           - path: ziwei/dynamic-fortune.md
             title: 大限流年总论
             url: /ziwei/dynamic-fortune.html
             level: 方法
-            read_time: 5
+            read_time: 10
           - path: ziwei/pattern-combinations.md
             title: 星曜组合分析
             url: /ziwei/pattern-combinations.html
             level: 方法
-            read_time: 9
+            read_time: 12
           - path: ziwei/advanced-techniques.md
             title: 高级技法详解
             url: /ziwei/advanced-techniques.html
@@ -230,118 +230,118 @@ modules:
             title: 实战分析方法
             url: /ziwei/practical-analysis.html
             level: 方法
-            read_time: 10
+            read_time: 12
           - path: ziwei/case-methodology.md
             title: 命例分析方法
             url: /ziwei/case-methodology.html
             level: 方法
-            read_time: 5
+            read_time: 10
       - label: 十二宫位专题
         items:
           - path: ziwei/life-palace-analysis.md
             title: 命宫专题
             url: /ziwei/life-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/marriage-career-palaces.md
             title: 夫妻宫与官禄宫专题
             url: /ziwei/marriage-career-palaces.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/wealth-palace-analysis.md
             title: 财帛宫专题
             url: /ziwei/wealth-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/fortune-palace-analysis.md
             title: 福德宫专题
             url: /ziwei/fortune-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/travel-palace-analysis.md
             title: 迁移宫专题
             url: /ziwei/travel-palace-analysis.html
             level: 专题
-            read_time: 5
+            read_time: 10
           - path: ziwei/health-palace-analysis.md
             title: 疾厄宫专题
             url: /ziwei/health-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/property-palace-analysis.md
             title: 田宅宫专题
             url: /ziwei/property-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/parents-palace-analysis.md
             title: 父母宫专题
             url: /ziwei/parents-palace-analysis.html
             level: 专题
-            read_time: 5
+            read_time: 10
           - path: ziwei/children-palace-analysis.md
             title: 子女宫专题
             url: /ziwei/children-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 9
           - path: ziwei/friendship-palace-analysis.md
             title: 交友宫专题
             url: /ziwei/friendship-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 9
           - path: ziwei/siblings-palace-analysis.md
             title: 兄弟宫专题
             url: /ziwei/siblings-palace-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
       - label: 命例训练
         items:
           - path: ziwei/marriage-case-studies.md
             title: 婚姻命例专题
             url: /ziwei/marriage-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: ziwei/career-case-studies.md
             title: 事业命例专题
             url: /ziwei/career-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: ziwei/wealth-case-studies.md
             title: 财富命例专题
             url: /ziwei/wealth-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: ziwei/dynamic-turning-point-case-studies.md
             title: 大限转折命例专题
             url: /ziwei/dynamic-turning-point-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
           - path: ziwei/life-fortune-case-studies.md
             title: 命宫与福德命例
             url: /ziwei/life-fortune-case-studies.html
             level: 案例
-            read_time: 4
+            read_time: 10
       - label: 双盘应用与完整索引
         items:
           - path: ziwei/compatibility-analysis.md
             title: 紫微双人合盘方法
             url: /ziwei/compatibility-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/marital-collaboration-analysis.md
             title: 婚后协同专题
             url: /ziwei/marital-collaboration-analysis.html
             level: 专题
-            read_time: 4
+            read_time: 10
           - path: ziwei/faq.md
             title: 紫微斗数常见问题
             url: /ziwei/faq.html
             level: 专题
-            read_time: 7
+            read_time: 10
           - path: ziwei/complete-index.md
             title: 紫微完整索引
             url: /ziwei/complete-index.html
             level: 索引
-            read_time: 6
+            read_time: 5
 
   - slug: yijing
     title: 周易六爻
@@ -355,14 +355,14 @@ modules:
             title: 周易六爻学习中心
             url: /yijing/
             level: 索引
-            read_time: 24
+            read_time: 8
       - label: 基础概念
         items:
           - path: yijing/bagua.md
             title: 八卦图解与方位口诀
             url: /yijing/bagua.html
             level: 入门
-            read_time: 22
+            read_time: 12
           - path: yijing/liuyao.md
             title: 六爻占卜入门
             url: /yijing/liuyao.html
@@ -384,7 +384,7 @@ modules:
             title: 六爻纳甲装卦体系
             url: /yijing/najia-system.html
             level: 方法
-            read_time: 7
+            read_time: 12
           - path: yijing/duan-gua-rules.md
             title: 六爻断卦核心法则
             url: /yijing/duan-gua-rules.html
@@ -494,88 +494,88 @@ modules:
             title: 理论基础总览
             url: /theory/
             level: 索引
-            read_time: 7
+            read_time: 6
       - label: 底层概念
         items:
           - path: theory/yinyang.md
             title: 阴阳理论基础
             url: /theory/yinyang.html
             level: 入门
-            read_time: 9
+            read_time: 12
           - path: theory/heavenly-stems.md
             title: 十天干详解与五合
             url: /theory/heavenly-stems.html
             level: 入门
-            read_time: 12
+            read_time: 10
           - path: theory/earthly-branches.md
             title: 十二地支与藏干速查
             url: /theory/earthly-branches.html
             level: 入门
-            read_time: 26
+            read_time: 12
           - path: theory/sixty-jiazi.md
             title: 六十甲子与纳音表
             url: /theory/sixty-jiazi.html
             level: 入门
-            read_time: 24
+            read_time: 15
           - path: theory/wuxing-correspondences.md
             title: 五行对应体系
             url: /theory/wuxing-correspondences.html
             level: 入门
-            read_time: 3
+            read_time: 10
           - path: theory/ganzhi-time-space-framework.md
             title: 干支时空框架
             url: /theory/ganzhi-time-space-framework.html
             level: 方法
-            read_time: 3
+            read_time: 10
       - label: 中层方法与模块对接
         items:
           - path: theory/xiangyi-thinking.md
             title: 象意思维基础
             url: /theory/xiangyi-thinking.html
             level: 方法
-            read_time: 4
+            read_time: 10
           - path: theory/climate-tiaohou-framework.md
             title: 气候与调候框架
             url: /theory/climate-tiaohou-framework.html
             level: 方法
-            read_time: 4
+            read_time: 10
           - path: theory/shishen-xiangyi-framework.md
             title: 十神象意框架
             url: /theory/shishen-xiangyi-framework.html
             level: 方法
-            read_time: 4
+            read_time: 12
           - path: theory/palace-field-framework.md
             title: 宫位场域框架
             url: /theory/palace-field-framework.html
             level: 方法
-            read_time: 3
+            read_time: 10
           - path: theory/najia-xiangyi-framework.md
             title: 纳甲类象框架
             url: /theory/najia-xiangyi-framework.html
             level: 方法
-            read_time: 3
+            read_time: 10
       - label: 误判训练与完整索引
         items:
           - path: theory/shishen-xiangyi-misjudgment-cases.md
             title: 十神象意误判案例
             url: /theory/shishen-xiangyi-misjudgment-cases.html
             level: 案例
-            read_time: 4
+            read_time: 12
           - path: theory/palace-field-misjudgment-cases.md
             title: 宫位场域误判案例
             url: /theory/palace-field-misjudgment-cases.html
             level: 案例
-            read_time: 3
+            read_time: 12
           - path: theory/najia-xiangyi-misjudgment-cases.md
             title: 纳甲类象误判案例
             url: /theory/najia-xiangyi-misjudgment-cases.html
             level: 案例
-            read_time: 4
+            read_time: 12
           - path: theory/complete-index.md
             title: 理论基础完整索引
             url: /theory/complete-index.html
             level: 索引
-            read_time: 6
+            read_time: 5
 
   - slug: practice
     title: 实践指南
@@ -589,32 +589,32 @@ modules:
             title: 实践指南总览
             url: /practice/
             level: 索引
-            read_time: 10
+            read_time: 7
           - path: practice/learning-map.md
             title: 统一学习地图
             url: /practice/learning-map.html
             level: 索引
-            read_time: 12
+            read_time: 6
           - path: practice/topic-navigation-center.md
             title: 专题导航中心
             url: /practice/topic-navigation-center.html
             level: 索引
-            read_time: 12
+            read_time: 6
           - path: practice/case-library.md
             title: 全站命例库索引
             url: /practice/case-library.html
             level: 索引
-            read_time: 17
+            read_time: 6
           - path: practice/glossary-index.md
             title: 命理术语总表
             url: /practice/glossary-index.html
             level: 索引
-            read_time: 8
+            read_time: 10
           - path: practice/system-selection-guide.md
             title: 体系选择指南
             url: /practice/system-selection-guide.html
             level: 方法
-            read_time: 6
+            read_time: 5
           - path: practice/bazi-ziwei-comparison.md
             title: 八字与紫微对比
             url: /practice/bazi-ziwei-comparison.html
@@ -624,24 +624,24 @@ modules:
             title: 跨体系常见问题
             url: /practice/cross-system-faq.html
             level: 专题
-            read_time: 5
+            read_time: 8
       - label: 婚姻与关系专题
         items:
           - path: practice/marriage-topic-navigation.md
             title: 婚姻关系专题导航
             url: /practice/marriage-topic-navigation.html
             level: 索引
-            read_time: 6
+            read_time: 8
           - path: practice/comprehensive-compatibility-analysis.md
             title: 综合关系匹配框架
             url: /practice/comprehensive-compatibility-analysis.html
             level: 专题
-            read_time: 6
+            read_time: 9
           - path: practice/relationship-faq.md
             title: 婚姻关系常见问题
             url: /practice/relationship-faq.html
             level: 专题
-            read_time: 7
+            read_time: 8
           - path: practice/relationship-complete-index.md
             title: 婚姻关系完整索引
             url: /practice/relationship-complete-index.html
@@ -653,119 +653,119 @@ modules:
             title: 财富事业专题导航
             url: /practice/wealth-career-topic-navigation.html
             level: 索引
-            read_time: 12
+            read_time: 10
           - path: practice/comprehensive-wealth-career-analysis.md
             title: 综合财富事业判断
             url: /practice/comprehensive-wealth-career-analysis.html
             level: 专题
-            read_time: 6
+            read_time: 9
           - path: practice/career-transition-analysis.md
             title: 职业转轨与跳槽判断
             url: /practice/career-transition-analysis.html
             level: 专题
-            read_time: 5
+            read_time: 8
           - path: practice/side-income-feasibility.md
             title: 副业与兼职可行性
             url: /practice/side-income-feasibility.html
             level: 专题
-            read_time: 4
+            read_time: 8
           - path: practice/income-model-classification.md
             title: 收入模式分类判断
             url: /practice/income-model-classification.html
             level: 专题
-            read_time: 7
+            read_time: 9
           - path: practice/offer-comparison-analysis.md
             title: Offer 比较与待遇选择
             url: /practice/offer-comparison-analysis.html
             level: 专题
-            read_time: 6
+            read_time: 9
           - path: practice/entrepreneurship-vs-employment.md
             title: 创业还是上班判断
             url: /practice/entrepreneurship-vs-employment.html
             level: 专题
-            read_time: 4
+            read_time: 8
           - path: practice/big-platform-vs-small-team.md
             title: 大平台还是小团队
             url: /practice/big-platform-vs-small-team.html
             level: 专题
-            read_time: 4
+            read_time: 7
           - path: practice/jump-again-or-stabilize.md
             title: 继续跳槽还是先稳住
             url: /practice/jump-again-or-stabilize.html
             level: 专题
-            read_time: 4
+            read_time: 7
           - path: practice/career-transition-failure-cases.md
             title: 职业转轨失败案例
             url: /practice/career-transition-failure-cases.html
             level: 案例
-            read_time: 5
+            read_time: 8
           - path: practice/side-income-failure-cases.md
             title: 副业失败案例
             url: /practice/side-income-failure-cases.html
             level: 案例
-            read_time: 5
+            read_time: 8
           - path: practice/wealth-career-faq.md
             title: 财富事业常见问题
             url: /practice/wealth-career-faq.html
             level: 专题
-            read_time: 7
+            read_time: 9
           - path: practice/wealth-career-complete-index.md
             title: 财富事业完整索引
             url: /practice/wealth-career-complete-index.html
             level: 索引
-            read_time: 6
+            read_time: 5
       - label: 健康风险与恢复边界
         items:
           - path: practice/health-risk-topic-navigation.md
             title: 健康风险专题导航
             url: /practice/health-risk-topic-navigation.html
             level: 索引
-            read_time: 10
+            read_time: 9
           - path: practice/medical-decision-support-framework.md
             title: 健康与医疗决策边界
             url: /practice/medical-decision-support-framework.html
             level: 专题
-            read_time: 4
+            read_time: 9
           - path: practice/comprehensive-health-risk-analysis.md
             title: 综合健康风险判断
             url: /practice/comprehensive-health-risk-analysis.html
             level: 专题
-            read_time: 6
+            read_time: 10
           - path: practice/stress-management-personalized.md
             title: 压力管理与身心恢复
             url: /practice/stress-management-personalized.html
             level: 专题
-            read_time: 4
+            read_time: 9
           - path: practice/recovery-process-tracking.md
             title: 康复进程追踪
             url: /practice/recovery-process-tracking.html
             level: 专题
-            read_time: 5
+            read_time: 9
           - path: practice/annual-health-risk-window.md
             title: 年度健康风险窗口
             url: /practice/annual-health-risk-window.html
             level: 专题
-            read_time: 5
+            read_time: 9
           - path: practice/return-to-work-or-rest.md
             title: 复工还是继续休整
             url: /practice/return-to-work-or-rest.html
             level: 专题
-            read_time: 4
+            read_time: 9
           - path: practice/prolonged-recovery-case-studies.md
             title: 长期恢复慢案例
             url: /practice/prolonged-recovery-case-studies.html
             level: 案例
-            read_time: 5
+            read_time: 9
           - path: practice/burnout-breakdown-case-studies.md
             title: 过劳崩盘案例
             url: /practice/burnout-breakdown-case-studies.html
             level: 案例
-            read_time: 5
+            read_time: 9
           - path: practice/health-recovery-faq.md
             title: 健康恢复常见问题
             url: /practice/health-recovery-faq.html
             level: 专题
-            read_time: 7
+            read_time: 10
           - path: practice/health-recovery-complete-index.md
             title: 健康恢复完整索引
             url: /practice/health-recovery-complete-index.html
@@ -782,22 +782,22 @@ modules:
             title: 命理自学指南
             url: /practice/self-learning.html
             level: 入门
-            read_time: 11
+            read_time: 15
           - path: practice/case-studies.md
             title: 命理案例分析方法
             url: /practice/case-studies.html
             level: 方法
-            read_time: 10
+            read_time: 12
           - path: practice/common-mistakes.md
             title: 命理学习常见误区
             url: /practice/common-mistakes.html
             level: 入门
-            read_time: 10
+            read_time: 12
           - path: practice/tools-resources.md
             title: 命理学习工具与资源
             url: /practice/tools-resources.html
             level: 专题
-            read_time: 11
+            read_time: 6
 
   - slug: ai
     title: AI与传统玄学
@@ -811,129 +811,129 @@ modules:
             title: AI 与传统玄学总览
             url: /ai/
             level: 索引
-            read_time: 9
+            read_time: 7
       - label: 整体理解与技术方法
         items:
           - path: ai/ai-introduction.md
             title: AI 命理与传统玄学概论
             url: /ai/ai-introduction.html
             level: 入门
-            read_time: 14
+            read_time: 9
           - path: ai/llm-traditional-prediction.md
             title: 大模型与传统预测
             url: /ai/llm-traditional-prediction.html
             level: 方法
-            read_time: 12
+            read_time: 9
           - path: ai/future-trends.md
             title: AI 命理未来趋势
             url: /ai/future-trends.html
             level: 专题
-            read_time: 16
+            read_time: 10
           - path: ai/machine-learning-bazi.md
             title: 机器学习与八字
             url: /ai/machine-learning-bazi.html
             level: 方法
-            read_time: 40
+            read_time: 12
           - path: ai/nlp-analysis.md
             title: NLP 古籍文本分析
             url: /ai/nlp-analysis.html
             level: 方法
-            read_time: 44
+            read_time: 12
           - path: ai/knowledge-graph.md
             title: 命理知识图谱
             url: /ai/knowledge-graph.html
             level: 方法
-            read_time: 33
+            read_time: 12
       - label: 系统设计与工程规范
         items:
           - path: ai/ai-knowledge-base-workflow.md
             title: AI 知识库工作流
             url: /ai/ai-knowledge-base-workflow.html
             level: 工程规范
-            read_time: 4
+            read_time: 10
           - path: ai/ai-source-layering-spec.md
             title: AI 知识源分层规范
             url: /ai/ai-source-layering-spec.html
             level: 工程规范
-            read_time: 3
+            read_time: 9
           - path: ai/ai-source-metadata-template.md
             title: AI 知识源元数据模板
             url: /ai/ai-source-metadata-template.html
             level: 工程规范
-            read_time: 3
+            read_time: 8
           - path: ai/ai-prompt-boundary-design.md
             title: AI 提示词边界设计
             url: /ai/ai-prompt-boundary-design.html
             level: 工程规范
-            read_time: 3
+            read_time: 9
           - path: ai/ai-prompt-template-spec.md
             title: AI 提示词模板规范
             url: /ai/ai-prompt-template-spec.html
             level: 工程规范
-            read_time: 3
+            read_time: 9
           - path: ai/ai-evaluation-dataset-design.md
             title: AI 评测集设计
             url: /ai/ai-evaluation-dataset-design.html
             level: 工程规范
-            read_time: 3
+            read_time: 10
           - path: ai/ai-evaluation-rubric-template.md
             title: AI 评测 Rubric 模板
             url: /ai/ai-evaluation-rubric-template.html
             level: 工程规范
-            read_time: 4
+            read_time: 9
       - label: 效果评估与伦理协作
         items:
           - path: ai/ai-mingli-evaluation.md
             title: AI 命理效果评估
             url: /ai/ai-mingli-evaluation.html
             level: 方法
-            read_time: 4
+            read_time: 9
           - path: ai/ai-mingli-ethics.md
             title: AI 命理伦理与边界
             url: /ai/ai-mingli-ethics.html
             level: 工程规范
-            read_time: 4
+            read_time: 9
           - path: ai/ai-human-collaboration.md
             title: AI 命理协作流程
             url: /ai/ai-human-collaboration.html
             level: 工程规范
-            read_time: 3
+            read_time: 9
       - label: 反面与失败案例
         items:
           - path: ai/ai-qa-misjudgment-cases.md
             title: AI 问答误判案例
             url: /ai/ai-qa-misjudgment-cases.html
             level: 案例
-            read_time: 3
+            read_time: 8
           - path: ai/ai-retrieval-failure-cases.md
             title: AI 知识库召回失误
             url: /ai/ai-retrieval-failure-cases.html
             level: 案例
-            read_time: 3
+            read_time: 8
           - path: ai/ai-overconfidence-cases.md
             title: AI 过度自信案例
             url: /ai/ai-overconfidence-cases.html
             level: 案例
-            read_time: 3
+            read_time: 8
           - path: ai/ai-evaluation-dataset-failure-cases.md
             title: AI 评测集失败案例
             url: /ai/ai-evaluation-dataset-failure-cases.html
             level: 案例
-            read_time: 3
+            read_time: 8
           - path: ai/ai-source-contamination-cases.md
             title: AI 知识源污染案例
             url: /ai/ai-source-contamination-cases.html
             level: 案例
-            read_time: 3
+            read_time: 8
           - path: ai/ai-prompt-boundary-failure-cases.md
             title: AI 提示词边界失败案例
             url: /ai/ai-prompt-boundary-failure-cases.html
             level: 案例
-            read_time: 3
+            read_time: 8
       - label: 完整索引
         items:
           - path: ai/complete-index.md
             title: AI 模块完整索引
             url: /ai/complete-index.html
             level: 索引
-            read_time: 12
+            read_time: 6

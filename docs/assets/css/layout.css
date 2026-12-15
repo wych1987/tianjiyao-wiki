@@ -489,12 +489,6 @@ summary:focus-visible {
     align-items: start;
 }
 
-@media (min-width: 1200px) {
-    .wiki-shell--article {
-        gap: 2rem;
-    }
-}
-
 @media (max-width: 1180px) and (min-width: 960px) {
     .wiki-nav {
         padding: 0 1rem;
@@ -817,8 +811,8 @@ summary:focus-visible {
     background: rgba(255, 253, 249, 0.72);
 }
 
-.wiki-prose table tr:nth-child(2n),
-.main-content table tr:nth-child(2n) {
+.wiki-prose table tr:nth-child(2n) td,
+.main-content table tr:nth-child(2n) td {
     background: rgba(247, 242, 232, 0.68);
 }
 
