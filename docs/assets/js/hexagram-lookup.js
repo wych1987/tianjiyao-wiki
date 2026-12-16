@@ -253,14 +253,16 @@
         }
     }
 
-    function emitInteractEvent(action) {
+    function emitInteractEvent(action, widgetId) {
         if (typeof window === 'undefined') return;
         var payload = {
-            widget_id: 'hexagram-calc',
+            widget_id: widgetId || 'hexagram-calc',
             action: action
         };
         if (window.TianjiyaoWiki && typeof window.TianjiyaoWiki.trackEvent === 'function') {
             window.TianjiyaoWiki.trackEvent('wiki_widget_interact', payload);
+        } else if (window.WikiCore && typeof window.WikiCore.trackEvent === 'function') {
+            window.WikiCore.trackEvent('wiki_widget_interact', payload);
         } else if (typeof window.gtag === 'function') {
             window.gtag('event', 'wiki_widget_interact', payload);
         }
@@ -509,13 +511,562 @@
     function initHexagramWidgets() {
         if (typeof document === 'undefined') return;
         var seen = [];
+        var instanceCount = 0;
         var candidates = document.querySelectorAll('[data-widget="hexagram-calc"], .trigram-calc-widget');
         for (var i = 0; i < candidates.length; i += 1) {
             var el = candidates[i];
             if (seen.indexOf(el) !== -1) continue;
+            var declaredWidget = el.getAttribute('data-widget');
+            if (declaredWidget && declaredWidget !== 'hexagram-calc') continue;
             seen.push(el);
-            initHexagramWidget(el, seen.length);
+            instanceCount += 1;
+            initHexagramWidget(el, instanceCount);
         }
+    }
+
+    // ------------------------------------------------------------------------
+    // Jingfang NaJia Assembly & Six-Line Chart Builder (六爻纳甲装卦)
+    // ------------------------------------------------------------------------
+
+    var NAJIA_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+    var NAJIA_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    var NAJIA_ZODIACS = ['鼠', '牛', '虎', '兔', '龙', '蛇', '马', '羊', '猴', '鸡', '狗', '猪'];
+    var NAJIA_ELEMENTS = ['木', '火', '土', '金', '水'];
+
+    var PALACE_ELEMENTS = {
+        '乾': '金',
+        '兑': '金',
+        '离': '火',
+        '震': '木',
+        '巽': '木',
+        '坎': '水',
+        '艮': '土',
+        '坤': '土'
+    };
+
+    var BRANCH_ELEMENTS = {
+        '子': '水',
+        '丑': '土',
+        '寅': '木',
+        '卯': '木',
+        '辰': '土',
+        '巳': '火',
+        '午': '火',
+        '未': '土',
+        '申': '金',
+        '酉': '金',
+        '戌': '土',
+        '亥': '水'
+    };
+
+    var NAJIA_RULES = {
+        '乾': { innerStem: '甲', outerStem: '壬', innerBranches: ['子', '寅', '辰'], outerBranches: ['午', '申', '戌'] },
+        '坤': { innerStem: '乙', outerStem: '癸', innerBranches: ['未', '巳', '卯'], outerBranches: ['丑', '亥', '酉'] },
+        '震': { innerStem: '庚', outerStem: '庚', innerBranches: ['子', '寅', '辰'], outerBranches: ['午', '申', '戌'] },
+        '巽': { innerStem: '辛', outerStem: '辛', innerBranches: ['丑', '亥', '酉'], outerBranches: ['未', '巳', '卯'] },
+        '坎': { innerStem: '戊', outerStem: '戊', innerBranches: ['寅', '辰', '午'], outerBranches: ['申', '戌', '子'] },
+        '离': { innerStem: '己', outerStem: '己', innerBranches: ['卯', '丑', '亥'], outerBranches: ['酉', '未', '巳'] },
+        '艮': { innerStem: '丙', outerStem: '丙', innerBranches: ['辰', '午', '申'], outerBranches: ['戌', '子', '寅'] },
+        '兑': { innerStem: '丁', outerStem: '丁', innerBranches: ['巳', '卯', '丑'], outerBranches: ['亥', '酉', '未'] }
+    };
+
+    var RELATIVE_ORDER = ['父母', '兄弟', '子孙', '妻财', '官鬼'];
+    var RELATIVE_BY_DIFF = ['兄弟', '子孙', '妻财', '官鬼', '父母'];
+
+    var SIX_BEASTS = ['青龙', '朱雀', '勾陈', '腾蛇', '白虎', '玄武'];
+    var DAY_STEM_BEAST_START = {
+        '甲': 0, '乙': 0,
+        '丙': 1, '丁': 1,
+        '戊': 2,
+        '己': 3,
+        '庚': 4, '辛': 4,
+        '壬': 5, '癸': 5
+    };
+
+    var XUN_SHOU_NAMES = ['甲子旬', '甲戌旬', '甲申旬', '甲午旬', '甲辰旬', '甲寅旬'];
+
+    function resolveSixRelative(palaceElement, lineElement) {
+        var palaceIdx = NAJIA_ELEMENTS.indexOf(palaceElement);
+        var lineIdx = NAJIA_ELEMENTS.indexOf(lineElement);
+        if (palaceIdx === -1 || lineIdx === -1) return null;
+        var diff = (lineIdx - palaceIdx + 5) % 5;
+        return RELATIVE_BY_DIFF[diff];
+    }
+
+    function resolveXunKong(dayStem, dayBranch) {
+        var sIdx = typeof dayStem === 'string' ? NAJIA_STEMS.indexOf(dayStem.trim()) : -1;
+        var bIdx = typeof dayBranch === 'string' ? NAJIA_BRANCHES.indexOf(dayBranch.trim()) : -1;
+        if (sIdx === -1 || bIdx === -1) {
+            return { ok: false, error: '请选择有效的日干（甲至癸）与日支（子至亥）' };
+        }
+        if ((sIdx % 2) !== (bIdx % 2)) {
+            return {
+                ok: false,
+                error: '日干「' + NAJIA_STEMS[sIdx] + '」与日支「' + NAJIA_BRANCHES[bIdx] + '」阴阳不配（阳干仅配阳支，阴干仅配阴支），无法组成六十甲子日柱'
+            };
+        }
+        var jiaziIdx = ((6 * sIdx - 5 * bIdx) % 60 + 60) % 60;
+        var xunIdx = Math.floor(jiaziIdx / 10);
+        var startBranchIdx = ((bIdx - sIdx) % 12 + 12) % 12;
+        var voidA = NAJIA_BRANCHES[(startBranchIdx + 10) % 12];
+        var voidB = NAJIA_BRANCHES[(startBranchIdx + 11) % 12];
+        return {
+            ok: true,
+            dayStem: NAJIA_STEMS[sIdx],
+            dayBranch: NAJIA_BRANCHES[bIdx],
+            dayPillar: NAJIA_STEMS[sIdx] + NAJIA_BRANCHES[bIdx],
+            xunShou: XUN_SHOU_NAMES[xunIdx],
+            voidBranches: [voidA, voidB],
+            voidText: voidA + voidB
+        };
+    }
+
+    /**
+     * Build complete Jingfang NaJia six-line assembly (bottom-to-top lines 1..6 plus display order).
+     *
+     * @param {string} up
+     * @param {string} down
+     * @param {string} dayStem
+     * @param {string} dayBranch
+     * @returns {object}
+     */
+    function buildNajiaChart(up, down, dayStem, dayBranch) {
+        var hex = getHexagramByTrigrams(up, down);
+        if (!hex) {
+            return { ok: false, error: '请选择有效的上卦与下卦（乾、坤、震、巽、坎、离、艮、兑）' };
+        }
+
+        var xun = resolveXunKong(dayStem, dayBranch);
+        if (!xun.ok) {
+            return { ok: false, error: xun.error };
+        }
+
+        var downRule = NAJIA_RULES[hex.down];
+        var upRule = NAJIA_RULES[hex.up];
+        var palaceElement = PALACE_ELEMENTS[hex.palace];
+        var beastStart = DAY_STEM_BEAST_START[xun.dayStem];
+
+        var lines = [];
+        var presentRelatives = {};
+
+        for (var idx = 0; idx < 6; idx += 1) {
+            var lineNum = idx + 1;
+            var isInner = idx < 3;
+            var stem = isInner ? downRule.innerStem : upRule.outerStem;
+            var branch = isInner ? downRule.innerBranches[idx] : upRule.outerBranches[idx - 3];
+            var lineElement = BRANCH_ELEMENTS[branch];
+            var relative = resolveSixRelative(palaceElement, lineElement);
+            var beast = SIX_BEASTS[(beastStart + idx) % 6];
+            var isShi = lineNum === hex.shi;
+            var isYing = lineNum === hex.ying;
+            var isVoid = xun.voidBranches.indexOf(branch) !== -1;
+
+            presentRelatives[relative] = true;
+
+            lines.push({
+                lineNumber: lineNum,
+                lineName: LINE_NAMES[idx],
+                position: isInner ? '内卦' : '外卦',
+                trigram: isInner ? hex.down : hex.up,
+                bit: hex.lines[idx],
+                polarity: hex.lines[idx] === 1 ? '阳' : '阴',
+                stem: stem,
+                branch: branch,
+                ganzhi: stem + branch,
+                element: lineElement,
+                relative: relative,
+                beast: beast,
+                isShi: isShi,
+                isYing: isYing,
+                marker: isShi ? '世' : (isYing ? '应' : ''),
+                isVoid: isVoid
+            });
+        }
+
+        var missingRelatives = RELATIVE_ORDER.filter(function (rel) {
+            return !presentRelatives[rel];
+        });
+
+        return {
+            ok: true,
+            hexagram: hex,
+            palace: hex.palace,
+            palaceElement: palaceElement,
+            generation: hex.generation,
+            shi: hex.shi,
+            ying: hex.ying,
+            dayStem: xun.dayStem,
+            dayBranch: xun.dayBranch,
+            dayPillar: xun.dayPillar,
+            xunShou: xun.xunShou,
+            voidBranches: xun.voidBranches,
+            voidText: xun.voidText,
+            lines: lines,
+            displayLines: lines.slice().reverse(),
+            missingRelatives: missingRelatives,
+            error: null
+        };
+    }
+
+    function createNajiaSelect(id, labelText, options, defaultValue, dataAttr) {
+        var wrap = document.createElement('div');
+        wrap.className = 'yijing-najia__field';
+
+        var label = document.createElement('label');
+        label.className = 'trigram-calc-label';
+        label.setAttribute('for', id);
+        label.textContent = labelText;
+
+        var select = document.createElement('select');
+        select.id = id;
+        select.className = 'trigram-calc-select yijing-najia__select';
+        if (dataAttr) {
+            select.setAttribute(dataAttr, '1');
+        }
+
+        options.forEach(function (optMeta) {
+            var opt = document.createElement('option');
+            opt.value = optMeta.value;
+            opt.textContent = optMeta.label;
+            if (optMeta.value === defaultValue) {
+                opt.selected = true;
+            }
+            select.appendChild(opt);
+        });
+        select.value = defaultValue;
+
+        wrap.appendChild(label);
+        wrap.appendChild(select);
+        return { wrap: wrap, select: select };
+    }
+
+    function createLineSymbolBar(bit) {
+        var barWrap = document.createElement('span');
+        barWrap.className = 'trigram-line__bar yijing-najia__bar';
+        barWrap.setAttribute('aria-hidden', 'true');
+        if (bit === 1) {
+            var solidSeg = document.createElement('span');
+            solidSeg.className = 'trigram-line__seg is-solid';
+            barWrap.appendChild(solidSeg);
+        } else {
+            var leftSeg = document.createElement('span');
+            leftSeg.className = 'trigram-line__seg is-broken';
+            var gapSeg = document.createElement('span');
+            gapSeg.className = 'trigram-line__gap';
+            var rightSeg = document.createElement('span');
+            rightSeg.className = 'trigram-line__seg is-broken';
+            barWrap.appendChild(leftSeg);
+            barWrap.appendChild(gapSeg);
+            barWrap.appendChild(rightSeg);
+        }
+        return barWrap;
+    }
+
+    function formatStemOptionLabel(stem, idx) {
+        var pol = idx % 2 === 0 ? '阳' : '阴';
+        return stem + '（' + pol + NAJIA_ELEMENTS[Math.floor(idx / 2)] + '）';
+    }
+
+    function formatBranchOptionLabel(branch, idx) {
+        var pol = idx % 2 === 0 ? '阳' : '阴';
+        return branch + '（' + NAJIA_ZODIACS[idx] + ' · ' + pol + BRANCH_ELEMENTS[branch] + '）';
+    }
+
+    function buildNajiaLinks(baseUrl, hexSlug) {
+        var fragNodes = [];
+
+        var actionsEl = document.createElement('div');
+        actionsEl.className = 'trigram-calc-actions';
+
+        if (hexSlug) {
+            var detailLink = document.createElement('a');
+            detailLink.className = 'trigram-btn trigram-detail-link yijing-najia__cta';
+            detailLink.href = 'https://tianjiyao.com/zh/64-gua/' + hexSlug;
+            detailLink.setAttribute('target', '_blank');
+            detailLink.setAttribute('rel', 'noopener noreferrer');
+            detailLink.setAttribute('data-cta-slot', 'widget-najia');
+            detailLink.textContent = '查看该卦白话详解与爻辞 →';
+            actionsEl.appendChild(detailLink);
+        }
+
+        var castLink = document.createElement('a');
+        castLink.className = 'trigram-btn trigram-secondary-link yijing-najia__cta';
+        castLink.href = 'https://tianjiyao.com/zh/ai-divination';
+        castLink.setAttribute('target', '_blank');
+        castLink.setAttribute('rel', 'noopener noreferrer');
+        castLink.setAttribute('data-cta-slot', 'widget-najia');
+        castLink.textContent = '前往主站六爻在线起卦 →';
+        actionsEl.appendChild(castLink);
+
+        var wikiRow = document.createElement('div');
+        wikiRow.className = 'trigram-wiki-links';
+        [
+            { label: '纳甲装卦与世应', url: '/yijing/najia-system.html' },
+            { label: '京房八宫六十四卦', url: '/yijing/eight-palaces-overview.html' },
+            { label: '六爻入门速查', url: '/yijing/liuyao.html' }
+        ].forEach(function (item) {
+            var link = document.createElement('a');
+            link.className = 'trigram-wiki-link yijing-najia__wiki-link';
+            link.href = resolveWikiUrl(item.url, baseUrl);
+            link.textContent = item.label;
+            wikiRow.appendChild(link);
+        });
+
+        fragNodes.push(actionsEl, wikiRow);
+        return fragNodes;
+    }
+
+    var najiaWidgetSeq = 0;
+
+    function initNajiaWidget(widget) {
+        if (!widget || widget.getAttribute('data-initialized') === 'true') return;
+        widget.setAttribute('data-initialized', 'true');
+        najiaWidgetSeq += 1;
+
+        var uid = 'yijing-najia-' + najiaWidgetSeq;
+        var baseUrl = widget.getAttribute('data-base-url') || '/';
+
+        var titleEl = document.createElement('div');
+        titleEl.className = 'trigram-calc-widget__title';
+        titleEl.textContent = '📜 六爻纳甲装卦全盘推演器（干支五行 · 六亲 · 六兽 · 世应 · 旬空）';
+
+        var descEl = document.createElement('p');
+        descEl.className = 'trigram-calc-widget__desc';
+        descEl.textContent = '选定上卦（外卦）、下卦（内卦）与摇卦日干支，自动排出京房八宫五行、各爻纳甲干支、六亲、六兽、世应与旬空状态。';
+
+        var trigramOptions = TRIGRAM_ORDER.map(function (name) {
+            return { value: name, label: TRIGRAM_LABELS[name] };
+        });
+        var stemOptions = NAJIA_STEMS.map(function (stem, idx) {
+            return { value: stem, label: formatStemOptionLabel(stem, idx) };
+        });
+        var branchOptions = NAJIA_BRANCHES.map(function (branch, idx) {
+            return { value: branch, label: formatBranchOptionLabel(branch, idx) };
+        });
+
+        var upCtrl = createNajiaSelect(uid + '-up', '上卦（外卦）', trigramOptions, '乾', 'data-najia-up');
+        var downCtrl = createNajiaSelect(uid + '-down', '下卦（内卦）', trigramOptions, '乾', 'data-najia-down');
+        var stemCtrl = createNajiaSelect(uid + '-stem', '摇卦日干（起六兽 / 旬空）', stemOptions, '甲', 'data-najia-stem');
+        var branchCtrl = createNajiaSelect(uid + '-branch', '摇卦日支（定旬空）', branchOptions, '子', 'data-najia-branch');
+
+        var controlsEl = document.createElement('div');
+        controlsEl.className = 'yijing-najia__controls';
+        controlsEl.appendChild(upCtrl.wrap);
+        controlsEl.appendChild(downCtrl.wrap);
+        controlsEl.appendChild(stemCtrl.wrap);
+        controlsEl.appendChild(branchCtrl.wrap);
+
+        var resultEl = document.createElement('div');
+        resultEl.className = 'yijing-najia__result trigram-calc-result';
+        resultEl.setAttribute('aria-live', 'polite');
+
+        function renderChart(chart) {
+            var nodes = [];
+
+            if (!chart || !chart.ok) {
+                var errBox = document.createElement('div');
+                errBox.className = 'yijing-najia__error';
+                errBox.setAttribute('role', 'alert');
+                errBox.textContent = (chart && chart.error) ? chart.error : '装卦参数有误，请检查上下卦与日柱干支。';
+                nodes.push(errBox);
+
+                var errHint = document.createElement('p');
+                errHint.className = 'yijing-najia__error-hint';
+                errHint.textContent = '提示：阳干（甲丙戊庚壬）仅能配阳支（子寅辰午申戌），阴干（乙丁己辛癸）仅能配阴支（丑卯巳未酉亥）。';
+                nodes.push(errHint);
+
+                var linkPair = buildNajiaLinks(baseUrl, null);
+                nodes.push(linkPair[0], linkPair[1]);
+
+                resultEl.replaceChildren.apply(resultEl, nodes);
+                decorateWidgetLinks(widget);
+                return;
+            }
+
+            var hex = chart.hexagram;
+            var headerEl = document.createElement('div');
+            headerEl.className = 'yijing-najia__header';
+
+            var symbolEl = document.createElement('div');
+            symbolEl.className = 'trigram-symbol yijing-najia__symbol';
+            symbolEl.textContent = hex.symbol;
+
+            var numStr = hex.num < 10 ? '0' + hex.num : '' + hex.num;
+            var hexTitleEl = document.createElement('div');
+            hexTitleEl.className = 'trigram-title yijing-najia__title';
+            hexTitleEl.textContent = '第' + numStr + '卦 ' + hex.name + '（' + hex.subtitle + '）';
+
+            var metaRow = document.createElement('div');
+            metaRow.className = 'yijing-najia__meta-row';
+
+            var palacePill = document.createElement('span');
+            palacePill.className = 'yijing-najia__meta-chip';
+            palacePill.textContent = chart.palace + '宫（' + chart.palaceElement + '）· ' + chart.generation;
+
+            var shiYingPill = document.createElement('span');
+            shiYingPill.className = 'yijing-najia__meta-chip';
+            shiYingPill.textContent = '世在' + LINE_NAMES[chart.shi - 1] + ' · 应在' + LINE_NAMES[chart.ying - 1];
+
+            var xunPill = document.createElement('span');
+            xunPill.className = 'yijing-najia__meta-chip is-void-summary';
+            xunPill.textContent = chart.dayPillar + '日 · ' + chart.xunShou + ' · 旬空：' + chart.voidText;
+
+            metaRow.appendChild(palacePill);
+            metaRow.appendChild(shiYingPill);
+            metaRow.appendChild(xunPill);
+
+            headerEl.appendChild(symbolEl);
+            headerEl.appendChild(hexTitleEl);
+            headerEl.appendChild(metaRow);
+            nodes.push(headerEl);
+
+            var captionId = uid + '-table-caption';
+            var tableWrap = document.createElement('div');
+            tableWrap.className = 'yijing-najia__table-wrap';
+            tableWrap.setAttribute('tabindex', '0');
+            tableWrap.setAttribute('role', 'region');
+            tableWrap.setAttribute('aria-labelledby', captionId);
+
+            var table = document.createElement('table');
+            table.className = 'yijing-najia__table';
+
+            var caption = document.createElement('caption');
+            caption.id = captionId;
+            caption.className = 'yijing-najia__caption';
+            caption.textContent = hex.name + '六爻纳甲全盘（自上爻至初爻，六亲以' + chart.palace + '宫' + chart.palaceElement + '为我）';
+            table.appendChild(caption);
+
+            var thead = document.createElement('thead');
+            var headRow = document.createElement('tr');
+            ['爻位', '六兽', '六亲', '纳甲干支', '爻象 / 世应', '旬空'].forEach(function (colText) {
+                var th = document.createElement('th');
+                th.setAttribute('scope', 'col');
+                th.textContent = colText;
+                headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
+            table.appendChild(thead);
+
+            var tbody = document.createElement('tbody');
+            chart.displayLines.forEach(function (line) {
+                var tr = document.createElement('tr');
+                tr.className = 'yijing-najia__row ' + (line.bit === 1 ? 'is-yang' : 'is-yin');
+                if (line.isShi) tr.classList.add('is-shi');
+                if (line.isYing) tr.classList.add('is-ying');
+                if (line.isVoid) tr.classList.add('is-void');
+                tr.setAttribute('data-najia-line', String(line.lineNumber));
+
+                var posCell = document.createElement('th');
+                posCell.setAttribute('scope', 'row');
+                posCell.className = 'yijing-najia__cell-pos';
+                posCell.textContent = line.lineName;
+                tr.appendChild(posCell);
+
+                var beastCell = document.createElement('td');
+                beastCell.className = 'yijing-najia__cell-beast';
+                beastCell.textContent = line.beast;
+                tr.appendChild(beastCell);
+
+                var relCell = document.createElement('td');
+                relCell.className = 'yijing-najia__cell-relative';
+                relCell.textContent = line.relative;
+                tr.appendChild(relCell);
+
+                var gzCell = document.createElement('td');
+                gzCell.className = 'yijing-najia__cell-ganzhi';
+                gzCell.textContent = line.ganzhi + '（' + line.element + '）';
+                tr.appendChild(gzCell);
+
+                var shapeCell = document.createElement('td');
+                shapeCell.className = 'yijing-najia__cell-shape';
+                var shapeWrap = document.createElement('div');
+                shapeWrap.className = 'yijing-najia__shape-wrap';
+                shapeWrap.appendChild(createLineSymbolBar(line.bit));
+                if (line.isShi || line.isYing) {
+                    var markerBadge = document.createElement('span');
+                    markerBadge.className = 'yijing-najia__badge ' + (line.isShi ? 'yijing-najia__badge--shi' : 'yijing-najia__badge--ying');
+                    markerBadge.textContent = line.marker;
+                    shapeWrap.appendChild(markerBadge);
+                } else {
+                    var polText = document.createElement('span');
+                    polText.className = 'yijing-najia__pol-label';
+                    polText.textContent = line.polarity;
+                    shapeWrap.appendChild(polText);
+                }
+                shapeCell.appendChild(shapeWrap);
+                tr.appendChild(shapeCell);
+
+                var voidCell = document.createElement('td');
+                voidCell.className = 'yijing-najia__cell-void';
+                if (line.isVoid) {
+                    var voidBadge = document.createElement('span');
+                    voidBadge.className = 'yijing-najia__badge yijing-najia__badge--void';
+                    voidBadge.textContent = '旬空';
+                    voidCell.appendChild(voidBadge);
+                } else {
+                    voidCell.textContent = '—';
+                }
+                tr.appendChild(voidCell);
+
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            tableWrap.appendChild(table);
+            nodes.push(tableWrap);
+
+            var noteEl = document.createElement('div');
+            noteEl.className = 'yijing-najia__note';
+            noteEl.setAttribute('role', 'note');
+            if (chart.missingRelatives.length > 0) {
+                noteEl.textContent = '伏神提示：本卦未现「' + chart.missingRelatives.join('、') + '」，实占若以此六亲为用神，须从「' + chart.palace + '宫」首卦同爻位寻伏神。';
+            } else {
+                noteEl.textContent = '六亲分布提示：父母、兄弟、子孙、妻财、官鬼五类六亲在本卦皆有显现，可直接依用神旺衰与月日生克取断。';
+            }
+            nodes.push(noteEl);
+
+            var linkPairOk = buildNajiaLinks(baseUrl, hex.slug);
+            nodes.push(linkPairOk[0], linkPairOk[1]);
+
+            resultEl.replaceChildren.apply(resultEl, nodes);
+            decorateWidgetLinks(widget);
+        }
+
+        function update(shouldTrack) {
+            var chart = buildNajiaChart(
+                upCtrl.select.value,
+                downCtrl.select.value,
+                stemCtrl.select.value,
+                branchCtrl.select.value
+            );
+            renderChart(chart);
+            if (shouldTrack) {
+                var action = chart.ok
+                    ? (chart.hexagram.key + ':' + chart.dayPillar)
+                    : ('invalid:' + stemCtrl.select.value + branchCtrl.select.value);
+                emitInteractEvent(action, 'yijing-najia');
+            }
+        }
+
+        upCtrl.select.addEventListener('change', function () { update(true); });
+        downCtrl.select.addEventListener('change', function () { update(true); });
+        stemCtrl.select.addEventListener('change', function () { update(true); });
+        branchCtrl.select.addEventListener('change', function () { update(true); });
+
+        widget.replaceChildren(titleEl, descEl, controlsEl, resultEl);
+        update(false);
+    }
+
+    function initNajiaWidgets() {
+        if (typeof document === 'undefined') return;
+        var candidates = document.querySelectorAll('[data-widget="yijing-najia"]');
+        for (var i = 0; i < candidates.length; i += 1) {
+            initNajiaWidget(candidates[i]);
+        }
+    }
+
+    function initAllHexagramWidgets() {
+        initHexagramWidgets();
+        initNajiaWidgets();
     }
 
     var publicApi = {
@@ -525,7 +1076,9 @@
         getCuoGua: getCuoGua,
         getZongGua: getZongGua,
         getHuGua: getHuGua,
-        initHexagramWidgets: initHexagramWidgets
+        buildNajiaChart: buildNajiaChart,
+        initHexagramWidgets: initHexagramWidgets,
+        initNajiaWidgets: initNajiaWidgets
     };
 
     if (typeof module !== 'undefined' && module.exports) {
@@ -538,9 +1091,9 @@
 
     if (typeof document !== 'undefined') {
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initHexagramWidgets);
+            document.addEventListener('DOMContentLoaded', initAllHexagramWidgets);
         } else {
-            initHexagramWidgets();
+            initAllHexagramWidgets();
         }
     }
 })();

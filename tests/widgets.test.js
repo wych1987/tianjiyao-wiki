@@ -2839,3 +2839,651 @@ test('hexagram-calc and list-filter partials satisfy Kramdown safety and docs em
         }
     }
 });
+
+// ============================================================================
+// Phase 3 Widgets: Yijing NaJia Assembly (yijing-najia) & Bazi Stems/Luck (bazi-stems-luck)
+// ============================================================================
+
+let OptionalJSDOM = null;
+try {
+    ({ JSDOM: OptionalJSDOM } = require('jsdom'));
+} catch (_) {
+    OptionalJSDOM = null;
+}
+
+test('buildNajiaChart assembles canonical 6-line NaJia charts, six-relatives, six-beasts, shi/ying, and xun-kong', () => {
+    const { buildNajiaChart } = loadHexagramModule();
+
+    // 1. 乾为天 (乾_乾) on 甲子日 -> 甲子旬空戌亥, 甲日青龙起初爻
+    const qian = buildNajiaChart('乾', '乾', '甲', '子');
+    assert.equal(qian.ok, true);
+    assert.equal(qian.palace, '乾');
+    assert.equal(qian.palaceElement, '金');
+    assert.equal(qian.shi, 6);
+    assert.equal(qian.ying, 3);
+    assert.equal(qian.xunShou, '甲子旬');
+    assert.deepEqual(qian.voidBranches, ['戌', '亥']);
+    assert.equal(qian.lines.length, 6);
+    assert.equal(qian.displayLines.length, 6);
+    assert.deepEqual(
+        qian.lines.map((l) => [l.lineName, l.ganzhi, l.element, l.relative, l.beast, l.marker, l.isVoid]),
+        [
+            ['初爻', '甲子', '水', '子孙', '青龙', '', false],
+            ['二爻', '甲寅', '木', '妻财', '朱雀', '', false],
+            ['三爻', '甲辰', '土', '父母', '勾陈', '应', false],
+            ['四爻', '壬午', '火', '官鬼', '腾蛇', '', false],
+            ['五爻', '壬申', '金', '兄弟', '白虎', '', false],
+            ['上爻', '壬戌', '土', '父母', '玄武', '世', true]
+        ]
+    );
+    assert.deepEqual(qian.displayLines, qian.lines.slice().reverse());
+
+    // 2. 火天大有 (离_乾) on 丙戌日 -> 乾宫归魂(金), 世3应6, 甲申旬空午未, 丙日朱雀起初爻
+    const daYou = buildNajiaChart('离', '乾', '丙', '戌');
+    assert.equal(daYou.ok, true);
+    assert.equal(daYou.hexagram.name, '大有卦');
+    assert.equal(daYou.palace, '乾');
+    assert.equal(daYou.generation, '归魂');
+    assert.equal(daYou.shi, 3);
+    assert.equal(daYou.ying, 6);
+    assert.equal(daYou.xunShou, '甲申旬');
+    assert.deepEqual(daYou.voidBranches, ['午', '未']);
+    assert.deepEqual(
+        daYou.lines.map((l) => [l.ganzhi, l.relative, l.beast, l.marker, l.isVoid]),
+        [
+            ['甲子', '子孙', '朱雀', '', false],
+            ['甲寅', '妻财', '勾陈', '', false],
+            ['甲辰', '父母', '腾蛇', '世', false],
+            ['己酉', '兄弟', '白虎', '', false],
+            ['己未', '父母', '玄武', '', true],
+            ['己巳', '官鬼', '青龙', '应', false]
+        ]
+    );
+
+    // 3. 地水师 (坤_坎) on 戊寅日 -> 坎宫归魂(水), 世3应6, 甲戌旬空申酉, 戊日勾陈起初爻
+    const shi = buildNajiaChart('坤', '坎', '戊', '寅');
+    assert.equal(shi.ok, true);
+    assert.equal(shi.hexagram.name, '师卦');
+    assert.equal(shi.palace, '坎');
+    assert.equal(shi.palaceElement, '水');
+    assert.equal(shi.xunShou, '甲戌旬');
+    assert.deepEqual(shi.voidBranches, ['申', '酉']);
+    assert.deepEqual(
+        shi.lines.map((l) => [l.ganzhi, l.relative, l.beast, l.marker, l.isVoid]),
+        [
+            ['戊寅', '子孙', '勾陈', '', false],
+            ['戊辰', '官鬼', '腾蛇', '', false],
+            ['戊午', '妻财', '白虎', '世', false],
+            ['癸丑', '官鬼', '玄武', '', false],
+            ['癸亥', '兄弟', '青龙', '', false],
+            ['癸酉', '父母', '朱雀', '应', true]
+        ]
+    );
+
+    // 4. 泽水困 (兑_坎) on 庚子日 -> 兑宫一世(金), 世1应4, 甲午旬空辰巳, 庚日白虎起初爻
+    const kun = buildNajiaChart('兑', '坎', '庚', '子');
+    assert.equal(kun.ok, true);
+    assert.equal(kun.hexagram.name, '困卦');
+    assert.equal(kun.palace, '兑');
+    assert.equal(kun.palaceElement, '金');
+    assert.equal(kun.generation, '一世');
+    assert.equal(kun.shi, 1);
+    assert.equal(kun.ying, 4);
+    assert.equal(kun.xunShou, '甲午旬');
+    assert.deepEqual(kun.voidBranches, ['辰', '巳']);
+    assert.deepEqual(
+        kun.lines.map((l) => [l.ganzhi, l.relative, l.beast, l.marker, l.isVoid]),
+        [
+            ['戊寅', '妻财', '白虎', '世', false],
+            ['戊辰', '父母', '玄武', '', true],
+            ['戊午', '官鬼', '青龙', '', false],
+            ['丁亥', '子孙', '朱雀', '应', false],
+            ['丁酉', '兄弟', '勾陈', '', false],
+            ['丁未', '父母', '腾蛇', '', false]
+        ]
+    );
+
+    // 5. Remaining pure trigrams & day stems (震庚, 巽辛, 艮丙, 坤乙癸 + 己腾蛇 / 壬玄武)
+    const zhen = buildNajiaChart('震', '震', '己', '卯');
+    assert.equal(zhen.ok, true);
+    assert.deepEqual(zhen.lines.map((l) => l.ganzhi), ['庚子', '庚寅', '庚辰', '庚午', '庚申', '庚戌']);
+    assert.equal(zhen.lines[0].beast, '腾蛇');
+    assert.deepEqual(zhen.voidBranches, ['申', '酉']);
+
+    const xun = buildNajiaChart('巽', '巽', '壬', '申');
+    assert.equal(xun.ok, true);
+    assert.deepEqual(xun.lines.map((l) => l.ganzhi), ['辛丑', '辛亥', '辛酉', '辛未', '辛巳', '辛卯']);
+    assert.equal(xun.lines[0].beast, '玄武');
+    assert.deepEqual(xun.voidBranches, ['戌', '亥']);
+
+    const gen = buildNajiaChart('艮', '艮', '乙', '丑');
+    assert.equal(gen.ok, true);
+    assert.deepEqual(gen.lines.map((l) => l.ganzhi), ['丙辰', '丙午', '丙申', '丙戌', '丙子', '丙寅']);
+    assert.equal(gen.lines[0].beast, '青龙');
+    assert.deepEqual(gen.voidBranches, ['戌', '亥']);
+
+    const kunPure = buildNajiaChart('坤', '坤', '癸', '酉');
+    assert.equal(kunPure.ok, true);
+    assert.deepEqual(kunPure.lines.map((l) => l.ganzhi), ['乙未', '乙巳', '乙卯', '癸丑', '癸亥', '癸酉']);
+    assert.equal(kunPure.lines[0].beast, '玄武');
+    assert.deepEqual(kunPure.voidBranches, ['戌', '亥']);
+
+    // 6. Parity mismatches and invalid inputs return graceful { ok: false, error }
+    for (const [up, down, stem, branch] of [
+        ['乾', '乾', '甲', '丑'],
+        ['乾', '乾', '乙', '子'],
+        ['无效', '乾', '甲', '子'],
+        ['乾', '无效', '甲', '子'],
+        ['乾', '乾', '', '子'],
+        ['乾', '乾', '甲', ''],
+        ['乾', '乾', null, undefined]
+    ]) {
+        const bad = buildNajiaChart(up, down, stem, branch);
+        assert.equal(bad.ok, false, `Expected ok:false for ${up}/${down}/${stem}/${branch}`);
+        assert.equal(typeof bad.error, 'string');
+        assert.ok(bad.error.length > 0);
+    }
+});
+
+test('hexagram-calc and yijing-najia coexist safely without hijacking .trigram-calc-widget in DOM and JSDOM', () => {
+    const src = fs.readFileSync(HEXAGRAM_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'hexagram-lookup.js must not use innerHTML');
+
+    function verifyCoexistence(env) {
+        const {
+            hexMount,
+            najiaMount,
+            foreignMount,
+            document,
+            windowObj,
+            decoratedCalls,
+            trackedEvents,
+            fireChange
+        } = env;
+
+        const prevDoc = global.document;
+        const prevWin = global.window;
+        global.document = document;
+        global.window = windowObj;
+        try {
+            const exported = loadHexagramModule();
+            if (document.readyState === 'loading' && env.fireDomReady) {
+                env.fireDomReady();
+            }
+            assert.equal(typeof exported.buildNajiaChart, 'function');
+            assert.equal(typeof exported.initNajiaWidgets, 'function');
+            assert.equal(typeof windowObj.TianjiyaoHexagrams.buildNajiaChart, 'function');
+            assert.equal(typeof windowObj.TianjiyaoHexagrams.initNajiaWidgets, 'function');
+
+            // Both hexagram-calc and yijing-najia initialize independently; foreign .trigram-calc-widget is untouched
+            assert.equal(hexMount.getAttribute('data-initialized'), 'true');
+            assert.equal(najiaMount.getAttribute('data-initialized'), 'true');
+            assert.equal(foreignMount.getAttribute('data-initialized'), null);
+            assert.ok(foreignMount.textContent.includes('foreign-fallback'));
+            assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+            assert.ok(decoratedCalls.includes(hexMount));
+            assert.ok(decoratedCalls.includes(najiaMount));
+
+            // Double-init guard on both
+            const najiaChildCount = najiaMount.children.length;
+            exported.initHexagramWidgets();
+            exported.initNajiaWidgets();
+            assert.equal(najiaMount.children.length, najiaChildCount);
+            assert.equal(foreignMount.getAttribute('data-initialized'), null);
+
+            // Verify yijing-najia accessible controls & initial 甲子 乾为天 table (上爻 -> 初爻)
+            const upSel = najiaMount.querySelector('[data-najia-up]');
+            const downSel = najiaMount.querySelector('[data-najia-down]');
+            const stemSel = najiaMount.querySelector('[data-najia-stem]');
+            const branchSel = najiaMount.querySelector('[data-najia-branch]');
+            const resultEl = najiaMount.querySelector('.yijing-najia__result');
+            assert.ok(upSel && downSel && stemSel && branchSel && resultEl);
+            assert.equal(resultEl.getAttribute('aria-live'), 'polite');
+
+            const labels = Array.from(najiaMount.querySelectorAll('label'));
+            for (const sel of [upSel, downSel, stemSel, branchSel]) {
+                const sid = sel.getAttribute('id');
+                assert.ok(sid && labels.some((l) => l.getAttribute('for') === sid), `Missing <label for="${sid}">`);
+            }
+
+            const rows = Array.from(najiaMount.querySelectorAll('[data-najia-line]'));
+            assert.equal(rows.length, 6);
+            assert.ok(rows[0].textContent.includes('上爻') && rows[0].textContent.includes('壬戌') && rows[0].textContent.includes('世') && rows[0].textContent.includes('旬空'));
+            assert.ok(rows[3].textContent.includes('三爻') && rows[3].textContent.includes('甲辰') && rows[3].textContent.includes('应'));
+            assert.ok(rows[5].textContent.includes('初爻') && rows[5].textContent.includes('甲子') && rows[5].textContent.includes('青龙'));
+
+            // Links respect data-base-url="/wiki/" & carry widget-najia slot
+            const wikiLinks = Array.from(najiaMount.querySelectorAll('.yijing-najia__wiki-link'));
+            assert.equal(wikiLinks.length, 3);
+            assert.ok(wikiLinks.every((a) => a.href.includes('/wiki/yijing/')));
+            const ctaLinks = Array.from(najiaMount.querySelectorAll('.yijing-najia__cta'));
+            assert.ok(ctaLinks.every((a) => a.getAttribute('data-cta-slot') === 'widget-najia'));
+
+            // Interactive update on yijing-najia -> 离_乾 + 丙戌 (火天大有)
+            upSel.value = '离';
+            downSel.value = '乾';
+            stemSel.value = '丙';
+            branchSel.value = '戌';
+            fireChange(upSel);
+
+            const updatedRows = Array.from(najiaMount.querySelectorAll('[data-najia-line]'));
+            assert.ok(resultEl.textContent.includes('第14卦 大有卦'));
+            assert.ok(resultEl.textContent.includes('甲申旬'));
+            assert.ok(updatedRows[1].textContent.includes('己未') && updatedRows[1].textContent.includes('旬空'));
+            assert.ok(updatedRows[3].textContent.includes('甲辰') && updatedRows[3].textContent.includes('世'));
+            assert.deepEqual(trackedEvents[trackedEvents.length - 1], {
+                name: 'wiki_widget_interact',
+                params: { widget_id: 'yijing-najia', action: '离_乾:丙戌' }
+            });
+
+            // Parity mismatch in yijing-najia renders accessible role="alert"
+            stemSel.value = '甲';
+            branchSel.value = '丑';
+            fireChange(branchSel);
+            const alertBox = najiaMount.querySelector('[role="alert"]');
+            assert.ok(alertBox && alertBox.textContent.includes('阴阳不配'));
+
+            // Coexisting hexagram-calc widget continues operating normally
+            const hexUp = hexMount.querySelector('.trigram-up-select');
+            const hexDown = hexMount.querySelector('.trigram-down-select');
+            hexUp.value = '坎';
+            hexDown.value = '震';
+            fireChange(hexUp);
+            assert.ok(hexMount.querySelector('.trigram-title').textContent.includes('第03卦 屯卦'));
+            assert.deepEqual(trackedEvents[trackedEvents.length - 1], {
+                name: 'wiki_widget_interact',
+                params: { widget_id: 'hexagram-calc', action: '坎_震' }
+            });
+        } finally {
+            if (prevDoc === undefined) delete global.document;
+            else global.document = prevDoc;
+            if (prevWin === undefined) delete global.window;
+            else global.window = prevWin;
+        }
+    }
+
+    // Run on zero-dependency Mock DOM
+    {
+        const { body, makeEl, document, windowObj, decoratedCalls, trackedEvents } = createTask4MockDomEnv();
+        const hexMount = makeEl('div', {
+            class: 'trigram-calc-widget',
+            'data-widget': 'hexagram-calc',
+            'data-base-url': '/wiki/'
+        });
+        const najiaMount = makeEl('div', {
+            class: 'yijing-najia-widget trigram-calc-widget',
+            'data-widget': 'yijing-najia',
+            'data-base-url': '/wiki/'
+        });
+        const foreignMount = makeEl('div', {
+            class: 'bazi-tengod-widget trigram-calc-widget',
+            'data-widget': 'bazi-tengod',
+            'data-base-url': '/wiki/'
+        });
+        foreignMount.textContent = 'foreign-fallback';
+        body.appendChild(hexMount);
+        body.appendChild(najiaMount);
+        body.appendChild(foreignMount);
+
+        verifyCoexistence({
+            hexMount,
+            najiaMount,
+            foreignMount,
+            document,
+            windowObj,
+            decoratedCalls,
+            trackedEvents,
+            fireChange(el) {
+                el.dispatchEvent({ type: 'change' });
+            }
+        });
+    }
+
+    // Run on real JSDOM when available
+    if (OptionalJSDOM) {
+        const dom = new OptionalJSDOM(`<!doctype html><html><body>
+            <div class="trigram-calc-widget" data-widget="hexagram-calc" data-base-url="/wiki/"></div>
+            <div class="yijing-najia-widget trigram-calc-widget" data-widget="yijing-najia" data-base-url="/wiki/"></div>
+            <div class="bazi-tengod-widget trigram-calc-widget" data-widget="bazi-tengod" data-base-url="/wiki/">foreign-fallback</div>
+        </body></html>`, { url: 'https://wiki.tianjiyao.com/yijing/najia-system.html' });
+
+        const decoratedCalls = [];
+        const trackedEvents = [];
+        dom.window.TianjiyaoWiki = {
+            decorateLinks(root) {
+                decoratedCalls.push(root);
+            },
+            trackEvent(name, params) {
+                trackedEvents.push({ name, params });
+            }
+        };
+
+        verifyCoexistence({
+            hexMount: dom.window.document.querySelector('[data-widget="hexagram-calc"]'),
+            najiaMount: dom.window.document.querySelector('[data-widget="yijing-najia"]'),
+            foreignMount: dom.window.document.querySelector('[data-widget="bazi-tengod"]'),
+            document: dom.window.document,
+            windowObj: dom.window,
+            decoratedCalls,
+            trackedEvents,
+            fireChange(el) {
+                el.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+            },
+            fireDomReady() {
+                dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded'));
+            }
+        });
+    }
+});
+
+test('calcStemRelation detects all Five Combinations, Four Clashes, element support/control, and invalid inputs', () => {
+    const { calcStemRelation, STEMS } = loadBaziToolsModule();
+
+    const expectedCombos = [
+        ['甲', '己', '土'],
+        ['乙', '庚', '金'],
+        ['丙', '辛', '水'],
+        ['丁', '壬', '木'],
+        ['戊', '癸', '火']
+    ];
+    for (const [a, b, hua] of expectedCombos) {
+        for (const [s1, s2] of [[a, b], [b, a]]) {
+            const res = calcStemRelation(s1, s2);
+            assert.equal(res.ok, true);
+            assert.equal(res.relationType, '天干五合');
+            assert.equal(res.isCombination, true);
+            assert.equal(res.isClash, false);
+            assert.equal(res.combination.huaElement, hua);
+            assert.ok(res.nonTransformNote.includes('合而不化'));
+        }
+    }
+
+    const expectedClashes = [
+        ['甲', '庚', '水'],
+        ['乙', '辛', '水'],
+        ['丙', '壬', '木'],
+        ['丁', '癸', '木']
+    ];
+    for (const [a, b, mediation] of expectedClashes) {
+        for (const [s1, s2] of [[a, b], [b, a]]) {
+            const res = calcStemRelation(s1, s2);
+            assert.equal(res.ok, true);
+            assert.equal(res.relationType, '天干四冲');
+            assert.equal(res.isClash, true);
+            assert.equal(res.isCombination, false);
+            assert.equal(res.clash.mediation, mediation);
+        }
+    }
+
+    // 戊己 belongs to central earth (no clash)
+    const wuJi = calcStemRelation('戊', '己');
+    assert.equal(wuJi.ok, true);
+    assert.equal(wuJi.isClash, false);
+    assert.equal(wuJi.relationType, '同气比和');
+    assert.equal(wuJi.polarityMatch, false);
+
+    // Generating & non-clash controlling
+    const genRes = calcStemRelation('甲', '丙');
+    assert.equal(genRes.ok, true);
+    assert.equal(genRes.relationType, '五行相生');
+    assert.equal(genRes.elementRelation, '相生');
+    assert.equal(genRes.polarityMatch, true);
+
+    const ctrlRes = calcStemRelation('甲', '戊');
+    assert.equal(ctrlRes.ok, true);
+    assert.equal(ctrlRes.relationType, '五行相克');
+    assert.equal(ctrlRes.elementRelation, '相克');
+
+    // All 10x10 pairs return valid structure
+    for (const sA of STEMS) {
+        for (const sB of STEMS) {
+            const res = calcStemRelation(sA, sB);
+            assert.equal(res.ok, true);
+            assert.equal(typeof res.aToB, 'string');
+            assert.equal(typeof res.bToA, 'string');
+        }
+    }
+
+    for (const [badA, badB] of [['', '甲'], ['甲', '子'], [null, '乙'], ['X', 'Y']]) {
+        const bad = calcStemRelation(badA, badB);
+        assert.equal(bad.ok, false);
+        assert.ok(bad.error.length > 0);
+    }
+});
+
+test('calcLuckDirection and convertDaysToLuckStart follow classical Bazi luck rules and validate inputs', () => {
+    const { calcLuckDirection, convertDaysToLuckStart, STEMS } = loadBaziToolsModule();
+
+    for (let i = 0; i < STEMS.length; i += 1) {
+        const stem = STEMS[i];
+        const isYang = i % 2 === 0;
+        const male = calcLuckDirection(stem, '男');
+        const female = calcLuckDirection(stem, '女');
+
+        assert.equal(male.ok, true);
+        assert.equal(male.polarity, isYang ? '阳' : '阴');
+        assert.equal(male.direction, isYang ? '顺行' : '逆行');
+        assert.equal(male.isForward, isYang);
+        assert.ok(male.mnemonic.includes('阳男阴女顺行'));
+
+        assert.equal(female.ok, true);
+        assert.equal(female.polarity, isYang ? '阳' : '阴');
+        assert.equal(female.direction, isYang ? '逆行' : '顺行');
+        assert.equal(female.isForward, !isYang);
+    }
+
+    for (const [s, g] of [['子', '男'], ['甲', 'male'], ['', '女'], [null, '男'], ['甲', '']]) {
+        const badDir = calcLuckDirection(s, g);
+        assert.equal(badDir.ok, false);
+        assert.ok(badDir.error.length > 0);
+    }
+
+    const cases = [
+        [0, 0, 0],
+        [1, 0, 4],
+        [2, 0, 8],
+        [3, 1, 0],
+        [10, 3, 4],
+        [20, 6, 8],
+        ['21', 7, 0],
+        [30, 10, 0]
+    ];
+    for (const [days, expectedYears, expectedMonths] of cases) {
+        const res = convertDaysToLuckStart(days);
+        assert.equal(res.ok, true, `Expected ok:true for days=${days}`);
+        assert.equal(res.years, expectedYears);
+        assert.equal(res.months, expectedMonths);
+        assert.equal(res.formatted, `${expectedYears} 岁 ${expectedMonths} 个月`);
+    }
+
+    for (const badDays of [-1, 1.5, '', 'abc', null, undefined, true, 400]) {
+        const badAge = convertDaysToLuckStart(badDays);
+        assert.equal(badAge.ok, false, `Expected ok:false for days=${String(badDays)}`);
+        assert.ok(badAge.error.length > 0);
+    }
+});
+
+test('browser DOM init for bazi-stems-luck enforces safe DOM, labels, base-url, decorateLinks, trackEvent, and validation', () => {
+    const src = fs.readFileSync(BAZI_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'bazi-tools.js must not use innerHTML');
+
+    function verifyStemsLuckDom(env) {
+        const { mount, document, windowObj, decoratedCalls, trackedEvents, fireChange, fireInput } = env;
+        const prevDoc = global.document;
+        const prevWin = global.window;
+        global.document = document;
+        global.window = windowObj;
+        try {
+            const exported = loadBaziToolsModule();
+            if (document.readyState === 'loading' && env.fireDomReady) {
+                env.fireDomReady();
+            }
+            assert.equal(typeof exported.calcStemRelation, 'function');
+            assert.equal(typeof exported.calcLuckDirection, 'function');
+            assert.equal(typeof exported.convertDaysToLuckStart, 'function');
+
+            assert.equal(mount.getAttribute('data-initialized'), 'true');
+            assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+            assert.ok(decoratedCalls.includes(mount));
+
+            const stemResult = mount.querySelector('.bazi-stems-luck__stem-result') || mount.querySelectorAll('.bazi-stems-luck__result')[0];
+            const luckResult = mount.querySelectorAll('.bazi-stems-luck__result')[1];
+            assert.ok(stemResult && luckResult);
+            assert.equal(stemResult.getAttribute('aria-live'), 'polite');
+            assert.equal(luckResult.getAttribute('aria-live'), 'polite');
+            assert.ok(stemResult.textContent.includes('甲己合化土'));
+            assert.ok(stemResult.textContent.includes('合而不化'));
+            assert.ok(luckResult.textContent.includes('阳男') && luckResult.textContent.includes('顺行') && luckResult.textContent.includes('6 岁 8 个月'));
+
+            // Accessible labels for selects and number input
+            const labels = Array.from(mount.querySelectorAll('label'));
+            for (const sel of [
+                mount.querySelector('[data-stems-a]'),
+                mount.querySelector('[data-stems-b]'),
+                mount.querySelector('[data-luck-year-stem]'),
+                mount.querySelector('[data-luck-days]')
+            ]) {
+                assert.ok(sel && sel.getAttribute('id'));
+                assert.ok(labels.some((lbl) => lbl.getAttribute('for') === sel.getAttribute('id')));
+            }
+
+            // Wiki links respect data-base-url & CTAs carry widget slot
+            const wikiLinks = Array.from(mount.querySelectorAll('.bazi-stems-luck__wiki-link'));
+            assert.equal(wikiLinks.length, 3);
+            assert.ok(wikiLinks.every((a) => a.href.includes('/wiki/')));
+            const ctaLinks = Array.from(mount.querySelectorAll('.bazi-stems-luck__cta'));
+            assert.ok(ctaLinks.every((a) => a.getAttribute('data-cta-slot') === 'widget-bazi-stems-luck'));
+
+            // Preset click -> 甲庚相冲
+            const clashPreset = mount.querySelector('[data-stems-preset="甲庚"]');
+            assert.ok(clashPreset);
+            clashPreset.click();
+            assert.ok(stemResult.textContent.includes('甲庚相冲'));
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'bazi-stems-luck');
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'stems:甲庚');
+
+            // Switch gender via radio click & keyboard arrow, change days to 10
+            const femaleBtn = mount.querySelector('[data-luck-gender="女"]');
+            assert.ok(femaleBtn);
+            femaleBtn.click();
+            assert.equal(femaleBtn.getAttribute('aria-checked'), 'true');
+            assert.ok(luckResult.textContent.includes('阳女') && luckResult.textContent.includes('逆行'));
+
+            const daysInput = mount.querySelector('[data-luck-days]');
+            daysInput.value = '10';
+            fireInput(daysInput);
+            assert.ok(luckResult.textContent.includes('3 岁 4 个月'));
+
+            // Invalid negative days triggers aria-invalid and role="alert"
+            daysInput.value = '-1';
+            fireChange(daysInput);
+            assert.equal(daysInput.getAttribute('aria-invalid'), 'true');
+            const alertBox = luckResult.querySelector('[role="alert"]');
+            assert.ok(alertBox && alertBox.textContent.includes('0 至 365'));
+        } finally {
+            if (prevDoc === undefined) delete global.document;
+            else global.document = prevDoc;
+            if (prevWin === undefined) delete global.window;
+            else global.window = prevWin;
+        }
+    }
+
+    // Zero-dependency Mock DOM
+    {
+        const { tengodMount, document, windowObj, decoratedCalls, trackedEvents } = createBaziMockDomEnv();
+        const stemsLuckMount = document.createElement('div');
+        stemsLuckMount.className = 'bazi-stems-luck-widget trigram-calc-widget';
+        stemsLuckMount.setAttribute('data-widget', 'bazi-stems-luck');
+        stemsLuckMount.setAttribute('data-base-url', '/wiki/');
+        tengodMount.parentNode.appendChild(stemsLuckMount);
+
+        verifyStemsLuckDom({
+            mount: stemsLuckMount,
+            document,
+            windowObj,
+            decoratedCalls,
+            trackedEvents,
+            fireChange(el) { el.dispatchEvent({ type: 'change' }); },
+            fireInput(el) { el.dispatchEvent({ type: 'input' }); }
+        });
+    }
+
+    // Real JSDOM when available
+    if (OptionalJSDOM) {
+        const dom = new OptionalJSDOM(`<!doctype html><html><body>
+            <div class="bazi-stems-luck-widget trigram-calc-widget" data-widget="bazi-stems-luck" data-base-url="/wiki/"></div>
+        </body></html>`, { url: 'https://wiki.tianjiyao.com/bazi/luck-cycles.html' });
+
+        const decoratedCalls = [];
+        const trackedEvents = [];
+        dom.window.TianjiyaoWiki = {
+            decorateLinks(root) { decoratedCalls.push(root); },
+            trackEvent(name, params) { trackedEvents.push({ name, params }); }
+        };
+
+        verifyStemsLuckDom({
+            mount: dom.window.document.querySelector('[data-widget="bazi-stems-luck"]'),
+            document: dom.window.document,
+            windowObj: dom.window,
+            decoratedCalls,
+            trackedEvents,
+            fireChange(el) { el.dispatchEvent(new dom.window.Event('change', { bubbles: true })); },
+            fireInput(el) { el.dispatchEvent(new dom.window.Event('input', { bubbles: true })); },
+            fireDomReady() { dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded')); }
+        });
+    }
+});
+
+test('najia-chart and stem-luck Jekyll partials satisfy Kramdown safety and link only to existing docs', () => {
+    const partials = [
+        {
+            file: 'widgets/najia-chart.html',
+            widget: 'yijing-najia',
+            script: '/assets/js/hexagram-lookup.js',
+            links: ['/yijing/najia-system.html', '/yijing/eight-palaces-overview.html', '/yijing/liuyao.html']
+        },
+        {
+            file: 'widgets/stem-luck.html',
+            widget: 'bazi-stems-luck',
+            script: '/assets/js/bazi-tools.js',
+            links: ['/theory/heavenly-stems.html', '/bazi/luck-cycles.html', '/bazi/ganzhi-relations.html']
+        }
+    ];
+
+    for (const p of partials) {
+        const fullPath = path.join(DOCS_ROOT, '_includes', p.file);
+        assert.ok(fs.existsSync(fullPath), `Missing partial: ${fullPath}`);
+        const raw = fs.readFileSync(fullPath, 'utf8');
+        assert.ok(raw.includes(`data-widget="${p.widget}"`), `${p.file} missing data-widget="${p.widget}"`);
+        assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'), `${p.file} missing data-base-url`);
+        assert.ok(raw.includes('markdown="1"'), `${p.file} must declare markdown="1"`);
+        assert.ok(raw.includes(p.script), `${p.file} must load ${p.script}`);
+        assert.equal((raw.match(/\{%/g) || []).length, (raw.match(/%\}/g) || []).length);
+        assert.equal((raw.match(/\{\{/g) || []).length, (raw.match(/\}\}/g) || []).length);
+
+        const lines = raw.split(/\r?\n/);
+        let divDepth = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+            const line = lines[i];
+            const opens = (line.match(/<div\b/g) || []).length;
+            const closes = (line.match(/<\/div>/g) || []).length;
+            assert.equal(/^ {3,}/.test(line), false, `${p.file} line ${i + 1} must use at most 2 spaces indent`);
+            if (divDepth > 0) {
+                assert.notEqual(line.trim(), '', `${p.file} line ${i + 1} must not have blank lines inside div`);
+            }
+            divDepth = Math.max(0, divDepth + opens - closes);
+        }
+
+        const hrefRe = /\{\{\s*'([^']+\.html)'\s*\|\s*relative_url\s*\}\}/g;
+        let hm;
+        const foundLinks = [];
+        while ((hm = hrefRe.exec(raw)) !== null) {
+            foundLinks.push(hm[1]);
+            const targetMd = path.join(DOCS_ROOT, hm[1].slice(1).replace(/\.html$/, '.md'));
+            assert.ok(fs.existsSync(targetMd), `${p.file} fallback link ${hm[1]} must resolve to existing doc`);
+        }
+        for (const expectedLink of p.links) {
+            assert.ok(foundLinks.includes(expectedLink), `${p.file} must link to ${expectedLink}`);
+        }
+    }
+});

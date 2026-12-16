@@ -29,17 +29,17 @@ last_modified_at: 2026-12-08
 
 这页更适合解决“紫微到底该按什么顺序系统学”这个问题。内容多并不可怕，真正浪费时间的是星曜、宫位、四化、命例和合盘到处跳着看，却没有一条主线。
 
-更短的路径是：先按基础理解、结构方法、宫位专题、命例训练、双盘应用和 FAQ 这条线往下走。这样你会知道每一页负责补哪一层，而不是在模块里来回翻。加上紫微与天府双星系、六煞空劫与空宫借星四篇专项精解，整套模块已形成从入门排盘到实盘演练的完整检索地图。
+更短的路径是：先按基础理解、结构方法、宫位专题、命例训练、双盘应用和 FAQ 这条线往下走。这样你会知道每一页负责补哪一层，而不是在模块里来回翻。加上紫微与天府双星系、六煞空劫、空宫借星以及**六吉禄马、高频双星、飞星自化**七篇专项精解，整套 **39 篇**紫微模块已形成从入门排盘到实盘演练的完整检索地图。
 
-## 紫微全模块结构速查表
+## 紫微全模块结构速查表（共 39 篇）
 
 | 模块分组 | 包含篇数 | 核心训练重点 | 推荐入口 |
 |:---|:---|:---|:---|
-| **基础理解层** | 8 篇 | 十四主星、紫微/天府双星系、六煞空劫、十二宫职与安星四化 | [紫微斗数星曜解析](stars.md) |
-| **结构方法层** | 7 篇 | 三方四正会照、空宫借星、星曜组合、大限流年与读盘顺序 | [三方四正与对宫体系](sanfang-sizheng.md) |
+| **基础理解层** | 10 篇 | 十四主星、紫微/天府双星系、高频双星、六吉禄马、六煞空劫、十二宫职与安星四化 | [紫微斗数星曜解析](stars.md) |
+| **结构方法层** | 8 篇 | 三方四正会照、空宫借星、飞星自化、星曜组合、大限流年与读盘顺序 | [三方四正与对宫体系](sanfang-sizheng.md) |
 | **十二宫专题** | 11 篇 | 逐宫拆解命、财、官、迁、福、夫、疾等议题 | [命宫专题](life-palace-analysis.md) |
 | **命例训练层** | 5 篇 | 婚姻、事业、财富、大限转折与福德案例拆解 | [命例分析方法](case-methodology.md) |
-| **双盘与问答** | 4 篇 | 双人合盘、婚后协同、全模块索引与高频问题答疑 | [紫微双人合盘方法](compatibility-analysis.md) |
+| **双盘与问答** | 5 篇 | 双人合盘、婚后协同、模块中心、全模块索引与高频问题答疑 | [紫微双人合盘方法](compatibility-analysis.md) |
 
 ## 一、先看哪一类内容
 
@@ -49,26 +49,29 @@ last_modified_at: 2026-12-08
 4. **想按现实主题读具体宫位**：按自己当前关心的问题进入十二宫专题，对应拆解夫妻、事业、财帛、福德、田宅、父母或健康边界。
 5. **想用案例训练结构感与双盘协同**：依次从命例方法、分主题命例训练进入双人合盘与婚后协同专题。
 
-## 二、基础理解页（8 篇）
+## 二、基础理解页（10 篇）
 
 1. [紫微斗数星曜解析](stars.md) — 十四主星、六吉六煞总览与轻重判断顺序，附十四主星速查互动器
 2. [紫微星系六主星详解](ziwei-star-series.html) — 紫微、天机、太阳、武曲、天同、廉贞逆行安星规律、十二宫庙旺与四化风险对比
 3. [天府星系八主星详解](tianfu-star-series.html) — 寅申对称起天府与顺行八星精解，深入拆解“杀破狼”三方与“府相”印库对轴
-4. [紫微六煞星与空劫详解](sha-stars-analysis.html) — 擎羊、陀罗、火星、铃星、地空、地劫明暗属性、坐守夹宫差异与火贪格化煞制化
-5. [十二宫位详解](palaces.md) — 十二宫位职责定义、身宫定位与三方四正联动速查图
-6. [排盘与安星规则](charting-rules.md) — 农历时辰、真太阳时校核、五行局起大限与命身定盘规则
-7. [辅曜煞曜体系](assistant-stars.md) — 六吉星、六煞星与重要杂曜的主次权重与搭配原则
-8. [四化飞星理论](four-transformations.md) — 十天干化禄、化权、化科、化忌速查表与生年×大限×流年三层叠盘演练
+4. [紫微高频双星同宫精讲](dual-star-combinations.html) — 紫府、紫贪、紫杀、紫破、日月、机巨、武相与廉破矛盾张力、亮陷分化及大限转化
+5. [紫微六吉星与禄存天马详解](lucky-stars-lu-ma.html) — 辅弼昌曲魁钺成对夹宫助局、昌曲化忌文书纠纷、羊陀夹制与真假“禄马交驰”校验
+6. [紫微六煞星与空劫详解](sha-stars-analysis.html) — 擎羊、陀罗、火星、铃星、地空、地劫明暗属性、坐守夹宫差异与火贪格化煞制化
+7. [十二宫位详解](palaces.md) — 十二宫位职责定义、身宫定位与三方四正联动速查图
+8. [排盘与安星规则](charting-rules.md) — 农历时辰、真太阳时校核、五行局起大限与命身定盘规则
+9. [辅曜煞曜体系](assistant-stars.md) — 六吉星、六煞星与重要杂曜的主次权重与搭配原则
+10. [四化飞星理论](four-transformations.md) — 十天干化禄、化权、化科、化忌速查表与生年×大限×流年三层叠盘演练
 
-## 三、结构方法页（7 篇）
+## 三、结构方法页（8 篇）
 
 1. [三方四正与对宫体系](sanfang-sizheng.md) — 从单宫静态描述升级为本宫、对宫、三合四正交互网络
 2. [紫微空宫与借星安宫全解](empty-palace-guide.html) — “只借正星不借辅煞”“七成与四成折扣”“本宫天干飞星”与典型空宫实盘演练
-3. [大限流年总论](dynamic-fortune.md) — 阳男阴女顺逆行大限、流年太岁叠盘与运势转折判定方法
-4. [星曜组合分析](pattern-combinations.md) — 紫府朝垣、府相朝垣、机月同梁、杀破狼、日月并明与羊陀夹忌实盘对照
-5. [高级技法详解](advanced-techniques.md) — 夹宫、暗合、借星与流曜叠加等进阶拆盘技法
-6. [实战分析方法](practical-analysis.md) — 面对一张陌生命盘时的标准读盘步骤与信息筛选框架
-7. [命例分析方法](case-methodology.md) — 建立先定本命底盘、再查三方四正、后入大限流年的规范拆盘顺序
+3. [紫微飞星四化与自化精讲](flying-sihua-self-trans.html) — 生年四化、宫干飞星、离心自化散出与向心自化凝聚、禄随忌走与三层叠盘实盘用法
+4. [大限流年总论](dynamic-fortune.md) — 阳男阴女顺逆行大限、流年太岁叠盘与运势转折判定方法
+5. [星曜组合分析](pattern-combinations.md) — 紫府朝垣、府相朝垣、机月同梁、杀破狼、日月并明与羊陀夹忌实盘对照
+6. [高级技法详解](advanced-techniques.md) — 夹宫、暗合、借星与流曜叠加等进阶拆盘技法
+7. [实战分析方法](practical-analysis.md) — 面对一张陌生命盘时的标准读盘步骤与信息筛选框架
+8. [命例分析方法](case-methodology.md) — 建立先定本命底盘、再查三方四正、后入大限流年的规范拆盘顺序
 
 ## 四、宫位专题页（11 篇）
 
@@ -101,15 +104,16 @@ last_modified_at: 2026-12-08
 
 1. [紫微斗数常见问题](faq.md) — 集中解答排盘、星曜、空宫、四化、合盘与理性学习的高频疑问
 2. [紫微斗数学习中心：星曜、宫位与命例分析](index.md) — 紫微模块学习总览、学术对比与实践入口
-3. [紫微完整索引](complete-index.md) — 本页：全模块 36 篇专题系统导航与按需选篇指南
+3. [紫微完整索引](complete-index.md) — 本页：全模块 39 篇专题系统导航与按需选篇指南
 
 ## 八、按学习痛点与现实需求速选篇目
 
 | 你的当前卡点 / 需求 | 优先直达组合（建议按顺序阅读） | 重点解决什么问题 |
 |:---|:---|:---|
-| **刚排好盘，满屏星曜不知先看哪** | [学习中心](index.md) → [十四主星解析](stars.md) → [紫微星系](ziwei-star-series.html) & [天府星系](tianfu-star-series.html) | 快速认识北斗六星与南斗八星的性格基调、庙旺差异与三方固定关系 |
+| **刚排好盘，满屏星曜不知先看哪** | [学习中心](index.md) → [十四主星解析](stars.md) → [紫微星系](ziwei-star-series.html) & [天府星系](tianfu-star-series.html) → [高频双星同宫](dual-star-combinations.html) | 快速认识北斗六星与南斗八星的性格基调、双星同宫张力与庙旺差异 |
 | **看到本命或夫妻宫是空宫很慌** | [空宫与借星安宫全解](empty-palace-guide.html) → [十二宫位详解](palaces.md) → [三方四正](sanfang-sizheng.md) | 弄清“只借正星不借辅煞”与本宫实星优先级，破除“空宫等于没钱没婚”误解 |
-| **盘里煞星多、化忌或被羊陀夹** | [六煞星与空劫详解](sha-stars-analysis.html) → [四化飞星理论](four-transformations.md) → [格局组合分析](pattern-combinations.md) | 分清坐守、夹宫与会照的区别，看懂火贪格与羊陀夹忌的制化救应路径 |
+| **搞不清六吉、禄马和煞忌谁力更大** | [六吉星与禄存天马](lucky-stars-lu-ma.html) → [六煞星与空劫详解](sha-stars-analysis.html) → [飞星四化与自化](flying-sihua-self-trans.html) | 辨明成对夹宫助局、真假禄马交驰、羊陀夹忌与飞忌追禄自化机制 |
+| **盘里煞星多、化忌或自化反复** | [四化飞星理论](four-transformations.md) → [飞星四化与自化](flying-sihua-self-trans.html) → [格局组合分析](pattern-combinations.md) | 分清坐守、夹宫、离心散出与向心凝聚，看懂火贪格与羊陀夹忌救应路径 |
 | **想看事业财运与资产留存** | [财帛宫](wealth-palace-analysis.md) → [田宅宫](property-palace-analysis.md) → [福德宫](fortune-palace-analysis.md) → [财富命例](wealth-case-studies.md) | 打通“进财（财帛）—花钱心态（福德）—存钱蓄水（田宅）”完整财务链 |
 | **想看感情、婚后磨合与双人合盘** | [夫妻与官禄](marriage-career-palaces.md) → [婚姻命例](marriage-case-studies.md) → [双人合盘](compatibility-analysis.md) → [婚后协同](marital-collaboration-analysis.md) | 避免只看单盘夫妻宫，学会核对双方命宫分工、福德恢复力与大限节奏 |
 | **想梳理健康压力与作息保养边界** | [疾厄宫专题](health-palace-analysis.md) → [健康恢复完整索引](../practice/health-recovery-complete-index.md) → [福德宫](fortune-palace-analysis.md) | 守住“正规医疗与体检永远第一优先”红线，仅作生活节律反思参考 |
@@ -120,10 +124,10 @@ last_modified_at: 2026-12-08
 
 建议顺序：
 
-1. [紫微斗数星曜解析](stars.md)（配合 [紫微星系六主星](ziwei-star-series.html) 与 [天府星系八主星](tianfu-star-series.html)）
+1. [紫微斗数星曜解析](stars.md)（配合 [紫微星系六主星](ziwei-star-series.html)、[天府星系八主星](tianfu-star-series.html) 与 [高频双星同宫精讲](dual-star-combinations.html)）
 2. [十二宫位详解](palaces.md)（配合 [紫微空宫与借星安宫全解](empty-palace-guide.html)）
-3. [排盘与安星规则](charting-rules.md)（配合 [紫微六煞星与空劫详解](sha-stars-analysis.html)）
-4. [三方四正与对宫体系](sanfang-sizheng.md) & [四化飞星理论](four-transformations.md)
+3. [排盘与安星规则](charting-rules.md)（配合 [六吉星与禄存天马](lucky-stars-lu-ma.html) 及 [六煞星与空劫详解](sha-stars-analysis.html)）
+4. [三方四正与对宫体系](sanfang-sizheng.md) → [四化飞星理论](four-transformations.md) → [飞星四化与自化精讲](flying-sihua-self-trans.html)
 5. [命例分析方法](case-methodology.md)
 6. [紫微斗数常见问题](faq.md)
 

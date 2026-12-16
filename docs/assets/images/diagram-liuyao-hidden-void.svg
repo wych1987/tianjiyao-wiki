@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="六爻用神是否上卦与伏神五条引拔条件、旬空真假与月破日合解破及静爻日冲暗动日破判定决策图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">六爻旬空、月破、暗动与伏神引拔判定决策图</text>
+
+    <!-- Decision 1 -->
+    <rect x="24" y="44" width="218" height="54" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.8"/>
+    <text x="133" y="66" font-size="13.5" font-weight="700" fill="#400101">1. 用神上卦了吗？</text>
+    <text x="133" y="85" font-size="10.5" fill="#8e5b2f">查主卦六爻是否现出目标六亲</text>
+
+    <!-- Arrow Decision 1 -> Decision 2 (Yes) -->
+    <line x1="242" y1="71" x2="276" y2="71" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="259" y="63" font-size="10.5" font-weight="700" fill="#8e5b2f">是</text>
+
+    <!-- Decision 2 -->
+    <rect x="280" y="44" width="236" height="54" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.8"/>
+    <text x="398" y="66" font-size="13.5" font-weight="700" fill="#400101">2. 临月破或旬空吗？</text>
+    <text x="398" y="85" font-size="10.5" fill="#8e5b2f">核对月建相冲（破）及本旬空亡</text>
+
+    <!-- Arrow Decision 2 -> Decision 3 -->
+    <line x1="516" y1="71" x2="554" y2="71" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="535" y="63" font-size="10" font-weight="700" fill="#8e5b2f">续查</text>
+
+    <!-- Decision 3 -->
+    <rect x="558" y="44" width="218" height="54" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.8"/>
+    <text x="667" y="66" font-size="13.5" font-weight="700" fill="#400101">3. 静爻遇日冲吗？</text>
+    <text x="667" y="85" font-size="10" fill="#8e5b2f">仅限静爻（动爻逢冲论散脱）</text>
+
+    <!-- Down Arrow 1: Not present -> Hidden Spirit -->
+    <line x1="133" y1="98" x2="133" y2="129" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+    <rect x="93" y="102" width="80" height="16" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1"/>
+    <text x="133" y="114" font-size="10" font-weight="700" fill="#a64141">否 · 用神不现</text>
+
+    <!-- Column 1: Hidden Spirit & 5 Conditions -->
+    <rect x="24" y="132" width="234" height="270" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="141" y="153" font-size="13.5" font-weight="700" fill="#400101">本宫首卦寻「伏神」</text>
+    <text x="141" y="170" font-size="10" fill="#8e5b2f">取八宫纯卦同位爻 · 原爻称「飞神」</text>
+    <line x1="36" y1="179" x2="246" y2="179" stroke="#d9c9af" stroke-width="1"/>
+    <text x="141" y="196" font-size="11.5" font-weight="700" fill="#a64141">五条引拔有用条件（满足方出）</text>
+
+    <rect x="34" y="205" width="214" height="24" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="141" y="221" font-size="10.5" fill="#400101">① 得月建生扶或临月令旺相</text>
+
+    <rect x="34" y="233" width="214" height="24" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="141" y="249" font-size="10.5" fill="#400101">② 得日辰生扶比助（或冲出）</text>
+
+    <rect x="34" y="261" width="214" height="24" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="141" y="277" font-size="10.5" fill="#400101">③ 飞神生伏神（飞来生伏得长生）</text>
+
+    <rect x="34" y="289" width="214" height="24" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="141" y="305" font-size="10.5" fill="#400101">④ 卦中动爻生扶引拔伏神</text>
+
+    <rect x="34" y="317" width="214" height="24" rx="5" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="141" y="333" font-size="10.5" fill="#400101">⑤ 飞神空破墓绝受克（伏旺易出）</text>
+
+    <rect x="34" y="348" width="214" height="44" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="141" y="366" font-size="10.5" font-weight="700" fill="#a64141">反例：伏神死绝或被飞神克制</text>
+    <text x="141" y="383" font-size="10" fill="#400101">又无日月动爻救应 → 伏藏难出</text>
+
+    <!-- Down Arrow 2: Void / Broken -->
+    <line x1="398" y1="98" x2="398" y2="129" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+    <rect x="353" y="102" width="90" height="16" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1"/>
+    <text x="398" y="114" font-size="10" font-weight="700" fill="#a64141">是 · 临空或破</text>
+
+    <!-- Column 2: True/False Void + Month Broken -->
+    <!-- Top Subcard: Void -->
+    <rect x="272" y="132" width="256" height="134" rx="12" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="400" y="152" font-size="13" font-weight="700" fill="#400101">旬空判定：区分「假空」与「真空」</text>
+    <line x1="284" y1="160" x2="516" y2="160" stroke="#d9c9af" stroke-width="1"/>
+
+    <rect x="282" y="167" width="236" height="44" rx="6" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="400" y="183" font-size="11" font-weight="700" fill="#8e5b2f">假空（有气待用）：旺相 / 动爻 / 动化空 / 日扶</text>
+    <text x="400" y="201" font-size="10" fill="#400101">→ 待出空填实或逢日冲（冲空起用）之期兑现</text>
+
+    <rect x="282" y="216" width="236" height="42" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1"/>
+    <text x="400" y="232" font-size="11" font-weight="700" fill="#a64141">真空（无力难成）：月破之空 / 休囚死绝静空</text>
+    <text x="400" y="249" font-size="10" fill="#400101">→ 伏克、绝地逢空，纵出空亦难成实效</text>
+
+    <!-- Bottom Subcard: Month Broken -->
+    <rect x="272" y="274" width="256" height="128" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="400" y="294" font-size="13" font-weight="700" fill="#a64141">月破判定：月建相冲与「解破」之道</text>
+    <line x1="284" y1="302" x2="516" y2="302" stroke="#d9c9af" stroke-width="1"/>
+    <text x="400" y="320" font-size="10.5" fill="#400101">• 常规论：根基受损、外部大环境不支持</text>
+    <text x="400" y="339" font-size="11" font-weight="700" fill="#8e5b2f">解破条件（破而后立 · 逢救转实）：</text>
+    <text x="400" y="357" font-size="10.5" fill="#400101">① <tspan font-weight="700">日合解破</tspan>（日辰合住破爻，逢合不散）</text>
+    <text x="400" y="375" font-size="10.5" fill="#400101">② 临日辰或得日建、动爻生扶（须旺动）</text>
+    <text x="400" y="392" font-size="10" fill="#8e5b2f">③ 逢值之月出破填实，方主事转机</text>
+
+    <!-- Down Arrow 3: Static Clash -->
+    <line x1="667" y1="98" x2="667" y2="129" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="617" y="102" width="100" height="16" rx="6" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="667" y="114" font-size="10" font-weight="700" fill="#400101">是 · 静爻被日冲</text>
+
+    <!-- Column 3: Secret Movement vs Day Broken -->
+    <rect x="542" y="132" width="234" height="108" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.6"/>
+    <text x="659" y="154" font-size="13" font-weight="700" fill="#8e5b2f">旺相静爻 ＋ 日冲 ＝ 暗动</text>
+    <line x1="554" y1="162" x2="764" y2="162" stroke="#d9c9af" stroke-width="1"/>
+    <text x="659" y="180" font-size="10.5" fill="#400101">• 判定：得月建旺相（或有气扶）</text>
+    <text x="659" y="198" font-size="10.5" fill="#400101">• 效力：如明动，可主动生克他爻</text>
+    <text x="659" y="216" font-size="10.5" fill="#400101">• 象意：暗中推进 · 待逢合之日应事</text>
+    <text x="659" y="232" font-size="9.5" fill="#8e5b2f">（若旬空旺相遇日冲，亦主冲实可用）</text>
+
+    <rect x="542" y="248" width="234" height="100" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <text x="659" y="270" font-size="13" font-weight="700" fill="#a64141">休囚静爻 ＋ 日冲 ＝ 日破</text>
+    <line x1="554" y1="278" x2="764" y2="278" stroke="#d9c9af" stroke-width="1"/>
+    <text x="659" y="296" font-size="10.5" fill="#400101">• 判定：失令休囚死绝，无生扶</text>
+    <text x="659" y="314" font-size="10.5" fill="#400101">• 效力：如朽木逢斧，愈冲愈散</text>
+    <text x="659" y="332" font-size="10.5" fill="#400101">• 象意：眼前反复卡顿 · 临时生变</text>
+
+    <rect x="542" y="356" width="234" height="46" rx="10" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.3"/>
+    <text x="659" y="375" font-size="10.5" font-weight="700" fill="#400101">否（无日冲）：静爻守位待时</text>
+    <text x="659" y="392" font-size="10" fill="#8e5b2f">只受日月与动爻作用，不主动生克旁爻</text>
+  </g>
+</svg>

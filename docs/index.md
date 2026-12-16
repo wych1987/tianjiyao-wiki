@@ -3,7 +3,7 @@ layout: default
 layout_mode: home
 title: 天机爻Wiki - 传统命理学知识库
 seo_title: 八字、紫微、周易与 AI 命理知识库
-description: 【天机爻 Wiki 知识库速查】系统整理八字命理、紫微斗数、周易六爻、阴阳五行、实践决策与 AI 命理知识工程（172 篇专题），附六大模块与工具对照表。
+description: 【天机爻 Wiki 知识库速查】系统整理八字命理、紫微斗数、周易六爻、阴阳五行、实践决策与 AI 命理知识工程（182 篇专题），附六大模块与工具对照表。
 keywords:
   - 天机爻
   - 八字命理教程
@@ -19,12 +19,12 @@ faqs:
     answer: 三大体系各有核心分工：八字命理侧重出生时间构成的干支五行结构、十神配置与十年大运节律，适合看长期赛道与行运节奏；紫微斗数以十四主星、十二宫位与四化飞星细致刻画人格特质与各领域联动；周易六爻则针对具体单一事件起卦，擅长看眼前事态成败、对方态度与近期应期节点。
   - question: 天机爻 Wiki 知识库与天机爻主站工具分别承担什么功能？
     answer: 天机爻 Wiki 专注体系化的原理讲解、典籍脉络、术语速查表、案例复盘与理性边界规范；天机爻主站（tianjiyao.com）则提供生辰八字排盘、紫微斗数排盘、AI 六爻起卦、命理合盘与 64 卦全查等在线工具，建议先用主站排盘工具获得准确结构，再回到 Wiki 对照方法深读。
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-16
 ---
 
 # 八字、紫微、周易与 AI 命理知识库
 
-欢迎来到 **天机爻 Wiki**。本站由天机爻 Wiki 编辑部持续维护，面向中文学习者系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论与 AI 命理知识工程内容（全站共 174 篇系统化知识页）。
+欢迎来到 **天机爻 Wiki**。本站由天机爻 Wiki 编辑部持续维护，面向中文学习者系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论与 AI 命理知识工程内容（全站共 184 篇系统化知识页）。
 
 - **天机爻 Wiki**：专注典籍脉络、推演方法、专题对照与理性边界
 - **天机爻主站**：[天机爻主站](https://tianjiyao.com/zh) 专注在线排盘、六十四卦速查与工具化交互
@@ -34,29 +34,29 @@ last_modified_at: 2026-12-15
 
 {% include widgets/system-router.html %}
 
-## 📚 六大知识模块（172 篇体系化内容）
+## 📚 六大知识模块（182 篇体系化内容）
 
 | 知识模块 | 篇数 | 核心覆盖内容 | 适用场景与主站配套入口 |
 |:---|:---:|:---|:---|
-| **[八字命理](bazi/index.md)** | 26 | 四柱排盘、十神组合、用神格局、特殊格局、神煞体系与大运流年 | 长期职业财运、行运节律分析；配套主站[八字排盘](https://tianjiyao.com/zh/bazi) |
-| **[紫微斗数](ziwei/index.md)** | 36 | 十四主星两星系、六煞空劫、十二宫位、空宫借星与四化飞星 | 性格潜质、宫位联动与合盘；配套主站[紫微排盘](https://tianjiyao.com/zh/ziwei) |
-| **[周易六爻](yijing/index.md)** | 29 | 先天/后天八卦、京房八宫 64 卦、高频重点单卦、纳甲装卦与分类占断 | 具体单事吉凶、对方态度与节点推演；配套主站[AI 六爻](https://tianjiyao.com/zh/ai-divination) |
-| **[理论基础](theory/index.md)** | 16 | 阴阳五行、十天干、十二地支合冲刑害、六十甲子与跨体系框架 | 打通八字、紫微、六爻共通的底层干支与象义公理 |
+| **[八字命理](bazi/index.md)** | 29 | 四柱排盘、十神组合、用神调候、四墓库、十二长生、神煞与大运流年 | 长期职业财运、行运节律分析；配套主站[八字排盘](https://tianjiyao.com/zh/bazi) |
+| **[紫微斗数](ziwei/index.md)** | 39 | 十四主星两星系、六吉禄马、六煞空劫、双星同宫、空宫借星与飞星自化 | 性格潜质、宫位联动与合盘；配套主站[紫微排盘](https://tianjiyao.com/zh/ziwei) |
+| **[周易六爻](yijing/index.md)** | 33 | 先天/后天八卦、京房八宫 64 卦、高频重点单卦、纳甲装卦与旬空伏神 | 具体单事吉凶、对方态度与节点推演；配套主站[AI 六爻](https://tianjiyao.com/zh/ai-divination) |
+| **[理论基础](theory/index.md)** | 16 | 阴阳五行、十天干五合四冲、十二地支合冲刑害、六十甲子与调候框定 | 打通八字、紫微、六爻共通的底层干支与象义公理 |
 | **[实践指南](practice/index.md)** | 41 | 婚姻关系、财富事业、压力节律、医学诊疗边界与统一学习地图 | 现实议题交叉决策、术语检索与全站案例库对照 |
 | **[AI 与传统玄学](ai/index.md)** | 24 | 命理知识图谱、提示词工程、RAG 检索与评测基准工程实践 | AI 命理系统构建、规则引擎与大模型协同规范 |
 
 <div class="wiki-module-grid" markdown="1">
 <div class="wiki-module-card" markdown="1">
-  <div class="wiki-module-card__title" markdown="span">[八字命理 · 26 篇](bazi/index.md)</div>
-  <div class="wiki-module-card__summary" markdown="span">从四柱排盘、十神经典组合、神煞辩证到特殊格局与命例训练的完整体系。[入门教程](bazi/introduction.md) · [十神组合](bazi/tengod-combinations.md) · [完整索引](bazi/complete-index.md)</div>
+  <div class="wiki-module-card__title" markdown="span">[八字命理 · 29 篇](bazi/index.md)</div>
+  <div class="wiki-module-card__summary" markdown="span">从四柱排盘、十神组合、四墓库、十二长生到调候用神与大运流年的完整体系。[入门教程](bazi/introduction.md) · [四墓库精讲](bazi/four-tombs-treasury.md) · [完整索引](bazi/complete-index.md)</div>
 </div>
 <div class="wiki-module-card" markdown="1">
-  <div class="wiki-module-card__title" markdown="span">[紫微斗数 · 36 篇](ziwei/index.md)</div>
-  <div class="wiki-module-card__summary" markdown="span">覆盖紫微/天府双星系十四主星、六煞空劫、空宫借星与十二宫位推演框架。[主星交互](ziwei/stars.md) · [空宫借星](ziwei/empty-palace-guide.md) · [完整索引](ziwei/complete-index.md)</div>
+  <div class="wiki-module-card__title" markdown="span">[紫微斗数 · 39 篇](ziwei/index.md)</div>
+  <div class="wiki-module-card__summary" markdown="span">覆盖十四主星双星系、双星同宫、六吉六煞、空宫借星与飞星四化推演。[主星交互](ziwei/stars.md) · [飞星自化](ziwei/flying-sihua-self-trans.md) · [完整索引](ziwei/complete-index.md)</div>
 </div>
 <div class="wiki-module-card" markdown="1">
-  <div class="wiki-module-card__title" markdown="span">[周易八卦与六爻 · 29 篇](yijing/index.md)</div>
-  <div class="wiki-module-card__summary" markdown="span">涵盖先天后天八卦、京房八宫 64 卦、乾坤泰否既未济等精讲与纳甲应期实战。[八宫体系](yijing/eight-palaces-overview.md) · [八卦图解](yijing/bagua.md) · [完整索引](yijing/complete-index.md)</div>
+  <div class="wiki-module-card__title" markdown="span">[周易八卦与六爻 · 33 篇](yijing/index.md)</div>
+  <div class="wiki-module-card__summary" markdown="span">涵盖先天后天八卦、京房八宫、纳甲六亲六兽速排、旬空月破伏神与重点单卦。[纳甲速排器](yijing/najia-system.md) · [旬空伏神](yijing/void-monthbreak-hidden.md) · [完整索引](yijing/complete-index.md)</div>
 </div>
 <div class="wiki-module-card" markdown="1">
   <div class="wiki-module-card__title" markdown="span">[理论基础 · 16 篇](theory/index.md)</div>
@@ -81,7 +81,7 @@ last_modified_at: 2026-12-15
 ## 🛠️ 站内高频速查与交互工具
 
 - [统一学习地图](practice/learning-map.md) · [全站命例库索引](practice/case-library.md) · [命理术语总表](practice/glossary-index.md)
-- **交互速查器**：[十神推算器](bazi/ten-gods.md) · [地支刑冲合害速检器](theory/earthly-branches.md) · [六十甲子查年表](theory/sixty-jiazi.md) · [紫微主星煞星交互卡](ziwei/stars.md) · [三方四正计算器](ziwei/palaces.md) · [十干四化速查](ziwei/four-transformations.md) · [周易六十四卦配对器](yijing/hexagrams.md)
+- **交互速查器**：[十神推算器](bazi/ten-gods.md) · [天干五合与大运顺逆快查器](theory/heavenly-stems.md) · [地支刑冲合害速检器](theory/earthly-branches.md) · [六十甲子查年表](theory/sixty-jiazi.md) · [紫微主星煞星交互卡](ziwei/stars.md) · [三方四正计算器](ziwei/palaces.md) · [十干四化速查](ziwei/four-transformations.md) · [六爻纳甲六亲速排器](yijing/najia-system.md) · [周易六十四卦配对器](yijing/hexagrams.md)
 
 ## 🌟 天机爻主站在线工具矩阵
 

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="紫微斗数生年四化静态坐标、宫干飞星禄照忌冲及离心自化与向心自化流转图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">紫微宫干飞星四化、向心自化与离心自化流转图</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">先定生年四化静态坐标 → 再追踪宫干飞星禄照忌冲 → 终以离心/向心自化辨气机聚散应期</text>
+
+    <!-- Column 1: Birth-Year Four Transformations (Static Coordinates) -->
+    <rect x="24" y="60" width="224" height="308" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="86" y="70" width="100" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="136" y="84" font-size="10.5" font-weight="700" fill="#fffdf9">第一柱 · 静态坐标</text>
+    <text x="136" y="109" font-size="14" font-weight="700" fill="#400101">生年四化（先天定体）</text>
+
+    <rect x="38" y="120" width="196" height="42" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="136" y="138" font-size="11.5" font-weight="700" fill="#400101">以出生年天干起四化</text>
+    <text x="136" y="154" font-size="10" fill="#8e5b2f">终身固定坐标 · 显先天格局落点</text>
+
+    <line x1="136" y1="162" x2="136" y2="178" stroke="#8e5b2f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="42" y="182" width="188" height="28" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="136" y="200" font-size="11" fill="#400101"><tspan font-weight="700" fill="#8e5b2f">生年禄</tspan> · 天生缘分与福泽所聚</text>
+
+    <rect x="42" y="216" width="188" height="28" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="136" y="234" font-size="11" fill="#400101"><tspan font-weight="700" fill="#400101">生年权</tspan> · 先天掌控欲与担当</text>
+
+    <rect x="42" y="250" width="188" height="28" rx="6" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="136" y="268" font-size="11" fill="#400101"><tspan font-weight="700" fill="#400101">生年科</tspan> · 声望贵人与化解之力</text>
+
+    <rect x="42" y="284" width="188" height="28" rx="6" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="136" y="302" font-size="11" fill="#400101"><tspan font-weight="700" fill="#a64141">生年忌</tspan> · 先天执念与压力课题</text>
+
+    <text x="136" y="334" font-size="10.5" font-weight="700" fill="#8e5b2f">定「我在哪里有资源/欠缺」</text>
+    <text x="136" y="352" font-size="10" fill="#400101">静态底盘未动，待宫干飞星引动</text>
+
+    <!-- Arrow Col 1 -> Col 2 -->
+    <line x1="250" y1="214" x2="268" y2="214" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Column 2: Palace-Stem Flying Stars -->
+    <rect x="272" y="60" width="256" height="308" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="350" y="70" width="100" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="400" y="84" font-size="10.5" font-weight="700" fill="#fffdf9">第二柱 · 宫位互动</text>
+    <text x="400" y="109" font-size="14" font-weight="700" fill="#400101">宫干飞星（体用流转）</text>
+
+    <rect x="336" y="120" width="128" height="42" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.6"/>
+    <text x="400" y="138" font-size="12" font-weight="700" fill="#400101">发射宫：命宫</text>
+    <text x="400" y="154" font-size="10" fill="#8e5b2f">以命宫天干发射四化</text>
+
+    <!-- Diverging arrows -->
+    <path d="M 372 162 L 340 188" fill="none" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <path d="M 428 162 L 460 188" fill="none" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+    <rect x="284" y="192" width="110" height="68" rx="8" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="339" y="211" font-size="11.5" font-weight="700" fill="#8e5b2f">飞禄 → 财帛宫</text>
+    <text x="339" y="229" font-size="10" fill="#400101">本宫得禄滋润</text>
+    <text x="339" y="246" font-size="10.5" font-weight="700" fill="#8e5b2f">照福德成「禄照」</text>
+
+    <rect x="406" y="192" width="110" height="68" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="461" y="211" font-size="11.5" font-weight="700" fill="#a64141">飞忌 → 夫妻宫</text>
+    <text x="461" y="229" font-size="10" fill="#400101">直冲夫官对线</text>
+    <text x="461" y="246" font-size="10.5" font-weight="700" fill="#a64141">冲官禄成「忌冲」</text>
+
+    <rect x="284" y="272" width="232" height="62" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="290" font-size="11.5" font-weight="700" fill="#400101">「忌冲」vs「禄照」核心辨析</text>
+    <text x="400" y="308" font-size="10" fill="#8e5b2f">禄入/禄照：顺遂增益，资源朝该轴汇入</text>
+    <text x="400" y="324" font-size="10" fill="#a64141">忌冲对宫：冲射最烈，主变动折损与波折</text>
+
+    <text x="400" y="354" font-size="10" fill="#400101">注：遇空宫须依「本宫天干」起飞星</text>
+
+    <!-- Arrow Col 2 -> Col 3 -->
+    <line x1="530" y1="214" x2="548" y2="214" stroke="#a64141" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+    <!-- Column 3: Self-Transformations Comparison -->
+    <rect x="552" y="60" width="224" height="308" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="614" y="70" width="100" height="20" rx="10" fill="#a64141"/>
+    <text x="664" y="84" font-size="10.5" font-weight="700" fill="#fffdf9">第三柱 · 聚散双向</text>
+    <text x="664" y="109" font-size="14" font-weight="700" fill="#a64141">自化双向流转对比</text>
+
+    <!-- Centrifugal Self-Transformation -->
+    <rect x="564" y="120" width="200" height="104" rx="8" fill="#fffdf9" stroke="#a64141" stroke-width="1.4"/>
+    <text x="664" y="138" font-size="12" font-weight="700" fill="#a64141">离心自化（向外流出消散）</text>
+    <!-- Mini outward schematic -->
+    <rect x="584" y="147" width="66" height="22" rx="4" fill="#fdeceb" stroke="#a64141" stroke-width="1"/>
+    <text x="617" y="162" font-size="10" font-weight="700" fill="#400101">本宫星</text>
+    <line x1="652" y1="158" x2="688" y2="158" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+    <text x="720" y="162" font-size="10" font-weight="700" fill="#a64141">散出宫外</text>
+
+    <text x="664" y="185" font-size="10" fill="#400101">本宫干引化本宫内星曜</text>
+    <text x="664" y="201" font-size="10" fill="#400101">能量主动外泄，难持久守成</text>
+    <text x="664" y="216" font-size="9.5" fill="#8e5b2f">如自化禄易随得随散 · 忌主自损</text>
+
+    <!-- Centripetal Self-Transformation -->
+    <rect x="564" y="234" width="200" height="104" rx="8" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="664" y="252" font-size="12" font-weight="700" fill="#400101">向心自化（对宫聚回触发）</text>
+    <!-- Mini inward schematic -->
+    <rect x="584" y="261" width="62" height="22" rx="4" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="615" y="276" font-size="10" fill="#400101">对宫星</text>
+    <line x1="648" y1="272" x2="682" y2="272" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <rect x="686" y="261" width="58" height="22" rx="4" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.3"/>
+    <text x="715" y="276" font-size="10" font-weight="700" fill="#8e5b2f">回聚本宫</text>
+
+    <text x="664" y="299" font-size="10" fill="#400101">本宫干引化对宫（180°）星曜</text>
+    <text x="664" y="315" font-size="10" fill="#400101">借对宫能量回流聚向本宫触发</text>
+    <text x="664" y="330" font-size="9.5" fill="#8e5b2f">主借力回流、逢对宫引动显象</text>
+
+    <text x="664" y="356" font-size="10" font-weight="700" fill="#a64141">离心散 · 向心聚（逢大限流年触发）</text>
+
+    <!-- Bottom Summary Bar -->
+    <rect x="24" y="378" width="752" height="28" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="396" font-size="11" font-weight="700" fill="#400101">断盘法则：生年四化定「先天体」，宫干飞星看「人际因果忌冲禄照」，离心向心自化辨「宫内能量聚散」</text>
+  </g>
+</svg>

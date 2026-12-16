@@ -97,6 +97,11 @@ modules:
             url: /bazi/case-methodology.html
             level: 方法
             read_time: 10
+          - path: bazi/twelve-life-stages.md
+            title: 十二长生与藏干司令
+            url: /bazi/twelve-life-stages.html
+            level: 方法
+            read_time: 12
       - label: 专题应用
         items:
           - path: bazi/wealth-career-analysis.md
@@ -132,6 +137,16 @@ modules:
           - path: bazi/special-patterns-guide.md
             title: 八字特殊格局全解
             url: /bazi/special-patterns-guide.html
+            level: 专题
+            read_time: 14
+          - path: bazi/four-tombs-treasury.md
+            title: 八字四墓库精讲
+            url: /bazi/four-tombs-treasury.html
+            level: 专题
+            read_time: 12
+          - path: bazi/ten-stems-climate-guide.md
+            title: 十天干调候与喜忌
+            url: /bazi/ten-stems-climate-guide.html
             level: 专题
             read_time: 14
       - label: 命例训练
@@ -273,6 +288,21 @@ modules:
             url: /ziwei/empty-palace-guide.html
             level: 专题
             read_time: 12
+          - path: ziwei/flying-sihua-self-trans.md
+            title: 紫微飞星四化与自化
+            url: /ziwei/flying-sihua-self-trans.html
+            level: 专题
+            read_time: 14
+          - path: ziwei/lucky-stars-lu-ma.md
+            title: 紫微六吉星与禄存天马
+            url: /ziwei/lucky-stars-lu-ma.html
+            level: 专题
+            read_time: 13
+          - path: ziwei/dual-star-combinations.md
+            title: 紫微高频双星同宫精讲
+            url: /ziwei/dual-star-combinations.html
+            level: 专题
+            read_time: 14
       - label: 十二宫位专题
         items:
           - path: ziwei/life-palace-analysis.md
@@ -437,6 +467,11 @@ modules:
             url: /yijing/eight-palaces-overview.html
             level: 方法
             read_time: 14
+          - path: yijing/void-monthbreak-hidden.md
+            title: 六爻旬空月破与伏神飞神
+            url: /yijing/void-monthbreak-hidden.html
+            level: 方法
+            read_time: 14
       - label: 六十四卦重点专篇
         items:
           - path: yijing/qian-kun-hexagrams.md
@@ -459,6 +494,21 @@ modules:
             url: /yijing/tun-meng-jian-hexagrams.html
             level: 专题
             read_time: 13
+          - path: yijing/qian-jin-dayou-hexagrams.md
+            title: 谦卦、晋卦与大有卦精讲
+            url: /yijing/qian-jin-dayou-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/ge-ding-hexagrams.md
+            title: 泽火革与火风鼎精讲
+            url: /yijing/ge-ding-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/sun-yi-feng-hexagrams.md
+            title: 损卦、益卦与丰卦精讲
+            url: /yijing/sun-yi-feng-hexagrams.html
+            level: 专题
+            read_time: 12
       - label: 分类占断
         items:
           - path: yijing/classified-divination.md

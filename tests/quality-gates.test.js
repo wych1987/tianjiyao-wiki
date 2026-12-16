@@ -465,21 +465,10 @@ test('Phase 3 Wave 2 SVGs: 6 diagrams exist, satisfy SVG contracts, and are embe
   );
 });
 
-test('Phase 4 SVGs & Widgets: 6 new diagrams and 2 new widget partials are valid and embedded cleanly', () => {
-  const PHASE4_SVG_EMBEDS = [
-    { svg: 'diagram-earthly-branches.svg', doc: 'theory/earthly-branches.md' },
-    { svg: 'diagram-luck-cycles.svg', doc: 'bazi/luck-cycles.md' },
-    { svg: 'diagram-pattern-judgment.svg', doc: 'bazi/pattern-analysis.md' },
-    { svg: 'diagram-ziwei-chart-anatomy.svg', doc: 'ziwei/index.md' },
-    { svg: 'diagram-ziwei-chart-anatomy.svg', doc: 'ziwei/stars.md' },
-    { svg: 'diagram-divination-methods-tree.svg', doc: 'yijing/divination-methods.md' },
-    { svg: 'diagram-hexagram-evolution.svg', doc: 'yijing/hexagrams.md' },
-    { svg: 'diagram-hexagram-evolution.svg', doc: 'yijing/eight-palaces-overview.md' },
-  ];
-
-  for (const { svg, doc } of PHASE4_SVG_EMBEDS) {
+function assertSvgAndWidgetEmbeds(svgEmbeds, widgetEmbeds, label) {
+  for (const { svg, doc } of svgEmbeds) {
     const svgPath = path.join(DOCS_DIR, 'assets', 'images', svg);
-    assert.equal(fs.existsSync(svgPath), true, `Missing Phase 4 SVG: ${svg}`);
+    assert.equal(fs.existsSync(svgPath), true, `Missing ${label} SVG: ${svg}`);
     const stat = fs.statSync(svgPath);
     assert.ok(stat.size > 0 && stat.size < 15 * 1024, `${svg} must be < 15KB, got ${stat.size} bytes`);
     const svgText = fs.readFileSync(svgPath, 'utf8');
@@ -499,17 +488,53 @@ test('Phase 4 SVGs & Widgets: 6 new diagrams and 2 new widget partials are valid
     assert.ok(embedRe.test(docRaw), `${doc} must embed ${svg} via <figure><img ... loading="lazy" ...><figcaption>...</figcaption></figure>`);
   }
 
-  for (const [docRel, partialName] of [
-    ['theory/earthly-branches.md', 'widgets/branch-relations.html'],
-    ['bazi/ganzhi-relations.md', 'widgets/branch-relations.html'],
-    ['ziwei/stars.md', 'widgets/ziwei-stars.html'],
-    ['ziwei/ziwei-star-series.md', 'widgets/ziwei-stars.html'],
-    ['ziwei/empty-palace-guide.md', 'widgets/ziwei-palaces.html'],
-    ['yijing/eight-palaces-overview.md', 'widgets/hexagram-calc.html'],
-  ]) {
+  for (const [docRel, partialName] of widgetEmbeds) {
     const docRaw = fs.readFileSync(path.join(DOCS_DIR, docRel), 'utf8');
     assert.ok(docRaw.includes(`{% include ${partialName} %}`), `${docRel} must embed {% include ${partialName} %}`);
   }
+}
+
+test('Phase 4 SVGs & Widgets: 6 new diagrams and 2 new widget partials are valid and embedded cleanly', () => {
+  assertSvgAndWidgetEmbeds(
+    [
+      { svg: 'diagram-earthly-branches.svg', doc: 'theory/earthly-branches.md' },
+      { svg: 'diagram-luck-cycles.svg', doc: 'bazi/luck-cycles.md' },
+      { svg: 'diagram-pattern-judgment.svg', doc: 'bazi/pattern-analysis.md' },
+      { svg: 'diagram-ziwei-chart-anatomy.svg', doc: 'ziwei/index.md' },
+      { svg: 'diagram-ziwei-chart-anatomy.svg', doc: 'ziwei/stars.md' },
+      { svg: 'diagram-divination-methods-tree.svg', doc: 'yijing/divination-methods.md' },
+      { svg: 'diagram-hexagram-evolution.svg', doc: 'yijing/hexagrams.md' },
+      { svg: 'diagram-hexagram-evolution.svg', doc: 'yijing/eight-palaces-overview.md' },
+    ],
+    [
+      ['theory/earthly-branches.md', 'widgets/branch-relations.html'],
+      ['bazi/ganzhi-relations.md', 'widgets/branch-relations.html'],
+      ['ziwei/stars.md', 'widgets/ziwei-stars.html'],
+      ['ziwei/ziwei-star-series.md', 'widgets/ziwei-stars.html'],
+      ['ziwei/empty-palace-guide.md', 'widgets/ziwei-palaces.html'],
+      ['yijing/eight-palaces-overview.md', 'widgets/hexagram-calc.html'],
+    ],
+    'Phase 4'
+  );
+});
+
+test('Phase 5 SVGs & Widgets: 5 new diagrams and 2 new widget partials are valid and embedded cleanly', () => {
+  assertSvgAndWidgetEmbeds(
+    [
+      { svg: 'diagram-wuxing-xiangyi.svg', doc: 'theory/wuxing-correspondences.md' },
+      { svg: 'diagram-tiaohou-seasons.svg', doc: 'theory/climate-tiaohou-framework.md' },
+      { svg: 'diagram-stem-combines.svg', doc: 'theory/heavenly-stems.md' },
+      { svg: 'diagram-ziwei-flying-sihua.svg', doc: 'ziwei/flying-sihua-self-trans.md' },
+      { svg: 'diagram-liuyao-hidden-void.svg', doc: 'yijing/void-monthbreak-hidden.md' },
+    ],
+    [
+      ['theory/heavenly-stems.md', 'widgets/stem-luck.html'],
+      ['bazi/luck-cycles.md', 'widgets/stem-luck.html'],
+      ['yijing/najia-system.md', 'widgets/najia-chart.html'],
+      ['yijing/liuyao.md', 'widgets/najia-chart.html'],
+    ],
+    'Phase 5'
+  );
 });
 
 test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metadata, CTR, and YMYL contracts', () => {
@@ -581,7 +606,7 @@ test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metada
   );
 });
 
-test('Phase 3 Wave 3: all 174 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
+test('Phase 3 Wave 3: all 184 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
   const auditMod = require('../tools/audit-seo-ctr.js');
   const DocumentAnalyzer = require('../analyze-docs.js');
   const analyzer = new DocumentAnalyzer(DOCS_DIR);
@@ -594,7 +619,7 @@ test('Phase 3 Wave 3: all 174 docs satisfy whole-site depth, CTR, YMYL, link, an
     })
     .sort();
   const absFiles = relFiles.map((rel) => path.join(DOCS_DIR, rel));
-  assert.equal(absFiles.length, 174, `Expected exactly 174 markdown docs in docs/, got ${absFiles.length}`);
+  assert.equal(absFiles.length, 184, `Expected exactly 184 markdown docs in docs/, got ${absFiles.length}`);
 
   const failures = [];
   const WAVE3_MODULES = new Set(['ai', 'practice', 'yijing']);
@@ -784,8 +809,8 @@ test('Phase 3 Wave 3: all 174 docs satisfy whole-site depth, CTR, YMYL, link, an
   }
 
   const duplicateBottomDocs = structure.duplicateBottomSections;
-  if (analyses.length !== 174) {
-    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 174`);
+  if (analyses.length !== 184) {
+    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 184`);
   }
   if (structure.brokenLinks.length !== 0) {
     failures.push(`DocumentAnalyzer brokenLinks.length === ${structure.brokenLinks.length}`);

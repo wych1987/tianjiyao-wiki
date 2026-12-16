@@ -27,7 +27,7 @@ cta_primary_label: 去查 64 卦
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有问题就直接起卦
 cta_topic: hexagram-index
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 hide_auto_faq: true
 ---
 
@@ -43,9 +43,9 @@ hide_auto_faq: true
 
 <figure><img src="/assets/images/diagram-hexagram-evolution.svg" alt="太极八卦至六十四卦重卦、八宫世应与错综互转换图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：太极八卦演化六十四卦、京房八宫世应与错综互变卦路径</figcaption></figure>
 
-## 🧭 京房八宫与重点单卦精讲专题直达
+## 🧭 京房八宫、高阶断法与重点单卦精讲专题直达
 
-查完 64 卦基本卦名与八宫定位后，如果你想深入研究六十四卦的分宫规律、盛衰转换节点与难局破局心法，可直接进入以下五篇专题深读：
+查完 64 卦基本卦名与八宫定位后，如果你想深入研究六十四卦的分宫规律、盛衰转换节点、转型守盈实盘与旬空月破飞伏神断法，可直接进入以下九篇专题深读：
 
 <div class="wiki-module-grid" markdown="1">
 <div class="wiki-module-card" markdown="1">
@@ -67,6 +67,22 @@ hide_auto_faq: true
 <div class="wiki-module-card" markdown="1">
 <div class="wiki-module-card__title" markdown="span">[屯卦、蒙卦与蹇卦精讲](tun-meng-jian-hexagrams.html)</div>
 <div class="wiki-module-card__summary" markdown="span">对比易经三大坎险难局卦的底层差异，覆盖冷启动破局、跨行求教与遇阻蓄势决策。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[谦卦、晋卦与大有卦精讲](qian-jin-dayou-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">拆解地山谦内高外卑、火地晋游魂互蹇与火天大有归魂守盈法则，附三则实战占断案例。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[泽火革与火风鼎精讲](ge-ding-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">精析革卦“己日乃孚”信用窗口与鼎卦“正位凝命”分工及九四折足风险，配组织转型案例。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[损卦、益卦与丰卦精讲](sun-yi-feng-hexagrams.html)</div>
+<div class="wiki-module-card__summary" markdown="span">对比山泽损减法聚焦、风雷益防剥蚀与雷火丰“日中见斗”盛极预警，附商业经营案例。</div>
+</div>
+<div class="wiki-module-card" markdown="1">
+<div class="wiki-module-card__title" markdown="span">[六爻旬空、月破、暗动与伏神精解](void-monthbreak-hidden.html)</div>
+<div class="wiki-module-card__summary" markdown="span">厘清假空真空、日合解破、暗动与日破分水岭、伏神五条引拔条件及六兽取象实战规则。</div>
 </div>
 </div>
 
@@ -551,8 +567,8 @@ hide_auto_faq: true
 
 掌握了六十四卦的基本结构与象意后，建议结合以下内容深入研习与实践：
 
-- **京房八宫定宫寻世全解**：精读 [京房八宫六十四卦体系全解](./eight-palaces-overview.html) 与 [乾坤/泰否/既济未济/屯蒙蹇五大精讲专题](./qian-kun-hexagrams.html)，掌握单卦深层结构与动变应用。
-- **六爻实战起卦与装卦**：参考 [周易六爻起卦与装卦入门教程](./liuyao.md)，学习如何从铜钱起卦装入天干地支与六神。
+- **京房八宫定宫寻世全解**：精读 [京房八宫六十四卦体系全解](./eight-palaces-overview.html) 与 [乾坤/泰否/既济未济/屯蒙蹇/谦晋大有/革鼎/损益丰重点单卦专题](./qian-jin-dayou-hexagrams.html)，掌握单卦深层结构与动变应用。
+- **六爻实战起卦、纳甲与进阶断法**：参考 [周易六爻起卦与装卦入门教程](./liuyao.md)、[六爻纳甲装卦怎么排](./najia-system.html) 与 [六爻旬空、月破、暗动与伏神精解](./void-monthbreak-hidden.html)，系统打通排盘与实占关键细节。
 - **分类用神与断卦应期**：查阅 [六爻占卜断卦方法全解](./divination-methods.md)，学习世应生克、用神旺衰与事情应验日期判定。
 - **提问心法与规范**：参考 [六爻重复问卦与提问规范](./repeated-divination-guidelines.md)，了解如何收敛提问边界。
 - **跨学科命理对照**：如果希望从生辰长周期看格局走势，可参考 [八字十神格局分析](../bazi/pattern-analysis.md) 与 [紫微斗数十四主星速查](../ziwei/index.md)。

@@ -1769,6 +1769,693 @@
         runBranchAnalysis(false);
     }
 
+    // ------------------------------------------------------------------------
+    // Heavenly Stems Relations & Bazi Luck-Cycle Direction / Start-Age Calculator
+    // ------------------------------------------------------------------------
+
+    var STEM_HE_RULES = [
+        {
+            stems: ['甲', '己'],
+            pairLabel: '甲己合',
+            huaElement: '土',
+            label: '甲己合化土',
+            alias: '中正之合',
+            summary: '阳木甲与阴土己阴阳相合，主讲信重诺、务实协调与中正守成之象。'
+        },
+        {
+            stems: ['乙', '庚'],
+            pairLabel: '乙庚合',
+            huaElement: '金',
+            label: '乙庚合化金',
+            alias: '仁义之合',
+            summary: '阴木乙与阳金庚阴阳相合，刚柔相济，主果决担当、守义重诺与条理裁断。'
+        },
+        {
+            stems: ['丙', '辛'],
+            pairLabel: '丙辛合',
+            huaElement: '水',
+            label: '丙辛合化水',
+            alias: '威制之合',
+            summary: '阳火丙与阴金辛阴阳相合，威严与精致互吸，主威仪法度、公私分明。'
+        },
+        {
+            stems: ['丁', '壬'],
+            pairLabel: '丁壬合',
+            huaElement: '木',
+            label: '丁壬合化木',
+            alias: '淫昵 / 仁寿之合',
+            summary: '阴火丁与阳水壬阴阳相合，情感细腻敏锐，兼主审美悟性与人际共情牵引。'
+        },
+        {
+            stems: ['戊', '癸'],
+            pairLabel: '戊癸合',
+            huaElement: '火',
+            label: '戊癸合化火',
+            alias: '无情 / 老少之合',
+            summary: '阳土戊与阴水癸阴阳相合，多主务实契约、跨龄协作或利益互补结合。'
+        }
+    ];
+
+    var STEM_CHONG_RULES = [
+        {
+            stems: ['甲', '庚'],
+            pairLabel: '甲庚冲',
+            label: '甲庚相冲',
+            action: '庚金克甲木（阳金伐阳木）',
+            mediation: '水',
+            summary: '东方阳木与西方阳金正对相冲，主外部变动、岗位竞争、决断张力或头面筋骨受克；见壬癸亥子水可金水木顺生通关。'
+        },
+        {
+            stems: ['乙', '辛'],
+            pairLabel: '乙辛冲',
+            label: '乙辛相冲',
+            action: '辛金克乙木（阴金剪阴木）',
+            mediation: '水',
+            summary: '东方阴木与西方阴金正对相冲，主细致筹划遇刚性修剪、文书口舌或肝胆筋脉敏弱；见水星可柔化泄金生木。'
+        },
+        {
+            stems: ['丙', '壬'],
+            pairLabel: '丙壬冲',
+            label: '丙壬相冲',
+            action: '壬水克丙火（阳水激阳火）',
+            mediation: '木',
+            summary: '南方阳火与北方阳水正对相冲，既主思路激荡与名位起伏，也需防情绪躁急或奔波损耗；见甲乙寅卯木可水木火顺流通关。'
+        },
+        {
+            stems: ['丁', '癸'],
+            pairLabel: '丁癸冲',
+            label: '丁癸相冲',
+            action: '癸水克丁火（阴水熄阴火）',
+            mediation: '木',
+            summary: '南方阴火与北方阴水正对相冲，主心神细腻而易生暗虑摇摆；得甲乙木印星扶火化水，反能转敏锐为巧思。'
+        }
+    ];
+
+    function findStemRule(rules, sA, sB) {
+        for (var i = 0; i < rules.length; i += 1) {
+            var pair = rules[i].stems;
+            if ((pair[0] === sA && pair[1] === sB) || (pair[0] === sB && pair[1] === sA)) {
+                return rules[i];
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Analyze two Heavenly Stems for Five Combinations (天干五合), Four Clashes (天干四冲),
+     * Five-Element generating/controlling/same-element support, and Yin-Yang contrast.
+     *
+     * @param {string} stemA
+     * @param {string} stemB
+     * @returns {object}
+     */
+    function calcStemRelation(stemA, stemB) {
+        var idxA = typeof stemA === 'string' ? STEMS.indexOf(stemA.trim()) : -1;
+        var idxB = typeof stemB === 'string' ? STEMS.indexOf(stemB.trim()) : -1;
+        if (idxA === -1 || idxB === -1) {
+            return {
+                ok: false,
+                error: '请选择或输入有效的天干（甲乙丙丁戊己庚辛壬癸）'
+            };
+        }
+
+        var sA = STEMS[idxA];
+        var sB = STEMS[idxB];
+        var elemIdxA = Math.floor(idxA / 2);
+        var elemIdxB = Math.floor(idxB / 2);
+        var elementA = ELEMENTS[elemIdxA];
+        var elementB = ELEMENTS[elemIdxB];
+        var polarityA = idxA % 2 === 0 ? '阳' : '阴';
+        var polarityB = idxB % 2 === 0 ? '阳' : '阴';
+        var polarityMatch = polarityA === polarityB;
+
+        var diff = (elemIdxB - elemIdxA + 5) % 5;
+        var elementRelation;
+        var elementAction;
+        if (diff === 0) {
+            elementRelation = '比和';
+            elementAction = sA === sB
+                ? sA + '与' + sB + '同干伏吟，纯' + polarityA + elementA + '比肩同气'
+                : sA + '、' + sB + '同属' + elementA + '行（阴阳异气比助）';
+        } else if (diff === 1) {
+            elementRelation = '相生';
+            elementAction = sA + elementA + '生' + sB + elementB;
+        } else if (diff === 4) {
+            elementRelation = '相生';
+            elementAction = sB + elementB + '生' + sA + elementA;
+        } else if (diff === 2) {
+            elementRelation = '相克';
+            elementAction = sA + elementA + '克' + sB + elementB;
+        } else {
+            elementRelation = '相克';
+            elementAction = sB + elementB + '克' + sA + elementA;
+        }
+
+        var heRule = findStemRule(STEM_HE_RULES, sA, sB);
+        var chongRule = findStemRule(STEM_CHONG_RULES, sA, sB);
+        var aToBSpec = calcTenGod(sA, sB);
+        var bToASpec = calcTenGod(sB, sA);
+
+        var relationType;
+        var summary;
+        var nonTransformNote = '';
+        var advice;
+
+        if (heRule) {
+            relationType = '天干五合';
+            summary = heRule.label + '（' + heRule.alias + '）：化神为「' + heRule.huaElement + '」。' + heRule.summary;
+            nonTransformNote = '合而不化提示：天干「合」与「合化」须严格区分。只有化神「' + heRule.huaElement + '」得月令司令支持、地支见强根引化且无强旺克神破局时，才论真化；若无令无根，则多按「合而不化（合绊或合而有情）」参断，' + sA + elementA + '与' + sB + elementB + '原本五行属性依然存在。';
+            advice = nonTransformNote;
+        } else if (chongRule) {
+            relationType = '天干四冲';
+            summary = chongRule.label + '（' + chongRule.action + '）：' + chongRule.summary;
+            advice = '天干四冲属显性对冲（戊己居中央故无本气天干冲）。实盘中须先辨被冲天干是用神还是忌神，若需缓和冲战，可观察命局或岁运是否见「' + chongRule.mediation + '」行通关疏导。';
+        } else if (elementRelation === '比和') {
+            relationType = '同气比和';
+            summary = elementAction + '：同类帮扶聚气，亦须留意同类叠重时的竞争分夺与固执倾向。';
+            advice = '比和关系重在看原局日主旺衰：身弱得比劫帮身为喜，身旺再见比劫叠透则宜配官杀或食伤疏导。';
+        } else if (elementRelation === '相生') {
+            relationType = '五行相生';
+            summary = elementAction + '：呈顺生流通之势，' + (polarityMatch ? '同性相生偏于直接有力（如偏印/食神之气）。' : '异性相生偏于温润有情（如正印/伤官之气）。');
+            advice = '五行相生亦讲过犹不及：印重反压食伤，食伤泄重反耗日主，需结合全局旺衰与用神喜忌取舍。';
+        } else {
+            relationType = '五行相克';
+            summary = elementAction + '：虽非正对四冲，仍具制化约束之力（' + (polarityMatch ? '同性相克偏刚直，类似七杀制衡' : '异性相克偏温和，类似正官约身') + '）。';
+            advice = '天干相克并非一律论凶，若克去忌神或成「食神制杀」「财印平衡」反成佳构，须结合月令与地支通根判断。';
+        }
+
+        return {
+            ok: true,
+            stemA: sA,
+            stemB: sB,
+            elementA: elementA,
+            elementB: elementB,
+            polarityA: polarityA,
+            polarityB: polarityB,
+            polarityMatch: polarityMatch,
+            polaritySummary: polarityMatch
+                ? '阴阳同性（同为' + polarityA + '干，显性直接）'
+                : '阴阳异性（一阳一阴，交互调和）',
+            relationType: relationType,
+            isCombination: Boolean(heRule),
+            combination: heRule ? {
+                pairLabel: heRule.pairLabel,
+                huaElement: heRule.huaElement,
+                label: heRule.label,
+                alias: heRule.alias,
+                summary: heRule.summary,
+                nonTransformNote: nonTransformNote
+            } : null,
+            isClash: Boolean(chongRule),
+            clash: chongRule ? {
+                pairLabel: chongRule.pairLabel,
+                label: chongRule.label,
+                action: chongRule.action,
+                mediation: chongRule.mediation,
+                summary: chongRule.summary
+            } : null,
+            elementRelation: elementRelation,
+            elementAction: elementAction,
+            aToB: aToBSpec ? aToBSpec.tenGod : '',
+            bToA: bToASpec ? bToASpec.tenGod : '',
+            summary: summary,
+            nonTransformNote: nonTransformNote,
+            advice: advice,
+            error: null
+        };
+    }
+
+    /**
+     * Determine Bazi Major Luck-Cycle (大运) forward/reverse direction from birth year stem and gender.
+     *
+     * @param {string} yearStem
+     * @param {string} gender
+     * @returns {object}
+     */
+    function calcLuckDirection(yearStem, gender) {
+        var cleanStem = typeof yearStem === 'string' ? yearStem.trim() : '';
+        var cleanGender = typeof gender === 'string' ? gender.trim() : '';
+        var sIdx = STEMS.indexOf(cleanStem);
+
+        if (sIdx === -1) {
+            return {
+                ok: false,
+                error: '请选择有效的年柱天干（甲乙丙丁戊己庚辛壬癸）'
+            };
+        }
+        if (cleanGender !== '男' && cleanGender !== '女') {
+            return {
+                ok: false,
+                error: '性别仅支持「男」或「女」'
+            };
+        }
+
+        var polarity = sIdx % 2 === 0 ? '阳' : '阴';
+        var stemElement = ELEMENTS[Math.floor(sIdx / 2)];
+        var isForward = (polarity === '阳' && cleanGender === '男') || (polarity === '阴' && cleanGender === '女');
+        var direction = isForward ? '顺行' : '逆行';
+        var category = polarity + cleanGender;
+
+        return {
+            ok: true,
+            yearStem: cleanStem,
+            stemElement: stemElement,
+            polarity: polarity,
+            gender: cleanGender,
+            category: category,
+            isForward: isForward,
+            direction: direction,
+            mnemonic: '阳男阴女顺行，阴男阳女逆行',
+            solarTermRule: isForward
+                ? '从出生日顺数至下一个「节」（立春、惊蛰、清明、立夏、芒种、小暑、立秋、白露、寒露、立冬、大雪、小寒；非中气）。'
+                : '从出生日逆数至上一个「节」（非中气）。',
+            pillarRule: isForward
+                ? '从月柱干支起，按六十甲子顺序向后顺排十年大运。'
+                : '从月柱干支起，按六十甲子顺序向前逆排十年大运。',
+            error: null
+        };
+    }
+
+    /**
+     * Convert days to nearest solar term ("节") into luck start age using the classical 3 days = 1 year, 1 day = 4 months rule.
+     *
+     * @param {number|string} days
+     * @returns {object}
+     */
+    function convertDaysToLuckStart(days) {
+        var parsed;
+        if (typeof days === 'number') {
+            parsed = days;
+        } else if (typeof days === 'string') {
+            var trimmed = days.trim();
+            parsed = trimmed === '' ? NaN : Number(trimmed);
+        } else {
+            parsed = NaN;
+        }
+
+        if (!Number.isFinite(parsed) || !Number.isInteger(parsed) || parsed < 0 || parsed > 365) {
+            return {
+                ok: false,
+                error: '请输入 0 至 365 之间的整数天数（距最近节令天数，常见为 0–32 天）'
+            };
+        }
+
+        var years = Math.floor(parsed / 3);
+        var remainderDays = parsed % 3;
+        var months = remainderDays * 4;
+
+        return {
+            ok: true,
+            days: parsed,
+            years: years,
+            months: months,
+            remainderDays: remainderDays,
+            formatted: years + ' 岁 ' + months + ' 个月',
+            formula: parsed + ' 天 ÷ 3 = ' + years + ' 岁余 ' + remainderDays + ' 天（' + remainderDays + ' × 4 = ' + months + ' 个月）',
+            note: parsed > 32
+                ? '提示：相邻两个「节」之间通常间隔 29 至 32 天，请核对是否误跨节气或将「中气」计入。'
+                : '按传统「三天折一岁、一天折四个月」换算；若精细到时辰，则 1 个时辰约折 10 天（12 个时辰合 4 个月）。',
+            error: null
+        };
+    }
+
+    var stemsLuckWidgetSeq = 0;
+
+    function createStemsLuckSelect(id, labelText, options, defaultVal, dataAttr) {
+        var field = document.createElement('div');
+        field.className = 'bazi-stems-luck__field';
+
+        var label = document.createElement('label');
+        label.className = 'bazi-stems-luck__field-label';
+        label.setAttribute('for', id);
+        label.textContent = labelText;
+
+        var select = document.createElement('select');
+        select.setAttribute('id', id);
+        select.className = 'bazi-stems-luck__select trigram-calc-select';
+        if (dataAttr) {
+            select.setAttribute(dataAttr, '1');
+        }
+
+        options.forEach(function (optMeta) {
+            var opt = document.createElement('option');
+            opt.value = optMeta.value;
+            opt.textContent = optMeta.label;
+            if (optMeta.value === defaultVal) {
+                opt.selected = true;
+            }
+            select.appendChild(opt);
+        });
+        select.value = defaultVal;
+
+        field.appendChild(label);
+        field.appendChild(select);
+        return { field: field, select: select };
+    }
+
+    function renderStemRelationResult(resultEl, res) {
+        var nodes = [];
+        if (!res || !res.ok) {
+            var errBox = document.createElement('div');
+            errBox.className = 'bazi-stems-luck__error';
+            errBox.setAttribute('role', 'alert');
+            errBox.textContent = (res && res.error) ? res.error : '请选择有效天干。';
+            nodes.push(errBox);
+            resultEl.replaceChildren.apply(resultEl, nodes);
+            return;
+        }
+
+        var badge = document.createElement('div');
+        badge.className = 'bazi-stems-luck__badge';
+        if (res.isCombination) {
+            badge.classList.add('is-combination');
+            badge.textContent = res.relationType + ' · ' + res.combination.label + '（' + res.combination.alias + '）';
+        } else if (res.isClash) {
+            badge.classList.add('is-clash');
+            badge.textContent = res.relationType + ' · ' + res.clash.label;
+        } else {
+            badge.textContent = res.relationType + ' · ' + res.elementRelation;
+        }
+        nodes.push(badge);
+
+        var compareRow = document.createElement('div');
+        compareRow.className = 'bazi-stems-luck__compare';
+        compareRow.textContent =
+            res.stemA + '（' + res.polarityA + res.elementA + '） × ' +
+            res.stemB + '（' + res.polarityB + res.elementB + '） · ' +
+            res.elementAction + ' · ' + res.polaritySummary;
+        nodes.push(compareRow);
+
+        var tenGodRow = document.createElement('div');
+        tenGodRow.className = 'bazi-stems-luck__tengod-hint';
+        tenGodRow.textContent =
+            '互为十神视角：以 ' + res.stemA + ' 为日主则 ' + res.stemB + ' 为「' + res.aToB + '」；' +
+            '以 ' + res.stemB + ' 为日主则 ' + res.stemA + ' 为「' + res.bToA + '」。';
+        nodes.push(tenGodRow);
+
+        var summaryEl = document.createElement('p');
+        summaryEl.className = 'bazi-stems-luck__summary';
+        summaryEl.textContent = res.summary;
+        nodes.push(summaryEl);
+
+        var noteEl = document.createElement('div');
+        noteEl.className = 'bazi-stems-luck__note';
+        noteEl.setAttribute('role', 'note');
+        noteEl.textContent = res.advice;
+        nodes.push(noteEl);
+
+        resultEl.replaceChildren.apply(resultEl, nodes);
+    }
+
+    function renderLuckDirectionResult(resultEl, dirRes, ageRes) {
+        var nodes = [];
+        if (!dirRes || !dirRes.ok) {
+            var dirErr = document.createElement('div');
+            dirErr.className = 'bazi-stems-luck__error';
+            dirErr.setAttribute('role', 'alert');
+            dirErr.textContent = (dirRes && dirRes.error) ? dirRes.error : '请检查年干与性别输入。';
+            nodes.push(dirErr);
+            resultEl.replaceChildren.apply(resultEl, nodes);
+            return;
+        }
+
+        var badge = document.createElement('div');
+        badge.className = 'bazi-stems-luck__badge ' + (dirRes.isForward ? 'is-forward' : 'is-reverse');
+        badge.textContent = dirRes.yearStem + '年（' + dirRes.polarity + dirRes.stemElement + '）· ' + dirRes.category + ' · 大运' + dirRes.direction;
+        nodes.push(badge);
+
+        var ruleLine = document.createElement('div');
+        ruleLine.className = 'bazi-stems-luck__compare';
+        ruleLine.textContent = '总诀：' + dirRes.mnemonic + ' → ' + dirRes.pillarRule;
+        nodes.push(ruleLine);
+
+        var termLine = document.createElement('p');
+        termLine.className = 'bazi-stems-luck__summary';
+        termLine.textContent = '数节令方法：' + dirRes.solarTermRule;
+        nodes.push(termLine);
+
+        if (!ageRes || !ageRes.ok) {
+            var ageErr = document.createElement('div');
+            ageErr.className = 'bazi-stems-luck__error';
+            ageErr.setAttribute('role', 'alert');
+            ageErr.textContent = (ageRes && ageRes.error) ? ageRes.error : '请输入有效的距节令天数。';
+            nodes.push(ageErr);
+        } else {
+            var ageCard = document.createElement('div');
+            ageCard.className = 'bazi-stems-luck__age-card';
+
+            var ageMain = document.createElement('div');
+            ageMain.className = 'bazi-stems-luck__age-main';
+            ageMain.textContent = '推算起运岁数：约 ' + ageRes.formatted + '起运';
+
+            var ageFormula = document.createElement('div');
+            ageFormula.className = 'bazi-stems-luck__age-formula';
+            ageFormula.textContent = '折算公式：' + ageRes.formula;
+
+            var ageNote = document.createElement('div');
+            ageNote.className = 'bazi-stems-luck__note';
+            ageNote.setAttribute('role', 'note');
+            ageNote.textContent = ageRes.note;
+
+            ageCard.appendChild(ageMain);
+            ageCard.appendChild(ageFormula);
+            ageCard.appendChild(ageNote);
+            nodes.push(ageCard);
+        }
+
+        resultEl.replaceChildren.apply(resultEl, nodes);
+    }
+
+    function initStemsLuckWidget(widget) {
+        if (!widget || widget.getAttribute('data-initialized') === 'true') return;
+        widget.setAttribute('data-initialized', 'true');
+        stemsLuckWidgetSeq += 1;
+
+        var uid = 'stems-luck-' + stemsLuckWidgetSeq;
+        var baseUrl = widget.getAttribute('data-base-url') || '/';
+
+        var titleEl = document.createElement('div');
+        titleEl.className = 'trigram-calc-widget__title';
+        titleEl.textContent = '✨ 天干五合四冲与大运起运推演器';
+
+        var descEl = document.createElement('p');
+        descEl.className = 'trigram-calc-widget__desc';
+        descEl.textContent = '上栏对照天干五合（化神与合而不化）、四冲及五行阴阳生克；下栏按出生年干、性别与距节令天数推算大运顺逆与三天折一岁起运年龄。';
+
+        var stemOptions = STEMS.map(function (s) {
+            return { value: s, label: s + '（' + stemSubLabel(s) + '）' };
+        });
+
+        // Section 1: Heavenly Stems Combination / Clash / Five Elements
+        var stemSection = document.createElement('section');
+        stemSection.className = 'bazi-stems-luck__section';
+        var stemHeading = document.createElement('div');
+        stemHeading.className = 'bazi-stems-luck__section-title';
+        stemHeading.textContent = '一、天干五合 · 四冲 · 生克阴阳对照';
+        stemSection.appendChild(stemHeading);
+
+        var presetsRow = document.createElement('div');
+        presetsRow.className = 'bazi-stems-luck__presets';
+        [
+            { a: '甲', b: '己', label: '甲己合土' },
+            { a: '乙', b: '庚', label: '乙庚合金' },
+            { a: '丙', b: '辛', label: '丙辛合水' },
+            { a: '丁', b: '壬', label: '丁壬合木' },
+            { a: '戊', b: '癸', label: '戊癸合火' },
+            { a: '甲', b: '庚', label: '甲庚相冲' },
+            { a: '丙', b: '壬', label: '丙壬相冲' }
+        ].forEach(function (preset) {
+            var pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.className = 'bazi-stems-luck__preset';
+            pBtn.setAttribute('data-stems-preset', preset.a + preset.b);
+            pBtn.textContent = preset.label;
+            pBtn.addEventListener('click', function () {
+                stemACtrl.select.value = preset.a;
+                stemBCtrl.select.value = preset.b;
+                updateStemResult(true);
+            });
+            presetsRow.appendChild(pBtn);
+        });
+        stemSection.appendChild(presetsRow);
+
+        var stemGrid = document.createElement('div');
+        stemGrid.className = 'bazi-stems-luck__grid';
+        var stemACtrl = createStemsLuckSelect(uid + '-stem-a', '第一位天干', stemOptions, '甲', 'data-stems-a');
+        var stemBCtrl = createStemsLuckSelect(uid + '-stem-b', '第二位天干', stemOptions, '己', 'data-stems-b');
+        stemGrid.appendChild(stemACtrl.field);
+        stemGrid.appendChild(stemBCtrl.field);
+        stemSection.appendChild(stemGrid);
+
+        var stemResultEl = document.createElement('div');
+        stemResultEl.className = 'bazi-stems-luck__result trigram-calc-result';
+        stemResultEl.setAttribute('aria-live', 'polite');
+        stemSection.appendChild(stemResultEl);
+
+        // Section 2: Luck Cycle Direction & Start Age
+        var luckSection = document.createElement('section');
+        luckSection.className = 'bazi-stems-luck__section';
+        var luckHeading = document.createElement('div');
+        luckHeading.className = 'bazi-stems-luck__section-title';
+        luckHeading.textContent = '二、大运顺逆（阳男阴女顺行）与起运岁数折算';
+        luckSection.appendChild(luckHeading);
+
+        var luckGrid = document.createElement('div');
+        luckGrid.className = 'bazi-stems-luck__grid bazi-stems-luck__grid--luck';
+
+        var yearStemCtrl = createStemsLuckSelect(uid + '-year-stem', '出生年干（年柱天干）', stemOptions, '壬', 'data-luck-year-stem');
+        luckGrid.appendChild(yearStemCtrl.field);
+
+        var genderState = '男';
+        var genderField = document.createElement('div');
+        genderField.className = 'bazi-stems-luck__field';
+        var genderLabel = document.createElement('div');
+        genderLabel.className = 'bazi-stems-luck__field-label';
+        genderLabel.textContent = '命主性别';
+        genderField.appendChild(genderLabel);
+
+        var genderGroup = document.createElement('div');
+        genderGroup.className = 'bazi-stems-luck__pills';
+        genderGroup.setAttribute('role', 'radiogroup');
+        genderGroup.setAttribute('aria-label', '命主性别');
+        var genderButtons = [];
+        ['男', '女'].forEach(function (g, gIdx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'bazi-stems-luck__pill';
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('data-luck-gender', g);
+            btn.textContent = g + '命';
+            setRadioButtonState(btn, g === genderState);
+
+            btn.addEventListener('click', function () {
+                selectGender(g, null, true);
+            });
+            btn.addEventListener('keydown', function (event) {
+                var key = event && event.key;
+                var nextIdx = -1;
+                if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowUp') {
+                    nextIdx = gIdx === 0 ? 1 : 0;
+                } else if (key === 'Home') {
+                    nextIdx = 0;
+                } else if (key === 'End') {
+                    nextIdx = 1;
+                } else {
+                    return;
+                }
+                if (typeof event.preventDefault === 'function') {
+                    event.preventDefault();
+                }
+                var nextGender = nextIdx === 0 ? '男' : '女';
+                selectGender(nextGender, genderButtons[nextIdx], true);
+            });
+
+            genderButtons.push(btn);
+            genderGroup.appendChild(btn);
+        });
+        genderField.appendChild(genderGroup);
+        luckGrid.appendChild(genderField);
+
+        var daysField = document.createElement('div');
+        daysField.className = 'bazi-stems-luck__field';
+        var daysLabel = document.createElement('label');
+        daysLabel.className = 'bazi-stems-luck__field-label';
+        daysLabel.setAttribute('for', uid + '-days');
+        daysLabel.textContent = '出生日距最近「节」天数（0–32）';
+        var daysInput = document.createElement('input');
+        daysInput.type = 'number';
+        daysInput.setAttribute('id', uid + '-days');
+        daysInput.className = 'bazi-stems-luck__input';
+        daysInput.setAttribute('min', '0');
+        daysInput.setAttribute('max', '365');
+        daysInput.setAttribute('step', '1');
+        daysInput.setAttribute('data-luck-days', '1');
+        daysInput.value = '20';
+        daysField.appendChild(daysLabel);
+        daysField.appendChild(daysInput);
+        luckGrid.appendChild(daysField);
+
+        luckSection.appendChild(luckGrid);
+
+        var luckResultEl = document.createElement('div');
+        luckResultEl.className = 'bazi-stems-luck__result trigram-calc-result';
+        luckResultEl.setAttribute('aria-live', 'polite');
+        luckSection.appendChild(luckResultEl);
+
+        // Shared Wiki & CTA Links
+        var linksWrap = document.createElement('div');
+        linksWrap.className = 'bazi-stems-luck__links';
+        var linkRows = createActionLinks(
+            [
+                { title: '十天干五行与五合四冲', url: '/theory/heavenly-stems.html' },
+                { title: '八字大运流年与起运', url: '/bazi/luck-cycles.html' },
+                { title: '干支合冲刑害判断顺序', url: '/bazi/ganzhi-relations.html' }
+            ],
+            [
+                { label: '免费测算我的大运流年', url: 'https://tianjiyao.com/zh/online-bazi-fortune' },
+                { label: '前往主站八字排盘', url: 'https://tianjiyao.com/zh/bazi' }
+            ],
+            baseUrl,
+            'bazi-stems-luck__wiki-link',
+            'bazi-stems-luck__cta',
+            'widget-bazi-stems-luck'
+        );
+        linksWrap.appendChild(linkRows[0]);
+        linksWrap.appendChild(linkRows[1]);
+
+        function selectGender(nextGender, focusBtn, shouldTrack) {
+            genderState = nextGender;
+            genderButtons.forEach(function (btn) {
+                setRadioButtonState(btn, btn.getAttribute('data-luck-gender') === genderState);
+            });
+            if (focusBtn && typeof focusBtn.focus === 'function') {
+                focusBtn.focus();
+            }
+            updateLuckResult(shouldTrack);
+        }
+
+        function updateStemResult(shouldTrack) {
+            var res = calcStemRelation(stemACtrl.select.value, stemBCtrl.select.value);
+            renderStemRelationResult(stemResultEl, res);
+            decorateWidgetLinks(widget);
+            if (shouldTrack) {
+                emitInteractEvent('bazi-stems-luck', 'stems:' + stemACtrl.select.value + stemBCtrl.select.value);
+            }
+        }
+
+        function updateLuckResult(shouldTrack) {
+            var dirRes = calcLuckDirection(yearStemCtrl.select.value, genderState);
+            var ageRes = convertDaysToLuckStart(daysInput.value);
+            if (!ageRes.ok) {
+                daysInput.setAttribute('aria-invalid', 'true');
+            } else {
+                daysInput.removeAttribute('aria-invalid');
+            }
+            renderLuckDirectionResult(luckResultEl, dirRes, ageRes);
+            decorateWidgetLinks(widget);
+            if (shouldTrack) {
+                emitInteractEvent('bazi-stems-luck', 'luck:' + yearStemCtrl.select.value + genderState + ':' + String(daysInput.value).trim());
+            }
+        }
+
+        stemACtrl.select.addEventListener('change', function () { updateStemResult(true); });
+        stemBCtrl.select.addEventListener('change', function () { updateStemResult(true); });
+        yearStemCtrl.select.addEventListener('change', function () { updateLuckResult(true); });
+        daysInput.addEventListener('input', function () {
+            var trimmed = String(daysInput.value || '').trim();
+            if (trimmed === '') {
+                daysInput.removeAttribute('aria-invalid');
+                return;
+            }
+            updateLuckResult(false);
+        });
+        daysInput.addEventListener('change', function () { updateLuckResult(true); });
+
+        widget.replaceChildren(titleEl, descEl, stemSection, luckSection, linksWrap);
+        updateStemResult(false);
+        updateLuckResult(false);
+    }
+
     function initBaziTools() {
         if (typeof document === 'undefined') return;
         var tengodWidgets = document.querySelectorAll('[data-widget="bazi-tengod"]');
@@ -1782,6 +2469,10 @@
         var branchWidgets = document.querySelectorAll('[data-widget="bazi-branches"]');
         for (var k = 0; k < branchWidgets.length; k += 1) {
             initBranchRelationsWidget(branchWidgets[k]);
+        }
+        var stemsLuckWidgets = document.querySelectorAll('[data-widget="bazi-stems-luck"]');
+        for (var m = 0; m < stemsLuckWidgets.length; m += 1) {
+            initStemsLuckWidget(stemsLuckWidgets[m]);
         }
     }
 
@@ -1797,6 +2488,9 @@
         lookupJiaziByYear: lookupJiaziByYear,
         lookupJiaziByStemBranch: lookupJiaziByStemBranch,
         analyzeBranchRelations: analyzeBranchRelations,
+        calcStemRelation: calcStemRelation,
+        calcLuckDirection: calcLuckDirection,
+        convertDaysToLuckStart: convertDaysToLuckStart,
         initBaziTools: initBaziTools
     };
 

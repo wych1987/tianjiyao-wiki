@@ -803,7 +803,8 @@
 
 .bazi-tengod__wiki-link-row,
 .jiazi-lookup__wiki-link-row,
-.bazi-branches__wiki-link-row {
+.bazi-branches__wiki-link-row,
+.bazi-stems-luck__wiki-link-row {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
@@ -811,7 +812,8 @@
 
 .bazi-tengod__cta-row,
 .jiazi-lookup__cta-row,
-.bazi-branches__cta-row {
+.bazi-branches__cta-row,
+.bazi-stems-luck__cta-row {
     margin-top: 1rem;
     padding-top: 0.95rem;
     border-top: 1px solid var(--wiki-border);
@@ -1505,12 +1507,14 @@
     background: var(--wiki-text);
 }
 
-.trigram-line.is-yang .trigram-line__seg.is-solid {
+.trigram-line.is-yang .trigram-line__seg.is-solid,
+.yijing-najia__row.is-yang .trigram-line__seg.is-solid {
     width: 100%;
     background: var(--wiki-highlight);
 }
 
-.trigram-line.is-yin .trigram-line__seg.is-broken {
+.trigram-line.is-yin .trigram-line__seg.is-broken,
+.yijing-najia__row.is-yin .trigram-line__seg.is-broken {
     width: calc(50% - 8px);
     background: var(--wiki-accent-strong);
 }
@@ -2155,4 +2159,424 @@
     font-size: 0.86rem;
     line-height: 1.55;
     color: var(--wiki-muted);
+}
+
+/* Interactive Yijing NaJia Six-Line Assembly Widget (yijing-najia) */
+.yijing-najia__fallback,
+.bazi-stems-luck__fallback {
+    margin: 0;
+    padding-left: 1.25rem;
+    line-height: 1.7;
+    color: var(--wiki-muted);
+}
+
+.yijing-najia__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+}
+
+.yijing-najia__select,
+.bazi-stems-luck__select {
+    font-size: max(1rem, 0.92rem);
+}
+
+.yijing-najia__result {
+    text-align: left;
+}
+
+.yijing-najia__header {
+    text-align: center;
+    margin-bottom: 0.9rem;
+}
+
+.yijing-najia__symbol {
+    margin-bottom: 0.35rem;
+}
+
+.yijing-najia__meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.45rem;
+}
+
+.yijing-najia__meta-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.24rem 0.75rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    border: 1px solid var(--wiki-border-strong);
+    color: var(--wiki-accent-strong);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.yijing-najia__meta-chip.is-void-summary {
+    background: rgba(166, 65, 65, 0.09);
+    border-color: rgba(166, 65, 65, 0.35);
+    color: var(--wiki-highlight-strong);
+}
+
+.yijing-najia__table-wrap {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    margin: 0.85rem 0 1rem;
+    border: 1px solid var(--wiki-border);
+    border-radius: var(--wiki-radius-md);
+    background: var(--wiki-bg-elevated);
+}
+
+.yijing-najia__table-wrap:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.yijing-najia__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.88rem;
+    text-align: left;
+}
+
+.yijing-najia__caption {
+    padding: 0.55rem 0.85rem;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    border-bottom: 1px solid var(--wiki-border);
+    background: rgba(255, 253, 249, 0.85);
+}
+
+.yijing-najia__table thead th {
+    padding: 0.55rem 0.72rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--wiki-muted);
+    background: rgba(247, 242, 232, 0.96);
+    border-bottom: 1px solid var(--wiki-border-strong);
+    white-space: nowrap;
+}
+
+.yijing-najia__table tbody th,
+.yijing-najia__table tbody td {
+    padding: 0.52rem 0.72rem;
+    border-bottom: 1px solid var(--wiki-border);
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.yijing-najia__table tbody tr:last-child th,
+.yijing-najia__table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.yijing-najia__row {
+    background: var(--wiki-surface);
+}
+
+.yijing-najia__row.is-shi {
+    background: rgba(166, 65, 65, 0.06);
+}
+
+.yijing-najia__row.is-ying {
+    background: rgba(139, 90, 43, 0.06);
+}
+
+.yijing-najia__row.is-void {
+    background: rgba(166, 65, 65, 0.04);
+}
+
+.yijing-najia__cell-pos {
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+}
+
+.yijing-najia__cell-relative {
+    font-weight: 700;
+    color: var(--wiki-text);
+}
+
+.yijing-najia__cell-ganzhi {
+    font-weight: 600;
+    color: var(--wiki-text);
+}
+
+.yijing-najia__shape-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-inline-size: 112px;
+}
+
+.yijing-najia__bar {
+    flex: 1 1 68px;
+    max-inline-size: 86px;
+}
+
+.yijing-najia__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.12rem 0.48rem;
+    border-radius: var(--wiki-radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.yijing-najia__badge--shi {
+    background: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.yijing-najia__badge--ying {
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    border: 1px solid var(--wiki-border-strong);
+}
+
+.yijing-najia__badge--void {
+    background: rgba(166, 65, 65, 0.12);
+    color: var(--wiki-highlight-strong);
+    border: 1px dashed var(--wiki-highlight);
+}
+
+.yijing-najia__pol-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--wiki-muted);
+}
+
+.yijing-najia__note,
+.bazi-stems-luck__note {
+    margin: 0 0 1rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border-strong);
+    border-left: 4px solid var(--wiki-accent-strong);
+    background: rgba(247, 242, 232, 0.88);
+    color: var(--wiki-text);
+    font-size: 0.87rem;
+    line-height: 1.6;
+}
+
+.yijing-najia__error,
+.bazi-stems-luck__error {
+    margin: 0 0 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid rgba(166, 65, 65, 0.42);
+    border-left: 4px solid var(--wiki-highlight);
+    background: rgba(255, 245, 242, 0.96);
+    color: var(--wiki-highlight-strong);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.yijing-najia__error-hint {
+    margin: 0 0 0.95rem;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--wiki-muted);
+}
+
+/* Interactive Bazi Stems Relations & Luck Direction/Age Widget (bazi-stems-luck) */
+.bazi-stems-luck__section {
+    padding: 1rem 1.05rem;
+    margin-bottom: 1rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border);
+    background: rgba(255, 253, 249, 0.82);
+}
+
+.bazi-stems-luck__section-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.75rem;
+}
+
+.bazi-stems-luck__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.8rem;
+}
+
+.bazi-stems-luck__preset,
+.bazi-stems-luck__pill {
+    appearance: none;
+    min-block-size: 36px;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    padding: 0.36rem 0.88rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.bazi-stems-luck__preset:hover,
+.bazi-stems-luck__pill:hover {
+    background: var(--wiki-accent-soft);
+    border-color: var(--wiki-highlight);
+    color: var(--wiki-highlight);
+}
+
+.bazi-stems-luck__preset:focus-visible,
+.bazi-stems-luck__pill:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.bazi-stems-luck__pill.is-active,
+.bazi-stems-luck__pill[aria-checked="true"] {
+    background: var(--wiki-highlight);
+    border-color: var(--wiki-highlight);
+    color: #fff9f2;
+}
+
+.bazi-stems-luck__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.bazi-stems-luck__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    align-items: end;
+}
+
+.bazi-stems-luck__field-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.32rem;
+}
+
+.bazi-stems-luck__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.56rem 0.75rem;
+    font-size: max(1rem, 0.95rem);
+    font-family: var(--wiki-font-mono);
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: 10px;
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    outline: none;
+}
+
+.bazi-stems-luck__input:focus {
+    border-color: var(--wiki-highlight);
+    box-shadow: 0 0 0 3px var(--wiki-highlight-soft);
+}
+
+.bazi-stems-luck__input[aria-invalid="true"] {
+    border-color: var(--wiki-highlight);
+}
+
+.bazi-stems-luck__result {
+    text-align: left;
+    padding: 1rem 1.05rem;
+}
+
+.bazi-stems-luck__badge {
+    display: inline-block;
+    padding: 0.24rem 0.75rem;
+    border-radius: var(--wiki-radius-pill);
+    background: var(--wiki-accent-soft);
+    color: var(--wiki-accent-strong);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+}
+
+.bazi-stems-luck__badge.is-combination,
+.bazi-stems-luck__badge.is-forward {
+    background: rgba(61, 122, 90, 0.12);
+    color: #2c5e43;
+}
+
+.bazi-stems-luck__badge.is-clash,
+.bazi-stems-luck__badge.is-reverse {
+    background: rgba(166, 65, 65, 0.12);
+    color: var(--wiki-highlight-strong);
+}
+
+.bazi-stems-luck__compare {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--wiki-text);
+    margin-bottom: 0.4rem;
+    line-height: 1.5;
+}
+
+.bazi-stems-luck__tengod-hint {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.45rem;
+}
+
+.bazi-stems-luck__summary {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--wiki-muted);
+}
+
+.bazi-stems-luck__age-card {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--wiki-radius-sm);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-bg-elevated);
+}
+
+.bazi-stems-luck__age-main {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--wiki-highlight-strong);
+    margin-bottom: 0.25rem;
+}
+
+.bazi-stems-luck__age-formula {
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-family: var(--wiki-font-mono);
+    color: var(--wiki-text);
+    margin-bottom: 0.6rem;
+}
+
+.bazi-stems-luck__age-card .bazi-stems-luck__note {
+    margin-bottom: 0;
+}
+
+.bazi-stems-luck__links {
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 640px) {
+    .yijing-najia__table thead th,
+    .yijing-najia__table tbody th,
+    .yijing-najia__table tbody td {
+        padding: 0.45rem 0.5rem;
+        font-size: 0.82rem;
+    }
+    .bazi-stems-luck__section {
+        padding: 0.85rem;
+    }
 }

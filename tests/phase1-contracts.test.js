@@ -147,10 +147,10 @@ test('nav.yml defines all 6 modules and 5 verified main_site_tools', () => {
   }
 });
 
-test('nav.yml maps every one of the 172 module pages cleanly with valid metadata', () => {
+test('nav.yml maps every one of the 182 module pages cleanly with valid metadata', () => {
   const nav = yaml.parse(fs.readFileSync(NAV_PATH, 'utf8'));
   const diskModuleDocs = getModuleDocs();
-  assert.equal(diskModuleDocs.length, 172, 'Expected 172 module markdown files under docs/');
+  assert.equal(diskModuleDocs.length, 182, 'Expected 182 module markdown files under docs/');
 
   const seenCounts = new Map();
   for (const mod of nav.modules) {
@@ -325,9 +325,9 @@ test('cta_routes.yml resolves valid main-site CTAs for all non-YMYL pages and fi
     assert.equal(ctaRoutes.exact[hubPath].cta_primary_url, 'https://tianjiyao.com/zh');
   }
 
-  // Resolve all 174 publishable docs
+  // Resolve all 184 publishable docs
   const allDocs = getPublishableDocs();
-  assert.equal(allDocs.length, 174, 'Expected 174 publishable markdown files');
+  assert.equal(allDocs.length, 184, 'Expected 184 publishable markdown files');
 
   let unresolvedCount = 0;
   for (const relPath of allDocs) {

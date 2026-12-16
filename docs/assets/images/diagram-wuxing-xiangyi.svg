@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="五行四季旺相休囚死五态矩阵与八字紫微六爻跨体系象意对照图">
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="30" font-size="19" font-weight="700" fill="#400101">五行四季旺相休囚死与跨体系象意对照</text>
+
+    <!-- Left Panel: 5-State Seasonal Matrix -->
+    <rect x="24" y="44" width="320" height="314" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="184" y="66" font-size="13.5" font-weight="700" fill="#400101">四季五态矩阵（月令主导旺衰）</text>
+
+    <!-- Matrix Table Box -->
+    <rect x="32" y="76" width="304" height="249" rx="6" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <rect x="32" y="76" width="304" height="34" rx="4" fill="#f7f2e8"/>
+    <rect x="106" y="76" width="46" height="249" fill="#fdeceb" opacity="0.7"/>
+    <rect x="32" y="76" width="304" height="249" rx="6" fill="none" stroke="#d9c9af" stroke-width="1.2"/>
+
+    <!-- Matrix Headers -->
+    <text x="69" y="91" font-size="11" font-weight="700" fill="#400101">季节</text>
+    <text x="69" y="104" font-size="9.5" fill="#8e5b2f">(月令)</text>
+    <text x="129" y="91" font-size="11.5" font-weight="700" fill="#a64141">旺</text>
+    <text x="129" y="104" font-size="9.5" fill="#a64141">(当令)</text>
+    <text x="175" y="91" font-size="11.5" font-weight="700" fill="#8e5b2f">相</text>
+    <text x="175" y="104" font-size="9.5" fill="#8e5b2f">(我生)</text>
+    <text x="221" y="91" font-size="11.5" font-weight="700" fill="#400101">休</text>
+    <text x="221" y="104" font-size="9.5" fill="#8e5b2f">(生我)</text>
+    <text x="267" y="91" font-size="11.5" font-weight="700" fill="#400101">囚</text>
+    <text x="267" y="104" font-size="9.5" fill="#8e5b2f">(克我)</text>
+    <text x="313" y="91" font-size="11.5" font-weight="700" fill="#400101">死</text>
+    <text x="313" y="104" font-size="9.5" fill="#8e5b2f">(我克)</text>
+
+    <!-- Matrix Grid Lines -->
+    <line x1="32" y1="110" x2="336" y2="110" stroke="#d9c9af" stroke-width="1.2"/>
+    <line x1="32" y1="153" x2="336" y2="153" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="32" y1="196" x2="336" y2="196" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="32" y1="239" x2="336" y2="239" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="32" y1="282" x2="336" y2="282" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="106" y1="76" x2="106" y2="325" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="152" y1="76" x2="152" y2="325" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="198" y1="76" x2="198" y2="325" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="244" y1="76" x2="244" y2="325" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="290" y1="76" x2="290" y2="325" stroke="#d9c9af" stroke-width="1"/>
+
+    <!-- Matrix Rows -->
+    <text x="69" y="128" font-size="12" font-weight="700" fill="#400101">春 · 木令</text>
+    <text x="69" y="144" font-size="10" fill="#8e5b2f">寅卯月</text>
+    <text x="129" y="136" font-size="14" font-weight="700" fill="#a64141">木</text>
+    <text x="175" y="136" font-size="13.5" font-weight="700" fill="#8e5b2f">火</text>
+    <text x="221" y="136" font-size="13" fill="#400101">水</text>
+    <text x="267" y="136" font-size="13" fill="#400101">金</text>
+    <text x="313" y="136" font-size="13" fill="#400101">土</text>
+
+    <text x="69" y="171" font-size="12" font-weight="700" fill="#400101">夏 · 火令</text>
+    <text x="69" y="187" font-size="10" fill="#8e5b2f">巳午月</text>
+    <text x="129" y="179" font-size="14" font-weight="700" fill="#a64141">火</text>
+    <text x="175" y="179" font-size="13.5" font-weight="700" fill="#8e5b2f">土</text>
+    <text x="221" y="179" font-size="13" fill="#400101">木</text>
+    <text x="267" y="179" font-size="13" fill="#400101">水</text>
+    <text x="313" y="179" font-size="13" fill="#400101">金</text>
+
+    <text x="69" y="214" font-size="12" font-weight="700" fill="#400101">四季 · 土令</text>
+    <text x="69" y="230" font-size="9.5" fill="#8e5b2f">辰戌丑未</text>
+    <text x="129" y="222" font-size="14" font-weight="700" fill="#a64141">土</text>
+    <text x="175" y="222" font-size="13.5" font-weight="700" fill="#8e5b2f">金</text>
+    <text x="221" y="222" font-size="13" fill="#400101">火</text>
+    <text x="267" y="222" font-size="13" fill="#400101">木</text>
+    <text x="313" y="222" font-size="13" fill="#400101">水</text>
+
+    <text x="69" y="257" font-size="12" font-weight="700" fill="#400101">秋 · 金令</text>
+    <text x="69" y="273" font-size="10" fill="#8e5b2f">申酉月</text>
+    <text x="129" y="265" font-size="14" font-weight="700" fill="#a64141">金</text>
+    <text x="175" y="265" font-size="13.5" font-weight="700" fill="#8e5b2f">水</text>
+    <text x="221" y="265" font-size="13" fill="#400101">土</text>
+    <text x="267" y="265" font-size="13" fill="#400101">火</text>
+    <text x="313" y="265" font-size="13" fill="#400101">木</text>
+
+    <text x="69" y="300" font-size="12" font-weight="700" fill="#400101">冬 · 水令</text>
+    <text x="69" y="316" font-size="10" fill="#8e5b2f">亥子月</text>
+    <text x="129" y="308" font-size="14" font-weight="700" fill="#a64141">水</text>
+    <text x="175" y="308" font-size="13.5" font-weight="700" fill="#8e5b2f">木</text>
+    <text x="221" y="308" font-size="13" fill="#400101">金</text>
+    <text x="267" y="308" font-size="13" fill="#400101">土</text>
+    <text x="313" y="308" font-size="13" fill="#400101">火</text>
+
+    <text x="184" y="344" font-size="10.5" fill="#8e5b2f">旺相得令有气（主动生克）· 休囚死失令受制</text>
+
+    <!-- Right Panel: Cross-System Mapping Table -->
+    <rect x="356" y="44" width="420" height="314" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="566" y="66" font-size="13.5" font-weight="700" fill="#400101">八字 · 紫微 · 六爻 三大体系象意对照表</text>
+
+    <rect x="364" y="76" width="404" height="249" rx="6" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <rect x="364" y="76" width="404" height="34" rx="4" fill="#faf5ec"/>
+    <rect x="364" y="76" width="404" height="249" rx="6" fill="none" stroke="#d9c9af" stroke-width="1.2"/>
+
+    <!-- Table Headers -->
+    <text x="389" y="91" font-size="11" font-weight="700" fill="#400101">五行</text>
+    <text x="389" y="104" font-size="9.5" fill="#8e5b2f">(本性)</text>
+    <text x="473" y="91" font-size="11.5" font-weight="700" fill="#400101">八字</text>
+    <text x="473" y="104" font-size="9.5" fill="#8e5b2f">(十神体质)</text>
+    <text x="591" y="91" font-size="11.5" font-weight="700" fill="#a64141">紫微</text>
+    <text x="591" y="104" font-size="9.5" fill="#8e5b2f">(宫星刚柔)</text>
+    <text x="709" y="91" font-size="11.5" font-weight="700" fill="#400101">六爻</text>
+    <text x="709" y="104" font-size="9.5" fill="#8e5b2f">(月建旺衰与生克)</text>
+
+    <!-- Table Grid Lines -->
+    <line x1="364" y1="110" x2="768" y2="110" stroke="#d9c9af" stroke-width="1.2"/>
+    <line x1="364" y1="153" x2="768" y2="153" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="364" y1="196" x2="768" y2="196" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="364" y1="239" x2="768" y2="239" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="364" y1="282" x2="768" y2="282" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="414" y1="76" x2="414" y2="325" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="532" y1="76" x2="532" y2="325" stroke="#d9c9af" stroke-width="1"/>
+    <line x1="650" y1="76" x2="650" y2="325" stroke="#d9c9af" stroke-width="1"/>
+
+    <!-- Row 1: Wood -->
+    <text x="389" y="129" font-size="14" font-weight="700" fill="#400101">木</text>
+    <text x="389" y="144" font-size="9.5" fill="#8e5b2f">曲直</text>
+    <text x="473" y="128" font-size="10.5" fill="#400101">甲乙仁厚 · 疏达策划</text>
+    <text x="473" y="144" font-size="10" fill="#8e5b2f">肝胆筋骨 · 忌冬冻秋折</text>
+    <text x="591" y="128" font-size="10.5" fill="#400101">木三局 · 天机贪狼</text>
+    <text x="591" y="144" font-size="10" fill="#8e5b2f">机智生发 · 柔中带韧</text>
+    <text x="709" y="128" font-size="10.5" fill="#400101">寅卯月旺 · 亥子相生</text>
+    <text x="709" y="144" font-size="10" fill="#8e5b2f">生发条达 · 申酉月受克</text>
+
+    <!-- Row 2: Fire -->
+    <text x="389" y="172" font-size="14" font-weight="700" fill="#a64141">火</text>
+    <text x="389" y="187" font-size="9.5" fill="#8e5b2f">炎上</text>
+    <text x="473" y="171" font-size="10.5" fill="#400101">丙丁礼明 · 热情传播</text>
+    <text x="473" y="187" font-size="10" fill="#8e5b2f">心脉神明 · 过炽易焦躁</text>
+    <text x="591" y="171" font-size="10.5" fill="#400101">火六局 · 太阳廉贞</text>
+    <text x="591" y="187" font-size="10" fill="#8e5b2f">光明外放 · 刚烈急躁</text>
+    <text x="709" y="171" font-size="10.5" fill="#400101">巳午月旺 · 寅卯相助</text>
+    <text x="709" y="187" font-size="10" fill="#8e5b2f">炎上显速 · 亥子月受制</text>
+
+    <!-- Row 3: Earth -->
+    <text x="389" y="215" font-size="14" font-weight="700" fill="#8e5b2f">土</text>
+    <text x="389" y="230" font-size="9.5" fill="#8e5b2f">稼穑</text>
+    <text x="473" y="214" font-size="10.5" fill="#400101">戊己忠信 · 承载转化</text>
+    <text x="473" y="230" font-size="10" fill="#8e5b2f">脾胃运化 · 辰丑湿/未戌燥</text>
+    <text x="591" y="214" font-size="10.5" fill="#400101">土五局 · 紫微天府</text>
+    <text x="591" y="230" font-size="10" fill="#8e5b2f">厚重稳固 · 统御包容</text>
+    <text x="709" y="214" font-size="10.5" fill="#400101">辰戌丑未月当令旺相</text>
+    <text x="709" y="230" font-size="10" fill="#8e5b2f">固基承载 · 寅卯月囚克</text>
+
+    <!-- Row 4: Metal -->
+    <text x="389" y="258" font-size="14" font-weight="700" fill="#400101">金</text>
+    <text x="389" y="273" font-size="9.5" fill="#8e5b2f">从革</text>
+    <text x="473" y="257" font-size="10.5" fill="#400101">庚辛刚断 · 规则边界</text>
+    <text x="473" y="273" font-size="10" fill="#8e5b2f">肺系皮毛 · 夏脆喜水润</text>
+    <text x="591" y="257" font-size="10.5" fill="#400101">金四局 · 武曲七杀</text>
+    <text x="591" y="273" font-size="10" fill="#8e5b2f">刚毅决断 · 肃杀重实</text>
+    <text x="709" y="257" font-size="10.5" fill="#400101">申酉月旺 · 季土相生</text>
+    <text x="709" y="273" font-size="10" fill="#8e5b2f">肃杀裁断 · 巳午月死克</text>
+
+    <!-- Row 5: Water -->
+    <text x="389" y="301" font-size="14" font-weight="700" fill="#400101">水</text>
+    <text x="389" y="316" font-size="9.5" fill="#8e5b2f">润下</text>
+    <text x="473" y="300" font-size="10.5" fill="#400101">壬癸智谋 · 流动蓄势</text>
+    <text x="473" y="316" font-size="10" fill="#8e5b2f">肾骨收藏 · 寒凝需火暖</text>
+    <text x="591" y="300" font-size="10.5" fill="#400101">水二局 · 太阴天同</text>
+    <text x="591" y="316" font-size="10" fill="#8e5b2f">内敛应变 · 柔韧潜藏</text>
+    <text x="709" y="300" font-size="10.5" fill="#400101">亥子月旺 · 申酉相生</text>
+    <text x="709" y="316" font-size="10" fill="#8e5b2f">润下潜藏 · 季土月死克</text>
+
+    <text x="566" y="344" font-size="10.5" fill="#8e5b2f">同一五行象意，须随四季月令转换而辨其「寒暖燥湿」态</text>
+
+    <!-- Bottom Summary Bar -->
+    <rect x="24" y="368" width="752" height="36" rx="10" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="400" y="391" font-size="11.5" font-weight="700" fill="#400101">跨体系总则：八字借十神与月令定体质病药 · 紫微借五行局与主星刚柔看场域 · 六爻借月建旺衰及生克断吉凶</text>
+  </g>
+</svg>
