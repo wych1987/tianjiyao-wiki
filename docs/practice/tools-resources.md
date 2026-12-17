@@ -23,7 +23,7 @@ cta_primary_label: 去主站八字排盘
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 去主站六爻起卦
 cta_topic: tools-resources
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 hide_auto_faq: true
 ---
 
@@ -36,29 +36,30 @@ hide_auto_faq: true
 | 工具 / 平台 | 覆盖体系 | 核心特点与适用场景 | 访问入口 |
 |:---|:---|:---|:---|
 | **天机爻排盘系统** | 八字 / 紫微 / 六爻 / 合盘 | 支持真太阳时校准、四柱计算、完整星曜与 AI 辅助解读 | [八字排盘](https://tianjiyao.com/zh/bazi) / [紫微](https://tianjiyao.com/zh/ziwei) / [六爻](https://tianjiyao.com/zh/ai-divination) |
-| **天机爻 Wiki 站内 12 个交互微工具** | 全站六大模块 | 零跳转纯前端推演，覆盖十神、天干起运、地支刑冲、紫微四化、纳甲排卦与 AI JSON 校验 | 见下方“站内交互工具总矩阵” |
+| **天机爻 Wiki 站内 13 个交互微工具** | 全站六大模块 | 零跳转纯前端推演，覆盖真太阳时、十神、天干起运、地支刑冲、紫微四化、纳甲排卦与 AI JSON 校验 | 见下方“站内交互工具总矩阵” |
 | **Jade Almanac** | 八字（英文界面） | 免登录即用，适合海外交流或英文用户交叉核对排盘结果 | [Bazi Calculator](https://jadealmanac.com/bazi-calculator) |
 | **文墨天机** | 紫微斗数 | 桌面端/移动端老牌专业排盘工具，支持多流派规则切换 | 官网 / 应用商店 |
 | **sxtwl / lunar-python / iztro** | 开源历法与排盘算法库 | 寿星天文历高精度节气、Python 干支历法转换及 JS 紫微安星引擎，适于开发者核对底层算法 | PyPI / npm 开源仓库 |
 
-### 站内 12 个免跳转交互微工具总矩阵
+### 站内 13 个免跳转交互微工具总矩阵
 
 无需离开学习文档，即可在对应页面直接动手推演校验底层规则：
 
 | 序号 | 交互工具名称 | 覆盖体系 | 核心功能与核验用途 | 直达页面入口 |
 |:---:|:---|:---:|:---|:---|
 | **1** | **智能选路器** | 全站导览 | 按现实问题类型与出生时辰条件推荐最佳体系（含健康 YMYL 硬护栏） | [Wiki 首页](../index.md) · [体系选择指南](system-selection-guide.md) |
-| **2** | **十神速查推算器** | 八字命理 | 任选日干 × 目标干支，即时推导十神、生克、别称与喜忌边界 | [十神体系详解](../bazi/ten-gods.md) |
-| **3** | **天干五合与大运起运推演器** | 八字 / 理论 | 推演天干五合化气、四冲与“阳男阴女顺行/三天折一岁”起运折算 | [十天干详解](../theory/heavenly-stems.md) · [大运流年](../bazi/luck-cycles.md) |
-| **4** | **地支刑冲合害速检器** | 理论 / 八字 | 任选双支或三支，即时输出六合、六冲、三合、三刑、六害与藏干 | [十二地支详解](../theory/earthly-branches.md) · [干支合冲刑害](../bazi/ganzhi-relations.md) |
-| **5** | **六十甲子纳音查年表** | 理论基础 | 公历年份 ↔ 干支纪年双向检索，同步展示纳音五行与旬空 | [六十甲子体系](../theory/sixty-jiazi.md) |
-| **6** | **紫微主星与煞星交互卡** | 紫微斗数 | 十四主星双星系、六吉六煞交互检索与格局特质速览 | [十四主星解析](../ziwei/stars.md) · [紫微星系详解](../ziwei/ziwei-star-series.md) |
-| **7** | **紫微三方四正宫位环** | 紫微斗数 | 点击十二宫任意地支位，高亮本宫、对宫与三合宫（含空宫借星提示） | [十二宫位详解](../ziwei/palaces.md) · [空宫借星指南](../ziwei/empty-palace-guide.md) |
-| **8** | **十干四化飞星速查器** | 紫微斗数 | 切换甲至癸十天干，速查禄权科忌对应主星及流派差异注释 | [四化飞星理论](../ziwei/four-transformations.md) |
-| **9** | **周易 64 卦快速配对器** | 周易八卦 | 选上下卦一键查卦名、京房八宫、世应、错综互卦与白话卦辞 | [六十四卦图表详解](../yijing/hexagrams.md) · [八卦图解](../yijing/bagua.md) |
-| **10** | **六爻纳甲装卦速排器** | 周易六爻 | 选上下卦与起卦日干支，自动排出六爻纳甲地支、六亲、六兽与旬空 | [六爻纳甲装卦体系](../yijing/najia-system.md) · [六爻入门](../yijing/liuyao.md) |
-| **11** | **术语与命例多维筛选器** | 实践指南 | 按体系标签、主题与关键词即时过滤全站 78+ 术语卡与实战命例 | [命理术语总表](glossary-index.md) · [全站命例库](case-library.md) |
-| **12** | **AI Prompt 边界与四柱 JSON 校验器** | AI 工程 | 模拟 5 类风控场景的 T1/T2/T3 路由对照，并校验四柱五虎遁/五鼠遁合法性 | [AI提示词边界设计](../ai/ai-prompt-boundary-design.md) · [AI模板规范](../ai/ai-prompt-template-spec.md) |
+| **2** | **真太阳时与早晚子时速算器** | 八字 / 紫微 | 13 城预设与自定义经度、1986–1991 历史夏令时自动识别、均时差 EoT 与跨子时换日校验 | [真太阳时与早晚子时](../bazi/true-solar-time-zishi.md) · [四柱排盘](../bazi/four-pillars.md) · [紫微排盘](../ziwei/charting-rules.md) |
+| **3** | **十神速查推算器** | 八字命理 | 任选日干 × 目标干支，即时推导十神、生克、别称与喜忌边界 | [十神体系详解](../bazi/ten-gods.md) |
+| **4** | **天干五合与大运起运推演器** | 八字 / 理论 | 推演天干五合化气、四冲与“阳男阴女顺行/三天折一岁”起运折算 | [十天干详解](../theory/heavenly-stems.md) · [大运流年](../bazi/luck-cycles.md) |
+| **5** | **地支刑冲合害速检器** | 理论 / 八字 | 任选双支或三支，即时输出六合、六冲、三合、三刑、六害与藏干 | [十二地支详解](../theory/earthly-branches.md) · [干支合冲刑害](../bazi/ganzhi-relations.md) |
+| **6** | **六十甲子纳音查年表** | 理论基础 | 公历年份 ↔ 干支纪年双向检索，同步展示纳音五行与旬空 | [六十甲子体系](../theory/sixty-jiazi.md) |
+| **7** | **紫微主星与煞星交互卡** | 紫微斗数 | 十四主星双星系、六吉六煞交互检索与格局特质速览 | [十四主星解析](../ziwei/stars.md) · [紫微星系详解](../ziwei/ziwei-star-series.md) |
+| **8** | **紫微三方四正宫位环** | 紫微斗数 | 点击十二宫任意地支位，高亮本宫、对宫与三合宫（含空宫借星提示） | [十二宫位详解](../ziwei/palaces.md) · [空宫借星指南](../ziwei/empty-palace-guide.md) |
+| **9** | **十干四化飞星速查器** | 紫微斗数 | 切换甲至癸十天干，速查禄权科忌对应主星及流派差异注释 | [四化飞星理论](../ziwei/four-transformations.md) |
+| **10** | **周易 64 卦快速配对器** | 周易八卦 | 选上下卦一键查卦名、京房八宫、世应、错综互卦与白话卦辞 | [六十四卦图表详解](../yijing/hexagrams.md) · [八卦图解](../yijing/bagua.md) |
+| **11** | **六爻纳甲装卦速排器** | 周易六爻 | 选上下卦与起卦日干支，自动排出六爻纳甲地支、六亲、六兽与旬空 | [六爻纳甲装卦体系](../yijing/najia-system.md) · [六爻入门](../yijing/liuyao.md) |
+| **12** | **术语与命例多维筛选器** | 实践指南 | 按体系标签、主题与关键词即时过滤全站 96 张术语卡与实战命例 | [命理术语总表](glossary-index.md) · [全站命例库](case-library.md) |
+| **13** | **AI Prompt 边界与四柱 JSON 校验器** | AI 工程 | 模拟 5 类风控场景的 T1/T2/T3 路由对照，并校验四柱五虎遁/五鼠遁合法性 | [确定性排盘引擎契约](../ai/ai-deterministic-engine-spec.md) · [AI提示词边界设计](../ai/ai-prompt-boundary-design.md) |
 
 ### 在线排盘工具与参数核对要点
 

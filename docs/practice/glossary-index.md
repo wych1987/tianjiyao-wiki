@@ -13,7 +13,7 @@ keywords:
   - 命理词汇索引
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-17
 faqs:
   - question: 为什么“用神”和“格局”在八字、紫微、六爻里的含义完全不同？
     answer: 三套体系建立在不同符号模型上：八字“用神”指调节命局五行失衡的核心力量，六爻“用神”指所问之事对应的六亲代表爻；八字“格局”看月令与全局气势组织，紫微“格局”看特定宫位与星曜组合模式，切忌跨体系直接套用定义。
@@ -31,11 +31,11 @@ faqs:
 
 | 知识板块 | 收录词条 | 核心高频概念 | 高频易混提示 |
 |:---|:---|:---|:---|
-| **八字命理** | 16 词 | 日主、十神、旺衰、用神、格局、调候、通关、刑冲合害 | 八字“用神”偏调衡药方，不同于六爻用神 |
-| **紫微斗数** | 15 词 | 命宫、星曜、三方四正、四化、大限流年、身宫、来因宫 | 紫微“格局”看星曜宫位组合，不同于八字气势格 |
-| **周易六爻** | 14 词 | 用神、世应、动爻、旬空、月破、应期、伏神飞神、回头克 | 六爻“应期”看近期或阶段触发，不同于八字流年 |
-| **理论基础** | 10 词 | 阴阳消长、五行制化、十天干、十二地支、六十甲子、象意 | 先明干支时空与象意，再入具体术数分支 |
-| **AI 命理工程** | 8 词 | 知识图谱、本体建模、RAG 检索、知识源分级、评测 Rubric | 明确区分古籍原文、规则边界与模型生成文本 |
+| **八字命理** | 25 词 | 日主、十神、旺衰、用神、格局、调候、四墓库、真太阳时、空亡伏反 | 八字“用神”偏调衡药方，不同于六爻用神 |
+| **紫微斗数** | 24 词 | 命宫、身宫、来因宫、三方四正、四化自化、四盘流月、十二神煞 | 紫微“格局”看星曜宫位组合，不同于八字气势格 |
+| **周易六爻** | 20 词 | 用神、世应、动爻、旬空、月破、应期、伏神飞神、六冲与归魂卦 | 六爻“应期”看近期或阶段触发，不同于八字流年 |
+| **理论基础** | 12 词 | 阴阳消长、五行制化、十天干、十二地支、六十甲子、二十四节气、消息卦 | 先明干支节气与象意，再入具体术数分支 |
+| **AI 命理工程** | 12 词 | 知识图谱、确定性排盘引擎、JSON契约、RAG检索、知识源分级、评测Rubric | 明确区分代码确定性算盘与模型语言解释边界 |
 | **跨体系辨析** | 3 组 | 用神辨析、格局辨析、应期与流年对比 | 阅读跨体系专题前先核对同名异义词 |
 
 ## 一、这页怎么用
@@ -310,6 +310,43 @@ faqs:
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="真太阳时与均时差（EoT）" data-keywords="真太阳时 平太阳时 经度偏差 均时差 排盘校准" markdown="1">
+
+### 真太阳时与均时差（EoT）
+
+以太阳实际过出生地子午圈为正午 12:00 的天文地方时，由北京时间先扣减夏令时，再叠加经度偏差（每偏离东经 120° 1 度差 4 分钟）与地球公转椭圆造成的均时差（EoT，±16 分钟）得到。
+
+延伸阅读：
+
+- [真太阳时、早晚子时与夏令时换算规范](../bazi/true-solar-time-zishi.md)
+- [四柱八字排盘规则](../bazi/four-pillars.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="早晚子时与历史夏令时" data-keywords="早子时 晚子时 夜子时 23点换日 1986 1991 夏令时" markdown="1">
+
+### 早晚子时与历史夏令时
+
+23:00–24:00 称晚子时（夜子时），00:00–01:00 称早子时；中国 1986–1991 年特定夏季时段曾拨快钟表 1 小时实行夏令时，排盘须先扣减 60 分钟再校真太阳时，避免跨时辰与跨日柱错排。
+
+延伸阅读：
+
+- [真太阳时、早晚子时与夏令时换算规范](../bazi/true-solar-time-zishi.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="时机应期" data-title="八字空亡、伏吟与反吟" data-keywords="旬空 填实 出空 伏吟 反吟 天克地冲 岁运并临" markdown="1">
+
+### 八字空亡、伏吟与反吟
+
+旬空指每旬十干配十二支轮空的两支，待岁运填实或冲空应事；伏吟指岁运与原局干支相同（主重复停留），反吟指天克地冲（主剧烈变动），吉凶须严格看涉事干支为喜神还是忌神。
+
+延伸阅读：
+
+- [八字空亡、伏吟与反吟精讲](../bazi/kongwang-fuyin-fanyin.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="ziwei" markdown="1">
@@ -565,6 +602,43 @@ faqs:
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="紫微身宫六宫寄居" data-keywords="身宫 命身同宫 后天重心 财帛 官禄 迁移 夫妻 福德" markdown="1">
+
+### 紫微身宫六宫寄居
+
+由寅宫起正月顺数生月、再顺数生时定位，必寄居在命、财、官、迁、夫、福六宫之一，不独立成第十三宫；代表约 35 岁以后逐步强化的后天行为重心与现实投入焦点。
+
+延伸阅读：
+
+- [紫微身宫与来因宫全解](../ziwei/shen-gong-laiyin.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="紫微来因宫" data-keywords="来因宫 生年天干 宫干 四化源头 飞星紫微" markdown="1">
+
+### 紫微来因宫
+
+命盘十二宫中宫干与生年天干完全相同的那一宫（通常剔除子丑两宫而落于寅至亥十宫），在钦天/飞星体系中被视为生年禄权科忌的发射源头，用于定位先天资源与执念的归属舞台。
+
+延伸阅读：
+
+- [紫微身宫与来因宫全解](../ziwei/shen-gong-laiyin.md)
+- [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="基础概念" data-title="长生、博士与岁前十二神" data-keywords="长生十二神 博士十二神 岁前十二神 禄存 太岁 杂曜神煞" markdown="1">
+
+### 长生、博士与岁前十二神
+
+紫微命盘最底层的三套十二神煞系统：长生十二神依五行局定周期兴衰，博士十二神依禄存定资源得失，岁前十二神依流年太岁定外部阻滞与舆论修饰，实战中须严守“主星四化为主、神煞修饰为辅”。
+
+延伸阅读：
+
+- [长生十二神、博士与岁前十二神速查](../ziwei/twelve-changsheng-bosshi.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="yijing" markdown="1">
@@ -793,6 +867,32 @@ faqs:
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="格局结构" data-title="六冲八纯卦（震艮等）" data-keywords="八纯卦 六冲卦 震为雷 艮为山 逢合解冲" markdown="1">
+
+### 六冲八纯卦（震艮等）
+
+八纯本宫卦（乾、坤、震、巽、坎、离、艮、兑）加雷天大壮、天雷无妄合称十个六冲卦，初四、二五、三上地支全冲；近病官非主速散，长线合作婚恋则重看日月动爻是否逢合解冲。
+
+延伸阅读：
+
+- [震为雷与艮为山精讲](../yijing/zhen-gen-hexagrams.md)
+- [京房八宫六十四卦体系](../yijing/eight-palaces-overview.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="格局结构" data-title="游魂卦与归魂卦" data-keywords="游魂 归魂 风山渐 雷泽归妹 水天需 天水讼 八宫变卦" markdown="1">
+
+### 游魂卦与归魂卦
+
+京房八宫的第七卦为游魂（四爻复变、世居四爻，主外游不定、审势待机），第八卦为归魂（下三爻归本宫、世居三爻，主收敛回归、扎根循序），在出行迁移与合作定位中具重要象义。
+
+延伸阅读：
+
+- [风山渐与雷泽归妹精讲](../yijing/jian-guimei-hexagrams.md)
+- [水天需与天水讼精讲](../yijing/xu-song-hexagrams.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="theory cross" markdown="1">
@@ -917,6 +1017,31 @@ faqs:
 延伸阅读：
 
 - [五行对应体系](../theory/wuxing-correspondences.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="基础概念" data-title="二十四节气：节与中气" data-keywords="二十四节气 节令 中气 太阳黄经 立春换年 节气月" markdown="1">
+
+### 二十四节气：节与中气
+
+按太阳在黄道上每运行 15° 定一节气，交替分为十二“节”（立春、惊蛰、清明等）与十二“中气”（雨水、春分等）。八字严格以十二“节”交节时刻换月柱，农历则以不含中气之月置闰。
+
+延伸阅读：
+
+- [二十四节气、交节时刻与十二消息卦](../theory/twenty-four-solar-terms.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="theory cross" data-topic="时机应期" data-title="十二消息卦（十二辟卦）" data-keywords="十二消息卦 十二辟卦 复临泰大壮夬乾 姤遁否观剥坤" markdown="1">
+
+### 十二消息卦（十二辟卦）
+
+汉代象数易学以复、临、泰、大壮、夬、乾（子至巳阳息）与姤、遁、否、观、剥、坤（午至亥阴消）十二卦对应十二月建，构成刻画自然与周期盛衰转换的宏观坐标。
+
+延伸阅读：
+
+- [二十四节气、交节时刻与十二消息卦](../theory/twenty-four-solar-terms.md)
+- [地泽临与风地观精讲](../yijing/lin-guan-hexagrams.md)
 
 </div>
 
@@ -1073,6 +1198,31 @@ faqs:
 
 - [AI命理协作流程](../ai/ai-human-collaboration.md)
 - [AI过度自信案例](../ai/ai-overconfidence-cases.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="确定性排盘引擎与 JSON 契约" data-keywords="确定性引擎 verified_chart JSON Schema 排盘解耦 历法归一化" markdown="1">
+
+### 确定性排盘引擎与 JSON 契约
+
+将节气换柱、真太阳时、五虎遁/五鼠遁、紫微安星与六爻纳甲完全交由代码引擎算定，并连同流派口径与缺参标记封装为只读 `verified_chart` JSON 传给大模型，从源头阻断 LLM 算术幻觉。
+
+延伸阅读：
+
+- [AI确定性排盘引擎与大模型契约规范](../ai/ai-deterministic-engine-spec.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="后置防漂移校验门禁" data-keywords="Post-LLM Guardrail 干支漂移 输出校验 幻觉阻断" markdown="1">
+
+### 后置防漂移校验门禁
+
+在大模型生成回复返回给用户前执行的轻量级代码验证层：自动抽取回复中的四柱干支、主星四化或六爻世应并与前置 `verified_chart` 逐项比对，发现改写或高风险越权即触发拦截重生成。
+
+延伸阅读：
+
+- [AI确定性排盘引擎与大模型契约规范](../ai/ai-deterministic-engine-spec.md)
+- [AI命理问答误判案例](../ai/ai-qa-misjudgment-cases.md)
 
 </div>
 

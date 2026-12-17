@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node tools/start.js",
     "test": "node tools/audit-seo-ctr.js",
+    "test:ci": "node --test tests/phase1-contracts.test.js tests/quality-gates.test.js tests/wiki-core.test.js",
+    "test:all": "node --test tests/*.test.js",
     "analyze": "node analyze-docs.js",
     "enhance": "node tools/enhance-docs.js enhance",
     "create": "node tools/create-doc.js",

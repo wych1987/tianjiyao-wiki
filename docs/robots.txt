@@ -6,11 +6,17 @@ Disallow: /assets/vendor/
 Disallow: /.git/
 Disallow: /docs/
 
-# 明确允许搜索型 AI 爬虫抓取公开知识库内容（GEO）
+# 明确允许搜索型 AI 与生成式检索爬虫抓取公开知识库内容（GEO）
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 # Sitemap

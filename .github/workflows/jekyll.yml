@@ -34,6 +34,9 @@ jobs:
 
       - name: Generate sitemap
         run: npm run sitemap
+
+      - name: Run quality & contract tests
+        run: npm run test:ci
         
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1

@@ -4021,3 +4021,158 @@ test('ai-prompt-auditor Jekyll partial satisfies Kramdown safety, YMYL cleanline
     assert.ok(foundLinks.includes('/ai/ai-prompt-template-spec.html'));
     assert.ok(foundLinks.includes('/ai/ai-source-layering-spec.html'));
 });
+
+// ============================================================================
+// Phase 7: True Solar Time, Historical China DST & Zishi Calculator Widget
+// ============================================================================
+
+const SOLAR_TIME_MODULE_PATH = path.resolve(__dirname, '../docs/assets/js/solar-time.js');
+
+function loadSolarTimeModule() {
+    delete require.cache[SOLAR_TIME_MODULE_PATH];
+    return require(SOLAR_TIME_MODULE_PATH);
+}
+
+test('calculateTrueSolarTime computes longitude offset, Equation of Time, China 1986-1991 DST, and cross-day Zishi accurately', () => {
+    const {
+        CITY_PRESETS,
+        isChinaHistoricalDst,
+        calculateTrueSolarTime
+    } = loadSolarTimeModule();
+
+    assert.ok(Array.isArray(CITY_PRESETS) && CITY_PRESETS.length >= 12);
+
+    // China historical DST boundaries (1986-1991)
+    assert.equal(isChinaHistoricalDst(1986, 5, 4, 2), true);
+    assert.equal(isChinaHistoricalDst(1986, 5, 4, 1), false);
+    assert.equal(isChinaHistoricalDst(1990, 7, 15, 23), true);
+    assert.equal(isChinaHistoricalDst(1991, 9, 15, 2), false);
+    assert.equal(isChinaHistoricalDst(1992, 7, 15, 12), false);
+
+    // Chengdu 1990-07-15 23:20 with DST (-60) + lon (-63.7) + EoT (~-5.9) -> ~ -130 min -> ~21:10 (亥时, shichenChanged!)
+    const chengduDst = calculateTrueSolarTime({
+        dateStr: '1990-07-15',
+        timeStr: '23:20',
+        longitude: 104.07,
+        applyChinaDst: true
+    });
+    assert.equal(chengduDst.valid, true);
+    assert.equal(chengduDst.offsets.dstApplied, true);
+    assert.equal(chengduDst.offsets.dstMinutes, -60);
+    assert.equal(chengduDst.result.trueShichen.branch, '亥');
+    assert.equal(chengduDst.result.shichenChanged, true);
+    assert.ok(chengduDst.alerts.some((a) => a.includes('夏令时')));
+
+    // Urumqi 2000-01-15 00:30 -> ~ -130 min lon -> crosses back into previous day (2000-01-14 ~22:11 亥时)
+    const urumqiCross = calculateTrueSolarTime({
+        dateStr: '2000-01-15',
+        timeStr: '00:30',
+        longitude: 87.62,
+        applyChinaDst: true
+    });
+    assert.equal(urumqiCross.valid, true);
+    assert.equal(urumqiCross.result.dayShift, -1);
+    assert.equal(urumqiCross.result.trueDateStr, '2000-01-14');
+    assert.equal(urumqiCross.result.trueShichen.branch, '亥');
+
+    // Shanghai 2000-06-21 23:15 -> stays late Zishi (23:20) and triggers late-Zishi alert
+    const shanghaiLateZishi = calculateTrueSolarTime({
+        dateStr: '2000-06-21',
+        timeStr: '23:15',
+        longitude: 121.47,
+        applyChinaDst: true
+    });
+    assert.equal(shanghaiLateZishi.valid, true);
+    assert.equal(shanghaiLateZishi.result.trueShichen.zishiType, 'late');
+    assert.ok(shanghaiLateZishi.alerts.some((a) => a.includes('晚子时')));
+
+    // Invalid inputs rejected cleanly
+    assert.equal(calculateTrueSolarTime({ dateStr: 'bad-date', timeStr: '12:00', longitude: 120 }).valid, false);
+    assert.equal(calculateTrueSolarTime({ dateStr: '2000-02-30', timeStr: '12:00', longitude: 120 }).valid, false);
+    assert.equal(calculateTrueSolarTime({ dateStr: '2000-06-01', timeStr: '25:00', longitude: 120 }).valid, false);
+    assert.equal(calculateTrueSolarTime({ dateStr: '2000-06-01', timeStr: '12:00', longitude: 999 }).valid, false);
+});
+
+test('browser DOM init for true-solar-time enforces zero innerHTML, updates live output, respects base-url, and tracks events', () => {
+    const src = fs.readFileSync(SOLAR_TIME_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'solar-time.js must not use innerHTML');
+
+    const { JSDOM } = require('jsdom');
+    const dom = new JSDOM(
+        '<!doctype html><html><body><div class="solar-time-widget" data-widget="true-solar-time" data-base-url="/wiki/"></div></body></html>',
+        { url: 'https://wiki.tianjiyao.com/bazi/true-solar-time-zishi.html' }
+    );
+    const prevDoc = global.document;
+    const prevWin = global.window;
+    const trackedEvents = [];
+    const decorated = [];
+
+    dom.window.TianjiyaoWiki = {
+        decorateLinks(el) {
+            decorated.push(el);
+        },
+        trackEvent(name, params) {
+            trackedEvents.push({ name, params });
+        }
+    };
+
+    global.document = dom.window.document;
+    global.window = dom.window;
+    try {
+        const { initSolarTimeWidgets } = loadSolarTimeModule();
+        initSolarTimeWidgets(dom.window.document);
+        const mount = dom.window.document.querySelector('[data-widget="true-solar-time"]');
+        assert.equal(mount.dataset.solarTimeMounted, 'true');
+
+        const output = mount.querySelector('[role="status"]');
+        assert.ok(output && output.textContent.includes('亥时'), 'Default 1990-07-15 23:20 Chengdu DST should compute 亥时');
+        assert.ok(decorated.length >= 1);
+        assert.equal(trackedEvents.length, 0, 'Initial render must not fire interaction event');
+
+        const wikiLinks = Array.from(mount.querySelectorAll('.solar-time__wiki-link'));
+        assert.ok(wikiLinks.length >= 3);
+        assert.ok(wikiLinks.every((a) => a.getAttribute('href').startsWith('/wiki/')));
+
+        // Change city to Harbin & disable DST
+        const citySelect = mount.querySelector('select[name="city"]');
+        citySelect.value = 'harbin';
+        citySelect.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'true-solar-time');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'city:harbin');
+
+        const dstBox = mount.querySelector('input[name="apply_dst"]');
+        dstBox.checked = false;
+        dstBox.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'dst:off');
+        assert.ok(output.textContent.includes('未命中'));
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('solar-time-calc Jekyll partial satisfies Kramdown safety and links only to existing docs', () => {
+    const partialPath = path.join(DOCS_ROOT, '_includes/widgets/solar-time-calc.html');
+    assert.equal(fs.existsSync(partialPath), true);
+    const raw = fs.readFileSync(partialPath, 'utf8');
+    assert.ok(raw.includes('data-widget="true-solar-time"'));
+    assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'));
+    assert.ok(raw.includes('markdown="1"'));
+    assert.ok(raw.includes('/assets/js/solar-time.js'));
+    assert.equal(raw.includes('tianjiyao.com'), false, 'solar-time-calc partial must stay internal');
+
+    const lines = raw.split(/\r?\n/);
+    let divDepth = 0;
+    for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i];
+        const opens = (line.match(/<div\b/g) || []).length;
+        const closes = (line.match(/<\/div>/g) || []).length;
+        assert.equal(/^ {3,}/.test(line), false, `solar-time-calc.html line ${i + 1} must use at most 2 spaces indent`);
+        if (divDepth > 0) {
+            assert.notEqual(line.trim(), '', `solar-time-calc.html line ${i + 1} must not have blank lines inside div`);
+        }
+        divDepth = Math.max(0, divDepth + opens - closes);
+    }
+});

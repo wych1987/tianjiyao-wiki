@@ -55,6 +55,11 @@ modules:
             url: /bazi/four-pillars.html
             level: 入门
             read_time: 12
+          - path: bazi/true-solar-time-zishi.md
+            title: 真太阳时与早晚子时换算
+            url: /bazi/true-solar-time-zishi.html
+            level: 方法
+            read_time: 12
           - path: bazi/five-elements.md
             title: 五行生克与平衡逻辑
             url: /bazi/five-elements.html
@@ -154,6 +159,11 @@ modules:
             url: /bazi/sixty-day-pillars.html
             level: 专题
             read_time: 15
+          - path: bazi/kongwang-fuyin-fanyin.md
+            title: 八字空亡、伏吟与反吟
+            url: /bazi/kongwang-fuyin-fanyin.html
+            level: 专题
+            read_time: 12
       - label: 命例训练
         items:
           - path: bazi/marriage-case-studies.md
@@ -313,6 +323,16 @@ modules:
             url: /ziwei/dual-star-combinations.html
             level: 专题
             read_time: 14
+          - path: ziwei/shen-gong-laiyin.md
+            title: 紫微身宫与来因宫全解
+            url: /ziwei/shen-gong-laiyin.html
+            level: 专题
+            read_time: 12
+          - path: ziwei/twelve-changsheng-bosshi.md
+            title: 长生博士与岁前十二神
+            url: /ziwei/twelve-changsheng-bosshi.html
+            level: 专题
+            read_time: 12
       - label: 十二宫位专题
         items:
           - path: ziwei/life-palace-analysis.md
@@ -539,6 +559,26 @@ modules:
             url: /yijing/jiaren-zhongfu-hexagrams.html
             level: 专题
             read_time: 12
+          - path: yijing/lin-guan-hexagrams.md
+            title: 地泽临与风地观精讲
+            url: /yijing/lin-guan-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/zhen-gen-hexagrams.md
+            title: 震为雷与艮为山精讲
+            url: /yijing/zhen-gen-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/xian-heng-hexagrams.md
+            title: 泽山咸与雷风恒精讲
+            url: /yijing/xian-heng-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/jian-guimei-hexagrams.md
+            title: 风山渐与雷泽归妹精讲
+            url: /yijing/jian-guimei-hexagrams.html
+            level: 专题
+            read_time: 12
       - label: 分类占断
         items:
           - path: yijing/classified-divination.md
@@ -671,6 +711,11 @@ modules:
             url: /theory/ganzhi-time-space-framework.html
             level: 方法
             read_time: 10
+          - path: theory/twenty-four-solar-terms.md
+            title: 二十四节气与十二消息卦
+            url: /theory/twenty-four-solar-terms.html
+            level: 方法
+            read_time: 13
       - label: 中层方法与模块对接
         items:
           - path: theory/xiangyi-thinking.md
@@ -990,6 +1035,11 @@ modules:
             read_time: 12
       - label: 系统设计与工程规范
         items:
+          - path: ai/ai-deterministic-engine-spec.md
+            title: AI 确定性排盘引擎契约
+            url: /ai/ai-deterministic-engine-spec.html
+            level: 工程规范
+            read_time: 13
           - path: ai/ai-knowledge-base-workflow.md
             title: AI 知识库工作流
             url: /ai/ai-knowledge-base-workflow.html

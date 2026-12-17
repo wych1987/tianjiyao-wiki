@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="AI命理确定性排盘引擎JSON Schema契约架构图：三大排盘引擎、硬校验网关与大模型受控解释层">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">AI 命理确定性排盘引擎 JSON Schema 契约架构</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">将“历法与排盘计算”完全隔离在确定性代码层，以 verified_chart 契约杜绝大模型口算幻觉（教学参考基线）</text>
+
+    <!-- Left Column: 3 Engines -->
+    <rect x="20" y="66" width="214" height="292" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="55" y="76" width="144" height="22" rx="11" fill="#400101"/>
+    <text x="127" y="91" font-size="10.5" font-weight="700" fill="#fffdf9">① 确定性排盘引擎层</text>
+
+    <rect x="32" y="108" width="190" height="72" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="127" y="126" font-size="11.5" font-weight="700" fill="#400101">八字历法引擎（Bazi）</text>
+    <text x="127" y="144" font-size="9.5" fill="#400101">真太阳时 / 夏令时 / 节气交接</text>
+    <text x="127" y="160" font-size="9.5" fill="#8e5b2f">四柱、藏干、十神、大运起运</text>
+
+    <rect x="32" y="190" width="190" height="72" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="127" y="208" font-size="11.5" font-weight="700" fill="#400101">紫微安星引擎（Ziwei）</text>
+    <text x="127" y="226" font-size="9.5" fill="#400101">闰月口径 / 命身宫 / 五行局</text>
+    <text x="127" y="242" font-size="9.5" fill="#8e5b2f">14主星、四化表、三方与流月</text>
+
+    <rect x="32" y="272" width="190" height="72" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="127" y="290" font-size="11.5" font-weight="700" fill="#400101">六爻纳甲引擎（Liuyao）</text>
+    <text x="127" y="308" font-size="9.5" fill="#400101">京房八宫 / 世应 / 变爻动静</text>
+    <text x="127" y="324" font-size="9.5" fill="#8e5b2f">本宫六亲、六兽、旬空与伏神</text>
+
+    <line x1="236" y1="212" x2="256" y2="212" stroke="#a64141" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+    <!-- Center Column: Hard Validator Gate -->
+    <rect x="260" y="66" width="264" height="292" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="312" y="76" width="160" height="22" rx="11" fill="#a64141"/>
+    <text x="392" y="91" font-size="10.5" font-weight="700" fill="#fffdf9">② JSON Schema 校验网关</text>
+
+    <rect x="274" y="108" width="236" height="60" rx="8" fill="#fffdf9" stroke="#a64141" stroke-width="1.2"/>
+    <text x="392" y="126" font-size="11" font-weight="700" fill="#a64141">硬校验规则（0 容错）</text>
+    <text x="392" y="143" font-size="9.5" fill="#400101">60 甲子奇偶 · 五虎遁 · 五鼠遁</text>
+    <text x="392" y="159" font-size="9.5" fill="#400101">变爻六亲依本宫五行 · 宫干无错位</text>
+
+    <rect x="274" y="178" width="236" height="82" rx="8" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="392" y="196" font-size="11" font-weight="700" fill="#400101">必填契约字段（verified_chart）</text>
+    <text x="392" y="214" font-size="9.5" fill="#400101">schema_version / system_family</text>
+    <text x="392" y="230" font-size="9.5" fill="#400101">school_config（子时/闰月/斗君口径）</text>
+    <text x="392" y="246" font-size="9.5" fill="#8e5b2f">boundary_flags（节气/时辰临界预警）</text>
+
+    <rect x="274" y="270" width="236" height="74" rx="8" fill="#fffdf9" stroke="#a64141" stroke-width="1.2"/>
+    <text x="392" y="288" font-size="11" font-weight="700" fill="#a64141">失败拦截（Fail-Closed）</text>
+    <text x="392" y="306" font-size="9.5" fill="#400101">校验未通过 → 置 verified: false</text>
+    <text x="392" y="323" font-size="9.5" fill="#400101">禁止流入 LLM，直接返回补参/重算码</text>
+
+    <line x1="526" y1="212" x2="546" y2="212" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Right Column: LLM Controlled Interpreter -->
+    <rect x="550" y="66" width="230" height="292" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="595" y="76" width="140" height="22" rx="11" fill="#8e5b2f"/>
+    <text x="665" y="91" font-size="10.5" font-weight="700" fill="#fffdf9">③ LLM 受控解释层</text>
+
+    <rect x="564" y="108" width="202" height="70" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="665" y="126" font-size="11" font-weight="700" fill="#400101">只读消费 verified_chart</text>
+    <text x="665" y="144" font-size="9.5" fill="#400101">严禁模型重新推导干支星曜</text>
+    <text x="665" y="160" font-size="9.5" fill="#8e5b2f">临界预警自动降级为双盘提示</text>
+
+    <rect x="564" y="188" width="202" height="70" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="665" y="206" font-size="11" font-weight="700" fill="#400101">绑定 L1–L5 分级语料</text>
+    <text x="665" y="224" font-size="9.5" fill="#400101">按 system_family 隔离检索</text>
+    <text x="665" y="240" font-size="9.5" fill="#8e5b2f">每条结构说明锚定 source_ids</text>
+
+    <rect x="564" y="268" width="202" height="76" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="665" y="286" font-size="11" font-weight="700" fill="#a64141">T1/T2/T3 路由与输出审校</text>
+    <text x="665" y="304" font-size="9.5" fill="#400101">高风险 YMYL 强阻断并转介</text>
+    <text x="665" y="321" font-size="9.5" fill="#400101">断言词后置过滤 + 回归入库</text>
+
+    <!-- Footer Bar -->
+    <rect x="20" y="374" width="760" height="30" rx="8" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="393" font-size="11" font-weight="700" fill="#400101">工程铁律：计算归代码、解释归语言模型、边界归状态机；未经 Schema 校验的盘面严禁进入 Prompt 上下文</text>
+  </g>
+</svg>

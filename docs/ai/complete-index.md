@@ -21,7 +21,7 @@ faqs:
     answer: 系统设计页讲的是评测集划分、知识源分级与提示词护栏的设计原则；工程模板页则直接给出可复用的评分 Rubric、元数据字段表与三类提示词骨架，方便研发与编校团队落地执行。
   - question: 为什么 AI 完整索引单独列出“反例训练页”和“工程失败案例页”？
     answer: 大模型应用最隐蔽的风险不是“跑不通”，而是“表面流畅但内容幻觉”或“分数好看但指标失真”。通过集中收录召回失误、知识污染、边界失效与过度自信案例，能帮助团队提前排查线上隐患。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-17
 ---
 
 # AI模块完整索引
@@ -34,7 +34,7 @@ last_modified_at: 2026-12-08
 |:---|:---|:---|:---|
 | **整体理解与趋势** | 3 篇 | AI 命理定位、大模型推理边界与演进方向 | [AI与传统玄学概论](ai-introduction.md) |
 | **技术方法与图谱** | 3 篇 | 特征工程、古籍 NLP 抽取与本体知识图谱 | [机器学习与八字](machine-learning-bazi.md)、[知识图谱构建](knowledge-graph.md) |
-| **工作流与系统设计** | 4 篇 | RAG 链路、评测集设计、知识源分级与提示词边界 | [AI命理知识库工作流](ai-knowledge-base-workflow.md) |
+| **工作流与系统设计** | 5 篇 | 确定性排盘引擎契约、RAG 链路、评测集设计、知识源分级与提示词边界 | [AI确定性排盘引擎契约](ai-deterministic-engine-spec.md)、[AI命理知识库工作流](ai-knowledge-base-workflow.md) |
 | **工程复用模板** | 3 篇 | 评测 Rubric、入库元数据字段与提示词分模板 | [AI评测Rubric模板](ai-evaluation-rubric-template.md) |
 | **评估、伦理与协作** | 3 篇 | 线上验证框架、高风险拒答边界与人工复核 | [AI命理效果评估](ai-mingli-evaluation.md)、[AI命理伦理与边界](ai-mingli-ethics.md) |
 | **反例与失败复盘** | 6 篇 | 召回失误、知识污染、过度自信与边界失效复盘 | [AI命理问答误判案例](ai-qa-misjudgment-cases.md) |
@@ -71,7 +71,8 @@ last_modified_at: 2026-12-08
 
 这部分最适合已经从“技术概念”走到“怎么做成系统”的读者。
 
-1. [AI命理知识库工作流：从古籍整理到可检索问答](ai-knowledge-base-workflow.md)
+1. [AI确定性排盘引擎与大模型契约规范：历法校对、JSON接口与幻觉阻断](ai-deterministic-engine-spec.md)
+2. [AI命理知识库工作流：从古籍整理到可检索问答](ai-knowledge-base-workflow.md)
 
 ## 五、系统设计页
 

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="真太阳时换算与早晚子时切分流程图：北京时间、历史夏令时扣减、经度差、均时差与早晚子时日柱边界">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">真太阳时换算链路与早晚子时日柱切分示意</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">排盘前先完成“夏令时扣减 → 经度平太阳时 → 均时差修订”，避免跨时辰与跨日柱导致整盘移位</text>
+
+    <!-- Step 1 -->
+    <rect x="20" y="68" width="168" height="150" rx="11" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="46" y="78" width="116" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="104" y="92" font-size="10.5" font-weight="700" fill="#fffdf9">① 钟表记录时间</text>
+    <text x="104" y="118" font-size="13" font-weight="700" fill="#400101">北京时间（120°E）</text>
+    <line x1="34" y1="130" x2="174" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="104" y="150" font-size="10" fill="#400101">确认出生医院记录</text>
+    <text x="104" y="168" font-size="10" fill="#a64141">查 1986–1991 夏令时</text>
+    <text x="104" y="186" font-size="9.5" fill="#8e5b2f">命中则先减 60 分钟</text>
+    <text x="104" y="204" font-size="9.5" fill="#8e5b2f">海外出生按当地标准经度</text>
+
+    <line x1="190" y1="142" x2="206" y2="142" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="210" y="68" width="180" height="150" rx="11" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="240" y="78" width="120" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="300" y="92" font-size="10.5" font-weight="700" fill="#fffdf9">② 经度平太阳时差</text>
+    <text x="300" y="118" font-size="13" font-weight="700" fill="#400101">(出生地经度 − 120°) × 4分</text>
+    <line x1="224" y1="130" x2="376" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="300" y="150" font-size="10" fill="#400101">乌鲁木齐 87.6°E：约 −130 分</text>
+    <text x="300" y="168" font-size="10" fill="#400101">成都 104.1°E：约 −64 分</text>
+    <text x="300" y="186" font-size="10" fill="#400101">北京 116.4°E：约 −14 分</text>
+    <text x="300" y="204" font-size="10" fill="#8e5b2f">哈尔滨 126.6°E：约 +26 分</text>
+
+    <line x1="392" y1="142" x2="408" y2="142" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 -->
+    <rect x="412" y="68" width="174" height="150" rx="11" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="442" y="78" width="114" height="20" rx="10" fill="#6a5240"/>
+    <text x="499" y="92" font-size="10.5" font-weight="700" fill="#fffdf9">③ 均时差修订</text>
+    <text x="499" y="118" font-size="13" font-weight="700" fill="#400101">地球椭圆轨道偏差</text>
+    <line x1="426" y1="130" x2="572" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="499" y="150" font-size="10" fill="#400101">全年浮动 −14 ~ +16 分钟</text>
+    <text x="499" y="168" font-size="10" fill="#400101">2月中旬偏慢约 14 分钟</text>
+    <text x="499" y="186" font-size="10" fill="#400101">11月初偏快约 16 分钟</text>
+    <text x="499" y="204" font-size="9.5" fill="#a64141">临近奇数整点极易跨时辰</text>
+
+    <line x1="588" y1="142" x2="604" y2="142" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+    <!-- Step 4 -->
+    <rect x="608" y="68" width="172" height="150" rx="11" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="638" y="78" width="112" height="20" rx="10" fill="#a64141"/>
+    <text x="694" y="92" font-size="10.5" font-weight="700" fill="#fffdf9">④ 真太阳时定盘</text>
+    <text x="694" y="118" font-size="13" font-weight="700" fill="#a64141">锁定真实时辰与日界</text>
+    <line x1="622" y1="130" x2="766" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="694" y="150" font-size="10" fill="#400101">决定八字时柱与五鼠遁</text>
+    <text x="694" y="168" font-size="10" fill="#400101">决定紫微十二宫命宫落点</text>
+    <text x="694" y="186" font-size="10" fill="#a64141">临界 ±10 分钟须双向定盘</text>
+    <text x="694" y="204" font-size="9.5" fill="#8e5b2f">严禁只用北京钟表硬排</text>
+
+    <!-- Bottom Comparison: Early vs Late Zishi -->
+    <rect x="20" y="236" width="760" height="126" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="400" y="260" font-size="14" font-weight="700" fill="#400101">子时（23:00–01:00）换日柱两大主流口径对比</text>
+    <line x1="40" y1="272" x2="760" y2="272" stroke="#d9c9af" stroke-width="1"/>
+
+    <rect x="38" y="284" width="350" height="66" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="213" y="303" font-size="11.5" font-weight="700" fill="#400101">口径 A：区分早晚子时（子正 00:00 换日 · 现代主流）</text>
+    <text x="213" y="322" font-size="10" fill="#400101">23:00–24:00（晚子/夜子）：仍用当日日柱，时干按次日五鼠遁</text>
+    <text x="213" y="339" font-size="10" fill="#8e5b2f">00:00–01:00（早子）：切入次日日柱，时干按次日五鼠遁</text>
+
+    <rect x="412" y="284" width="350" height="66" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="587" y="303" font-size="11.5" font-weight="700" fill="#a64141">口径 B：子初 23:00 统换次日（部分古法与紫微流派）</text>
+    <text x="587" y="322" font-size="10" fill="#400101">23:00–01:00 整体视为次日第一时辰，日柱与紫微农历日同步进位</text>
+    <text x="587" y="339" font-size="10" fill="#a64141">实务建议：遇 23 点区间必须并排双盘，用既往大事反推校对</text>
+
+    <!-- Footer Bar -->
+    <rect x="20" y="376" width="760" height="28" rx="8" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="394" font-size="11" font-weight="700" fill="#400101">排盘铁律：西部省份与夏令时年份最易跨时辰；先用真太阳时速算器核准，再展开十神与星曜推演</text>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="二十四节气、十二月建与十二消息卦时空对照图：十二节换月柱与十二中气定闰月">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">二十四节气 × 十二月建 × 十二消息卦时空对照图</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">太阳黄经每 15° 一气：十二“节”定八字月柱与六爻月建，十二“中气”定农历置闰与四季寒暖转换</text>
+
+    <!-- Four Seasons Quadrant Cards -->
+    <!-- Spring -->
+    <rect x="24" y="64" width="368" height="142" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="38" y="74" width="118" height="22" rx="11" fill="#8e5b2f"/>
+    <text x="97" y="89" font-size="11" font-weight="700" fill="#fffdf9">春 · 东方木旺</text>
+    <text x="272" y="89" font-size="11" font-weight="700" fill="#400101">黄经 315° → 45°（阳气生发）</text>
+    <line x1="38" y1="104" x2="378" y2="104" stroke="#d9c9af" stroke-width="1"/>
+    <text x="90" y="126" font-size="11.5" font-weight="700" fill="#400101">寅月（正月）</text>
+    <text x="208" y="126" font-size="10.5" fill="#400101">立春（节）· 雨水（气）</text>
+    <text x="330" y="126" font-size="10.5" font-weight="700" fill="#8e5b2f">地天泰（三阳）</text>
+    <text x="90" y="154" font-size="11.5" font-weight="700" fill="#400101">卯月（二月）</text>
+    <text x="208" y="154" font-size="10.5" fill="#400101">惊蛰（节）· 春分（气）</text>
+    <text x="330" y="154" font-size="10.5" font-weight="700" fill="#8e5b2f">雷天大壮（四阳）</text>
+    <text x="90" y="182" font-size="11.5" font-weight="700" fill="#400101">辰月（三月）</text>
+    <text x="208" y="182" font-size="10.5" fill="#400101">清明（节）· 谷雨（气）</text>
+    <text x="330" y="182" font-size="10.5" font-weight="700" fill="#8e5b2f">泽天夬（五阳）</text>
+
+    <!-- Summer -->
+    <rect x="408" y="64" width="368" height="142" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <rect x="422" y="74" width="118" height="22" rx="11" fill="#a64141"/>
+    <text x="481" y="89" font-size="11" font-weight="700" fill="#fffdf9">夏 · 南方火旺</text>
+    <text x="656" y="89" font-size="11" font-weight="700" fill="#a64141">黄经 45° → 135°（炎燥极盛）</text>
+    <line x1="422" y1="104" x2="762" y2="104" stroke="#d9c9af" stroke-width="1"/>
+    <text x="474" y="126" font-size="11.5" font-weight="700" fill="#400101">巳月（四月）</text>
+    <text x="592" y="126" font-size="10.5" fill="#400101">立夏（节）· 小满（气）</text>
+    <text x="714" y="126" font-size="10.5" font-weight="700" fill="#a64141">乾为天（六阳）</text>
+    <text x="474" y="154" font-size="11.5" font-weight="700" fill="#400101">午月（五月）</text>
+    <text x="592" y="154" font-size="10.5" fill="#400101">芒种（节）· 夏至（气）</text>
+    <text x="714" y="154" font-size="10.5" font-weight="700" fill="#a64141">天风姤（一阴）</text>
+    <text x="474" y="182" font-size="11.5" font-weight="700" fill="#400101">未月（六月）</text>
+    <text x="592" y="182" font-size="10.5" fill="#400101">小暑（节）· 大暑（气）</text>
+    <text x="714" y="182" font-size="10.5" font-weight="700" fill="#a64141">天山遁（二阴）</text>
+
+    <!-- Autumn -->
+    <rect x="408" y="218" width="368" height="142" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="422" y="228" width="118" height="22" rx="11" fill="#6a5240"/>
+    <text x="481" y="243" font-size="11" font-weight="700" fill="#fffdf9">秋 · 西方金旺</text>
+    <text x="656" y="243" font-size="11" font-weight="700" fill="#400101">黄经 135° → 225°（阳敛阴长）</text>
+    <line x1="422" y1="258" x2="762" y2="258" stroke="#d9c9af" stroke-width="1"/>
+    <text x="474" y="280" font-size="11.5" font-weight="700" fill="#400101">申月（七月）</text>
+    <text x="592" y="280" font-size="10.5" fill="#400101">立秋（节）· 处暑（气）</text>
+    <text x="714" y="280" font-size="10.5" font-weight="700" fill="#8e5b2f">天地否（三阴）</text>
+    <text x="474" y="308" font-size="11.5" font-weight="700" fill="#400101">酉月（八月）</text>
+    <text x="592" y="308" font-size="10.5" fill="#400101">白露（节）· 秋分（气）</text>
+    <text x="714" y="308" font-size="10.5" font-weight="700" fill="#8e5b2f">风地观（四阴）</text>
+    <text x="474" y="336" font-size="11.5" font-weight="700" fill="#400101">戌月（九月）</text>
+    <text x="592" y="336" font-size="10.5" fill="#400101">寒露（节）· 霜降（气）</text>
+    <text x="714" y="336" font-size="10.5" font-weight="700" fill="#8e5b2f">山地剥（五阴）</text>
+
+    <!-- Winter -->
+    <rect x="24" y="218" width="368" height="142" rx="12" fill="#faf5ec" stroke="#400101" stroke-width="1.5"/>
+    <rect x="38" y="228" width="118" height="22" rx="11" fill="#400101"/>
+    <text x="97" y="243" font-size="11" font-weight="700" fill="#fffdf9">冬 · 北方水旺</text>
+    <text x="272" y="243" font-size="11" font-weight="700" fill="#400101">黄经 225° → 315°（阴极一阳生）</text>
+    <line x1="38" y1="258" x2="378" y2="258" stroke="#d9c9af" stroke-width="1"/>
+    <text x="90" y="280" font-size="11.5" font-weight="700" fill="#400101">亥月（十月）</text>
+    <text x="208" y="280" font-size="10.5" fill="#400101">立冬（节）· 小雪（气）</text>
+    <text x="330" y="280" font-size="10.5" font-weight="700" fill="#400101">坤为地（六阴）</text>
+    <text x="90" y="308" font-size="11.5" font-weight="700" fill="#400101">子月（冬月）</text>
+    <text x="208" y="308" font-size="10.5" fill="#400101">大雪（节）· 冬至（气）</text>
+    <text x="330" y="308" font-size="10.5" font-weight="700" fill="#a64141">地雷复（一阳）</text>
+    <text x="90" y="336" font-size="11.5" font-weight="700" fill="#400101">丑月（腊月）</text>
+    <text x="208" y="336" font-size="10.5" fill="#400101">小寒（节）· 大寒（气）</text>
+    <text x="330" y="336" font-size="10.5" font-weight="700" fill="#8e5b2f">地泽临（二阳）</text>
+
+    <!-- Bottom Rule Bar -->
+    <rect x="24" y="374" width="752" height="30" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="393" font-size="11" font-weight="700" fill="#400101">换柱铁律：立春换年柱、十二“节”换月柱与六爻月建；农历无“中气”之月置闰，切忌误以农历初一换月柱</text>
+  </g>
+</svg>

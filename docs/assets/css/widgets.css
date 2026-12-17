@@ -3122,3 +3122,227 @@
         border: 1px solid CanvasText;
     }
 }
+
+/* ==========================================================================
+   True Solar Time, DST & Zishi Calculator Widget (Phase 7)
+   ========================================================================== */
+
+.solar-time__fieldset {
+    border: 1px solid var(--wiki-border, #d9c9af);
+    border-radius: 10px;
+    padding: 0.9rem 1rem 1rem;
+    margin: 0.75rem 0 1rem;
+    background: var(--wiki-surface, #fffdf9);
+}
+
+.solar-time__legend {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--wiki-text, #400101);
+    padding: 0 0.4rem;
+}
+
+.solar-time__form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.solar-time__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.solar-time__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--wiki-muted, #6a5240);
+}
+
+.solar-time__input {
+    font: inherit;
+    font-size: max(0.95rem, 1em);
+    min-block-size: 44px;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--wiki-border, #d9c9af);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--wiki-text, #400101);
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.solar-time__input:focus-visible,
+.solar-time__checkbox:focus-visible,
+.solar-time__wiki-link:focus-visible {
+    outline: 2px solid var(--wiki-accent, #8e5b2f);
+    outline-offset: 2px;
+}
+
+.solar-time__dst-row {
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--wiki-border, #d9c9af);
+}
+
+.solar-time__checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    font-size: 0.9rem;
+    color: var(--wiki-text, #400101);
+    cursor: pointer;
+}
+
+.solar-time__checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--wiki-accent, #8e5b2f);
+}
+
+.solar-time__output {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.solar-time__hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    border-radius: 10px;
+    background: #faf5ec;
+    border: 1px solid var(--wiki-accent, #8e5b2f);
+}
+
+.solar-time__primary,
+.solar-time__shichen {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.solar-time__eyebrow {
+    font-size: 0.8rem;
+    color: var(--wiki-muted, #6a5240);
+}
+
+.solar-time__clock,
+.solar-time__branch {
+    font-size: 1.15rem;
+    color: var(--wiki-text, #400101);
+}
+
+.solar-time__delta-tag {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--wiki-highlight, #a64141);
+}
+
+.solar-time__metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+}
+
+.solar-time__metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    background: var(--wiki-surface, #fffdf9);
+    border: 1px solid var(--wiki-border, #d9c9af);
+}
+
+.solar-time__metric-label {
+    font-size: 0.78rem;
+    color: var(--wiki-muted, #6a5240);
+}
+
+.solar-time__metric-value {
+    font-size: 0.92rem;
+    color: var(--wiki-text, #400101);
+}
+
+.solar-time__alerts {
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: #fdeceb;
+    border: 1px solid var(--wiki-highlight, #a64141);
+}
+
+.solar-time__alerts-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--wiki-highlight, #a64141);
+    margin-bottom: 0.35rem;
+}
+
+.solar-time__alerts-list {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    font-size: 0.88rem;
+    color: var(--wiki-text, #400101);
+}
+
+.solar-time__error {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: #fdeceb;
+    border: 1px solid var(--wiki-highlight, #a64141);
+    color: var(--wiki-highlight, #a64141);
+    font-weight: 600;
+}
+
+.solar-time__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.solar-time__wiki-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--wiki-border, #d9c9af);
+    background: var(--wiki-surface, #fffdf9);
+    color: var(--wiki-accent, #8e5b2f);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.solar-time__wiki-link:hover {
+    background: #faf5ec;
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    .solar-time__form-grid,
+    .solar-time__hero,
+    .solar-time__metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (pointer: coarse) {
+    .solar-time__input,
+    .solar-time__checkbox-label,
+    .solar-time__wiki-link {
+        min-block-size: 48px;
+    }
+}
+
+@media (forced-colors: active) {
+    .solar-time__hero,
+    .solar-time__metric-card,
+    .solar-time__alerts,
+    .solar-time__error {
+        border: 1px solid CanvasText;
+    }
+}

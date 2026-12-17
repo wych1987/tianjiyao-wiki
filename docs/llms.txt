@@ -1,26 +1,42 @@
 # 天机爻 Wiki
 
-> 天机爻官方中文传统命理学知识库，系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论与 AI 命理方法论；所有内容仅用于传统文化研究、方法学习与自我认知参考，不构成医疗、法律或投资建议。
+> 天机爻官方中文传统命理学知识库（200 篇原创深度指南 + 13 个零依赖交互式学习组件），系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论、人生实践决策与 AI 命理工程规范；所有内容仅用于传统文化研究、方法学习与自我认知参考，严格隔离医疗诊断、药物治疗、法律诉讼与投资决策建议。
 
-## 站点说明与编校边界
-- [关于我们、编校规范与免责声明](https://wiki.tianjiyao.com/about.html): 团队主体、典籍核校原则、高风险话题边界与反馈方式
-- [天机爻主站（在线排盘与工具）](https://tianjiyao.com/zh): 负责实际排盘、合盘与占断工具体验；Wiki 负责体系教程、典籍脉络与案例拆解
+## 站点说明、编校边界与 YMYL 医疗安全声明
+- [关于我们、编校规范与免责声明](https://wiki.tianjiyao.com/about.html): 团队主体、古籍核校原则、高风险话题边界与纠错反馈方式
+- [天机爻主站（在线排盘与工具）](https://tianjiyao.com/zh): 负责实际排盘、合盘与占断工具体验；Wiki 负责体系教程、典籍脉络、方法论与案例拆解
+- **YMYL 严格边界声明**: 本站 15 篇健康/压力/康复/复工/职业倦怠与医疗辅助决策类页面执行全站最高边界规范——严禁将命理推演替代循证医学检查、诊疗或停药决策，且正文不嵌入任何商业排盘推广链接。
 
-## 六大核心知识模块
-- [八字命理学习中心](https://wiki.tianjiyao.com/bazi/): 四柱、十神、日主旺衰、用神调候、格局与命例分析
-- [紫微斗数学习中心](https://wiki.tianjiyao.com/ziwei/): 十四主星、十二宫位、三方四正、四化飞星与双人合盘
-- [周易八卦与六爻学习中心](https://wiki.tianjiyao.com/yijing/): 先后天八卦、六十四卦、纳甲装卦、断卦法则与应期判断
-- [理论基础](https://wiki.tianjiyao.com/theory/): 阴阳五行、十天干、十二地支、六十甲子与象意思维框架
-- [实践指南](https://wiki.tianjiyao.com/practice/): 统一学习地图、体系选择指南、命例库与跨体系专题导航
-- [AI 与传统玄学](https://wiki.tianjiyao.com/ai/): 知识图谱、知识库工作流、评测集设计、提示词边界与伦理协作
+## 六大核心知识模块（共 198 篇模块专题 + 首页与关于页共 200 页）
+- [八字命理学习中心（32 篇）](https://wiki.tianjiyao.com/bazi/): 四柱排盘、真太阳时与早晚子时、十神、日主旺衰、调候通关、六十日柱、空亡伏吟反吟、格局大运与命例拆解
+- [紫微斗数学习中心（42 篇）](https://wiki.tianjiyao.com/ziwei/): 排盘安星、十四主星、十二宫位、身宫与来因宫、三方四正、飞星四化、长生博士岁前十二神、流月流日应期与双人合盘
+- [周易八卦与六爻学习中心（41 篇）](https://wiki.tianjiyao.com/yijing/): 先后天八卦、六十四卦全图、京房八宫、纳甲装卦、旬空月破伏神、应期判断与高频卦对实战精讲
+- [理论基础（17 篇）](https://wiki.tianjiyao.com/theory/): 阴阳五行、十天干、十二地支、六十甲子纳音、二十四节气与十二消息卦、古籍原典书单与象意思维框架
+- [实践指南与决策专题（41 篇）](https://wiki.tianjiyao.com/practice/): 统一学习地图、体系选择测评、全站术语词典、命例合集库、工具速查总览、职业/感情/财务决策与理性边界专题
+- [AI 与传统玄学工程规范（25 篇）](https://wiki.tianjiyao.com/ai/): 确定性排盘引擎与 LLM JSON 契约、知识源分级、提示词分模板、评测 Rubric、RAG 检索与误判边界案例库
 
-## 核心基石页面
-- [八字十神详解](https://wiki.tianjiyao.com/bazi/ten-gods.html): 十神定义、生克逻辑、格局配合与读盘顺序
-- [四柱排盘详解](https://wiki.tianjiyao.com/bazi/four-pillars.html): 年月日时四柱排盘规则与起运方法
-- [紫微十四主星解析](https://wiki.tianjiyao.com/ziwei/stars.html): 十四主星核心特质与星系组合
-- [紫微四化飞星详解](https://wiki.tianjiyao.com/ziwei/four-transformations.html): 化禄、化权、化科、化忌的核心运行逻辑
-- [八卦图解与方位口诀](https://wiki.tianjiyao.com/yijing/bagua.html): 先天八卦与后天八卦方位、口诀及五行对照
-- [六十四卦详解](https://wiki.tianjiyao.com/yijing/hexagrams.html): 周易六十四卦卦象、八宫归属与卦辞概要
-- [六十甲子纳音表](https://wiki.tianjiyao.com/theory/sixty-jiazi.html): 六十甲子顺序、生肖干支对照与三十纳音
-- [统一学习地图](https://wiki.tianjiyao.com/practice/learning-map.html): 零基础到进阶的跨体系学习顺序
-- [命理的科学性与边界](https://wiki.tianjiyao.com/practice/scientific-perspective.html): 理性看待传统命理的文化属性与使用边界
+## 13 个站内交互式学习组件（纯静态浏览器运行）
+- [真太阳时、夏令时与早晚子时速算器](https://wiki.tianjiyao.com/bazi/true-solar-time-zishi.html): 13 座城市预设与自定义经度、1986–1991 历史夏令时自动识别、均时差与跨日换柱核对
+- [八字十神速查器](https://wiki.tianjiyao.com/bazi/ten-gods.html): 日主与十干交互定位十神、五行生克与核心象义
+- [五行生克与十天干/十二地支交互查表](https://wiki.tianjiyao.com/theory/wuxing.html): 五行相生相克、地支六合三合六冲与藏干速查
+- [六十甲子与三十纳音查询器](https://wiki.tianjiyao.com/theory/sixty-jiazi.html): 干支、公历年份、纳音五行与旬空联动查询
+- [紫微十四主星速查器](https://wiki.tianjiyao.com/ziwei/stars.html): 十四主星五行、星系与庙旺特征筛选对照
+- [紫微十天干四化飞星查询表](https://wiki.tianjiyao.com/ziwei/four-transformations.html): 逐干切换查禄权科忌及流派差异标注
+- [八卦方位与六十四卦配对器](https://wiki.tianjiyao.com/yijing/hexagrams.html): 上下经卦组合查卦名、错综互卦与八宫世应
+- [六爻京房纳甲与伏神速排器](https://wiki.tianjiyao.com/yijing/najia-system.html): 输入上下卦与日辰一键排出六爻干支、六亲、世应、旬空与伏神
+- [AI 提示词分模板路由与四柱校验演示器](https://wiki.tianjiyao.com/ai/ai-deterministic-engine-spec.html): 实测 T1/T2/T3 路由抢占与五虎遁/五鼠遁前置校验
+- [命理体系选择 5 题测评器](https://wiki.tianjiyao.com/practice/how-to-choose-system.html): 依据学习目的推荐八字、紫微或六爻切入路径
+- [全站跨体系术语速查词典](https://wiki.tianjiyao.com/practice/glossary-index.html): 96 张高频术语卡片实时关键词与模块筛选
+- [命例库多维筛选器](https://wiki.tianjiyao.com/practice/case-library.html): 按体系、主题与难度筛选全站教学案例
+- [站内工具与资源总览页](https://wiki.tianjiyao.com/practice/tools-resources.html): 统一汇总全部 13 个交互学习组件与主站排盘入口
+
+## 旗舰核心页面
+- [四柱八字排盘规则与五虎五鼠遁速查](https://wiki.tianjiyao.com/bazi/four-pillars.html): 年月日时排盘规则、立春分界与真太阳时校准
+- [八字空亡、伏吟与反吟精讲](https://wiki.tianjiyao.com/bazi/kongwang-fuyin-fanyin.html): 旬空填实出空、岁运伏反识别与吉凶辨伪
+- [六十日柱精讲与日支夫妻宫速查](https://wiki.tianjiyao.com/bazi/sixty-day-pillars.html): 六十甲子日柱坐支十神、自坐长生与感情职业特征
+- [紫微身宫与来因宫全解](https://wiki.tianjiyao.com/ziwei/shen-gong-laiyin.html): 后天行为重心、六宫寄居与生年四化源头定位
+- [紫微长生十二神、博士与岁前十二神](https://wiki.tianjiyao.com/ziwei/twelve-changsheng-bosshi.html): 三套十二神煞起例、象义与主星配合权重
+- [二十四节气、交节时刻与十二消息卦](https://wiki.tianjiyao.com/theory/twenty-four-solar-terms.html): 天文黄经度数、节/中气分界与八字紫微历法差异
+- [AI确定性排盘引擎与大模型契约规范](https://wiki.tianjiyao.com/ai/ai-deterministic-engine-spec.html): 历法归一化、JSON Schema 契约与前后置幻觉阻断门禁
+- [统一学习地图](https://wiki.tianjiyao.com/practice/learning-map.html): 零基础到进阶的跨体系学习顺序与 4 周行动清单
+- [命理的科学性与边界](https://wiki.tianjiyao.com/practice/scientific-perspective.html): 理性看待传统命理的文化属性与现代使用边界

@@ -556,6 +556,24 @@ test('Phase 6 SVGs & Widgets: 6 new AI/Practice diagrams and ai-prompt-auditor w
   );
 });
 
+test('Phase 7 SVGs & Widgets: 4 new diagrams and solar-time-calc widget are valid and embedded cleanly', () => {
+  assertSvgAndWidgetEmbeds(
+    [
+      { svg: 'diagram-solar-terms-wheel.svg', doc: 'theory/twenty-four-solar-terms.md' },
+      { svg: 'diagram-true-solar-time.svg', doc: 'bazi/true-solar-time-zishi.md' },
+      { svg: 'diagram-ziwei-shengong-laiyin.svg', doc: 'ziwei/shen-gong-laiyin.md' },
+      { svg: 'diagram-ai-engine-contract.svg', doc: 'ai/ai-deterministic-engine-spec.md' },
+    ],
+    [
+      ['bazi/true-solar-time-zishi.md', 'widgets/solar-time-calc.html'],
+      ['bazi/four-pillars.md', 'widgets/solar-time-calc.html'],
+      ['ziwei/charting-rules.md', 'widgets/solar-time-calc.html'],
+      ['ai/ai-deterministic-engine-spec.md', 'widgets/ai-prompt-auditor.html'],
+    ],
+    'Phase 7'
+  );
+});
+
 test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metadata, CTR, and YMYL contracts', () => {
   const auditMod = require('../tools/audit-seo-ctr.js');
   const DocumentAnalyzer = require('../analyze-docs.js');
@@ -625,7 +643,7 @@ test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metada
   );
 });
 
-test('Phase 3 Wave 3: all 190 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
+test('Phase 3 Wave 3: all 200 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
   const auditMod = require('../tools/audit-seo-ctr.js');
   const DocumentAnalyzer = require('../analyze-docs.js');
   const analyzer = new DocumentAnalyzer(DOCS_DIR);
@@ -638,7 +656,7 @@ test('Phase 3 Wave 3: all 190 docs satisfy whole-site depth, CTR, YMYL, link, an
     })
     .sort();
   const absFiles = relFiles.map((rel) => path.join(DOCS_DIR, rel));
-  assert.equal(absFiles.length, 190, `Expected exactly 190 markdown docs in docs/, got ${absFiles.length}`);
+  assert.equal(absFiles.length, 200, `Expected exactly 200 markdown docs in docs/, got ${absFiles.length}`);
 
   const failures = [];
   const WAVE3_MODULES = new Set(['ai', 'practice', 'yijing']);
@@ -828,8 +846,8 @@ test('Phase 3 Wave 3: all 190 docs satisfy whole-site depth, CTR, YMYL, link, an
   }
 
   const duplicateBottomDocs = structure.duplicateBottomSections;
-  if (analyses.length !== 190) {
-    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 190`);
+  if (analyses.length !== 200) {
+    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 200`);
   }
   if (structure.brokenLinks.length !== 0) {
     failures.push(`DocumentAnalyzer brokenLinks.length === ${structure.brokenLinks.length}`);

@@ -26,9 +26,9 @@ faqs:
     answer: 阴阳五行、干支时空与象意思维是三大体系共通的“底层语法”。如果只背各派口诀而不理解干支生克与取象逻辑，遇到特殊结构或跨体系比较时很容易陷入机械套用。
   - question: 理论模块里的十神象意、宫位场域和纳甲类象分别对应哪个主修方向？
     answer: 十神象意与气候调候框架主要对接八字命理；宫位场域框架重点训练紫微斗数的三方四正联动；纳甲类象框架则服务于周易六爻的六亲、六神与世应事件映射。
-  - question: 理论区 15 篇文档需要全部按顺序读完再看排盘吗？
+  - question: 理论区 17 篇文档需要全部按顺序读完再看排盘吗？
     answer: 不必。零基础读者建议先读“阴阳五行 → 天干地支 → 象意思维”四篇，然后根据自己的主修方向选读对应的桥梁框架（如十神/宫位/纳甲），再带着问题回看其余篇目。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-17
 ---
 
 # 命理理论基础
@@ -40,7 +40,7 @@ last_modified_at: 2026-12-08
 | 知识层级 | 涵盖主题 | 对接体系 | 推荐优先入口 |
 |:---|:---|:---|:---|
 | **哲学与符号底座** | 阴阳辩证、五行生克与万物对应 | 八字 / 紫微 / 六爻通用 | [阴阳五行](yinyang.md)、[五行对应体系](wuxing-correspondences.md) |
-| **干支与时空坐标** | 十天干、十二地支、六十甲子与时空结构 | 八字、六爻核心底座 | [天干详解](heavenly-stems.md)、[地支详解（含合冲速检器）](earthly-branches.md)、[六十甲子](sixty-jiazi.md) |
+| **干支与时空坐标** | 十天干、十二地支、六十甲子、二十四节气与十二消息卦 | 八字、紫微、六爻核心底座 | [天干详解](heavenly-stems.md)、[地支详解（含合冲速检器）](earthly-branches.md)、[二十四节气历法](twenty-four-solar-terms.md) |
 | **象意思维与气候** | 类象取象方法、寒暖燥湿与调候优先级 | 跨体系取象与八字调候 | [象意思维基础](xiangyi-thinking.md)、[气候与调候框架](climate-tiaohou-framework.md) |
 | **实战桥梁与反例** | 十神象意、宫位场域、纳甲类象及误判案例 | 分别对接八字、紫微、六爻 | [京房八宫六十四卦全解](../yijing/eight-palaces-overview.md)、[理论基础完整索引](complete-index.md) |
 
@@ -76,6 +76,9 @@ last_modified_at: 2026-12-08
 
 ### [干支时空框架](ganzhi-time-space-framework.md)
 理解天干地支如何同时表达时间、空间、层次与结构，是从记忆符号走向真正会用的关键一步。
+
+### [二十四节气、交节时刻与十二消息卦](twenty-four-solar-terms.md)
+系统讲清天文黄经度数、“节”与“中气”分界、八字节气月 vs 紫微农历月历法差异，以及十二辟卦阴阳消长周期。
 
 ### [象意思维基础](xiangyi-thinking.md)
 解释类象和取象为什么是命理落地的关键，帮助把抽象符号翻译成现实问题。
@@ -117,7 +120,8 @@ last_modified_at: 2026-12-08
 8. [宫位场域框架](palace-field-framework.md)
 9. [纳甲类象框架](najia-xiangyi-framework.md)
 10. [干支时空框架](ganzhi-time-space-framework.md)
-11. [六十甲子](sixty-jiazi.md)
+11. [二十四节气、交节时刻与十二消息卦](twenty-four-solar-terms.md)
+12. [六十甲子](sixty-jiazi.md)
 
 ### 2. 如果你主要学八字
 

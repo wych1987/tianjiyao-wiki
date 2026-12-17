@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="紫微斗数十二时辰定身宫六宫落点与生年宫干寻来因宫对照示意图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">紫微身宫（后天重心）与来因宫（因果源头）对照示意图</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">身宫仅落命、福、官、迁、财、夫六宫；来因宫取与“生年天干”同干之宫，定位生年四化发射源</text>
+
+    <!-- Left Panel: Shen Gong 6 Positions -->
+    <rect x="24" y="64" width="388" height="296" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="128" y="74" width="180" height="22" rx="11" fill="#8e5b2f"/>
+    <text x="218" y="89" font-size="11" font-weight="700" fill="#fffdf9">第一轴 · 十二时辰定身宫</text>
+    <text x="218" y="114" font-size="12.5" font-weight="700" fill="#400101">寅宫起正月顺数生月、再顺数生时（永落强宫六位）</text>
+
+    <rect x="38" y="126" width="174" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="125" y="145" font-size="11.5" font-weight="700" fill="#a64141">子 / 午时 → 身命同宫</text>
+    <text x="125" y="163" font-size="9.5" fill="#400101">前后半生步调高度一致</text>
+    <text x="125" y="179" font-size="9.5" fill="#8e5b2f">主见坚定、不易被外界改道</text>
+
+    <rect x="224" y="126" width="174" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="311" y="145" font-size="11.5" font-weight="700" fill="#400101">丑 / 未时 → 身居福德</text>
+    <text x="311" y="163" font-size="9.5" fill="#400101">中年重精神享受与内省品质</text>
+    <text x="311" y="179" font-size="9.5" fill="#8e5b2f">追求松弛感、爱好与心理富足</text>
+
+    <rect x="38" y="198" width="174" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="125" y="217" font-size="11.5" font-weight="700" fill="#400101">寅 / 申时 → 身居官禄</text>
+    <text x="125" y="235" font-size="9.5" fill="#400101">后天重心强绑定事业与成就</text>
+    <text x="125" y="251" font-size="9.5" fill="#8e5b2f">重职业角色、声望与责任担当</text>
+
+    <rect x="224" y="198" width="174" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="311" y="217" font-size="11.5" font-weight="700" fill="#400101">卯 / 酉时 → 身居迁移</text>
+    <text x="311" y="235" font-size="9.5" fill="#400101">环境流动、异地发展或出差多</text>
+    <text x="311" y="251" font-size="9.5" fill="#8e5b2f">受外部市场与社交舞台影响大</text>
+
+    <rect x="38" y="270" width="174" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="125" y="289" font-size="11.5" font-weight="700" fill="#400101">辰 / 戌时 → 身居财帛</text>
+    <text x="125" y="307" font-size="9.5" fill="#400101">务实重现金流、效率与资产感</text>
+    <text x="125" y="323" font-size="9.5" fill="#8e5b2f">理财意识强，易由财定安全感</text>
+
+    <rect x="224" y="270" width="174" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="311" y="289" font-size="11.5" font-weight="700" fill="#400101">巳 / 亥时 → 身居夫妻</text>
+    <text x="311" y="307" font-size="9.5" fill="#400101">重亲密关系、家庭情感与伴侣</text>
+    <text x="311" y="323" font-size="9.5" fill="#8e5b2f">配偶与家庭氛围深刻影响走向</text>
+
+    <text x="218" y="352" font-size="10" font-weight="700" fill="#8e5b2f">注：身宫永不落兄弟、子女、疾厄、交友、田宅、父母六宫</text>
+
+    <!-- Right Panel: Laiyin Gong & Mingzhu/Shenzhu -->
+    <rect x="428" y="64" width="348" height="296" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="506" y="74" width="192" height="22" rx="11" fill="#a64141"/>
+    <text x="602" y="89" font-size="11" font-weight="700" fill="#fffdf9">第二轴 · 来因宫与命主身主</text>
+
+    <!-- Laiyin Flow -->
+    <rect x="444" y="108" width="316" height="122" rx="9" fill="#fffdf9" stroke="#a64141" stroke-width="1.3"/>
+    <text x="602" y="128" font-size="12.5" font-weight="700" fill="#a64141">来因宫查法（钦天四化核心源头）</text>
+    <text x="602" y="148" font-size="10.5" fill="#400101">找“与出生年天干完全相同”的宫位（避开子丑两宫）</text>
+    <line x1="464" y1="158" x2="740" y2="158" stroke="#d9c9af" stroke-width="1"/>
+    <text x="602" y="178" font-size="10.5" fill="#400101">生年禄权科忌，皆由【来因宫】发射而出</text>
+    <text x="602" y="198" font-size="10" fill="#8e5b2f">例：来因在官禄 → 一生核心课题围绕事业担当</text>
+    <text x="602" y="216" font-size="10" fill="#8e5b2f">例：来因在田宅 → 重家业置产、家族与不动产</text>
+
+    <!-- Mingzhu / Shenzhu -->
+    <rect x="444" y="242" width="316" height="104" rx="9" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="602" y="262" font-size="12" font-weight="700" fill="#400101">命主星 &amp; 身主星（传统辅助坐标）</text>
+    <line x1="464" y1="272" x2="740" y2="272" stroke="#d9c9af" stroke-width="1"/>
+    <text x="602" y="292" font-size="10" fill="#400101"><tspan font-weight="700" fill="#8e5b2f">命主星：</tspan>依命宫地支定（子贪/丑亥巨/寅戌禄/卯酉文…）</text>
+    <text x="602" y="311" font-size="10" fill="#400101"><tspan font-weight="700" fill="#8e5b2f">身主星：</tspan>依出生年支定（子午火/丑未天相/寅申天梁…）</text>
+    <text x="602" y="332" font-size="9.5" fill="#a64141">实盘权重：仅作辅助气质参照，不可盖过命宫三方四化</text>
+
+    <!-- Bottom Bar -->
+    <rect x="24" y="374" width="752" height="30" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="393" font-size="11" font-weight="700" fill="#400101">读盘心法：命宫看先天底色，身宫看 35 岁后发力重心，来因宫追生年四化源头，三轴合参更立体</text>
+  </g>
+</svg>

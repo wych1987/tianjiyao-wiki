@@ -29,7 +29,7 @@ faqs:
     answer: 知识源分级把传统原典、现代方法解读、排盘规则、教学案例与高风险边界文档严格区隔，防止二手口诀污染原典规则；评测集则把规则计算题、结构问答题与高风险边界题分开打分，避免只凭表面流畅度误判系统效果。
   - question: 初学者或开发者应该按什么顺序阅读 AI 命理模块？
     answer: 建议先看“AI与传统玄学概论”和“大模型与传统预测”建立全局认知，再按需要分两条线：偏工程实现看“知识库工作流 → 知识源分级 → 评测集设计”，偏风控治理看“效果评估 → 伦理与边界 → 协作流程及各类失败案例”。
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 ---
 
 # AI 命理与传统玄学
@@ -42,7 +42,7 @@ last_modified_at: 2026-12-16
 |:---|:---|:---|:---|
 | **概论与模型底座** | AI 如何辅助传统符号解析与特征建模 | [AI与传统玄学概论](ai-introduction.md)、[大模型与传统预测](llm-traditional-prediction.md) | 所有初次进入 AI 模块的读者 |
 | **算法与结构表示** | 干支特征工程、古籍 NLP 抽取与图谱推理 | [机器学习与八字](machine-learning-bazi.md)、[NLP文本分析](nlp-analysis.md)、[知识图谱构建](knowledge-graph.md) | 偏算法与数据建模的开发者 |
-| **RAG 与知识治理** | 知识库链路、源文档分级与元数据规范 | [AI命理知识库工作流](ai-knowledge-base-workflow.md)、[AI知识源分级规范](ai-source-layering-spec.md) | 知识工程与内容治理负责人 |
+| **RAG 与排盘契约** | 确定性排盘 JSON 契约、知识库链路与源文档分级 | [AI确定性排盘引擎契约](ai-deterministic-engine-spec.md)、[AI命理知识库工作流](ai-knowledge-base-workflow.md)、[AI知识源分级规范](ai-source-layering-spec.md) | 架构师、知识工程与内容治理负责人 |
 | **评测、边界与反例** | Rubric 评分、提示词护栏与召回/幻觉复盘 | [AI命理效果评估](ai-mingli-evaluation.md)、[AI命理伦理与边界](ai-mingli-ethics.md)、[AI模块完整索引](complete-index.md) | 负责上线质量与风控的团队 |
 
 如果你此前把 AI 模块只理解为“技术炫点”，这一版更适合把它当成一个完整学习区：既看技术方法，也看评估框架、风险边界与真实应用条件。
@@ -55,7 +55,7 @@ last_modified_at: 2026-12-16
 
 | 架构环节 | 脆弱方案（裸调 LLM / 单一 Prompt） | 加固方案（确定性引擎 + 分级 RAG + 硬护栏） | 核心参考文档 |
 |:---|:---|:---|:---|
-| **1. 排盘与干支计算** | 让 LLM 直接根据生日心算四柱、安星或六亲，节气交界极易幻觉 | 强制由确定性历法/排盘引擎输出结构化 JSON，LLM 仅做受限解读 | [AI命理问答误判案例](ai-qa-misjudgment-cases.md) |
+| **1. 排盘与干支计算** | 让 LLM 直接根据生日心算四柱、安星或六亲，节气交界极易幻觉 | 强制由确定性历法/排盘引擎输出结构化 JSON，LLM 仅做受限解读 | [AI确定性排盘引擎契约](ai-deterministic-engine-spec.md)、[AI命理问答误判案例](ai-qa-misjudgment-cases.md) |
 | **2. 知识检索（RAG）** | 按固定字数切块、纯向量相似度召回，跨体系术语混杂且漏掉反例 | 按 `system` 与 `source_tier` 过滤，主规则块强制绑定边界条款块 | [AI知识库召回失误案例](ai-retrieval-failure-cases.md)、[AI知识源分级规范](ai-source-layering-spec.md) |
 | **3. 提示词与高风险门禁** | 把“仅供参考”放Prompt末尾，遇情绪/医疗/高杠杆诉求照样满答 | 置顶硬约束 + 前置意图路由器，命中高风险直接阻断推演或转人工 | [AI提示词边界失败案例](ai-prompt-boundary-failure-cases.md)、[AI提示词边界设计](ai-prompt-boundary-design.md) |
 | **4. 表达校准与评测** | 用“一定”“必然”下断语，只凭人工看几条觉得流畅就上线 | 缺参先追问、冲突保留多视角，建立规则题/境界题/回归集多维 Rubric | [AI过度自信案例](ai-overconfidence-cases.md)、[AI评测集设计](ai-evaluation-dataset-design.md) |
@@ -91,6 +91,9 @@ last_modified_at: 2026-12-16
 
 ### [AI命理伦理与边界](ai-mingli-ethics.md)
 讨论 AI 命理在现实使用中的责任、风险与理性原则，避免把辅助工具误用成绝对权威。
+
+### [AI确定性排盘引擎与大模型契约规范](ai-deterministic-engine-spec.md)
+明确划分确定性历法排盘层与 LLM 解释层职责，提供八字/紫微/六爻 JSON Schema 教学基线及 10 项前后置防漂移校验门禁。
 
 ### [AI命理知识库工作流](ai-knowledge-base-workflow.md)
 讲清从古籍整理、结构化抽取、索引检索到问答输出的落地链路，补足“怎么真正做成系统”。

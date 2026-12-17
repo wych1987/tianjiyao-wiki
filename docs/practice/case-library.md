@@ -14,7 +14,7 @@ faqs:
     answer: 建议一律先读对应体系的“命例分析方法”或“分类占断总论”，先掌握取用神、看三方四正或定世应动爻的固定读盘顺序，再带着问题读单一主题命例，避免只记碎片化断语。
   - question: 为什么命例库里专门收录了“破格”“过劳崩盘”“转轨失败”等反面案例？
     answer: 真实判断中最容易失误的地方往往出现在边界情况与过度乐观推演。通过对照反面案例，能更快识别结构失衡、大限转折冲突与假象信号，建立稳健的排错意识。
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 ---
 
 # 命例库索引
@@ -61,7 +61,7 @@ last_modified_at: 2026-12-16
 
 </div>
 
-<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="高阶结构" data-title="八字高阶命例与专题精讲入口" data-keywords="特殊格 破格 转运 四墓库 日柱 十神组合 调候 十二长生" markdown="1">
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="高阶结构" data-title="八字高阶命例与专题精讲入口" data-keywords="特殊格 破格 转运 四墓库 日柱 空亡 伏吟 反吟 真太阳时 十神组合 调候 十二长生" markdown="1">
 
 ### 八字高阶命例与专题精讲入口
 
@@ -69,8 +69,10 @@ last_modified_at: 2026-12-16
 2. [破格与转运命例专题](../bazi/broken-pattern-case-studies.md)
 3. [八字四墓库精讲（含三组校对命盘）](../bazi/four-tombs-treasury.md)
 4. [六十甲子日柱精解（含同日柱不同命对照）](../bazi/sixty-day-pillars.md)
-5. [十神经典组合精讲](../bazi/tengod-combinations.md)
-6. [八字特殊格局全解](../bazi/special-patterns-guide.md)
+5. [八字空亡、伏吟与反吟精讲（含三组校盘案例）](../bazi/kongwang-fuyin-fanyin.md)
+6. [真太阳时、早晚子时与夏令时换算（含跨日实测案例）](../bazi/true-solar-time-zishi.md)
+7. [十神经典组合精讲](../bazi/tengod-combinations.md)
+8. [八字特殊格局全解](../bazi/special-patterns-guide.md)
 
 </div>
 
@@ -133,16 +135,18 @@ last_modified_at: 2026-12-16
 
 </div>
 
-<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="高阶结构, 时机应期" data-title="紫微星曜专题与四盘飞星实盘入口" data-keywords="飞星四化 离心自化 向心自化 双星同宫 空宫借星 四盘叠宫 流月流日 六吉禄马" markdown="1">
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="高阶结构, 时机应期" data-title="紫微星曜专题与四盘飞星实盘入口" data-keywords="飞星四化 离心自化 向心自化 身宫 来因宫 十二神煞 双星同宫 空宫借星 四盘叠宫 流月流日 六吉禄马" markdown="1">
 
 ### 紫微星曜专题与四盘飞星实盘入口
 
 1. [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
-2. [紫微四盘叠宫与流月流日实战](../ziwei/monthly-daily-timing.md)
-3. [紫微高频双星同宫精讲](../ziwei/dual-star-combinations.md)
-4. [紫微空宫与借星安宫实战](../ziwei/empty-palace-guide.md)
-5. [紫微六吉星与禄存天马详解](../ziwei/lucky-stars-lu-ma.md)
-6. [紫微六煞星与空劫详解](../ziwei/sha-stars-analysis.md)
+2. [紫微身宫与来因宫全解](../ziwei/shen-gong-laiyin.md)
+3. [长生十二神、博士与岁前十二神速查](../ziwei/twelve-changsheng-bosshi.md)
+4. [紫微四盘叠宫与流月流日实战](../ziwei/monthly-daily-timing.md)
+5. [紫微高频双星同宫精讲](../ziwei/dual-star-combinations.md)
+6. [紫微空宫与借星安宫实战](../ziwei/empty-palace-guide.md)
+7. [紫微六吉星与禄存天马详解](../ziwei/lucky-stars-lu-ma.md)
+8. [紫微六煞星与空劫详解](../ziwei/sha-stars-analysis.md)
 
 </div>
 
@@ -180,7 +184,7 @@ last_modified_at: 2026-12-16
 
 </div>
 
-<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="方法与入门, 时机应期" data-title="六十四卦经典单卦精讲与实战卦例库" data-keywords="乾坤 泰否 既济未济 屯蒙蹇 谦晋大有 革鼎 损益丰 剥复 需讼 困井 家人中孚 旬空伏神" markdown="1">
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="方法与入门, 时机应期" data-title="六十四卦经典单卦精讲与实战卦例库" data-keywords="乾坤 泰否 既济未济 屯蒙蹇 谦晋大有 革鼎 损益丰 剥复 需讼 困井 家人中孚 临观 震艮 咸恒 渐归妹 旬空伏神" markdown="1">
 
 ### 六十四卦经典单卦精讲与实战卦例库
 
@@ -188,7 +192,8 @@ last_modified_at: 2026-12-16
 2. [乾卦与坤卦精讲](../yijing/qian-kun-hexagrams.md) · [泰卦与否卦精讲](../yijing/tai-pi-hexagrams.md) · [既济与未济精讲](../yijing/jiji-weiji-hexagrams.md)
 3. [屯、蒙与蹇卦精讲](../yijing/tun-meng-jian-hexagrams.md) · [谦、晋与大有卦精讲](../yijing/qian-jin-dayou-hexagrams.md) · [泽火革与火风鼎精讲](../yijing/ge-ding-hexagrams.md)
 4. [损、益与丰卦精讲](../yijing/sun-yi-feng-hexagrams.md) · [山地剥与地雷复精讲](../yijing/bo-fu-hexagrams.md) · [水天需与天水讼精讲](../yijing/xu-song-hexagrams.md)
-5. [泽水困与水风井精讲](../yijing/kun-jing-hexagrams.md) · [风火家人与风泽中孚精讲](../yijing/jiaren-zhongfu-hexagrams.md)
+5. [泽水困与水风井精讲](../yijing/kun-jing-hexagrams.md) · [风火家人与风泽中孚精讲](../yijing/jiaren-zhongfu-hexagrams.md) · [地泽临与风地观精讲](../yijing/lin-guan-hexagrams.md)
+6. [震为雷与艮为山精讲](../yijing/zhen-gen-hexagrams.md) · [泽山咸与雷风恒精讲](../yijing/xian-heng-hexagrams.md) · [风山渐与雷泽归妹精讲](../yijing/jian-guimei-hexagrams.md)
 
 </div>
 
@@ -210,6 +215,7 @@ last_modified_at: 2026-12-16
 4. [AI知识源污染案例](../ai/ai-source-contamination-cases.md)
 5. [AI提示词边界失败案例](../ai/ai-prompt-boundary-failure-cases.md)
 6. [AI评测集失败案例](../ai/ai-evaluation-dataset-failure-cases.md)
+7. [AI确定性排盘引擎与大模型契约规范（反模式与校验演示）](../ai/ai-deterministic-engine-spec.md)
 
 </div>
 

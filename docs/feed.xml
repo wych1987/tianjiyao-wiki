@@ -15,7 +15,7 @@ layout: null
     <uri>{{ '/about.html' | absolute_url }}</uri>
   </author>
   {% assign feed_pages = site.pages | where_exp: "p", "p.date != nil" | where_exp: "p", "p.noindex != true" | where_exp: "p", "p.path != 'index.md'" | where_exp: "p", "p.path != 'about.md'" | sort: "date" | reverse %}
-  {% for p in feed_pages limit: 30 %}
+  {% for p in feed_pages limit: 50 %}
   <entry>
     <title type="html">{{ p.seo_title | default: p.title | xml_escape }}</title>
     <link href="{{ p.url | absolute_url }}" rel="alternate" type="text/html" title="{{ p.seo_title | default: p.title | xml_escape }}"/>
