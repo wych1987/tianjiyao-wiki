@@ -154,8 +154,10 @@ AI 技术的加入容易带来“机器更客观、算得更准”的认知错�
 
 ## 六、相关阅读
 
+- [AI确定性排盘引擎与大模型契约规范：历法校对与幻觉阻断](ai-deterministic-engine-spec.md)
 - [AI命理知识库工作流：从古籍整理到可检索问答](ai-knowledge-base-workflow.md)
 - [AI命理效果评估：准确性、数据集与验证框架](ai-mingli-evaluation.md)
 - [AI命理伦理与边界：风险、责任与理性使用](ai-mingli-ethics.md)
+- [AI命理未来发展趋势：多模态、知识图谱与合规演进](future-trends.md)
 - [命理的科学性与边界](../practice/scientific-perspective.md)
 - [AI模块完整索引](complete-index.md)

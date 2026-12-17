@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="八字日主旺衰五维判定与从格边界决策流程图">
+  <rect width="800" height="420" rx="14" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+  <rect x="0" y="0" width="800" height="54" rx="14" fill="#faf5ec"/>
+  <line x1="0" y1="54" x2="800" y2="54" stroke="#d9c9af" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#400101">八字日主旺衰五维判定与真假从格决策流</text>
+
+  <!-- Step 1 to 5 horizontal chain -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="24" y="76" width="136" height="96" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="92" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#400101">1. 月令司令</text>
+    <text x="92" y="122" text-anchor="middle" font-size="11.5" fill="#5c3a21">第一权重（约40%）</text>
+    <text x="92" y="142" text-anchor="middle" font-size="11" fill="#6b5240">定旺相休囚死大环境</text>
+    <text x="92" y="159" text-anchor="middle" font-size="10.5" fill="#8e5b2f">四季末土分湿燥</text>
+
+    <path d="M160 124 L176 124" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <polygon points="176,120 183,124 176,128" fill="#8e5b2f"/>
+
+    <rect x="184" y="76" width="136" height="96" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="252" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#400101">2. 地支通根</text>
+    <text x="252" y="122" text-anchor="middle" font-size="11.5" fill="#5c3a21">禄刃本气根最强</text>
+    <text x="252" y="142" text-anchor="middle" font-size="11" fill="#6b5240">中气次之 · 余气最轻</text>
+    <text x="252" y="159" text-anchor="middle" font-size="10.5" fill="#8e5b2f">查是否受紧贴冲克</text>
+
+    <path d="M320 124 L336 124" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <polygon points="336,120 343,124 336,128" fill="#8e5b2f"/>
+
+    <rect x="344" y="76" width="136" height="96" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="412" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#400101">3. 天干透助</text>
+    <text x="412" y="122" text-anchor="middle" font-size="11.5" fill="#5c3a21">印比贴身帮扶</text>
+    <text x="412" y="142" text-anchor="middle" font-size="11" fill="#6b5240">食伤财官克泄耗</text>
+    <text x="412" y="159" text-anchor="middle" font-size="10.5" fill="#8e5b2f">无根虚浮难任重</text>
+
+    <path d="M480 124 L496 124" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <polygon points="496,120 503,124 496,128" fill="#8e5b2f"/>
+
+    <rect x="504" y="76" width="136" height="96" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="572" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#400101">4. 合会成局</text>
+    <text x="572" y="122" text-anchor="middle" font-size="11.5" fill="#5c3a21">三会 &gt; 三合 &gt; 六合</text>
+    <text x="572" y="142" text-anchor="middle" font-size="11" fill="#6b5240">动态改写全局气势</text>
+    <text x="572" y="159" text-anchor="middle" font-size="10.5" fill="#8e5b2f">失令逢合可转强</text>
+
+    <path d="M640 124 L656 124" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <polygon points="656,120 663,124 656,128" fill="#8e5b2f"/>
+
+    <rect x="664" y="76" width="112" height="96" rx="10" fill="#f7f2e8" stroke="#a64141" stroke-width="1.5"/>
+    <text x="720" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#400101">5. 寒暖调候</text>
+    <text x="720" y="122" text-anchor="middle" font-size="11.5" fill="#5c3a21">气候修正项</text>
+    <text x="720" y="142" text-anchor="middle" font-size="11" fill="#6b5240">冬寒喜火暖局</text>
+    <text x="720" y="159" text-anchor="middle" font-size="10.5" fill="#8e5b2f">夏燥喜水润泽</text>
+  </g>
+
+  <!-- Connector down to outcome branches -->
+  <line x1="400" y1="172" x2="400" y2="204" stroke="#8e5b2f" stroke-width="1.8"/>
+  <line x1="120" y1="204" x2="680" y2="204" stroke="#8e5b2f" stroke-width="1.8"/>
+  <line x1="120" y1="204" x2="120" y2="220" stroke="#8e5b2f" stroke-width="1.8"/>
+  <line x1="306" y1="204" x2="306" y2="220" stroke="#8e5b2f" stroke-width="1.8"/>
+  <line x1="494" y1="204" x2="494" y2="220" stroke="#8e5b2f" stroke-width="1.8"/>
+  <line x1="680" y1="204" x2="680" y2="220" stroke="#8e5b2f" stroke-width="1.8"/>
+
+  <!-- Four conclusion boxes -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="28" y="220" width="176" height="122" rx="10" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="116" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">正格 · 身强偏旺</text>
+    <text x="116" y="268" text-anchor="middle" font-size="11.5" fill="#5c3a21">得令多根 · 印比成势</text>
+    <text x="116" y="290" text-anchor="middle" font-size="11" fill="#6b5240">优先取：食伤泄秀</text>
+    <text x="116" y="308" text-anchor="middle" font-size="11" fill="#6b5240">财星耗身 · 官杀琢磨</text>
+    <text x="116" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8e5b2f">忌：印比叠见滞塞</text>
+
+    <rect x="218" y="220" width="176" height="122" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="306" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">正格 · 中和平衡</text>
+    <text x="306" y="268" text-anchor="middle" font-size="11.5" fill="#5c3a21">生扶克泄大致均衡</text>
+    <text x="306" y="290" text-anchor="middle" font-size="11" fill="#6b5240">重月令成格与通关</text>
+    <text x="306" y="308" text-anchor="middle" font-size="11" fill="#6b5240">随大运偏枯动态取药</text>
+    <text x="306" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8e5b2f">忌：岁运猛冲破中和</text>
+
+    <rect x="408" y="220" width="176" height="122" rx="10" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="496" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">正格 · 身弱有根</text>
+    <text x="496" y="268" text-anchor="middle" font-size="11.5" fill="#5c3a21">失令少根但存有效根印</text>
+    <text x="496" y="290" text-anchor="middle" font-size="11" fill="#6b5240">优先取：印星化杀生身</text>
+    <text x="496" y="308" text-anchor="middle" font-size="11" fill="#6b5240">比劫分担财官重压</text>
+    <text x="496" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="#a64141">绝不可轻判假从格</text>
+
+    <rect x="598" y="220" width="176" height="122" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="686" y="244" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">变格 · 真从顺势</text>
+    <text x="686" y="268" text-anchor="middle" font-size="11.5" fill="#5c3a21">四柱无本气根且无印救</text>
+    <text x="686" y="290" text-anchor="middle" font-size="11" fill="#6b5240">财/官杀/食伤一气独旺</text>
+    <text x="686" y="308" text-anchor="middle" font-size="11" fill="#6b5240">须顺旺势取用（忌逆）</text>
+    <text x="686" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="#a64141">行印比强根运反主波折</text>
+  </g>
+
+  <!-- Footer verification bar -->
+  <rect x="28" y="358" width="746" height="44" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1"/>
+  <text x="400" y="385" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#400101">核心校核原则：地支通根重于天干数量 · 只要日主留有有效禄刃或贴身印星即守正格 · 遇模糊盘用既往大运反推验真</text>
+</svg>

@@ -3,7 +3,7 @@ layout: default
 layout_mode: home
 title: 天机爻Wiki - 传统命理学知识库
 seo_title: 八字、紫微、周易与 AI 命理知识库
-description: 【天机爻 Wiki 知识库速查】系统整理八字命理、紫微斗数、周易六爻、阴阳五行、实践决策与 AI 命理知识工程（200 篇全站指南 + 13 个交互工具），附六大模块与工具对照表。
+description: 【天机爻 Wiki 知识库速查】系统整理八字命理、紫微斗数、周易六爻、阴阳五行、实践决策与 AI 命理知识工程（200 篇全站指南 + 14 个交互工具），附六大模块与工具对照表。
 keywords:
   - 天机爻
   - 八字命理教程
@@ -24,7 +24,7 @@ last_modified_at: 2026-12-17
 
 # 八字、紫微、周易与 AI 命理知识库
 
-欢迎来到 **天机爻 Wiki**。本站由天机爻 Wiki 编辑部持续维护，面向中文学习者系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论与 AI 命理知识工程内容（全站共 **200 篇**系统化知识页与 **13 个**零依赖交互速查工具）。
+欢迎来到 **天机爻 Wiki**。本站由天机爻 Wiki 编辑部持续维护，面向中文学习者系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论与 AI 命理知识工程内容（全站共 **200 篇**系统化知识页与 **14 个**零依赖交互速查工具）。
 
 - **天机爻 Wiki**：专注典籍脉络、推演方法、专题对照与理性边界
 - **天机爻主站**：[天机爻主站](https://tianjiyao.com/zh) 专注在线排盘、六十四卦速查与工具化交互
@@ -81,7 +81,7 @@ last_modified_at: 2026-12-17
 ## 🛠️ 站内高频速查与交互工具
 
 - [统一学习地图](practice/learning-map.md) · [全站命例库索引](practice/case-library.md) · [命理术语总表](practice/glossary-index.md)
-- **交互速查器（13 个）**：[真太阳时速算器](bazi/true-solar-time-zishi.md) · [十神推算器](bazi/ten-gods.md) · [天干五合与大运顺逆快查器](theory/heavenly-stems.md) · [地支刑冲合害速检器](theory/earthly-branches.md) · [六十甲子查年表](theory/sixty-jiazi.md) · [紫微主星煞星交互卡](ziwei/stars.md) · [三方四正计算器](ziwei/palaces.md) · [十干四化速查](ziwei/four-transformations.md) · [六爻纳甲六亲速排器](yijing/najia-system.md) · [周易六十四卦配对器](yijing/hexagrams.md) · [AI Prompt 边界与四柱 JSON 校验器](ai/ai-deterministic-engine-spec.md)
+- **交互速查器（14 个）**：[真太阳时速算器](bazi/true-solar-time-zishi.md) · [十神推算器](bazi/ten-gods.md) · [天干五合与大运顺逆快查器](theory/heavenly-stems.md) · [地支刑冲合害速检器](theory/earthly-branches.md) · [六十甲子查年表](theory/sixty-jiazi.md) · [紫微命身来因宫速排器](ziwei/shen-gong-laiyin.md) · [紫微主星煞星交互卡](ziwei/stars.md) · [三方四正计算器](ziwei/palaces.md) · [十干四化速查](ziwei/four-transformations.md) · [六爻纳甲六亲速排器](yijing/najia-system.md) · [周易六十四卦配对器](yijing/hexagrams.md) · [AI Prompt 边界与四柱 JSON 校验器](ai/ai-deterministic-engine-spec.md)
 
 ## 🌟 天机爻主站在线工具矩阵
 

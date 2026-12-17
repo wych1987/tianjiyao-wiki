@@ -1333,30 +1333,484 @@
         updateView(false, 'init');
     }
 
-    function initZiweiTools() {
-        if (typeof document === 'undefined') return;
-        var palaceWidgets = document.querySelectorAll('[data-widget="ziwei-palaces"]');
+    var BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    var LUNAR_MONTH_LABELS = [
+        '正月（一月）', '二月', '三月', '四月', '五月', '六月',
+        '七月', '八月', '九月', '十月', '冬月（十一月）', '腊月（十二月）'
+    ];
+    var HOUR_LABELS = [
+        '子时（23:00–01:00）', '丑时（01:00–03:00）', '寅时（03:00–05:00）', '卯时（05:00–07:00）',
+        '辰时（07:00–09:00）', '巳时（09:00–11:00）', '午时（11:00–13:00）', '未时（13:00–15:00）',
+        '申时（15:00–17:00）', '酉时（17:00–19:00）', '戌时（19:00–21:00）', '亥时（21:00–23:00）'
+    ];
+    var NAYIN_30 = [
+        ['海中金', '金'], ['炉中火', '火'], ['大林木', '木'], ['路旁土', '土'], ['剑锋金', '金'],
+        ['山头火', '火'], ['涧下水', '水'], ['城头土', '土'], ['白蜡金', '金'], ['杨柳木', '木'],
+        ['泉中水', '水'], ['屋上土', '土'], ['霹雳火', '火'], ['松柏木', '木'], ['长流水', '水'],
+        ['砂中金', '金'], ['山下火', '火'], ['平地木', '木'], ['壁上土', '土'], ['金箔金', '金'],
+        ['覆灯火', '火'], ['天河水', '水'], ['大驿土', '土'], ['钗钏金', '金'], ['桑柘木', '木'],
+        ['大溪水', '水'], ['砂中土', '土'], ['天上火', '火'], ['石榴木', '木'], ['大海水', '水']
+    ];
+    var WUXING_JU_MAP = {
+        '水': { name: '水二局', num: 2 },
+        '木': { name: '木三局', num: 3 },
+        '金': { name: '金四局', num: 4 },
+        '土': { name: '土五局', num: 5 },
+        '火': { name: '火六局', num: 6 }
+    };
+    var MING_ZHU_MAP = {
+        '子': '贪狼', '丑': '巨门', '寅': '禄存', '卯': '文曲',
+        '辰': '廉贞', '巳': '武曲', '午': '破军', '未': '武曲',
+        '申': '廉贞', '酉': '文曲', '戌': '禄存', '亥': '巨门'
+    };
+    var SHEN_ZHU_MAP = {
+        '子': '火星', '丑': '天相', '寅': '天梁', '卯': '天同',
+        '辰': '文昌', '巳': '天机', '午': '火星', '未': '天相',
+        '申': '天梁', '酉': '天同', '戌': '文昌', '亥': '天机'
+    };
+    var SHEN_PALACE_NOTES = {
+        '命宫': '身命同宫：先天性格与后天追求高度一致，主见坚定，35 岁后自我意志进一步强化。',
+        '福德': '身寄福德：中年后越发看重精神世界、生活质感、审美兴趣与情绪安稳度。',
+        '官禄': '身寄官禄：后天高度聚焦事业成就、社会角色、专业荣誉与责任担当。',
+        '迁移': '身寄迁移：后天舞台偏重向外拓展、跨城发展、公众展示与市场一线变动。',
+        '财帛': '身寄财帛：后天务实度显著提升，对现金流安全垫、资源效率与资产配置敏感。',
+        '夫妻': '身寄夫妻：伴侣协作、情感共鸣与家庭氛围对后天情绪稳定及事业后援影响深远。'
+    };
+    var SELF_PALACES = { '命宫': true, '财帛': true, '疾厄': true, '官禄': true, '田宅': true, '福德': true };
+
+    /**
+     * Compute canonical Ziwei Ming/Shen palaces, WuHuDun palace stems, NaYin Wuxing Ju,
+     * DaXian direction, Laiyin palace (skipping Zi/Chou per Qintian rule), and Ming/Shen master stars.
+     *
+     * @param {object} opts
+     * @returns {object}
+     */
+    function calcZiweiMingShen(opts) {
+        if (!opts || typeof opts !== 'object') {
+            return { ok: false, error: '请提供有效的紫微生辰参数对象' };
+        }
+        var yearStem = String(opts.yearStem || '').trim();
+        var stemIdx = STEMS.indexOf(yearStem);
+        if (stemIdx === -1) {
+            return { ok: false, error: '请选择有效的生年天干（甲至癸）' };
+        }
+        var lunarMonth = Number(opts.lunarMonth);
+        if (!Number.isInteger(lunarMonth) || lunarMonth < 1 || lunarMonth > 12) {
+            return { ok: false, error: '农历出生月须为 1 至 12 的整数' };
+        }
+        var hourBranch = String(opts.hourBranch || '').trim();
+        var hourIdx = BRANCHES.indexOf(hourBranch);
+        if (hourIdx === -1) {
+            return { ok: false, error: '请选择有效的出生时辰（子至亥）' };
+        }
+        var gender = opts.gender === 'female' ? 'female' : 'male';
+        var yearBranch = String(opts.yearBranch || '').trim();
+        if (yearBranch) {
+            var ybIdx = BRANCHES.indexOf(yearBranch);
+            if (ybIdx === -1 || (ybIdx % 2) !== (stemIdx % 2)) {
+                return { ok: false, error: '生年地支与生年天干阴阳奇偶不匹配（须符合六十甲子）' };
+            }
+        } else {
+            yearBranch = BRANCHES[stemIdx % 2 === 0 ? 0 : 1];
+        }
+
+        // 1. Ming & Shen branch index (0=子 .. 11=亥)
+        var monthBranchIdx = (2 + (lunarMonth - 1)) % 12;
+        var mingBranchIdx = (monthBranchIdx - hourIdx + 12) % 12;
+        var shenBranchIdx = (monthBranchIdx + hourIdx) % 12;
+
+        // 2. WuHuDun palace stems (寅=yinStemIdx .. 亥; 子同寅干, 丑同卯干)
+        var yinStemIdx = ((stemIdx % 5) * 2 + 2) % 10;
+        function stemIndexForBranch(bIdx) {
+            if (bIdx === 0) return yinStemIdx;
+            if (bIdx === 1) return (yinStemIdx + 1) % 10;
+            return (yinStemIdx + (bIdx - 2)) % 10;
+        }
+
+        var mingStemIdx = stemIndexForBranch(mingBranchIdx);
+        var mingStem = STEMS[mingStemIdx];
+        var mingBranch = BRANCHES[mingBranchIdx];
+        var mingGanzhi = mingStem + mingBranch;
+
+        // 3. NaYin Wuxing Ju from Ming palace stem+branch
+        var jiaziIdx = ((6 * mingStemIdx - 5 * mingBranchIdx) % 60 + 60) % 60;
+        var nayinPair = NAYIN_30[Math.floor(jiaziIdx / 2)];
+        var juInfo = WUXING_JU_MAP[nayinPair[1]];
+
+        // 4. DaXian direction: 阳男阴女顺行, 阴男阳女逆行
+        var isYangYear = (stemIdx % 2) === 0;
+        var isClockwise = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
+        var directionLabel = isClockwise ? '顺行大限（顺时针：命→父→福→田…）' : '逆行大限（逆时针：命→兄→夫→子…）';
+
+        // 5. Shen palace & Laiyin palace (skip Zi/Chou; unique match in Yin..Hai)
+        var shenPalaceIdx = (mingBranchIdx - shenBranchIdx + 12) % 12;
+        var shenPalaceName = PALACES[shenPalaceIdx];
+        var shenStem = STEMS[stemIndexForBranch(shenBranchIdx)];
+        var shenBranch = BRANCHES[shenBranchIdx];
+
+        var laiyinBranchIdx = 2 + ((stemIdx - yinStemIdx + 10) % 10);
+        var laiyinPalaceIdx = (mingBranchIdx - laiyinBranchIdx + 12) % 12;
+        var laiyinPalaceName = PALACES[laiyinPalaceIdx];
+        var laiyinBranch = BRANCHES[laiyinBranchIdx];
+        var laiyinGroup = SELF_PALACES[laiyinPalaceName] ? '我宫（自立格 · 自身主导）' : '他宫（人际/外部联动发源）';
+        var duplicateStemRuleNote = null;
+        if (yearStem === '壬') {
+            duplicateStemRuleNote = '重干取舍：壬年子宫与寅宫同为「壬」干，依钦天四化铁律「舍子丑、取寅卯」，锁定寅宫为唯一来因宫。';
+        } else if (yearStem === '辛') {
+            duplicateStemRuleNote = '重干取舍：辛年丑宫与卯宫同为「辛」干，依钦天四化铁律「舍子丑、取寅卯」，锁定卯宫为唯一来因宫。';
+        }
+
+        // 6. Full 12 palaces counterclockwise from Ming palace
+        var palaces = [];
+        for (var pIdx = 0; pIdx < 12; pIdx += 1) {
+            var bIdx = (mingBranchIdx - pIdx + 12) % 12;
+            var pStem = STEMS[stemIndexForBranch(bIdx)];
+            var pBranch = BRANCHES[bIdx];
+            var tags = [];
+            if (pIdx === 0) tags.push('命');
+            if (bIdx === shenBranchIdx) tags.push('身');
+            if (bIdx === laiyinBranchIdx) tags.push('来因');
+            palaces.push({
+                palaceIndex: pIdx,
+                palaceName: PALACES[pIdx],
+                stem: pStem,
+                branch: pBranch,
+                ganzhi: pStem + pBranch,
+                isMing: pIdx === 0,
+                isShen: bIdx === shenBranchIdx,
+                isLaiyin: bIdx === laiyinBranchIdx,
+                tags: tags
+            });
+        }
+
+        return {
+            ok: true,
+            yearPillar: yearStem + yearBranch,
+            yearStem: yearStem,
+            yearBranch: yearBranch,
+            gender: gender,
+            genderLabel: (isYangYear ? '阳' : '阴') + (gender === 'male' ? '男' : '女'),
+            lunarMonth: lunarMonth,
+            hourBranch: hourBranch,
+            mingPalace: {
+                stem: mingStem,
+                branch: mingBranch,
+                ganzhi: mingGanzhi,
+                nayin: nayinPair[0],
+                nayinElement: nayinPair[1]
+            },
+            shenPalace: {
+                palaceIndex: shenPalaceIdx,
+                palaceName: shenPalaceName,
+                stem: shenStem,
+                branch: shenBranch,
+                ganzhi: shenStem + shenBranch,
+                isSameAsMing: shenPalaceIdx === 0,
+                note: SHEN_PALACE_NOTES[shenPalaceName] || ''
+            },
+            laiyinPalace: {
+                palaceIndex: laiyinPalaceIdx,
+                palaceName: laiyinPalaceName,
+                stem: yearStem,
+                branch: laiyinBranch,
+                ganzhi: yearStem + laiyinBranch,
+                group: laiyinGroup,
+                duplicateStemRuleNote: duplicateStemRuleNote
+            },
+            wuxingJu: {
+                name: juInfo.name,
+                startAge: juInfo.num,
+                isClockwise: isClockwise,
+                directionLabel: directionLabel
+            },
+            mingZhu: MING_ZHU_MAP[mingBranch],
+            shenZhu: SHEN_ZHU_MAP[yearBranch],
+            natalSihua: getSihuaByStem(yearStem),
+            palaces: palaces
+        };
+    }
+
+    function initZiweiMingShenWidget(widget) {
+        if (widget.getAttribute('data-initialized') === 'true') return;
+        widget.setAttribute('data-initialized', 'true');
+
+        var baseUrl = widget.getAttribute('data-base-url') || '/';
+        var uid = 'zms-' + Math.random().toString(36).slice(2, 7);
+
+        var titleEl = document.createElement('div');
+        titleEl.className = 'trigram-calc-widget__title';
+        titleEl.textContent = '🧭 紫微命宫、身宫、来因宫与五行局速排器';
+
+        var descEl = document.createElement('p');
+        descEl.className = 'trigram-calc-widget__desc';
+        descEl.textContent = '输入生年干支、性别、农历出生月与真太阳时校准后的出生时辰，即时核对命身宫、五虎遁宫干、五行局起大限岁数与钦天来因宫。';
+
+        var formEl = document.createElement('div');
+        formEl.className = 'ziwei-ms__form';
+
+        function makeSelectField(idSuffix, labelText, name, options, defaultVal) {
+            var wrap = document.createElement('div');
+            wrap.className = 'ziwei-ms__field';
+            var label = document.createElement('label');
+            label.className = 'ziwei-ms__label';
+            label.setAttribute('for', uid + '-' + idSuffix);
+            label.textContent = labelText;
+            var select = document.createElement('select');
+            select.className = 'ziwei-ms__select';
+            select.id = uid + '-' + idSuffix;
+            select.name = name;
+            options.forEach(function (opt) {
+                var o = document.createElement('option');
+                o.value = String(opt.value);
+                o.textContent = opt.label;
+                if (String(opt.value) === String(defaultVal)) {
+                    o.selected = true;
+                }
+                select.appendChild(o);
+            });
+            wrap.appendChild(label);
+            wrap.appendChild(select);
+            return { wrap: wrap, select: select };
+        }
+
+        var stemField = makeSelectField('stem', '生年天干', 'year_stem', STEMS.map(function (s, idx) {
+            return { value: s, label: s + '年（' + (idx % 2 === 0 ? '阳干' : '阴干') + '）' };
+        }), '己');
+
+        var branchField = makeSelectField('branch', '生年地支（查身主）', 'year_branch', [], '巳');
+
+        function populateBranchesForStem(stem, preferredBranch) {
+            var parity = STEMS.indexOf(stem) % 2;
+            var valid = BRANCHES.filter(function (_b, idx) { return idx % 2 === parity; });
+            var target = valid.indexOf(preferredBranch) !== -1 ? preferredBranch : valid[0];
+            var opts = valid.map(function (b) {
+                var o = document.createElement('option');
+                o.value = b;
+                o.textContent = stem + b + '年（' + b + '支）';
+                if (b === target) o.selected = true;
+                return o;
+            });
+            branchField.select.replaceChildren.apply(branchField.select, opts);
+        }
+        populateBranchesForStem('己', '巳');
+
+        var genderField = makeSelectField('gender', '性别（定大限顺逆）', 'gender', [
+            { value: 'female', label: '女命' },
+            { value: 'male', label: '男命' }
+        ], 'female');
+
+        var monthField = makeSelectField('month', '农历出生月', 'lunar_month', LUNAR_MONTH_LABELS.map(function (lbl, idx) {
+            return { value: idx + 1, label: lbl };
+        }), 3);
+
+        var hourField = makeSelectField('hour', '出生时辰', 'hour_branch', BRANCHES.map(function (b, idx) {
+            return { value: b, label: HOUR_LABELS[idx] };
+        }), '寅');
+
+        formEl.appendChild(stemField.wrap);
+        formEl.appendChild(branchField.wrap);
+        formEl.appendChild(genderField.wrap);
+        formEl.appendChild(monthField.wrap);
+        formEl.appendChild(hourField.wrap);
+
+        var outputEl = document.createElement('div');
+        outputEl.className = 'ziwei-ms__output';
+        outputEl.setAttribute('role', 'status');
+        outputEl.setAttribute('aria-live', 'polite');
+
+        function renderResult(shouldTrack, actionLabel) {
+            var res = calcZiweiMingShen({
+                yearStem: stemField.select.value,
+                yearBranch: branchField.select.value,
+                gender: genderField.select.value,
+                lunarMonth: Number(monthField.select.value),
+                hourBranch: hourField.select.value
+            });
+
+            if (!res.ok) {
+                var errEl = document.createElement('div');
+                errEl.className = 'ziwei-ms__error';
+                errEl.textContent = res.error;
+                outputEl.replaceChildren(errEl);
+                return;
+            }
+
+            var nodes = [];
+
+            var summaryGrid = document.createElement('div');
+            summaryGrid.className = 'ziwei-ms__summary-grid';
+
+            var cardsData = [
+                {
+                    label: '命宫与五行局',
+                    value: res.mingPalace.ganzhi + ' · ' + res.wuxingJu.name,
+                    sub: res.mingPalace.nayin + ' · ' + res.wuxingJu.startAge + ' 岁起大限（' + res.genderLabel + (res.wuxingJu.isClockwise ? '顺行' : '逆行') + '）'
+                },
+                {
+                    label: '身宫寄居宫位',
+                    value: res.shenPalace.palaceName + '（' + res.shenPalace.ganzhi + '）',
+                    sub: res.shenPalace.isSameAsMing ? '身命同宫 · 先后天高度一致' : '35 岁后后天行为重心落于' + res.shenPalace.palaceName
+                },
+                {
+                    label: '钦天来因宫',
+                    value: res.laiyinPalace.palaceName + '（' + res.laiyinPalace.ganzhi + '）',
+                    sub: res.laiyinPalace.group
+                },
+                {
+                    label: '命主星 · 身主星',
+                    value: '命主' + res.mingZhu + ' · 身主' + res.shenZhu,
+                    sub: res.yearPillar + '年 · 生年四化「' + res.natalSihua.mnemonic + '」'
+                }
+            ];
+
+            cardsData.forEach(function (card) {
+                var cardEl = document.createElement('div');
+                cardEl.className = 'ziwei-ms__card';
+                var lEl = document.createElement('div');
+                lEl.className = 'ziwei-ms__card-label';
+                lEl.textContent = card.label;
+                var vEl = document.createElement('div');
+                vEl.className = 'ziwei-ms__card-value';
+                vEl.textContent = card.value;
+                var sEl = document.createElement('div');
+                sEl.className = 'ziwei-ms__card-sub';
+                sEl.textContent = card.sub;
+                cardEl.appendChild(lEl);
+                cardEl.appendChild(vEl);
+                cardEl.appendChild(sEl);
+                summaryGrid.appendChild(cardEl);
+            });
+            nodes.push(summaryGrid);
+
+            var detailNote = document.createElement('div');
+            detailNote.className = 'ziwei-ms__note';
+            var shenLine = document.createElement('p');
+            shenLine.textContent = '身宫解读：' + res.shenPalace.note;
+            detailNote.appendChild(shenLine);
+
+            var sihuaLine = document.createElement('p');
+            sihuaLine.textContent = '来因宫（' + res.laiyinPalace.palaceName + '）发射生年四化：' +
+                res.natalSihua.lu + '化禄、' + res.natalSihua.quan + '化权、' +
+                res.natalSihua.ke + '化科、' + res.natalSihua.ji + '化忌；大限走势为' + res.wuxingJu.directionLabel + '。';
+            detailNote.appendChild(sihuaLine);
+
+            if (res.laiyinPalace.duplicateStemRuleNote) {
+                var dupLine = document.createElement('p');
+                dupLine.className = 'ziwei-ms__rule-callout';
+                dupLine.textContent = res.laiyinPalace.duplicateStemRuleNote;
+                detailNote.appendChild(dupLine);
+            }
+            nodes.push(detailNote);
+
+            var ringTitle = document.createElement('div');
+            ringTitle.className = 'ziwei-ms__ring-title';
+            ringTitle.textContent = '十二人事宫五虎遁宫干速览（逆时针排布）：';
+            nodes.push(ringTitle);
+
+            var ringGrid = document.createElement('div');
+            ringGrid.className = 'ziwei-ms__ring-grid';
+            res.palaces.forEach(function (p) {
+                var cell = document.createElement('div');
+                cell.className = 'ziwei-ms__cell' +
+                    (p.isMing ? ' is-ming' : '') +
+                    (p.isShen ? ' is-shen' : '') +
+                    (p.isLaiyin ? ' is-laiyin' : '');
+                var top = document.createElement('span');
+                top.className = 'ziwei-ms__cell-name';
+                top.textContent = p.palaceName;
+                var gz = document.createElement('span');
+                gz.className = 'ziwei-ms__cell-gz';
+                gz.textContent = p.ganzhi;
+                cell.appendChild(top);
+                cell.appendChild(gz);
+                if (p.tags.length > 0) {
+                    var badge = document.createElement('span');
+                    badge.className = 'ziwei-ms__cell-badge';
+                    badge.textContent = p.tags.join('·');
+                    cell.appendChild(badge);
+                }
+                ringGrid.appendChild(cell);
+            });
+            nodes.push(ringGrid);
+
+            var linkRows = createActionLinks(
+                [
+                    { title: '身宫与来因宫全解', url: '/ziwei/shen-gong-laiyin.html' },
+                    { title: '紫微排盘与安星规则', url: '/ziwei/charting-rules.html' },
+                    { title: '真太阳时与早晚子时校准', url: '/bazi/true-solar-time-zishi.html' }
+                ],
+                [
+                    { label: '去主站排出完整十四主星盘', url: 'https://tianjiyao.com/zh/ziwei' },
+                    { label: '看紫微命宫精讲', url: 'https://tianjiyao.com/zh/ziwei/minggong' }
+                ],
+                baseUrl,
+                'ziwei-ms__wiki-link',
+                'ziwei-ms__cta-link',
+                'widget-ziwei-ming-shen'
+            );
+            nodes.push(linkRows[0]);
+            nodes.push(linkRows[1]);
+
+            outputEl.replaceChildren.apply(outputEl, nodes);
+            decorateWidgetLinks(outputEl);
+
+            if (shouldTrack) {
+                emitInteractEvent('ziwei-ming-shen', actionLabel);
+            }
+        }
+
+        stemField.select.addEventListener('change', function () {
+            populateBranchesForStem(stemField.select.value, branchField.select.value);
+            renderResult(true, 'stem:' + stemField.select.value);
+        });
+        branchField.select.addEventListener('change', function () {
+            renderResult(true, 'branch:' + branchField.select.value);
+        });
+        genderField.select.addEventListener('change', function () {
+            renderResult(true, 'gender:' + genderField.select.value);
+        });
+        monthField.select.addEventListener('change', function () {
+            renderResult(true, 'month:' + monthField.select.value);
+        });
+        hourField.select.addEventListener('change', function () {
+            renderResult(true, 'hour:' + hourField.select.value);
+        });
+
+        widget.replaceChildren(titleEl, descEl, formEl, outputEl);
+        renderResult(false, 'init');
+    }
+
+    function initZiweiTools(rootDoc) {
+        var doc = rootDoc || (typeof document !== 'undefined' ? document : null);
+        if (!doc) return;
+        var palaceWidgets = doc.querySelectorAll('[data-widget="ziwei-palaces"]');
         for (var i = 0; i < palaceWidgets.length; i += 1) {
             initZiweiPalacesWidget(palaceWidgets[i]);
         }
-        var sihuaWidgets = document.querySelectorAll('[data-widget="ziwei-sihua"]');
+        var sihuaWidgets = doc.querySelectorAll('[data-widget="ziwei-sihua"]');
         for (var j = 0; j < sihuaWidgets.length; j += 1) {
             initZiweiSihuaWidget(sihuaWidgets[j]);
         }
-        var starWidgets = document.querySelectorAll('[data-widget="ziwei-stars"]');
+        var starWidgets = doc.querySelectorAll('[data-widget="ziwei-stars"]');
         for (var k = 0; k < starWidgets.length; k += 1) {
             initZiweiStarsWidget(starWidgets[k]);
+        }
+        var msWidgets = doc.querySelectorAll('[data-widget="ziwei-ming-shen"]');
+        for (var m = 0; m < msWidgets.length; m += 1) {
+            initZiweiMingShenWidget(msWidgets[m]);
         }
     }
 
     var publicApi = {
         PALACES: PALACES,
         STEMS: STEMS,
+        BRANCHES: BRANCHES,
         SIHUA_TABLE: SIHUA_TABLE,
         ZIWEI_STARS_DATA: ZIWEI_STARS_DATA,
         getSanfangSizheng: getSanfangSizheng,
         getSihuaByStem: getSihuaByStem,
         filterZiweiStars: filterZiweiStars,
+        calcZiweiMingShen: calcZiweiMingShen,
         initZiweiTools: initZiweiTools
     };
 
@@ -1370,10 +1824,13 @@
     }
 
     if (typeof document !== 'undefined') {
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initZiweiTools);
+        var bootDoc = document;
+        if (bootDoc.readyState === 'loading') {
+            bootDoc.addEventListener('DOMContentLoaded', function () {
+                initZiweiTools(bootDoc);
+            });
         } else {
-            initZiweiTools();
+            initZiweiTools(bootDoc);
         }
     }
 })();

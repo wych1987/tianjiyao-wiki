@@ -39,7 +39,7 @@ last_modified_at: 2026-12-17
 
 本页的目标，就是把整个站点整理成一条可执行的进阶路线。你可以把它理解为全站导航版的课程表。
 
-<figure><img src="/assets/images/diagram-learning-roadmap.svg" alt="天机爻 Wiki 五阶段统一学习地图与进阶通关路径图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：天机爻 Wiki 五阶段统一学习地图与站内 13 个交互工具配套路径</figcaption></figure>
+<figure><img src="/assets/images/diagram-learning-roadmap.svg" alt="天机爻 Wiki 五阶段统一学习地图与进阶通关路径图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：天机爻 Wiki 五阶段统一学习地图与站内 14 个交互工具配套路径</figcaption></figure>
 
 ## 一、学习地图适合哪些人
 
@@ -247,14 +247,14 @@ last_modified_at: 2026-12-17
 2. [占卜方法与技巧](../yijing/divination-methods.md)
 3. [六爻实战案例](../yijing/practical-cases.md)
 
-## 七、AI 工程学习线与站内 13 个交互工具随手查
+## 七、AI 工程学习线与站内 14 个交互工具随手查
 
 如果你同时关注如何用大模型与确定性规则引擎构建可信术数问答系统，可在完成一门主修体系后进入 [AI 与传统玄学总览](../ai/index.md)，依次精读 [AI确定性排盘引擎与大模型契约规范](../ai/ai-deterministic-engine-spec.md)、[AI知识源分级规范](../ai/ai-source-layering-spec.md)、[AI提示词边界设计](../ai/ai-prompt-boundary-design.md)、[AI提示词模板规范](../ai/ai-prompt-template-spec.md) 与 [AI评测集设计](../ai/ai-evaluation-dataset-design.md)。
 
 学习全程推荐配合站内零跳转交互工具边学边验（完整清单见 [学习工具与资源](tools-resources.md)）：
 - **选路与筛选**：[目标选路器](../index.md) · [术语与命例筛选器](glossary-index.md)
 - **历法、理论与八字**：[真太阳时速算器](../bazi/true-solar-time-zishi.md) · [十神推算器](../bazi/ten-gods.md) · [天干五合与起运推演器](../theory/heavenly-stems.md) · [地支刑冲合害检视器](../theory/earthly-branches.md) · [六十甲子查年表](../theory/sixty-jiazi.md)
-- **紫微与六爻**：[紫微主星煞星交互卡](../ziwei/stars.md) · [三方四正计算器](../ziwei/palaces.md) · [十干四化速查](../ziwei/four-transformations.md) · [六爻纳甲速排器](../yijing/najia-system.md) · [六十四卦配对器](../yijing/hexagrams.md)
+- **紫微与六爻**：[紫微命身来因宫速排器](../ziwei/shen-gong-laiyin.md) · [紫微主星煞星交互卡](../ziwei/stars.md) · [三方四正计算器](../ziwei/palaces.md) · [十干四化速查](../ziwei/four-transformations.md) · [六爻纳甲速排器](../yijing/najia-system.md) · [六十四卦配对器](../yijing/hexagrams.md)
 - **AI 工程**：[AI Prompt 边界与四柱 JSON 校验器](../ai/ai-deterministic-engine-spec.md)
 
 ## 八、三体系如何衔接

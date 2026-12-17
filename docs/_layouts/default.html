@@ -115,6 +115,7 @@
 <html lang="{{ site.lang | default: 'zh-CN' }}">
 {% include head.html %}
 <body>
+    <a class="wiki-skip-link" href="#wiki-main-content">跳至正文内容</a>
     {% include header.html %}
 
     {% if layout_mode != 'home' and has_auto_breadcrumbs %}
@@ -143,13 +144,13 @@
     {% endif %}
 
     {% if layout_mode == 'home' %}
-    <main class="wiki-shell wiki-shell--home">
+    <main id="wiki-main-content" class="wiki-shell wiki-shell--home" tabindex="-1">
         <div class="wiki-prose">{{ content }}{% include faq-section.html %}</div>
     </main>
     {% elsif layout_mode == 'hub' or active_module == nil %}
     <div class="wiki-shell wiki-shell--hub{% unless active_module %} wiki-shell--solo{% endunless %}">
         {% include sidebar.html %}
-        <main class="wiki-prose">
+        <main id="wiki-main-content" class="wiki-prose" tabindex="-1">
             {{ prose_header }}
             {{ content }}
             {% include faq-section.html %}
@@ -158,7 +159,7 @@
     {% else %}
     <div class="wiki-shell wiki-shell--article">
         {% include sidebar.html %}
-        <main class="wiki-prose">
+        <main id="wiki-main-content" class="wiki-prose" tabindex="-1">
             {{ prose_header }}
             {{ content }}
             {% include faq-section.html %}

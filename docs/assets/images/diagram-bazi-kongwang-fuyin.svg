@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="八字旬空填实出空、岁运伏吟与天克地冲反吟作用辨析图">
+  <rect width="800" height="420" rx="14" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+  <rect x="0" y="0" width="800" height="54" rx="14" fill="#faf5ec"/>
+  <line x1="0" y1="54" x2="800" y2="54" stroke="#d9c9af" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#400101">八字空亡、伏吟与反吟：结构触发与喜忌辨伪对照</text>
+
+  <!-- Three columns -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <!-- Col 1: Kongwang -->
+    <rect x="24" y="72" width="238" height="270" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="24" y="72" width="238" height="38" rx="10" fill="#f7f2e8"/>
+    <text x="143" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">一、旬空（空亡）</text>
+    <text x="40" y="130" font-size="11.5" font-weight="700" fill="#8e5b2f">成因：十干配十二支每旬轮空两支</text>
+    <text x="40" y="152" font-size="11" fill="#400101">• 日柱空亡为主，年柱空亡为辅</text>
+    <text x="40" y="172" font-size="11" fill="#400101">• 忌神逢空：反减其凶（避害）</text>
+    <text x="40" y="192" font-size="11" fill="#400101">• 喜神逢空：好事多磨、兑现偏晚</text>
+    <rect x="38" y="210" width="210" height="60" rx="7" fill="#fffdf9" stroke="#d9c9af"/>
+    <text x="143" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#400101">出空激活两条路径</text>
+    <text x="143" y="254" text-anchor="middle" font-size="11" fill="#5c3a21">岁运「填实」临值 · 对支「冲空」</text>
+    <text x="40" y="294" font-size="11" fill="#6b5240">误区纠偏：空亡不等于完全消失，</text>
+    <text x="40" y="312" font-size="11" fill="#6b5240">若得旺令或六合，常主延迟显现。</text>
+
+    <!-- Col 2: Fuyin -->
+    <rect x="281" y="72" width="238" height="270" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="281" y="72" width="238" height="38" rx="10" fill="#f7f2e8"/>
+    <text x="400" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">二、伏吟（天比地比）</text>
+    <text x="297" y="130" font-size="11.5" font-weight="700" fill="#8e5b2f">特征：干支完全相同（例 甲子见甲子）</text>
+    <text x="297" y="152" font-size="11" fill="#400101">• 核心象义：重复、叠加、停顿回放</text>
+    <text x="297" y="172" font-size="11" fill="#400101">• 喜用伏吟：强化助力、机会二次上门</text>
+    <text x="297" y="192" font-size="11" fill="#400101">• 忌神伏吟：旧压重现、内耗胶着</text>
+    <rect x="295" y="210" width="210" height="60" rx="7" fill="#fffdf9" stroke="#d9c9af"/>
+    <text x="400" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#400101">宫位联动高频焦点</text>
+    <text x="400" y="254" text-anchor="middle" font-size="11" fill="#5c3a21">月柱(职场平台) · 日柱(配偶与自我)</text>
+    <text x="297" y="294" font-size="11" fill="#6b5240">误区纠偏：岁运并临或伏吟不直接</text>
+    <text x="297" y="312" font-size="11" fill="#6b5240">断大凶，全凭原局喜忌与护卫定性。</text>
+
+    <!-- Col 3: Fanyin -->
+    <rect x="538" y="72" width="238" height="270" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <rect x="538" y="72" width="238" height="38" rx="10" fill="#f9dedd"/>
+    <text x="657" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">三、反吟（天克地冲）</text>
+    <text x="554" y="130" font-size="11.5" font-weight="700" fill="#a64141">特征：干克且支冲（例 丙寅见壬申）</text>
+    <text x="554" y="152" font-size="11" fill="#400101">• 核心象义：突变、洗牌、破旧立新</text>
+    <text x="554" y="172" font-size="11" fill="#400101">• 冲去忌神：果断换轨、解套升迁</text>
+    <text x="554" y="192" font-size="11" fill="#400101">• 冲拔用神：根基动摇、变动成本高</text>
+    <rect x="552" y="210" width="210" height="60" rx="7" fill="#fffdf9" stroke="#a64141"/>
+    <text x="657" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#400101">现实应对三原则</text>
+    <text x="657" y="254" text-anchor="middle" font-size="11" fill="#5c3a21">主动微调避硬碰 · 留足现金与退路</text>
+    <text x="554" y="294" font-size="11" fill="#6b5240">误区纠偏：反吟主剧烈变化幅度，</text>
+    <text x="554" y="312" font-size="11" fill="#6b5240">冲忌神或冲开财库反成跃迁拐点。</text>
+  </g>
+
+  <!-- Bottom rule -->
+  <rect x="24" y="358" width="752" height="44" rx="8" fill="#f7f2e8" stroke="#d9c9af"/>
+  <text x="400" y="385" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#400101">总断铁律：先定全局旺衰与喜用神，再看空亡、伏吟、反吟落于喜神还是忌神——绝不脱离用神单凭名词断吉凶</text>
+</svg>

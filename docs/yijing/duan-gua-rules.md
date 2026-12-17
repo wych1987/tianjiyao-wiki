@@ -22,7 +22,7 @@ faqs:
     answer: 月建代表一月大气候与环境底色，决定各爻的旺相休囚（如“月破”代表根基受损）；日辰代表当下每日触发点，具有生克冲合全卦的直接权力（旺爻逢日冲为“暗动”，衰爻逢日冲为“日破”）。
   - question: 动爻、变爻和静爻之间怎么生克？
     answer: 静爻不能主动生克其他爻，只能受日月及动爻影响；动爻可以主动生克冲合本卦中的其他静爻或动爻；而变爻只对本位的动爻产生“回头生、回头克、回头冲、回头合”或化进化退的作用，不直接去生克其他旁爻。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-17
 ---
 
 # 六爻断卦怎么判断：用神、旺衰与应期的核心顺序
@@ -44,6 +44,8 @@ last_modified_at: 2026-12-08
 7. 综合判断成败、过程与应期
 
 这个流程的核心，是先抓“主轴”，再看“细节”。定宫、定世应与纳甲基准详见 [京房八宫六十四卦体系全解](eight-palaces-overview.html) 与 [六爻纳甲装卦体系](najia-system.html)。
+
+<figure><img src="/assets/images/diagram-liuyao-judgment-flow.svg" alt="六爻断卦七步标准决策流程图：定用神至推应期" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：六爻断卦七步标准顺序与“日月 &gt; 动变 &gt; 静爻”生克权限框架</figcaption></figure>
 
 ## 二、取用神是断卦第一步
 

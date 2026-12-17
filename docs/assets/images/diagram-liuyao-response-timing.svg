@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="六爻六大应期触发模型与远近时间窗口对照图">
+  <rect width="800" height="420" rx="14" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+  <rect x="0" y="0" width="800" height="54" rx="14" fill="#faf5ec"/>
+  <line x1="0" y1="54" x2="800" y2="54" stroke="#d9c9af" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#400101">六爻六大应期触发机制与远近刻度速查图</text>
+
+  <!-- 2x3 Grid of 6 triggers -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="24" y="72" width="238" height="122" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="143" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">1. 逢值与逢合（动而待合）</text>
+    <text x="40" y="120" font-size="11.5" fill="#5c3a21">• 用神或原神发动有力，无空无破</text>
+    <text x="40" y="140" font-size="11.5" fill="#5c3a21">• 常应在「临值」或「六合/三合」</text>
+    <text x="40" y="160" font-size="11" fill="#6b5240">例：寅木发动生世 → 寅日/亥日应</text>
+    <text x="40" y="180" font-size="10.5" font-weight="600" fill="#8e5b2f">口诀：动而逢合，静而逢冲</text>
+
+    <rect x="281" y="72" width="238" height="122" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="400" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">2. 冲开合绊（合处逢冲）</text>
+    <text x="297" y="120" font-size="11.5" fill="#5c3a21">• 用神/世爻被日辰或动爻合绊拖住</text>
+    <text x="297" y="140" font-size="11.5" fill="#5c3a21">• 须待冲开合局之月日方能释放</text>
+    <text x="297" y="160" font-size="11" fill="#6b5240">例：子水被丑合绊 → 午日/未日冲开</text>
+    <text x="297" y="180" font-size="10.5" font-weight="600" fill="#8e5b2f">常见于审批卡顿、合同延期落地</text>
+
+    <rect x="538" y="72" width="238" height="122" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.4"/>
+    <text x="657" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">3. 出空与冲空（旬空应期）</text>
+    <text x="554" y="120" font-size="11.5" fill="#5c3a21">• 旺相旬空（假空）待出旬填实应</text>
+    <text x="554" y="140" font-size="11.5" fill="#5c3a21">• 动而逢空亦可于对冲之日「冲实」</text>
+    <text x="554" y="160" font-size="11" fill="#6b5240">例：辰巳空，辰动 → 辰日或戌日应</text>
+    <text x="554" y="180" font-size="10.5" font-weight="600" fill="#a64141">先辨假空真空，真空不推吉应</text>
+
+    <rect x="24" y="210" width="238" height="122" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.4"/>
+    <text x="143" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">4. 实破、合破与出月</text>
+    <text x="40" y="258" font-size="11.5" fill="#5c3a21">• 月破有救（日生/动助）非永久败</text>
+    <text x="40" y="278" font-size="11.5" fill="#5c3a21">• 应于出月、填实或六合解破之日</text>
+    <text x="40" y="298" font-size="11" fill="#6b5240">例：申月寅破有救 → 寅日、亥日或出月</text>
+    <text x="40" y="318" font-size="10.5" font-weight="600" fill="#a64141">口诀：月破填实合破、过月不破</text>
+
+    <rect x="281" y="210" width="238" height="122" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="400" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">5. 冲墓出库（入墓应期）</text>
+    <text x="297" y="258" font-size="11.5" fill="#5c3a21">• 用神入日墓、动墓或化墓受困</text>
+    <text x="297" y="278" font-size="11.5" fill="#5c3a21">• 必待冲开墓库之月日破壳显现</text>
+    <text x="297" y="298" font-size="11" fill="#6b5240">例：寅木入未墓 → 待丑月/丑日冲未</text>
+    <text x="297" y="318" font-size="10.5" font-weight="600" fill="#8e5b2f">常见于资金回笼、失物重见节点</text>
+
+    <rect x="538" y="210" width="238" height="122" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="657" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">6. 伏神透出与忌神受制</text>
+    <text x="554" y="258" font-size="11.5" fill="#5c3a21">• 用神伏藏：待伏神值日或冲克飞神</text>
+    <text x="554" y="278" font-size="11.5" fill="#5c3a21">• 忌神旺动：待忌神入墓受克绝之期</text>
+    <text x="554" y="298" font-size="11" fill="#6b5240">例：伏财子水受飞土克 → 子日或木克土</text>
+    <text x="554" y="318" font-size="10.5" font-weight="600" fill="#8e5b2f">先定事态远近刻度（日/月/年）</text>
+  </g>
+
+  <rect x="24" y="348" width="752" height="54" rx="8" fill="#faf5ec" stroke="#d9c9af"/>
+  <text x="400" y="370" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#400101">远近刻度校准原则：短事（面试/出行/物流）断日时 · 中事（签约/跳槽/项目）断旬月 · 长事（婚恋/置业）断月年</text>
+  <text x="400" y="390" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#6b5240">永远遵循「先定成败、再推应期」：用神无气真空或回头重克无救时，只提示风险与止损，不硬套吉应日期</text>
+</svg>

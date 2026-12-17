@@ -42,6 +42,8 @@ hide_auto_faq: true
 
 在[大运流年分析](./luck-cycles.md)与[干支合冲刑害总论](./ganzhi-relations.md)之后，**空亡、伏吟、反吟**是排盘软件里最容易触发读者焦虑的三大高频术语。它们本身并不是独立于五行之外的神秘诅咒，而是刻画**能量“暂隐（空）”“倍增（伏）”与“剧震（反）”**三种状态变化的观测工具。
 
+<figure><img src="/assets/images/diagram-bazi-kongwang-fuyin.svg" alt="八字旬空填实出空、岁运伏吟与天克地冲反吟作用辨析图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：八字旬空（填实/冲空）、伏吟（天比地比）与反吟（天克地冲）喜忌辨伪对照</figcaption></figure>
+
 ---
 
 ## 一、空亡、伏吟、反吟核心定义与喜忌边界速查表

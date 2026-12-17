@@ -5,7 +5,7 @@ description: 速查紫微十二宫位怎么看：附十二宫核心职能速查�
 keywords: [ 十二宫位, 命宫, 财帛宫, 官禄宫, 迁移宫, 夫妻宫, 子女宫, 紫微斗数, 宫位解析 ]
 author: 天机爻 Wiki 编辑部
 date: 2025-11-06
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-17
 level: 入门
 read_time: "12分钟"
 seo_title: 紫微十二宫位怎么看：命财官夫顺序速查
@@ -53,6 +53,12 @@ faqs:
 <figure><img src="/assets/images/diagram-ziwei-sanfang.svg" alt="紫微斗数十二宫位分布与三方四正联动示意图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：紫微十二宫位盘式与“三方四正”联动结构示意</figcaption></figure>
 
 {% include widgets/ziwei-palaces.html %}
+
+### 进阶核对：测算你的命宫、身宫落点与十二宫五虎遁宫干
+
+看完静态十二宫三方四正后，可直接在下方速排器输入生年干支与农历月时，定位自己的命宫地支、身宫六宫寄居（详参 [紫微身宫与来因宫全解](./shen-gong-laiyin.md)）与来因宫：
+
+{% include widgets/ziwei-ming-shen.html %}
 
 ## 一、宫位概述：理论基础与整体框架
 

@@ -723,7 +723,7 @@ test('modular Jekyll includes and 3-archetype default.html satisfy DOM, SEO, YMY
 
   assert.ok(layoutSrc.includes("layout_mode == 'hub' or active_module == nil"), 'default.html must route active_module == nil (about/404) out of 3-col article grid');
   assert.ok(layoutSrc.includes('wiki-shell--solo'), 'default.html must add wiki-shell--solo when active_module is nil');
-  assert.match(layoutSrc, /wiki-shell--hub[\s\S]*?<main class="wiki-prose">/, 'hub mode must use <main class="wiki-prose">');
+  assert.match(layoutSrc, /wiki-shell--hub[\s\S]*?<main\b[^>]*\bclass="wiki-prose"[^>]*>/, 'hub mode must use <main class="wiki-prose">');
   assert.equal(layoutSrc.includes('<span></span>'), false, 'default.html must not emit empty <span></span> spacer in .wiki-prev-next');
   assert.match(layoutSrc, /elsif page\.cta_secondary_url != blank[\s\S]*?page\.cta_secondary_type \| default: 'external'/);
 

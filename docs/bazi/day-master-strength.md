@@ -31,6 +31,8 @@ last_modified_at: 2026-12-17
 
 如果你只想先抓最短路径，可以先记住这四步：先看月令定大环境，再看通根有没有落脚点，再看透干和会局怎样加减力量，最后才用寒暖燥湿和整体气势收束结论。这样再回头看身强身弱，误差会小很多。
 
+<figure><img src="/assets/images/diagram-bazi-strength-flow.svg" alt="八字日主旺衰五维判定与从格边界决策流程图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：八字日主旺衰五维判定（月令→通根→透干→合会→调候）与身强/中和/身弱/真从边界决策流</figcaption></figure>
+
 ## 日主旺衰五维判定速查对照表
 
 | 判定维度 | 核心考察点 | 强弱权重层级 | 实战判定口诀与易错提醒 |

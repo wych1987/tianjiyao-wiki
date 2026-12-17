@@ -169,3 +169,4 @@ faqs:
 - [AI知识源分级规范：规则、释义、古籍与边界隔离](ai-source-layering-spec.md)
 - [AI评测Rubric模板：多维度打分与红线项设计](ai-evaluation-rubric-template.md)
 - [AI问答误判案例：模型为什么会把结构说错](ai-qa-misjudgment-cases.md)
+- [AI命理未来发展趋势：确定性工具调用与合规演进](future-trends.md)

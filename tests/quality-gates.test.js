@@ -574,6 +574,42 @@ test('Phase 7 SVGs & Widgets: 4 new diagrams and solar-time-calc widget are vali
   );
 });
 
+test('Phase 8 SVGs, Widget #14, and A11y/Print contracts are valid and embedded cleanly', () => {
+  assertSvgAndWidgetEmbeds(
+    [
+      { svg: 'diagram-bazi-strength-flow.svg', doc: 'bazi/day-master-strength.md' },
+      { svg: 'diagram-bazi-kongwang-fuyin.svg', doc: 'bazi/kongwang-fuyin-fanyin.md' },
+      { svg: 'diagram-ziwei-four-layers.svg', doc: 'ziwei/dynamic-fortune.md' },
+      { svg: 'diagram-liuyao-judgment-flow.svg', doc: 'yijing/duan-gua-rules.md' },
+      { svg: 'diagram-liuyao-response-timing.svg', doc: 'yijing/response-timing.md' },
+      { svg: 'diagram-yinyang-wuxing-cycle.svg', doc: 'theory/yinyang.md' },
+    ],
+    [
+      ['ziwei/shen-gong-laiyin.md', 'widgets/ziwei-ming-shen.html'],
+      ['ziwei/charting-rules.md', 'widgets/ziwei-ming-shen.html'],
+      ['ziwei/palaces.md', 'widgets/ziwei-ming-shen.html'],
+    ],
+    'Phase 8'
+  );
+
+  const defaultLayout = fs.readFileSync(path.join(DOCS_DIR, '_layouts/default.html'), 'utf8');
+  assert.ok(defaultLayout.includes('class="wiki-skip-link"'), 'default.html must provide WCAG skip-to-content link');
+  assert.ok(defaultLayout.includes('id="wiki-main-content"'), 'default.html main landmark must define #wiki-main-content');
+
+  const layoutCss = fs.readFileSync(path.join(DOCS_DIR, 'assets/css/layout.css'), 'utf8');
+  assert.ok(layoutCss.includes('.wiki-skip-link'), 'layout.css must style .wiki-skip-link');
+  assert.ok(layoutCss.includes('@media print'), 'layout.css must include clean @media print stylesheet');
+
+  // Verify every wiki.tianjiyao.com URL in docs/llms.txt resolves to a real markdown file
+  const llmsRaw = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  const wikiUrls = [...llmsRaw.matchAll(/https:\/\/wiki\.tianjiyao\.com(\/[^\s)]*)/g)].map((m) => m[1]);
+  assert.ok(wikiUrls.length >= 25, `Expected >= 25 wiki URLs in llms.txt, got ${wikiUrls.length}`);
+  for (const u of wikiUrls) {
+    const rel = u === '/' ? 'index.md' : u.endsWith('/') ? `${u.slice(1)}index.md` : u.slice(1).replace(/\.html$/, '.md');
+    assert.equal(fs.existsSync(path.join(DOCS_DIR, rel)), true, `Broken GEO link in docs/llms.txt: ${u} -> ${rel}`);
+  }
+});
+
 test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metadata, CTR, and YMYL contracts', () => {
   const auditMod = require('../tools/audit-seo-ctr.js');
   const DocumentAnalyzer = require('../analyze-docs.js');

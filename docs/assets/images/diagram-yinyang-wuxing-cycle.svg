@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="阴阳互根消长转化与五行相生相克制化闭环示意图">
+  <rect width="800" height="420" rx="14" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+  <rect x="0" y="0" width="800" height="54" rx="14" fill="#faf5ec"/>
+  <line x1="0" y1="54" x2="800" y2="54" stroke="#d9c9af" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#400101">阴阳四律与五行生克制化统一框架图</text>
+
+  <!-- Left panel: Yin-Yang 4 laws -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="24" y="72" width="320" height="278" rx="10" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="184" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">左轴：阴阳辩证四大公理</text>
+
+    <rect x="40" y="114" width="288" height="48" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="54" y="135" font-size="12" font-weight="700" fill="#400101">1. 对立制约（动静 · 刚柔 · 寒暑）</text>
+    <text x="54" y="153" font-size="11" fill="#5c3a21">单极独旺必生偏枯，彼此牵制方成平衡</text>
+
+    <rect x="40" y="170" width="288" height="48" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="54" y="191" font-size="12" font-weight="700" fill="#400101">2. 互根互用（孤阴不生 · 独阳不长）</text>
+    <text x="54" y="209" font-size="11" fill="#5c3a21">官杀须配印星、食伤须见财库方成闭环</text>
+
+    <rect x="40" y="226" width="288" height="48" rx="8" fill="#fffdf9" stroke="#8e5b2f"/>
+    <text x="54" y="247" font-size="12" font-weight="700" fill="#400101">3. 消长平衡（十二消息卦进退周期）</text>
+    <text x="54" y="265" font-size="11" fill="#5c3a21">冬至一阳生至夏至一阴生，呈节律波浪</text>
+
+    <rect x="40" y="282" width="288" height="52" rx="8" fill="#fdeceb" stroke="#a64141"/>
+    <text x="54" y="303" font-size="12" font-weight="700" fill="#400101">4. 物极必反（重阴必阳 · 重阳必阴）</text>
+    <text x="54" y="322" font-size="11" fill="#5c3a21">盛极防转折（亢龙有悔），触底孕新生（复）</text>
+  </g>
+
+  <!-- Right panel: Wuxing pentagon cycle -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="364" y="72" width="412" height="278" rx="10" fill="#faf5ec" stroke="#d9c9af" stroke-width="1.5"/>
+    <text x="570" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">右轴：五行相生（外环）与相克（内星）</text>
+
+    <!-- Outer generating arrows (Wood->Fire->Earth->Metal->Water->Wood) -->
+    <!-- Positions: Wood(462,175), Fire(570,130), Earth(678,175), Metal(640,285), Water(500,285) -->
+    <path d="M490 164 L540 140" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <path d="M600 140 L650 164" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <path d="M670 202 L650 258" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <path d="M610 285 L530 285" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+    <path d="M490 258 L470 202" stroke="#8e5b2f" stroke-width="2" fill="none"/>
+
+    <!-- Inner controlling lines (dashed crimson): Wood-Earth, Earth-Water, Water-Fire, Fire-Metal, Metal-Wood -->
+    <line x1="490" y1="175" x2="648" y2="175" stroke="#a64141" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <line x1="654" y1="194" x2="520" y2="270" stroke="#a64141" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <line x1="512" y1="262" x2="562" y2="156" stroke="#a64141" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <line x1="578" y1="156" x2="628" y2="262" stroke="#a64141" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <line x1="616" y1="270" x2="486" y2="194" stroke="#a64141" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+    <!-- Five Element Nodes -->
+    <circle cx="570" cy="134" r="26" fill="#fdeceb" stroke="#a64141" stroke-width="1.8"/>
+    <text x="570" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">火</text>
+    <text x="570" y="148" text-anchor="middle" font-size="10" fill="#a64141">夏 · 炎上</text>
+
+    <circle cx="678" cy="178" r="26" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.8"/>
+    <text x="678" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">土</text>
+    <text x="678" y="192" text-anchor="middle" font-size="10" fill="#8e5b2f">四季 · 稼穑</text>
+
+    <circle cx="638" cy="284" r="26" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.8"/>
+    <text x="638" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#400101">金</text>
+    <text x="638" y="298" text-anchor="middle" font-size="10" fill="#6b5240">秋 · 从革</text>
+
+    <circle cx="502" cy="284" r="26" fill="#f0f4f7" stroke="#5c768d" stroke-width="1.8"/>
+    <text x="502" y="282" text-anchor="middle" font-size="14" font-weight="700" fill="#2c4459">水</text>
+    <text x="502" y="298" text-anchor="middle" font-size="10" fill="#49647a">冬 · 润下</text>
+
+    <circle cx="462" cy="178" r="26" fill="#f2f6ee" stroke="#5a7a4a" stroke-width="1.8"/>
+    <text x="462" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#2f4d23">木</text>
+    <text x="462" y="192" text-anchor="middle" font-size="10" fill="#4b6b3c">春 · 曲直</text>
+
+    <!-- Legend -->
+    <line x1="418" y1="332" x2="450" y2="332" stroke="#8e5b2f" stroke-width="2"/>
+    <text x="458" y="336" font-size="11" fill="#400101">实线：相生（滋养流通）</text>
+    <line x1="600" y1="332" x2="632" y2="332" stroke="#a64141" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="640" y="336" font-size="11" fill="#400101">虚线：相克（制衡收敛）</text>
+  </g>
+
+  <rect x="24" y="362" width="752" height="42" rx="8" fill="#f7f2e8" stroke="#d9c9af"/>
+  <text x="400" y="388" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#400101">跨体系共通底座：八字十神生克 · 紫微五行局与星曜庙旺 · 六爻六亲旺衰，皆根植于阴阳消长与五行生克制化</text>
+</svg>

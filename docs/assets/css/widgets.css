@@ -3346,3 +3346,182 @@
         border: 1px solid CanvasText;
     }
 }
+
+/* ── Widget #14: Ziwei Ming / Shen / Laiyin / Wuxing Ju Calculator ── */
+.ziwei-ms__form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin: 0.9rem 0 1rem;
+}
+
+.ziwei-ms__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.ziwei-ms__label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--wiki-accent-strong);
+}
+
+.ziwei-ms__select {
+    min-block-size: 44px;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--wiki-border-strong);
+    border-radius: var(--wiki-radius-sm);
+    background: #fffdf9;
+    color: var(--wiki-text);
+    font-size: 0.92rem;
+}
+
+.ziwei-ms__select:focus-visible {
+    outline: 2px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+.ziwei-ms__summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+}
+
+.ziwei-ms__card {
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--wiki-radius-md);
+    border: 1px solid var(--wiki-border);
+    background: #fffdf9;
+}
+
+.ziwei-ms__card-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--wiki-muted);
+}
+
+.ziwei-ms__card-value {
+    margin-top: 0.2rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+}
+
+.ziwei-ms__card-sub {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--wiki-muted);
+}
+
+.ziwei-ms__note {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--wiki-radius-md);
+    background: #faf5ec;
+    border-left: 3px solid var(--wiki-accent);
+    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.ziwei-ms__note p {
+    margin: 0.25rem 0;
+}
+
+.ziwei-ms__rule-callout {
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--wiki-radius-sm);
+    background: #fdeceb;
+    color: var(--wiki-accent-strong);
+    font-weight: 600;
+}
+
+.ziwei-ms__ring-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+    margin-bottom: 0.5rem;
+}
+
+.ziwei-ms__ring-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.95rem;
+}
+
+.ziwei-ms__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.45rem;
+    border-radius: var(--wiki-radius-sm);
+    border: 1px solid var(--wiki-border);
+    background: #fffdf9;
+    text-align: center;
+}
+
+.ziwei-ms__cell.is-ming {
+    border-color: #a64141;
+    background: #fdeceb;
+}
+
+.ziwei-ms__cell.is-shen {
+    border-color: #8e5b2f;
+    background: #faf5ec;
+}
+
+.ziwei-ms__cell.is-laiyin {
+    box-shadow: inset 0 0 0 1.5px #400101;
+}
+
+.ziwei-ms__cell-name {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--wiki-accent-strong);
+}
+
+.ziwei-ms__cell-gz {
+    font-size: 0.8rem;
+    color: var(--wiki-muted);
+}
+
+.ziwei-ms__cell-badge {
+    margin-top: 0.1rem;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    background: var(--wiki-accent-strong);
+    color: #fffdf9;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.ziwei-ms__wiki-link-row,
+.ziwei-ms__cta-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+
+.ziwei-ms__error {
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--wiki-radius-sm);
+    background: #fdeceb;
+    color: var(--wiki-accent-strong);
+    font-weight: 600;
+}
+
+@media (forced-colors: active) {
+    .ziwei-ms__select,
+    .ziwei-ms__card,
+    .ziwei-ms__cell {
+        border: 1px solid ButtonText;
+    }
+    .ziwei-ms__select:focus-visible {
+        outline: 2px solid Highlight;
+    }
+}

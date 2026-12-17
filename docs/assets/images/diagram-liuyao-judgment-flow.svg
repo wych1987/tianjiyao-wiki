@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="六爻断卦七步标准决策流程图：定用神至推应期">
+  <rect width="800" height="420" rx="14" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.5"/>
+  <rect x="0" y="0" width="800" height="54" rx="14" fill="#faf5ec"/>
+  <line x1="0" y1="54" x2="800" y2="54" stroke="#d9c9af" stroke-width="1"/>
+  <text x="400" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#400101">六爻断卦七步标准顺序：从取用神到收敛应期</text>
+
+  <!-- Row 1: Steps 1 - 4 -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <rect x="24" y="76" width="170" height="106" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="109" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">① 明确问题定用神</text>
+    <text x="109" y="124" text-anchor="middle" font-size="11" fill="#5c3a21">求财看妻财 · 求职看官鬼</text>
+    <text x="109" y="142" text-anchor="middle" font-size="11" fill="#5c3a21">合同考试看父母 · 防风险看子孙</text>
+    <text x="109" y="164" text-anchor="middle" font-size="10.5" fill="#a64141">先标原神、忌神与仇神</text>
+
+    <path d="M194 129 L210 129" stroke="#8e5b2f" stroke-width="2"/>
+    <polygon points="210,125 217,129 210,133" fill="#8e5b2f"/>
+
+    <rect x="218" y="76" width="170" height="106" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="303" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">② 察世应分主客</text>
+    <text x="303" y="124" text-anchor="middle" font-size="11" fill="#5c3a21">世爻为我 · 应爻为对方/环境</text>
+    <text x="303" y="142" text-anchor="middle" font-size="11" fill="#5c3a21">应生合世利合作推进</text>
+    <text x="303" y="164" text-anchor="middle" font-size="10.5" fill="#8e5b2f">世克应耗力 · 应克世遇压</text>
+
+    <path d="M388 129 L404 129" stroke="#8e5b2f" stroke-width="2"/>
+    <polygon points="404,125 411,129 404,133" fill="#8e5b2f"/>
+
+    <rect x="412" y="76" width="170" height="106" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="497" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">③ 辨月建与日辰</text>
+    <text x="497" y="124" text-anchor="middle" font-size="11" fill="#5c3a21">月建掌提纲（旺衰根基）</text>
+    <text x="497" y="142" text-anchor="middle" font-size="11" fill="#5c3a21">日辰司生克冲合（当下作用）</text>
+    <text x="497" y="164" text-anchor="middle" font-size="10.5" fill="#8e5b2f">日月权重大于卦内静爻</text>
+
+    <path d="M582 129 L598 129" stroke="#8e5b2f" stroke-width="2"/>
+    <polygon points="598,125 605,129 598,133" fill="#8e5b2f"/>
+
+    <rect x="606" y="76" width="170" height="106" rx="10" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="691" y="100" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">④ 查动爻与变爻</text>
+    <text x="691" y="124" text-anchor="middle" font-size="11" fill="#5c3a21">动爻生克静爻，变爻优先</text>
+    <text x="691" y="142" text-anchor="middle" font-size="11" fill="#5c3a21">回头生/化进神为强吉</text>
+    <text x="691" y="164" text-anchor="middle" font-size="10.5" fill="#a64141">回头克/化退神主逆转</text>
+
+    <!-- Turn down from Step 4 to Step 5 -->
+    <path d="M691 182 L691 206 L120 206 L120 222" stroke="#8e5b2f" stroke-width="1.8" fill="none"/>
+    <polygon points="116,220 120,228 124,220" fill="#8e5b2f"/>
+
+    <!-- Row 2: Steps 5 - 7 -->
+    <rect x="24" y="228" width="232" height="114" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="140" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">⑤ 辨旬空、月破与暗动</text>
+    <text x="140" y="276" text-anchor="middle" font-size="11" fill="#5c3a21">旺相空为「假空」出空有用</text>
+    <text x="140" y="295" text-anchor="middle" font-size="11" fill="#5c3a21">旺爻日冲为「暗动」，休囚为日破</text>
+    <text x="140" y="314" text-anchor="middle" font-size="11" fill="#5c3a21">月破逢日合、动生则破中有救</text>
+    <text x="140" y="333" text-anchor="middle" font-size="10.5" fill="#8e5b2f">严防把假空月破一概判死</text>
+
+    <path d="M256 285 L276 285" stroke="#8e5b2f" stroke-width="2"/>
+    <polygon points="276,281 283,285 276,289" fill="#8e5b2f"/>
+
+    <rect x="284" y="228" width="232" height="114" rx="10" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <text x="400" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">⑥ 核飞伏神与六兽象意</text>
+    <text x="400" y="276" text-anchor="middle" font-size="11" fill="#5c3a21">用神不现查本宫首卦取伏神</text>
+    <text x="400" y="295" text-anchor="middle" font-size="11" fill="#5c3a21">飞生伏、日月旺、冲克飞神可出</text>
+    <text x="400" y="314" text-anchor="middle" font-size="11" fill="#5c3a21">青龙朱雀勾陈腾蛇白虎玄武</text>
+    <text x="400" y="333" text-anchor="middle" font-size="10.5" fill="#8e5b2f">六兽只饰细节，绝不压过旺衰</text>
+
+    <path d="M516 285 L536 285" stroke="#8e5b2f" stroke-width="2"/>
+    <polygon points="536,281 543,285 536,289" fill="#8e5b2f"/>
+
+    <rect x="544" y="228" width="232" height="114" rx="10" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <text x="660" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="#400101">⑦ 结合卦辞与应期收尾</text>
+    <text x="660" y="276" text-anchor="middle" font-size="11" fill="#5c3a21">先定成败吉凶，再推具体时间</text>
+    <text x="660" y="295" text-anchor="middle" font-size="11" fill="#5c3a21">参看本卦/变卦及六冲归魂象义</text>
+    <text x="660" y="314" text-anchor="middle" font-size="11" fill="#5c3a21">区分消息应、动作应与结果应</text>
+    <text x="660" y="333" text-anchor="middle" font-size="10.5" fill="#a64141">一事一卦，忌焦躁连占</text>
+  </g>
+
+  <rect x="24" y="358" width="752" height="44" rx="8" fill="#faf5ec" stroke="#d9c9af"/>
+  <text x="400" y="385" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#400101">增删卜易核心纪律：生克权以「日月 &gt; 动爻/变爻 &gt; 静爻」为序 · 变爻六亲永远按「本卦所属八宫五行」定名</text>
+</svg>

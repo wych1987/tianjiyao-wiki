@@ -1,6 +1,6 @@
 # 天机爻 Wiki
 
-> 天机爻官方中文传统命理学知识库（200 篇原创深度指南 + 13 个零依赖交互式学习组件），系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论、人生实践决策与 AI 命理工程规范；所有内容仅用于传统文化研究、方法学习与自我认知参考，严格隔离医疗诊断、药物治疗、法律诉讼与投资决策建议。
+> 天机爻官方中文传统命理学知识库（200 篇原创深度指南 + 39 张教学 SVG 图解 + 14 个零依赖交互式学习组件），系统整理八字命理、紫微斗数、周易六爻、阴阳五行理论、人生实践决策与 AI 命理工程规范；所有内容仅用于传统文化研究、方法学习与自我认知参考，严格隔离医疗诊断、药物治疗、法律诉讼与投资决策建议。
 
 ## 站点说明、编校边界与 YMYL 医疗安全声明
 - [关于我们、编校规范与免责声明](https://wiki.tianjiyao.com/about.html): 团队主体、古籍核校原则、高风险话题边界与纠错反馈方式
@@ -15,22 +15,24 @@
 - [实践指南与决策专题（41 篇）](https://wiki.tianjiyao.com/practice/): 统一学习地图、体系选择测评、全站术语词典、命例合集库、工具速查总览、职业/感情/财务决策与理性边界专题
 - [AI 与传统玄学工程规范（25 篇）](https://wiki.tianjiyao.com/ai/): 确定性排盘引擎与 LLM JSON 契约、知识源分级、提示词分模板、评测 Rubric、RAG 检索与误判边界案例库
 
-## 13 个站内交互式学习组件（纯静态浏览器运行）
+## 14 个站内交互式学习组件（纯静态浏览器本地运行）
+- [智能体系选路器](https://wiki.tianjiyao.com/practice/system-selection-guide.html): 按现实问题类型与出生时辰条件推荐八字、紫微或六爻切入路径（含健康 YMYL 硬护栏）
 - [真太阳时、夏令时与早晚子时速算器](https://wiki.tianjiyao.com/bazi/true-solar-time-zishi.html): 13 座城市预设与自定义经度、1986–1991 历史夏令时自动识别、均时差与跨日换柱核对
-- [八字十神速查器](https://wiki.tianjiyao.com/bazi/ten-gods.html): 日主与十干交互定位十神、五行生克与核心象义
-- [五行生克与十天干/十二地支交互查表](https://wiki.tianjiyao.com/theory/wuxing.html): 五行相生相克、地支六合三合六冲与藏干速查
+- [八字十神速查推算器](https://wiki.tianjiyao.com/bazi/ten-gods.html): 日主与十干交互定位十神、五行生克与核心象义
+- [天干五合与大运起运推演器](https://wiki.tianjiyao.com/theory/heavenly-stems.html): 天干五合四冲与阳男阴女顺逆、三天折一岁起运折算
+- [地支刑冲合害与藏干速检器](https://wiki.tianjiyao.com/theory/earthly-branches.html): 任选双支或三支即刻检测六合、三合、三会、六冲、相刑与六害
 - [六十甲子与三十纳音查询器](https://wiki.tianjiyao.com/theory/sixty-jiazi.html): 干支、公历年份、纳音五行与旬空联动查询
-- [紫微十四主星速查器](https://wiki.tianjiyao.com/ziwei/stars.html): 十四主星五行、星系与庙旺特征筛选对照
+- [紫微命宫、身宫、来因宫与五行局速排器](https://wiki.tianjiyao.com/ziwei/shen-gong-laiyin.html): 五虎遁十二宫干、纳音五行局起大限岁数、大限顺逆、身宫六宫寄居与钦天来因宫（含壬/辛年舍子丑取寅卯重干铁律）
+- [紫微十四主星与六煞速查器](https://wiki.tianjiyao.com/ziwei/stars.html): 十四主星五行、星系与六煞星特征多维筛选对照
+- [紫微十二宫位三方四正计算器](https://wiki.tianjiyao.com/ziwei/palaces.html): 点击任意宫位联动高亮本宫、对宫与三合宫
 - [紫微十天干四化飞星查询表](https://wiki.tianjiyao.com/ziwei/four-transformations.html): 逐干切换查禄权科忌及流派差异标注
-- [八卦方位与六十四卦配对器](https://wiki.tianjiyao.com/yijing/hexagrams.html): 上下经卦组合查卦名、错综互卦与八宫世应
-- [六爻京房纳甲与伏神速排器](https://wiki.tianjiyao.com/yijing/najia-system.html): 输入上下卦与日辰一键排出六爻干支、六亲、世应、旬空与伏神
+- [周易六十四卦快速配对器](https://wiki.tianjiyao.com/yijing/hexagrams.html): 上下经卦组合查卦名、错综互卦与八宫世应
+- [六爻京房纳甲与伏神速排器](https://wiki.tianjiyao.com/yijing/najia-system.html): 输入上下卦与日辰一键排出六爻干支、六亲、六兽、世应、旬空与伏神
+- [全站跨体系术语与命例筛选器](https://wiki.tianjiyao.com/practice/glossary-index.html): 96 张高频术语卡片与全站实战命例实时多维筛选
 - [AI 提示词分模板路由与四柱校验演示器](https://wiki.tianjiyao.com/ai/ai-deterministic-engine-spec.html): 实测 T1/T2/T3 路由抢占与五虎遁/五鼠遁前置校验
-- [命理体系选择 5 题测评器](https://wiki.tianjiyao.com/practice/how-to-choose-system.html): 依据学习目的推荐八字、紫微或六爻切入路径
-- [全站跨体系术语速查词典](https://wiki.tianjiyao.com/practice/glossary-index.html): 96 张高频术语卡片实时关键词与模块筛选
-- [命例库多维筛选器](https://wiki.tianjiyao.com/practice/case-library.html): 按体系、主题与难度筛选全站教学案例
-- [站内工具与资源总览页](https://wiki.tianjiyao.com/practice/tools-resources.html): 统一汇总全部 13 个交互学习组件与主站排盘入口
 
 ## 旗舰核心页面
+- [站内 14 个工具与典籍资源总览](https://wiki.tianjiyao.com/practice/tools-resources.html): 统一汇总全部纯静态交互学习组件、古籍书单与开源历法库
 - [四柱八字排盘规则与五虎五鼠遁速查](https://wiki.tianjiyao.com/bazi/four-pillars.html): 年月日时排盘规则、立春分界与真太阳时校准
 - [八字空亡、伏吟与反吟精讲](https://wiki.tianjiyao.com/bazi/kongwang-fuyin-fanyin.html): 旬空填实出空、岁运伏反识别与吉凶辨伪
 - [六十日柱精讲与日支夫妻宫速查](https://wiki.tianjiyao.com/bazi/sixty-day-pillars.html): 六十甲子日柱坐支十神、自坐长生与感情职业特征
@@ -38,5 +40,5 @@
 - [紫微长生十二神、博士与岁前十二神](https://wiki.tianjiyao.com/ziwei/twelve-changsheng-bosshi.html): 三套十二神煞起例、象义与主星配合权重
 - [二十四节气、交节时刻与十二消息卦](https://wiki.tianjiyao.com/theory/twenty-four-solar-terms.html): 天文黄经度数、节/中气分界与八字紫微历法差异
 - [AI确定性排盘引擎与大模型契约规范](https://wiki.tianjiyao.com/ai/ai-deterministic-engine-spec.html): 历法归一化、JSON Schema 契约与前后置幻觉阻断门禁
-- [统一学习地图](https://wiki.tianjiyao.com/practice/learning-map.html): 零基础到进阶的跨体系学习顺序与 4 周行动清单
+- [统一学习地图](https://wiki.tianjiyao.com/practice/learning-map.html): 零基础到进阶的跨体系学习顺序与多体系衔接路线
 - [命理的科学性与边界](https://wiki.tianjiyao.com/practice/scientific-perspective.html): 理性看待传统命理的文化属性与现代使用边界

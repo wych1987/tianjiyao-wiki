@@ -1163,3 +1163,91 @@ summary:focus-visible {
 .footer-links a:hover {
     color: var(--wiki-highlight);
 }
+
+/* WCAG 2.1 Skip-to-Content Link */
+.wiki-skip-link {
+    position: absolute;
+    inset-block-start: -120px;
+    inset-inline-start: 1rem;
+    z-index: 2000;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: 0.55rem 1rem;
+    border-radius: var(--wiki-radius-sm);
+    background: var(--wiki-accent-strong);
+    color: #fffdf9;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(64, 1, 1, 0.22);
+    transition: inset-block-start 0.15s ease;
+}
+
+.wiki-skip-link:focus-visible {
+    inset-block-start: 0.75rem;
+    outline: 3px solid var(--wiki-highlight);
+    outline-offset: 2px;
+}
+
+#wiki-main-content:focus {
+    outline: none;
+}
+
+/* Clean Print / Study PDF Stylesheet */
+@media print {
+    .wiki-skip-link,
+    .wiki-header,
+    .wiki-sidebar,
+    .wiki-toc,
+    .wiki-drawer,
+    .wiki-search-modal,
+    .site-cta,
+    .wiki-prev-next,
+    .footer-links,
+    .trigram-calc-widget {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 11pt;
+        line-height: 1.65;
+    }
+
+    .wiki-shell,
+    .wiki-shell--home,
+    .wiki-shell--hub,
+    .wiki-shell--article {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .wiki-prose {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+
+    .wiki-prose table,
+    .wiki-prose figure,
+    .wiki-prose blockquote,
+    .wiki-prose pre {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .site-footer {
+        margin-top: 1.5rem;
+        padding: 0.75rem 0;
+        background: none !important;
+        box-shadow: none !important;
+        border-top: 1px solid #cccccc;
+    }
+}

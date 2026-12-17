@@ -4176,3 +4176,133 @@ test('solar-time-calc Jekyll partial satisfies Kramdown safety and links only to
         divDepth = Math.max(0, divDepth + opens - closes);
     }
 });
+
+test('calcZiweiMingShen matches classical charting-rules cases and Qintian duplicate-stem Laiyin rule', () => {
+    const ziweiTools = require(path.join(DOCS_ROOT, 'assets/js/ziwei-tools.js'));
+
+    // Case 1 from docs/ziwei/charting-rules.md: 己巳年农历三月寅时女命
+    const c1 = ziweiTools.calcZiweiMingShen({
+        yearStem: '己', yearBranch: '巳', lunarMonth: 3, hourBranch: '寅', gender: 'female'
+    });
+    assert.equal(c1.ok, true);
+    assert.equal(c1.mingPalace.ganzhi, '丙寅');
+    assert.equal(c1.wuxingJu.name, '火六局');
+    assert.equal(c1.wuxingJu.startAge, 6);
+    assert.equal(c1.wuxingJu.isClockwise, true);
+    assert.equal(c1.shenPalace.palaceName, '官禄');
+    assert.equal(c1.shenPalace.ganzhi, '庚午');
+    assert.equal(c1.laiyinPalace.ganzhi, '己巳');
+    assert.equal(c1.laiyinPalace.palaceName, '田宅');
+    assert.equal(c1.mingZhu, '禄存');
+    assert.equal(c1.shenZhu, '天机');
+
+    // Case 2 from docs/ziwei/charting-rules.md: 癸亥年农历六月辰时男命
+    const c2 = ziweiTools.calcZiweiMingShen({
+        yearStem: '癸', yearBranch: '亥', lunarMonth: 6, hourBranch: '辰', gender: 'male'
+    });
+    assert.equal(c2.ok, true);
+    assert.equal(c2.mingPalace.ganzhi, '乙卯');
+    assert.equal(c2.wuxingJu.name, '水二局');
+    assert.equal(c2.wuxingJu.startAge, 2);
+    assert.equal(c2.wuxingJu.isClockwise, false);
+    assert.equal(c2.shenPalace.palaceName, '财帛');
+    assert.equal(c2.shenPalace.ganzhi, '癸亥');
+    assert.equal(c2.laiyinPalace.ganzhi, '癸亥');
+
+    // Duplicate stem rule: 壬年 -> 舍子取寅; 辛年 -> 舍丑取卯
+    const renCase = ziweiTools.calcZiweiMingShen({
+        yearStem: '壬', yearBranch: '申', lunarMonth: 1, hourBranch: '子', gender: 'male'
+    });
+    assert.equal(renCase.ok, true);
+    assert.equal(renCase.laiyinPalace.branch, '寅');
+    assert.ok(renCase.laiyinPalace.duplicateStemRuleNote && renCase.laiyinPalace.duplicateStemRuleNote.includes('舍子丑'));
+
+    const xinCase = ziweiTools.calcZiweiMingShen({
+        yearStem: '辛', yearBranch: '未', lunarMonth: 1, hourBranch: '午', gender: 'female'
+    });
+    assert.equal(xinCase.ok, true);
+    assert.equal(xinCase.laiyinPalace.branch, '卯');
+    assert.ok(xinCase.laiyinPalace.duplicateStemRuleNote && xinCase.laiyinPalace.duplicateStemRuleNote.includes('舍子丑'));
+
+    // Invalid parity rejected
+    const bad = ziweiTools.calcZiweiMingShen({
+        yearStem: '甲', yearBranch: '丑', lunarMonth: 1, hourBranch: '子', gender: 'male'
+    });
+    assert.equal(bad.ok, false);
+});
+
+test('browser DOM init for ziwei-ming-shen enforces zero innerHTML, updates live output, respects base-url, and tracks events', () => {
+    const { JSDOM } = require('jsdom');
+    const src = fs.readFileSync(path.join(DOCS_ROOT, 'assets/js/ziwei-tools.js'), 'utf8');
+    assert.equal(/\.\s*innerHTML\s*=/.test(src), false, 'ziwei-tools.js must not use innerHTML');
+
+    const dom = new JSDOM(
+        '<!doctype html><html><body><div class="ziwei-ms-widget" data-widget="ziwei-ming-shen" data-base-url="/wiki/"></div></body></html>',
+        { url: 'https://wiki.tianjiyao.com/ziwei/shen-gong-laiyin.html' }
+    );
+    const trackedEvents = [];
+    const decorated = [];
+    dom.window.TianjiyaoWiki = {
+        decorateLinks(container) { decorated.push(container); },
+        trackEvent(name, params) { trackedEvents.push({ name, params }); }
+    };
+
+    const prevDoc = global.document;
+    const prevWin = global.window;
+    global.document = dom.window.document;
+    global.window = dom.window;
+
+    try {
+        const modPath = require.resolve(path.join(DOCS_ROOT, 'assets/js/ziwei-tools.js'));
+        delete require.cache[modPath];
+        const ziweiTools = require(modPath);
+        ziweiTools.initZiweiTools(dom.window.document);
+
+        const mount = dom.window.document.querySelector('[data-widget="ziwei-ming-shen"]');
+        const output = mount.querySelector('[role="status"]');
+        assert.ok(output && output.textContent.includes('火六局'), 'Default 己巳三月寅时女命 must render 火六局');
+        assert.ok(decorated.length >= 1);
+        assert.equal(trackedEvents.length, 0);
+
+        const wikiLinks = Array.from(mount.querySelectorAll('.ziwei-ms__wiki-link'));
+        assert.ok(wikiLinks.length >= 3);
+        assert.ok(wikiLinks.every((a) => a.getAttribute('href').startsWith('/wiki/')));
+
+        // Switch stem to 壬 and verify branch auto-sync + duplicate-stem callout
+        const stemSel = mount.querySelector('select[name="year_stem"]');
+        stemSel.value = '壬';
+        stemSel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'ziwei-ming-shen');
+        assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'stem:壬');
+        assert.ok(output.textContent.includes('舍子丑'));
+    } finally {
+        if (prevDoc === undefined) delete global.document;
+        else global.document = prevDoc;
+        if (prevWin === undefined) delete global.window;
+        else global.window = prevWin;
+    }
+});
+
+test('ziwei-ming-shen Jekyll partial satisfies Kramdown safety and links only to existing docs', () => {
+    const partialPath = path.join(DOCS_ROOT, '_includes/widgets/ziwei-ming-shen.html');
+    assert.equal(fs.existsSync(partialPath), true);
+    const raw = fs.readFileSync(partialPath, 'utf8');
+    assert.ok(raw.includes('data-widget="ziwei-ming-shen"'));
+    assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'));
+    assert.ok(raw.includes('markdown="1"'));
+    assert.ok(raw.includes('/assets/js/ziwei-tools.js'));
+    assert.equal(raw.includes('tianjiyao.com'), false, 'ziwei-ming-shen partial must stay internal');
+
+    const lines = raw.split(/\r?\n/);
+    let divDepth = 0;
+    for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i];
+        const opens = (line.match(/<div\b/g) || []).length;
+        const closes = (line.match(/<\/div>/g) || []).length;
+        assert.equal(/^ {3,}/.test(line), false, `ziwei-ming-shen.html line ${i + 1} must use at most 2 spaces indent`);
+        if (divDepth > 0) {
+            assert.notEqual(line.trim(), '', `ziwei-ming-shen.html line ${i + 1} must not have blank lines inside div`);
+        }
+        divDepth = Math.max(0, divDepth + opens - closes);
+    }
+});
