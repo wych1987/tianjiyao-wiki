@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="跨体系双人合盘四层评估漏斗图：八字底盘互补、紫微双盘交互、大运大限同步与六爻当下应期">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">跨体系双人合盘四层评估漏斗（结构 → 场域 → 节奏 → 节点）</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">告别“只看生肖属相相冲”的粗暴打分，按四层递进评估长期磨合成本与关键推进窗口</text>
+
+    <!-- Stage 1 -->
+    <rect x="20" y="68" width="174" height="222" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="52" y="78" width="110" height="22" rx="11" fill="#8e5b2f"/>
+    <text x="107" y="93" font-size="10.5" font-weight="700" fill="#fffdf9">第 1 层 · 底盘层</text>
+    <text x="107" y="118" font-size="13.5" font-weight="700" fill="#400101">八字气势互补</text>
+    <line x1="36" y1="130" x2="178" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="107" y="152" font-size="10.5" fill="#400101">寒暖燥湿调候互助</text>
+    <text x="107" y="174" font-size="10.5" fill="#400101">日柱与喜用神补偏</text>
+    <text x="107" y="196" font-size="10.5" fill="#400101">夫妻宫合冲刑害张力</text>
+    <rect x="32" y="218" width="150" height="56" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="107" y="238" font-size="10" font-weight="700" fill="#8e5b2f">输出判断</text>
+    <text x="107" y="258" font-size="10" fill="#400101">长期相处底色与承载力</text>
+
+    <line x1="196" y1="178" x2="210" y2="178" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Stage 2 -->
+    <rect x="214" y="68" width="174" height="222" rx="12" fill="#f7f2e8" stroke="#a64141" stroke-width="1.5"/>
+    <rect x="246" y="78" width="110" height="22" rx="11" fill="#a64141"/>
+    <text x="301" y="93" font-size="10.5" font-weight="700" fill="#fffdf9">第 2 层 · 互动层</text>
+    <text x="301" y="118" font-size="13.5" font-weight="700" fill="#400101">紫微双盘交互</text>
+    <line x1="230" y1="130" x2="372" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="301" y="152" font-size="10.5" fill="#400101">命宫/福德情绪需求匹配</text>
+    <text x="301" y="174" font-size="10.5" fill="#400101">夫妻宫主星与空宫借星</text>
+    <text x="301" y="196" font-size="10.5" fill="#a64141">双盘飞星化禄/化忌交错</text>
+    <rect x="226" y="218" width="150" height="56" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="301" y="238" font-size="10" font-weight="700" fill="#a64141">输出判断</text>
+    <text x="301" y="258" font-size="10" fill="#400101">沟通习惯与冲突化解机制</text>
+
+    <line x1="390" y1="178" x2="404" y2="178" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+    <!-- Stage 3 -->
+    <rect x="408" y="68" width="174" height="222" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="440" y="78" width="110" height="22" rx="11" fill="#8e5b2f"/>
+    <text x="495" y="93" font-size="10.5" font-weight="700" fill="#fffdf9">第 3 层 · 节奏层</text>
+    <text x="495" y="118" font-size="13.5" font-weight="700" fill="#400101">大运大限同步</text>
+    <line x1="424" y1="130" x2="566" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="495" y="152" font-size="10.5" fill="#400101">未来 5–10 年运势同频度</text>
+    <text x="495" y="174" font-size="10.5" fill="#400101">事业上升与家庭分工错峰</text>
+    <text x="495" y="196" font-size="10.5" fill="#400101">双方压力流年叠加预警</text>
+    <rect x="420" y="218" width="150" height="56" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="495" y="238" font-size="10" font-weight="700" fill="#8e5b2f">输出判断</text>
+    <text x="495" y="258" font-size="10" fill="#400101">阶段稳定度与压力共担窗口</text>
+
+    <line x1="584" y1="178" x2="598" y2="178" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Stage 4 -->
+    <rect x="602" y="68" width="178" height="222" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.5"/>
+    <rect x="636" y="78" width="110" height="22" rx="11" fill="#400101"/>
+    <text x="691" y="93" font-size="10.5" font-weight="700" fill="#fffdf9">第 4 层 · 节点层</text>
+    <text x="691" y="118" font-size="13.5" font-weight="700" fill="#400101">六爻当下应期</text>
+    <line x1="618" y1="130" x2="764" y2="130" stroke="#d9c9af" stroke-width="1"/>
+    <text x="691" y="152" font-size="10.5" fill="#400101">求婚 / 复合 / 异地具体事</text>
+    <text x="691" y="174" font-size="10.5" fill="#400101">世应相生克与对方诚意</text>
+    <text x="691" y="196" font-size="10.5" fill="#a64141">动爻/旬空出空收敛应期</text>
+    <rect x="614" y="218" width="154" height="56" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="691" y="238" font-size="10" font-weight="700" fill="#a64141">输出判断</text>
+    <text x="691" y="258" font-size="10" fill="#400101">当前单事推进可行性与节点</text>
+
+    <!-- Bottom Guardrail Panel -->
+    <rect x="20" y="306" width="760" height="96" rx="12" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.4"/>
+    <text x="400" y="330" font-size="13.5" font-weight="700" fill="#400101">理性合盘三原则：识别“磨合成本”，绝不沦为宿命判决</text>
+    <line x1="44" y1="342" x2="756" y2="342" stroke="#d9c9af" stroke-width="1"/>
+    <text x="150" y="366" font-size="11.5" font-weight="700" fill="#8e5b2f">1. 时辰不清先降级</text>
+    <text x="150" y="386" font-size="10" fill="#400101">缺出生时辰不硬排紫微双盘</text>
+    <text x="400" y="366" font-size="11.5" font-weight="700" fill="#8e5b2f">2. 冲突不等于注定分离</text>
+    <text x="400" y="386" font-size="10" fill="#400101">盘面张力指向需要约定的沟通边界</text>
+    <text x="650" y="366" font-size="11.5" font-weight="700" fill="#a64141">3. 现实品行永远优先</text>
+    <text x="650" y="386" font-size="10" fill="#400101">尊重、责任与价值观不可由合盘替代</text>
+  </g>
+</svg>

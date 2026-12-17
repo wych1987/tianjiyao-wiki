@@ -244,7 +244,69 @@ faqs:
 
 延伸阅读：
 
+- [八字神煞系统指南](../bazi/shensha-system.md)
 - [八字常见问题 FAQ](../bazi/faq.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="四墓库（辰戌丑未）" data-keywords="财库 入墓 入库 冲开墓库 湿土 燥土" markdown="1">
+
+### 四墓库（辰戌丑未）
+
+辰（水库）、戌（火库）、丑（金库）、未（木库）四大季土总称。所藏五行旺相有根且日主能担称为“库”（储蓄蓄势），休囚受克无气称为“墓”（闭塞受压），切忌见库便盲目喜冲。
+
+延伸阅读：
+
+- [八字四墓库精讲](../bazi/four-tombs-treasury.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="基础概念" data-title="十二长生与藏干司令" data-keywords="长生 临官 帝旺 墓绝 人元司令 藏干" markdown="1">
+
+### 十二长生与藏干司令
+
+用长生、沐浴、冠带、临官、帝旺、衰、病、死、墓、绝、胎、养十二阶段刻画五行随地支流转的生旺消长，配合月令人元藏干司令权重，用于精细辨识天干通根深浅。
+
+延伸阅读：
+
+- [十二长生与地支藏干司令详解](../bazi/twelve-life-stages.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="十干调候喜忌" data-keywords="穷通宝鉴 寒暖燥湿 调候用神 四季喜忌" markdown="1">
+
+### 十干调候喜忌
+
+源自《穷通宝鉴》的四季气候平衡法，针对甲木至癸水十个日主在冬寒、夏燥等极端月令下优先配置暖局或润局用神，常高于单纯机械扶抑。
+
+延伸阅读：
+
+- [十天干调候与喜忌速查](../bazi/ten-stems-climate-guide.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="格局结构" data-title="日柱自坐十神" data-keywords="六十甲子日柱 专禄 日坐财库 日德 贴身气场" markdown="1">
+
+### 日柱自坐十神
+
+日支本气及主藏干对日干形成的十神关系（如专禄、自坐财库、自坐官印、自坐七杀），反映命主最贴身的性格底色与夫妻宫互动习惯，但仍须结合月令与大运综合论断。
+
+延伸阅读：
+
+- [六十甲子日柱精解](../bazi/sixty-day-pillars.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="概念辨析" data-title="魁罡、十灵与阴阳差错日" data-keywords="特殊日柱 魁罡日 十灵日 阴阳差错 理性辨析" markdown="1">
+
+### 魁罡、十灵与阴阳差错日
+
+传统典籍对特定日柱（如庚辰、庚戌、壬辰、戊戌等）赋予的特殊象意标签。理性研习须将其还原为刚毅原则性、悟性直觉或亲密关系沟通提醒，绝不可当作宿命恐吓定论。
+
+延伸阅读：
+
+- [六十甲子日柱精解](../bazi/sixty-day-pillars.md)
+- [八字神煞系统指南](../bazi/shensha-system.md)
 
 </div>
 
@@ -443,6 +505,66 @@ faqs:
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="格局结构" data-title="空宫借星安宫" data-keywords="命无正曜 借对宫 180度 迁移宫" markdown="1">
+
+### 空宫借星安宫
+
+当命宫或任一宫位内无十四主星坐守时，借用 180° 正对宫位的主星组合作为气质参考（俗称“借星安宫”），但辅煞星与宫干飞星四化仍严格按本宫自身定位，不可借用对宫天干。
+
+延伸阅读：
+
+- [紫微空宫与借星安宫指南](../ziwei/empty-palace-guide.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="时机应期" data-title="宫干飞星四化" data-keywords="禄随忌走 忌冲对宫 宫干发射 体用往来" markdown="1">
+
+### 宫干飞星四化
+
+以十二宫各自宫干发射禄、权、科、忌飞入他宫，用来追踪宫位之间的人际因果与资源流向；实盘中以“禄照”看增益方向，以“忌冲对宫”定位压力爆发与变动靶点。
+
+延伸阅读：
+
+- [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="时机应期" data-title="离心自化与向心自化" data-keywords="自化禄 自化忌 能量散出 回聚触发" markdown="1">
+
+### 离心自化与向心自化
+
+本宫宫干引化本宫内星曜称为“离心自化”，主能量主动外泄、变化快或难久守；对宫干引化本宫或本宫干引化 180° 对宫星曜回聚称为“向心自化”，主借对宫引动而聚合显象。
+
+延伸阅读：
+
+- [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="星曜格局" data-title="六吉星与禄马交驰" data-keywords="左辅 右弼 文昌 文曲 天魁 天钺 禄存 天马" markdown="1">
+
+### 六吉星与禄马交驰
+
+左辅、右弼、文昌、文曲、天魁、天钺六大助星以同宫、三合或夹宫方式放大主星助力；禄存与天马同宫或对冲成“禄马交驰”，主在跨地域流动、异地开拓与资源周转中获利。
+
+延伸阅读：
+
+- [紫微六吉星与禄存天马详解](../ziwei/lucky-stars-lu-ma.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="时机应期" data-title="四盘叠宫与流月流日" data-keywords="本命 大限 流年 流月 流日 子年斗君 叠忌" markdown="1">
+
+### 四盘叠宫与流月流日
+
+在同一十二宫底盘上逐层叠加本命、大限、流年与流月（及流日）身份，遵循“高维管低维、叠禄叠忌定应期”原则，把十年空间趋势精确收窄到具体月份与动作窗口。
+
+延伸阅读：
+
+- [紫微四盘叠宫与流月流日实战](../ziwei/monthly-daily-timing.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="yijing" markdown="1">
@@ -619,6 +741,55 @@ faqs:
 
 - [易经起卦方法](../yijing/divination-methods.md)
 - [解卦与象辞解读](../yijing/interpretation.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="基础概念" data-title="京房八宫卦序" data-keywords="八纯卦 一世至五世 八宫归属 世应定位" markdown="1">
+
+### 京房八宫卦序
+
+汉代京房将六十四卦按乾、兑、离、震、巽、坎、艮、坤八宫各统八卦（本宫纯卦 → 一至五世 → 游魂 → 归魂）的演变序列，是六爻定宫五行与世应位置的根本依据。
+
+延伸阅读：
+
+- [京房八宫六十四卦体系](../yijing/eight-palaces-overview.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="格局结构" data-title="游魂卦与归魂卦" data-keywords="游魂 归魂 心思飘忽 收敛回归 世四 世三" markdown="1">
+
+### 游魂卦与归魂卦
+
+京房八宫每宫第七卦为游魂卦（世四应一，如水天需、天水讼、风泽中孚），多主心态摇摆、外出变动与局势未定；第八卦为归魂卦（世三应六），多主回归安稳、收口定局或受限难远行。
+
+延伸阅读：
+
+- [京房八宫六十四卦体系](../yijing/eight-palaces-overview.md)
+- [水天需与天水讼精讲](../yijing/xu-song-hexagrams.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="时机应期" data-title="旬空（真空与假空）" data-keywords="空亡 旺不为空 动不为空 出空填实 应期" markdown="1">
+
+### 旬空（真空与假空）
+
+按起卦日干支所属甲子旬轮空的两地支。旺相、发动或得日建动爻生扶者属“假空”，出空填实即有用；休囚无气且静而受克者属“真空”，常主落空无成。
+
+延伸阅读：
+
+- [六爻旬空、月破与伏神飞神精解](../yijing/void-monthbreak-hidden.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="时机应期" data-title="月破与过月不破" data-keywords="月建冲爻 实破 合破 破中有救" markdown="1">
+
+### 月破与过月不破
+
+卦中爻支被起卦月建正面相冲称为“月破”，代表当月环境受压受损。若得日辰生扶、动爻相助或化回头生，则属破中有救，待实破、合破或出月后仍可恢复作用。
+
+延伸阅读：
+
+- [六爻旬空、月破与伏神飞神精解](../yijing/void-monthbreak-hidden.md)
 
 </div>
 
@@ -853,6 +1024,55 @@ faqs:
 
 - [AI命理协作流程](../ai/ai-human-collaboration.md)
 - [AI命理效果评估](../ai/ai-mingli-evaluation.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="确定性排盘 JSON 注入" data-keywords="verified_chart 五虎遁 五鼠遁 排盘引擎 幻觉拦截" markdown="1">
+
+### 确定性排盘 JSON 注入
+
+严禁大语言模型直接口算万年历、四柱干支或紫微安星；必须由代码排盘引擎先完成阴阳奇偶、五虎遁、五鼠遁与纳甲校验，再将不可篡改的 `verified_chart` JSON 注入上下文。
+
+延伸阅读：
+
+- [AI提示词边界设计（含交互校验器）](../ai/ai-prompt-boundary-design.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="T1/T2/T3 分模板路由" data-keywords="规则确认模板 结构解释模板 高风险边界模板 Router" markdown="1">
+
+### T1/T2/T3 分模板路由
+
+在前置路由器中按 `risk_level > rule_lookup > explanation` 优先级将请求分流至规则确认（T1）、结构解释（T2）与高风险边界（T3）三套独立模板，防止单一通用提示词造成风格污染与护栏失效。
+
+延伸阅读：
+
+- [AI提示词模板规范](../ai/ai-prompt-template-spec.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="五级知识源隔离（L1–L5）" data-keywords="rule_spec boundary_policy modern_explanation classical_excerpt case_study" markdown="1">
+
+### 五级知识源隔离（L1–L5）
+
+将术数语料按权威度硬隔离为 L1 规则级、L2 边界级、L3 解释级、L4 原典级与 L5 案例级，配合 `system_family` 元数据过滤，杜绝古籍极端断语直出或个案推翻规则。
+
+延伸阅读：
+
+- [AI知识源分级规范](../ai/ai-source-layering-spec.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="ai cross" data-topic="技术工程" data-title="低证据拒答与人工升级" data-keywords="abstention escalation_required YMYL 人工复核" markdown="1">
+
+### 低证据拒答与人工升级
+
+当输入缺失关键出生时辰、检索依据不足或命中医疗/心理危机/高杠杆投资信号时，编排层通过 `abstention: true` 或 `escalation_required: true` 阻断推演并转入追问或专业人工支持。
+
+延伸阅读：
+
+- [AI命理协作流程](../ai/ai-human-collaboration.md)
+- [AI过度自信案例](../ai/ai-overconfidence-cases.md)
 
 </div>
 

@@ -20,7 +20,7 @@ faqs:
     answer: 紫微斗数对两小时时辰区间极为敏感，时辰一变则命宫与十二宫全盘移位；八字在仅有年月日三柱时仍可先观察月令气势与日主结构，但时柱信息依然缺失。若时辰完全未知，建议先做定盘核验或结合六爻看具体事件。
   - question: 初学者应该先学八字还是先学紫微？
     answer: 喜欢五行生克推演、偏重长期格局与运势大势的读者适合先学八字；更容易通过人物性格、宫位场景与星曜意象建立直觉的读者适合先学紫微。建议先主修一套走完方法与命例，再横向对照另一套。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 ---
 
 # 八字与紫微对比：结构、人格与运势视角的差异
@@ -43,6 +43,8 @@ last_modified_at: 2026-12-08
 | **职业财富** | 适合稳定/弹性路径与承载上限 | 官禄、财帛、迁移具体场域落点 | 八字定赛道方向，紫微看平台与角色 |
 
 这页的目标，就是把两者的分工和互补关系说明白。
+
+<figure><img src="/assets/images/diagram-bazi-ziwei-matrix.svg" alt="八字命理、紫微斗数与周易六爻三体系维度映射矩阵图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：八字、紫微与六爻三体系核心符号语言、擅长维度与协同验证矩阵</figcaption></figure>
 
 ## 一、先说结论
 
@@ -279,6 +281,9 @@ last_modified_at: 2026-12-08
 ## 相关阅读
 
 - [八字命理学习中心](../bazi/index.md)
+- [六十甲子日柱精解：自坐十神与日禄财库](../bazi/sixty-day-pillars.md)
 - [紫微斗数学习中心](../ziwei/index.md)
+- [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
+- [紫微四盘叠宫与流月流日实战](../ziwei/monthly-daily-timing.md)
 - [命理术语总表：八字、紫微、六爻常用概念统一索引](glossary-index.md)
 - [命理学习地图：八字、紫微、六爻进阶路线](learning-map.md)

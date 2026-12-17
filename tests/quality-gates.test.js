@@ -537,6 +537,25 @@ test('Phase 5 SVGs & Widgets: 5 new diagrams and 2 new widget partials are valid
   );
 });
 
+test('Phase 6 SVGs & Widgets: 6 new AI/Practice diagrams and ai-prompt-auditor widget are valid and embedded cleanly', () => {
+  assertSvgAndWidgetEmbeds(
+    [
+      { svg: 'diagram-ai-prompt-boundary.svg', doc: 'ai/ai-prompt-boundary-design.md' },
+      { svg: 'diagram-ai-source-layering.svg', doc: 'ai/ai-source-layering-spec.md' },
+      { svg: 'diagram-ai-template-routing.svg', doc: 'ai/ai-prompt-template-spec.md' },
+      { svg: 'diagram-bazi-ziwei-matrix.svg', doc: 'practice/bazi-ziwei-comparison.md' },
+      { svg: 'diagram-cross-compatibility.svg', doc: 'practice/comprehensive-compatibility-analysis.md' },
+      { svg: 'diagram-learning-roadmap.svg', doc: 'practice/learning-map.md' },
+    ],
+    [
+      ['ai/ai-prompt-boundary-design.md', 'widgets/ai-prompt-auditor.html'],
+      ['ai/ai-prompt-template-spec.md', 'widgets/ai-prompt-auditor.html'],
+      ['ai/index.md', 'widgets/ai-prompt-auditor.html'],
+    ],
+    'Phase 6'
+  );
+});
+
 test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metadata, CTR, and YMYL contracts', () => {
   const auditMod = require('../tools/audit-seo-ctr.js');
   const DocumentAnalyzer = require('../analyze-docs.js');
@@ -606,7 +625,7 @@ test('Phase 3 Wave 2: bazi, ziwei, and theory non-hub docs satisfy depth, metada
   );
 });
 
-test('Phase 3 Wave 3: all 184 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
+test('Phase 3 Wave 3: all 190 docs satisfy whole-site depth, CTR, YMYL, link, and SEO hygiene thresholds', async () => {
   const auditMod = require('../tools/audit-seo-ctr.js');
   const DocumentAnalyzer = require('../analyze-docs.js');
   const analyzer = new DocumentAnalyzer(DOCS_DIR);
@@ -619,7 +638,7 @@ test('Phase 3 Wave 3: all 184 docs satisfy whole-site depth, CTR, YMYL, link, an
     })
     .sort();
   const absFiles = relFiles.map((rel) => path.join(DOCS_DIR, rel));
-  assert.equal(absFiles.length, 184, `Expected exactly 184 markdown docs in docs/, got ${absFiles.length}`);
+  assert.equal(absFiles.length, 190, `Expected exactly 190 markdown docs in docs/, got ${absFiles.length}`);
 
   const failures = [];
   const WAVE3_MODULES = new Set(['ai', 'practice', 'yijing']);
@@ -809,8 +828,8 @@ test('Phase 3 Wave 3: all 184 docs satisfy whole-site depth, CTR, YMYL, link, an
   }
 
   const duplicateBottomDocs = structure.duplicateBottomSections;
-  if (analyses.length !== 184) {
-    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 184`);
+  if (analyses.length !== 190) {
+    failures.push(`DocumentAnalyzer analyzed ${analyses.length} docs, expected 190`);
   }
   if (structure.brokenLinks.length !== 0) {
     failures.push(`DocumentAnalyzer brokenLinks.length === ${structure.brokenLinks.length}`);

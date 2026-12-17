@@ -29,7 +29,7 @@ faqs:
     answer: 知识源分级把传统原典、现代方法解读、排盘规则、教学案例与高风险边界文档严格区隔，防止二手口诀污染原典规则；评测集则把规则计算题、结构问答题与高风险边界题分开打分，避免只凭表面流畅度误判系统效果。
   - question: 初学者或开发者应该按什么顺序阅读 AI 命理模块？
     answer: 建议先看“AI与传统玄学概论”和“大模型与传统预测”建立全局认知，再按需要分两条线：偏工程实现看“知识库工作流 → 知识源分级 → 评测集设计”，偏风控治理看“效果评估 → 伦理与边界 → 协作流程及各类失败案例”。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 ---
 
 # AI 命理与传统玄学
@@ -59,6 +59,12 @@ last_modified_at: 2026-12-08
 | **2. 知识检索（RAG）** | 按固定字数切块、纯向量相似度召回，跨体系术语混杂且漏掉反例 | 按 `system` 与 `source_tier` 过滤，主规则块强制绑定边界条款块 | [AI知识库召回失误案例](ai-retrieval-failure-cases.md)、[AI知识源分级规范](ai-source-layering-spec.md) |
 | **3. 提示词与高风险门禁** | 把“仅供参考”放Prompt末尾，遇情绪/医疗/高杠杆诉求照样满答 | 置顶硬约束 + 前置意图路由器，命中高风险直接阻断推演或转人工 | [AI提示词边界失败案例](ai-prompt-boundary-failure-cases.md)、[AI提示词边界设计](ai-prompt-boundary-design.md) |
 | **4. 表达校准与评测** | 用“一定”“必然”下断语，只凭人工看几条觉得流畅就上线 | 缺参先追问、冲突保留多视角，建立规则题/境界题/回归集多维 Rubric | [AI过度自信案例](ai-overconfidence-cases.md)、[AI评测集设计](ai-evaluation-dataset-design.md) |
+
+## 🧪 站内实时互动演示：AI Prompt 边界与四柱 JSON 校验器
+
+直接体验 5 类典型术数风控场景在不同护栏开关下的路由与输出差异，或切换至“四柱 JSON 校验器”验证前置排盘引擎如何拦截阴阳奇偶、五虎遁与五鼠遁错误：
+
+{% include widgets/ai-prompt-auditor.html %}
 
 ## 📚 核心内容
 

@@ -20,7 +20,7 @@ faqs:
     answer: 不建议同时齐头并进。更稳的节奏是先用 1-2 周读完理论层的阴阳五行与天干地支，然后三选一主修（看长期结构选八字、看性格宫位选紫微、看具体事件选六爻），走通方法与命例后再引入第二体系做对照。
   - question: 学习地图和“专题导航中心”在用法上有什么分工？
     answer: 学习地图按“从零到进阶”的时间阶段组织阅读顺序，适合系统打基础；专题导航中心按婚姻、财富事业、健康风险等现实问题聚合跨体系方法，适合带着具体议题快速检索。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 ---
 
 # 命理学习地图：八字、紫微、六爻进阶路线
@@ -38,6 +38,8 @@ last_modified_at: 2026-12-08
 | **第 5 阶段：专题综合** | 聚焦婚恋、财业、健康境界的跨体系综合判断 | [专题导航中心](topic-navigation-center.md) | 能把长期结构与短期时机拆层对照 |
 
 本页的目标，就是把整个站点整理成一条可执行的进阶路线。你可以把它理解为全站导航版的课程表。
+
+<figure><img src="/assets/images/diagram-learning-roadmap.svg" alt="天机爻 Wiki 五阶段统一学习地图与进阶通关路径图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：天机爻 Wiki 五阶段统一学习地图与站内 12 个交互工具配套路径</figcaption></figure>
 
 ## 一、学习地图适合哪些人
 
@@ -143,6 +145,13 @@ last_modified_at: 2026-12-08
 2. [八字合婚方法](../bazi/compatibility-analysis.md)
 3. [财运与事业判断](../bazi/wealth-career-analysis.md)
 4. [健康判断](../bazi/health-analysis.md)
+5. [八字四墓库精讲](../bazi/four-tombs-treasury.md)
+6. [十二长生与藏干司令](../bazi/twelve-life-stages.md)
+7. [十天干调候与喜忌](../bazi/ten-stems-climate-guide.md)
+8. [六十甲子日柱精解](../bazi/sixty-day-pillars.md)
+9. [八字神煞系统指南](../bazi/shensha-system.md)
+10. [十神经典组合精讲](../bazi/tengod-combinations.md)
+11. [八字特殊格局全解](../bazi/special-patterns-guide.md)
 
 ### 八字命例线
 
@@ -160,11 +169,13 @@ last_modified_at: 2026-12-08
 ### 紫微基础线
 
 1. [紫微斗数星曜解析](../ziwei/stars.md)
-2. [十二宫位详解](../ziwei/palaces.md)
-3. [排盘与安星规则](../ziwei/charting-rules.md)
-4. [辅曜煞曜体系](../ziwei/assistant-stars.md)
-5. [三方四正与对宫体系](../ziwei/sanfang-sizheng.md)
-6. [大限流年总论](../ziwei/dynamic-fortune.md)
+2. [紫微星系六主星详解](../ziwei/ziwei-star-series.md) 与 [天府星系八主星详解](../ziwei/tianfu-star-series.md)
+3. [十二宫位详解](../ziwei/palaces.md)
+4. [排盘与安星规则](../ziwei/charting-rules.md)
+5. [辅曜煞曜体系](../ziwei/assistant-stars.md)、[六吉星与禄存天马](../ziwei/lucky-stars-lu-ma.md)、[六煞星与空劫](../ziwei/sha-stars-analysis.md)
+6. [三方四正与对宫体系](../ziwei/sanfang-sizheng.md) 与 [空宫借星安宫](../ziwei/empty-palace-guide.md)
+7. [高频双星同宫精讲](../ziwei/dual-star-combinations.md) 与 [飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
+8. [大限流年总论](../ziwei/dynamic-fortune.md) 与 [四盘叠宫与流月流日实战](../ziwei/monthly-daily-timing.md)
 
 ### 紫微专题线
 
@@ -203,7 +214,15 @@ last_modified_at: 2026-12-08
 1. [周易八卦概论](../yijing/index.md)
 2. [六爻占卜入门](../yijing/liuyao.md)
 3. [六爻纳甲装卦体系](../yijing/najia-system.md)
-4. [六爻断卦核心法则](../yijing/duan-gua-rules.md)
+4. [京房八宫六十四卦体系](../yijing/eight-palaces-overview.md)
+5. [六爻旬空月破与伏神飞神](../yijing/void-monthbreak-hidden.md)
+6. [六爻断卦核心法则](../yijing/duan-gua-rules.md)
+
+### 六十四卦重点单卦精讲线
+
+1. [乾卦与坤卦](../yijing/qian-kun-hexagrams.md) · [泰卦与否卦](../yijing/tai-pi-hexagrams.md) · [水火既济与火水未济](../yijing/jiji-weiji-hexagrams.md)
+2. [屯卦、蒙卦与蹇卦](../yijing/tun-meng-jian-hexagrams.md) · [谦卦、晋卦与大有卦](../yijing/qian-jin-dayou-hexagrams.md) · [泽火革与火风鼎](../yijing/ge-ding-hexagrams.md)
+3. [损卦、益卦与丰卦](../yijing/sun-yi-feng-hexagrams.md) · [山地剥与地雷复](../yijing/bo-fu-hexagrams.md) · [水天需与天水讼](../yijing/xu-song-hexagrams.md) · [泽水困与水风井](../yijing/kun-jing-hexagrams.md) · [风火家人与风泽中孚](../yijing/jiaren-zhongfu-hexagrams.md)
 
 ### 六爻专题线
 
@@ -224,7 +243,17 @@ last_modified_at: 2026-12-08
 2. [占卜方法与技巧](../yijing/divination-methods.md)
 3. [六爻实战案例](../yijing/practical-cases.md)
 
-## 七、三体系如何衔接
+## 七、AI 工程学习线与站内 12 个交互工具随手查
+
+如果你同时关注如何用大模型与确定性规则引擎构建可信术数问答系统，可在完成一门主修体系后进入 [AI 与传统玄学总览](../ai/index.md)，依次精读 [AI知识源分级规范](../ai/ai-source-layering-spec.md)、[AI提示词边界设计](../ai/ai-prompt-boundary-design.md)、[AI提示词模板规范](../ai/ai-prompt-template-spec.md) 与 [AI评测集设计](../ai/ai-evaluation-dataset-design.md)。
+
+学习全程推荐配合站内零跳转交互工具边学边验（完整清单见 [学习工具与资源](tools-resources.md)）：
+- **选路与筛选**：[目标选路器](../index.md) · [术语与命例筛选器](glossary-index.md)
+- **理论与八字**：[十神推算器](../bazi/ten-gods.md) · [天干五合与起运推演器](../theory/heavenly-stems.md) · [地支刑冲合害检视器](../theory/earthly-branches.md) · [六十甲子查年表](../theory/sixty-jiazi.md)
+- **紫微与六爻**：[紫微主星煞星交互卡](../ziwei/stars.md) · [三方四正计算器](../ziwei/palaces.md) · [十干四化速查](../ziwei/four-transformations.md) · [六爻纳甲速排器](../yijing/najia-system.md) · [六十四卦配对器](../yijing/hexagrams.md)
+- **AI 工程**：[AI Prompt 边界与四柱 JSON 校验器](../ai/ai-prompt-boundary-design.md)
+
+## 八、三体系如何衔接
 
 当你三套体系都开始接触后，可以按下面方式建立互补视角：
 

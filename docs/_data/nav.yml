@@ -149,6 +149,11 @@ modules:
             url: /bazi/ten-stems-climate-guide.html
             level: 专题
             read_time: 14
+          - path: bazi/sixty-day-pillars.md
+            title: 六十甲子日柱精解
+            url: /bazi/sixty-day-pillars.html
+            level: 专题
+            read_time: 15
       - label: 命例训练
         items:
           - path: bazi/marriage-case-studies.md
@@ -246,6 +251,11 @@ modules:
             url: /ziwei/dynamic-fortune.html
             level: 方法
             read_time: 10
+          - path: ziwei/monthly-daily-timing.md
+            title: 四盘叠宫与流月流日实战
+            url: /ziwei/monthly-daily-timing.html
+            level: 方法
+            read_time: 14
           - path: ziwei/pattern-combinations.md
             title: 星曜组合分析
             url: /ziwei/pattern-combinations.html
@@ -507,6 +517,26 @@ modules:
           - path: yijing/sun-yi-feng-hexagrams.md
             title: 损卦、益卦与丰卦精讲
             url: /yijing/sun-yi-feng-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/bo-fu-hexagrams.md
+            title: 山地剥与地雷复精讲
+            url: /yijing/bo-fu-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/xu-song-hexagrams.md
+            title: 水天需与天水讼精讲
+            url: /yijing/xu-song-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/kun-jing-hexagrams.md
+            title: 泽水困与水风井精讲
+            url: /yijing/kun-jing-hexagrams.html
+            level: 专题
+            read_time: 12
+          - path: yijing/jiaren-zhongfu-hexagrams.md
+            title: 风火家人与风泽中孚精讲
+            url: /yijing/jiaren-zhongfu-hexagrams.html
             level: 专题
             read_time: 12
       - label: 分类占断

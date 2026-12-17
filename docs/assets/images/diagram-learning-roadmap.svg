@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="天机爻Wiki五阶段统一学习地图与进阶通关路径图：理论筑底、主修入门、横向对照、命例拆解与专题综合">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">天机爻 Wiki 五阶段统一学习地图与进阶通关路径</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">先底座后技法 · 先单修后横向 · 先结构后命例，配合站内 12 个交互工具边查边练</text>
+
+    <!-- Stage 1 -->
+    <rect x="20" y="72" width="138" height="202" rx="11" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="44" y="82" width="90" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="89" y="96" font-size="10" font-weight="700" fill="#fffdf9">阶段 1 · 1–2 周</text>
+    <text x="89" y="122" font-size="13.5" font-weight="700" fill="#400101">理论筑底</text>
+    <line x1="34" y1="134" x2="144" y2="134" stroke="#d9c9af" stroke-width="1"/>
+    <text x="89" y="156" font-size="10.5" fill="#400101">阴阳五行生克</text>
+    <text x="89" y="176" font-size="10.5" fill="#400101">十天干 / 十二地支</text>
+    <text x="89" y="196" font-size="10.5" fill="#400101">六十甲子与调候</text>
+    <rect x="30" y="218" width="118" height="44" rx="7" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="89" y="236" font-size="9.5" font-weight="700" fill="#8e5b2f">通关标准</text>
+    <text x="89" y="252" font-size="9.5" fill="#400101">建共同干支语言</text>
+
+    <line x1="160" y1="172" x2="174" y2="172" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Stage 2 -->
+    <rect x="176" y="72" width="138" height="202" rx="11" fill="#f7f2e8" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="200" y="82" width="90" height="20" rx="10" fill="#a64141"/>
+    <text x="245" y="96" font-size="10" font-weight="700" fill="#fffdf9">阶段 2 · 3–6 周</text>
+    <text x="245" y="122" font-size="13.5" font-weight="700" fill="#a64141">主修入门</text>
+    <line x1="190" y1="134" x2="300" y2="134" stroke="#d9c9af" stroke-width="1"/>
+    <text x="245" y="156" font-size="10.5" fill="#400101">八字 / 紫微 / 六爻</text>
+    <text x="245" y="176" font-size="10.5" font-weight="700" fill="#a64141">三选一专攻主线</text>
+    <text x="245" y="196" font-size="10.5" fill="#400101">排盘 → 规则 → 取用</text>
+    <rect x="186" y="218" width="118" height="44" rx="7" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="245" y="236" font-size="9.5" font-weight="700" fill="#a64141">通关标准</text>
+    <text x="245" y="252" font-size="9.5" fill="#400101">按序读通一张盘</text>
+
+    <line x1="316" y1="172" x2="330" y2="172" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Stage 3 -->
+    <rect x="332" y="72" width="138" height="202" rx="11" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="356" y="82" width="90" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="401" y="96" font-size="10" font-weight="700" fill="#fffdf9">阶段 3 · 进阶</text>
+    <text x="401" y="122" font-size="13.5" font-weight="700" fill="#400101">横向对照</text>
+    <line x1="346" y1="134" x2="456" y2="134" stroke="#d9c9af" stroke-width="1"/>
+    <text x="401" y="156" font-size="10.5" fill="#400101">引入第二参照体系</text>
+    <text x="401" y="176" font-size="10.5" fill="#400101">八字 × 紫微分工</text>
+    <text x="401" y="196" font-size="10.5" fill="#400101">术语总表消歧义</text>
+    <rect x="342" y="218" width="118" height="44" rx="7" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="401" y="236" font-size="9.5" font-weight="700" fill="#8e5b2f">通关标准</text>
+    <text x="401" y="252" font-size="9.5" fill="#400101">按问题选准体系</text>
+
+    <line x1="472" y1="172" x2="486" y2="172" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Stage 4 -->
+    <rect x="488" y="72" width="138" height="202" rx="11" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="512" y="82" width="90" height="20" rx="10" fill="#6a5240"/>
+    <text x="557" y="96" font-size="10" font-weight="700" fill="#fffdf9">阶段 4 · 实战</text>
+    <text x="557" y="122" font-size="13.5" font-weight="700" fill="#400101">命例拆解</text>
+    <line x1="502" y1="134" x2="612" y2="134" stroke="#d9c9af" stroke-width="1"/>
+    <text x="557" y="156" font-size="10.5" fill="#400101">正反案例同步复盘</text>
+    <text x="557" y="176" font-size="10.5" fill="#400101">破格 / 飞星 / 应期</text>
+    <text x="557" y="196" font-size="10.5" fill="#400101">写结构化拆盘笔记</text>
+    <rect x="498" y="218" width="118" height="44" rx="7" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="557" y="236" font-size="9.5" font-weight="700" fill="#8e5b2f">通关标准</text>
+    <text x="557" y="252" font-size="9.5" fill="#400101">不背碎片铁口断语</text>
+
+    <line x1="628" y1="172" x2="642" y2="172" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Stage 5 -->
+    <rect x="644" y="72" width="136" height="202" rx="11" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="667" y="82" width="90" height="20" rx="10" fill="#400101"/>
+    <text x="712" y="96" font-size="10" font-weight="700" fill="#fffdf9">阶段 5 · 综合</text>
+    <text x="712" y="122" font-size="13.5" font-weight="700" fill="#a64141">专题综合</text>
+    <line x1="658" y1="134" x2="766" y2="134" stroke="#d9c9af" stroke-width="1"/>
+    <text x="712" y="156" font-size="10.5" fill="#400101">婚恋合盘与财业</text>
+    <text x="712" y="176" font-size="10.5" fill="#400101">医学与理性边界</text>
+    <text x="712" y="196" font-size="10.5" fill="#400101">AI 工程辅助验证</text>
+    <rect x="654" y="218" width="116" height="44" rx="7" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="712" y="236" font-size="9.5" font-weight="700" fill="#a64141">通关标准</text>
+    <text x="712" y="252" font-size="9.5" fill="#400101">长短周期拆层对照</text>
+
+    <!-- Bottom Interactive Companion Bar -->
+    <rect x="20" y="294" width="760" height="106" rx="12" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.4"/>
+    <text x="400" y="318" font-size="13.5" font-weight="700" fill="#400101">配套站内 12 个免跳转交互工具（边学边核对，拒绝死记硬背）</text>
+    <line x1="44" y1="330" x2="756" y2="330" stroke="#d9c9af" stroke-width="1"/>
+    <text x="208" y="354" font-size="10.5" fill="#400101"><tspan font-weight="700" fill="#8e5b2f">理论与八字：</tspan>十神推算 · 天干五合起运 · 地支刑冲 · 六十甲子</text>
+    <text x="592" y="354" font-size="10.5" fill="#400101"><tspan font-weight="700" fill="#a64141">紫微与六爻：</tspan>主星煞星 · 三方四正 · 四化速查 · 纳甲排卦 · 64卦</text>
+    <text x="400" y="382" font-size="10.5" fill="#400101"><tspan font-weight="700" fill="#400101">实践与 AI 工程：</tspan>目标选路器（首页） · 全站术语与命例筛选器 · AI Prompt 边界与四柱 JSON 校验器</text>
+  </g>
+</svg>

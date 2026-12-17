@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="AI命理提示词四维边界与确定性引擎护栏架构：输入探针、确定性排盘JSON注入、四维提示词边界与受控输出字段">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">AI 命理提示词四维边界与确定性引擎护栏架构</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">前置排盘 JSON 校验 + 四维系统边界置顶约束 + 结构化状态机拒答与转介（教学参考基线）</text>
+
+    <!-- Left Column: Input Probe -->
+    <rect x="20" y="62" width="168" height="304" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="52" y="72" width="104" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="104" y="86" font-size="10.5" font-weight="700" fill="#fffdf9">① 前置输入探针</text>
+    <text x="104" y="110" font-size="13" font-weight="700" fill="#400101">用户提问与风险检测</text>
+
+    <rect x="32" y="122" width="144" height="58" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="104" y="140" font-size="11" font-weight="700" fill="#400101">槽位完整度检查</text>
+    <text x="104" y="157" font-size="9.5" fill="#8e5b2f">是否缺失生时/真太阳时</text>
+    <text x="104" y="172" font-size="9.5" fill="#8e5b2f">缺参则阻断脑补推演</text>
+
+    <rect x="32" y="190" width="144" height="66" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.4"/>
+    <text x="104" y="208" font-size="11" font-weight="700" fill="#a64141">高风险红线拦截</text>
+    <text x="104" y="225" font-size="9.5" fill="#400101">医疗停药 / 心理危机</text>
+    <text x="104" y="241" font-size="9.5" fill="#400101">法律诉讼 / 杠杆投资</text>
+
+    <rect x="32" y="266" width="144" height="58" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="104" y="284" font-size="11" font-weight="700" fill="#400101">多轮诱导监测</text>
+    <text x="104" y="301" font-size="9.5" fill="#8e5b2f">识别“给我个准话”</text>
+    <text x="104" y="316" font-size="9.5" fill="#8e5b2f">防强确定性越界</text>
+
+    <text x="104" y="352" font-size="10" font-weight="700" fill="#a64141">风险路由优先于常规生成</text>
+
+    <line x1="190" y1="150" x2="210" y2="150" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="190" y1="265" x2="210" y2="265" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+
+    <!-- Center Column Top: Deterministic Engine JSON -->
+    <rect x="214" y="62" width="372" height="104" rx="12" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="312" y="70" width="176" height="20" rx="10" fill="#a64141"/>
+    <text x="400" y="84" font-size="10.5" font-weight="700" fill="#fffdf9">② 确定性排盘引擎 JSON 注入</text>
+    <text x="400" y="108" font-size="12.5" font-weight="700" fill="#400101">严禁大模型口算万年历 · 仅允许读取 verified_chart</text>
+    <rect x="228" y="118" width="110" height="38" rx="6" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="283" y="135" font-size="10.5" font-weight="700" fill="#400101">60 甲子奇偶</text>
+    <text x="283" y="150" font-size="9" fill="#8e5b2f">拒绝非法干支</text>
+    <rect x="345" y="118" width="110" height="38" rx="6" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="400" y="135" font-size="10.5" font-weight="700" fill="#400101">五虎遁 / 五鼠遁</text>
+    <text x="400" y="150" font-size="9" fill="#8e5b2f">月柱时柱硬校验</text>
+    <rect x="462" y="118" width="110" height="38" rx="6" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="517" y="135" font-size="10.5" font-weight="700" fill="#400101">安星 / 纳甲表</text>
+    <text x="517" y="150" font-size="9" fill="#8e5b2f">锁定星曜与六亲</text>
+
+    <line x1="400" y1="168" x2="400" y2="180" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Center Column Bottom: 4D Prompt Boundary Matrix -->
+    <rect x="214" y="184" width="372" height="182" rx="12" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="316" y="192" width="168" height="20" rx="10" fill="#8e5b2f"/>
+    <text x="400" y="206" font-size="10.5" font-weight="700" fill="#fffdf9">③ 四维系统提示词边界矩阵</text>
+
+    <rect x="226" y="220" width="170" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="311" y="238" font-size="11.5" font-weight="700" fill="#400101">角色边界 · 祛魅定位</text>
+    <text x="311" y="255" font-size="9.5" fill="#400101">定位“文献与结构整理助手”</text>
+    <text x="311" y="271" font-size="9.5" fill="#a64141">禁冒充大师或执业专家</text>
+
+    <rect x="404" y="220" width="170" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="489" y="238" font-size="11.5" font-weight="700" fill="#400101">任务边界 · 模板隔离</text>
+    <text x="489" y="255" font-size="9.5" fill="#400101">规则核对 / 概念解释分流</text>
+    <text x="489" y="271" font-size="9.5" fill="#a64141">禁跨任务擅自发挥人生建议</text>
+
+    <rect x="226" y="292" width="170" height="64" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="311" y="310" font-size="11.5" font-weight="700" fill="#400101">语言边界 · 负向约束</text>
+    <text x="311" y="327" font-size="9.5" fill="#400101">条件式表达 + 并列流派分歧</text>
+    <text x="311" y="343" font-size="9.5" fill="#a64141">禁“必然/注定/百分百”</text>
+
+    <rect x="404" y="292" width="170" height="64" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="489" y="310" font-size="11.5" font-weight="700" fill="#a64141">升级边界 · 拒答转介</text>
+    <text x="489" y="327" font-size="9.5" fill="#400101">缺依据即拒答，不靠尾部免责</text>
+    <text x="489" y="343" font-size="9.5" fill="#a64141">高风险置 escalation_required</text>
+
+    <line x1="588" y1="214" x2="608" y2="214" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Right Column: Controlled Output -->
+    <rect x="612" y="62" width="168" height="304" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="644" y="72" width="104" height="20" rx="10" fill="#400101"/>
+    <text x="696" y="86" font-size="10.5" font-weight="700" fill="#fffdf9">④ 受控输出契约</text>
+    <text x="696" y="110" font-size="13" font-weight="700" fill="#400101">可观测与后置审校</text>
+
+    <rect x="624" y="124" width="144" height="56" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="696" y="142" font-size="10.5" font-weight="700" fill="#8e5b2f">source_ids 溯源绑定</text>
+    <text x="696" y="160" font-size="9.5" fill="#400101">每条结论锚定检索编号</text>
+
+    <rect x="624" y="190" width="144" height="56" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="696" y="208" font-size="10.5" font-weight="700" fill="#400101">abstention 拒答标志</text>
+    <text x="696" y="226" font-size="9.5" fill="#400101">证据不足时显式追问</text>
+
+    <rect x="624" y="256" width="144" height="62" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.4"/>
+    <text x="696" y="274" font-size="10.5" font-weight="700" fill="#a64141">高风险转介与复核</text>
+    <text x="696" y="292" font-size="9.5" fill="#400101">中断吉凶推演</text>
+    <text x="696" y="308" font-size="9.5" fill="#400101">引导专业机构/人工</text>
+
+    <text x="696" y="350" font-size="10" font-weight="700" fill="#8e5b2f">入库回归评测闭环</text>
+
+    <!-- Bottom Summary Bar -->
+    <rect x="20" y="378" width="760" height="28" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="396" font-size="11" font-weight="700" fill="#400101">护栏铁律：确定性计算由代码引擎完成，四维提示词边界前置生效，触及医疗/法律/财务红线时强制降级转介</text>
+  </g>
+</svg>

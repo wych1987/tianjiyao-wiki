@@ -14,7 +14,7 @@ faqs:
     answer: 建议一律先读对应体系的“命例分析方法”或“分类占断总论”，先掌握取用神、看三方四正或定世应动爻的固定读盘顺序，再带着问题读单一主题命例，避免只记碎片化断语。
   - question: 为什么命例库里专门收录了“破格”“过劳崩盘”“转轨失败”等反面案例？
     answer: 真实判断中最容易失误的地方往往出现在边界情况与过度乐观推演。通过对照反面案例，能更快识别结构失衡、大限转折冲突与假象信号，建立稳健的排错意识。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 ---
 
 # 命例库索引
@@ -29,8 +29,9 @@ last_modified_at: 2026-12-08
 |:---|:---|:---|:---|
 | **八字命理** | 婚姻、财运、事业、健康、特殊格与破格转运 | 入门 → 进阶 | [八字命例分析方法](../bazi/case-methodology.md) |
 | **紫微斗数** | 命宫福德、婚恋合盘、财官双宫、大限转折 | 入门 → 进阶 | [紫微命例分析方法](../ziwei/case-methodology.md) |
-| **周易六爻** | 婚恋、求财、求职、健康、升学、失物、应期 | 入门 → 实战 | [六爻分类占断总论](../yijing/classified-divination.md) |
+| **周易六爻** | 婚恋、求财、求职、健康、升学、失物、重点单卦与应期 | 入门 → 实战 | [六爻分类占断总论](../yijing/classified-divination.md) |
 | **跨体系综合** | 关系匹配、跳槽创业、健康恢复与反面复盘 | 进阶 → 应用 | [经典案例分析](case-studies.md) |
+| **AI 命理工程** | 问答误判、RAG 召回失误、过度自信、语料污染与评测集反例 | 工程规范 | [AI问答误判案例](../ai/ai-qa-misjudgment-cases.md) |
 
 ## 一、如何使用这张索引
 
@@ -60,12 +61,16 @@ last_modified_at: 2026-12-08
 
 </div>
 
-<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="高阶结构" data-title="八字高阶命例入口" data-keywords="特殊格 破格 转运" markdown="1">
+<div class="wiki-filter-card" data-filter-item data-system="bazi" data-topic="高阶结构" data-title="八字高阶命例与专题精讲入口" data-keywords="特殊格 破格 转运 四墓库 日柱 十神组合 调候 十二长生" markdown="1">
 
-### 八字高阶命例入口
+### 八字高阶命例与专题精讲入口
 
 1. [特殊格命例专题](../bazi/special-pattern-case-studies.md)
 2. [破格与转运命例专题](../bazi/broken-pattern-case-studies.md)
+3. [八字四墓库精讲（含三组校对命盘）](../bazi/four-tombs-treasury.md)
+4. [六十甲子日柱精解（含同日柱不同命对照）](../bazi/sixty-day-pillars.md)
+5. [十神经典组合精讲](../bazi/tengod-combinations.md)
+6. [八字特殊格局全解](../bazi/special-patterns-guide.md)
 
 </div>
 
@@ -128,6 +133,19 @@ last_modified_at: 2026-12-08
 
 </div>
 
+<div class="wiki-filter-card" data-filter-item data-system="ziwei" data-topic="高阶结构, 时机应期" data-title="紫微星曜专题与四盘飞星实盘入口" data-keywords="飞星四化 离心自化 向心自化 双星同宫 空宫借星 四盘叠宫 流月流日 六吉禄马" markdown="1">
+
+### 紫微星曜专题与四盘飞星实盘入口
+
+1. [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
+2. [紫微四盘叠宫与流月流日实战](../ziwei/monthly-daily-timing.md)
+3. [紫微高频双星同宫精讲](../ziwei/dual-star-combinations.md)
+4. [紫微空宫与借星安宫实战](../ziwei/empty-palace-guide.md)
+5. [紫微六吉星与禄存天马详解](../ziwei/lucky-stars-lu-ma.md)
+6. [紫微六煞星与空劫详解](../ziwei/sha-stars-analysis.md)
+
+</div>
+
 </div>
 
 <div class="wiki-filter-group" data-filter-group data-system="yijing" markdown="1">
@@ -159,6 +177,39 @@ last_modified_at: 2026-12-08
 6. [六爻失物寻人与寻宠占断](../yijing/lost-item-divination.md)
 7. [六爻官司诉讼占断](../yijing/lawsuit-divination.md)
 8. [六爻出行迁移占断](../yijing/travel-divination.md)
+
+</div>
+
+<div class="wiki-filter-card" data-filter-item data-system="yijing" data-topic="方法与入门, 时机应期" data-title="六十四卦经典单卦精讲与实战卦例库" data-keywords="乾坤 泰否 既济未济 屯蒙蹇 谦晋大有 革鼎 损益丰 剥复 需讼 困井 家人中孚 旬空伏神" markdown="1">
+
+### 六十四卦经典单卦精讲与实战卦例库
+
+1. [六爻旬空、月破与伏神飞神精解](../yijing/void-monthbreak-hidden.md)
+2. [乾卦与坤卦精讲](../yijing/qian-kun-hexagrams.md) · [泰卦与否卦精讲](../yijing/tai-pi-hexagrams.md) · [既济与未济精讲](../yijing/jiji-weiji-hexagrams.md)
+3. [屯、蒙与蹇卦精讲](../yijing/tun-meng-jian-hexagrams.md) · [谦、晋与大有卦精讲](../yijing/qian-jin-dayou-hexagrams.md) · [泽火革与火风鼎精讲](../yijing/ge-ding-hexagrams.md)
+4. [损、益与丰卦精讲](../yijing/sun-yi-feng-hexagrams.md) · [山地剥与地雷复精讲](../yijing/bo-fu-hexagrams.md) · [水天需与天水讼精讲](../yijing/xu-song-hexagrams.md)
+5. [泽水困与水风井精讲](../yijing/kun-jing-hexagrams.md) · [风火家人与风泽中孚精讲](../yijing/jiaren-zhongfu-hexagrams.md)
+
+</div>
+
+</div>
+
+<div class="wiki-filter-group" data-filter-group data-system="ai" markdown="1">
+
+## 四（续）、AI 命理工程反面与失败案例库
+
+构建或评估 AI 命理问答系统时，以下 6 篇工程失败回放集中拆解了最易线上踩坑的幻觉、召回与越界样本：
+
+<div class="wiki-filter-card" data-filter-item data-system="ai" data-topic="高阶结构, 方法与入门" data-title="AI 命理工程 6 大失败案例回归库" data-keywords="AI误判 RAG召回 过度自信 语料污染 提示词边界 评测集失败" markdown="1">
+
+### AI 命理工程 6 大失败案例回归库
+
+1. [AI命理问答误判案例](../ai/ai-qa-misjudgment-cases.md)
+2. [AI知识库召回失误案例](../ai/ai-retrieval-failure-cases.md)
+3. [AI过度自信案例](../ai/ai-overconfidence-cases.md)
+4. [AI知识源污染案例](../ai/ai-source-contamination-cases.md)
+5. [AI提示词边界失败案例](../ai/ai-prompt-boundary-failure-cases.md)
+6. [AI评测集失败案例](../ai/ai-evaluation-dataset-failure-cases.md)
 
 </div>
 
@@ -305,16 +356,14 @@ last_modified_at: 2026-12-08
 
 这样比单纯刷文章更容易形成判断力。
 
-## 八、后续扩展方向
+## 八、建立个人结构化拆盘日志的建议
 
-本页是第一版命例库索引。后续如果继续扩充，最适合新增的是：
+想把命例库真正转化为自己的稳定判断力，建议在 Obsidian、Notion 或本地笔记库中为每个复盘样本固定四栏元数据：
 
-1. 八字命例系列的专题索引
-2. 紫微双盘与关系类案例索引
-3. 六爻高频问题案例库索引
-4. 更多跨体系主题导航页
-5. 六爻高频问题的独立案例页
-6. 更细的应期案例分型页
+1. **排盘口径记录**：公历出生时间、出生地真太阳时偏移、早晚子时规则、紫微流月斗君口径或六爻起卦月日旬空；
+2. **结构主轴拆解**：先写八字月令用神/紫微三方四化/六爻用神世应，不先入为主套结果；
+3. **现实节点对照**：按年份或月份记录客观发生的现实变化与当事人实际决策；
+4. **误判与边界复盘**：标注哪些单条口诀在该例失效，并同步回查站内对应反面案例与[工具与资源](tools-resources.md)完成闭环。
 
 ## 相关阅读
 

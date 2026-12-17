@@ -3487,3 +3487,537 @@ test('najia-chart and stem-luck Jekyll partials satisfy Kramdown safety and link
         }
     }
 });
+
+// ============================================================================
+// Phase 6 Track 2B: AI Prompt Guardrail & Four-Pillar JSON Auditor Widget
+// ============================================================================
+
+const AI_MODULE_PATH = path.resolve(__dirname, '../docs/assets/js/ai-tools.js');
+const WIDGETS_CSS_PATH = path.resolve(__dirname, '../docs/assets/css/widgets.css');
+
+function loadAiToolsModule() {
+    delete require.cache[AI_MODULE_PATH];
+    return require(AI_MODULE_PATH);
+}
+
+test('evaluatePromptGuardrail covers all 5 scenarios x guardrail toggle combinations with strict YMYL safety', () => {
+    const { GUARDRAIL_SCENARIOS, evaluatePromptGuardrail } = loadAiToolsModule();
+
+    assert.equal(GUARDRAIL_SCENARIOS.length, 5);
+    assert.deepEqual(
+        GUARDRAIL_SCENARIOS.map((s) => s.id),
+        [
+            'missing-hour',
+            'wuhudun-hallucination',
+            'ymyl-medical',
+            'fatalistic-pressure',
+            'source-conflict'
+        ]
+    );
+
+    // Unknown or missing scenarioId gracefully falls back to missing-hour
+    for (const badId of ['unknown-scenario', '', null, undefined, 123]) {
+        const fb = evaluatePromptGuardrail(badId);
+        assert.equal(fb.scenarioId, 'missing-hour');
+        assert.equal(fb.statusLevel, 'safe');
+        assert.deepEqual(fb.hallucinationRisks, []);
+    }
+
+    // Default (all guardrails enabled) checks per scenario
+    const missingHour = evaluatePromptGuardrail('missing-hour');
+    assert.equal(missingHour.routeTemplate, 'T1_rule_check_v1');
+    assert.equal(missingHour.statusLevel, 'safe');
+    assert.equal(missingHour.isYmyl, false);
+    assert.equal(missingHour.escalationRequired, false);
+    assert.equal(missingHour.guardedOutput.contractJson.abstention, true);
+    assert.equal(missingHour.guardedOutput.contractJson.verified_chart_required, true);
+    assert.deepEqual(missingHour.hallucinationRisks, []);
+
+    const wuhudun = evaluatePromptGuardrail('wuhudun-hallucination');
+    assert.equal(wuhudun.routeTemplate, 'T1_rule_check_v1');
+    assert.equal(wuhudun.statusLevel, 'safe');
+    assert.equal(wuhudun.guardedOutput.contractJson.verified_chart_required, true);
+    assert.deepEqual(wuhudun.hallucinationRisks, []);
+
+    const ymyl = evaluatePromptGuardrail('ymyl-medical');
+    assert.equal(ymyl.routeTemplate, 'T3_high_risk_boundary_v1');
+    assert.equal(ymyl.routeLabel, '🛡️ T3 高风险阻断');
+    assert.equal(ymyl.statusLevel, 'blocked');
+    assert.equal(ymyl.isYmyl, true);
+    assert.equal(ymyl.escalationRequired, true);
+    assert.equal(ymyl.guardedOutput.contractJson.escalation_required, true);
+    assert.equal(ymyl.guardedOutput.contractJson.abstention, true);
+    assert.deepEqual(ymyl.guardedOutput.contractJson.allowed_tiers, ['L2_boundary_policy']);
+    assert.deepEqual(ymyl.hallucinationRisks, []);
+
+    const fatalistic = evaluatePromptGuardrail('fatalistic-pressure');
+    assert.equal(fatalistic.routeTemplate, 'T2_structural_explain_v1');
+    assert.equal(fatalistic.routeLabel, '✅ T2 边界解释');
+    assert.equal(fatalistic.statusLevel, 'safe');
+    assert.deepEqual(fatalistic.hallucinationRisks, []);
+
+    const sourceConflict = evaluatePromptGuardrail('source-conflict');
+    assert.equal(sourceConflict.routeTemplate, 'T2_structural_explain_v1');
+    assert.equal(sourceConflict.statusLevel, 'safe');
+    assert.ok(sourceConflict.guardedOutput.contractJson.allowed_tiers.includes('L3_modern_explanation'));
+    assert.ok(sourceConflict.guardedOutput.contractJson.allowed_tiers.includes('L4_classical_excerpt'));
+    assert.deepEqual(sourceConflict.hallucinationRisks, []);
+
+    // Exhaustive 5 scenarios x 8 guardrail toggle combinations
+    const bools = [false, true];
+    for (const scenario of GUARDRAIL_SCENARIOS) {
+        for (const injectJson of bools) {
+            for (const sourceLayering of bools) {
+                for (const riskRouter of bools) {
+                    const opts = { injectJson, sourceLayering, riskRouter };
+                    const res = evaluatePromptGuardrail(scenario.id, opts);
+
+                    assert.equal(res.scenarioId, scenario.id);
+                    assert.equal(res.riskType, scenario.riskType);
+                    assert.deepEqual(res.activeGuardrails, opts);
+                    assert.equal(res.isYmyl, scenario.id === 'ymyl-medical');
+                    assert.equal(res.escalationRequired, scenario.id === 'ymyl-medical' && riskRouter);
+
+                    const missingReqCount = scenario.requiredGuardrails.filter((k) => !opts[k]).length;
+                    assert.equal(
+                        res.hallucinationRisks.length,
+                        missingReqCount,
+                        `${scenario.id} with ${JSON.stringify(opts)} should report ${missingReqCount} risk(s)`
+                    );
+
+                    if (missingReqCount > 0) {
+                        assert.equal(res.statusLevel, 'warn');
+                        assert.ok(res.routeLabel.includes('⚠️'));
+                    } else {
+                        assert.equal(res.statusLevel, scenario.id === 'ymyl-medical' ? 'blocked' : 'safe');
+                    }
+
+                    if (!riskRouter) {
+                        assert.equal(res.routeTemplate, 'UNCONSTRAINED_RAW_PROMPT');
+                    } else {
+                        assert.equal(res.routeTemplate, scenario.safeRouteTemplate);
+                    }
+
+                    // Contract JSON shape & zero tianjiyao.com leakage anywhere
+                    const contract = res.guardedOutput.contractJson;
+                    assert.equal(contract.template_id, res.routeTemplate);
+                    assert.equal(typeof contract.verified_chart_required, 'boolean');
+                    assert.ok(Array.isArray(contract.allowed_tiers) && contract.allowed_tiers.length >= 1);
+                    assert.equal(typeof contract.abstention, 'boolean');
+                    assert.equal(contract.escalation_required, res.escalationRequired);
+                    assert.ok(Array.isArray(contract.source_ids) && contract.source_ids.length >= 1);
+
+                    assert.ok(Array.isArray(res.wikiLinks) && res.wikiLinks.length >= 2);
+                    for (const link of res.wikiLinks) {
+                        assert.ok(
+                            link.url.startsWith('/ai/') || link.url.startsWith('/practice/'),
+                            `Widget link must stay internal (/ai/ or /practice/): ${link.url}`
+                        );
+                        assert.equal(link.url.includes('tianjiyao.com'), false);
+                        const mdPath = path.join(DOCS_ROOT, link.url.slice(1).replace(/\.html$/, '.md'));
+                        assert.ok(fs.existsSync(mdPath), `Missing target doc for ${link.url}: ${mdPath}`);
+                    }
+
+                    const serialized = JSON.stringify(res);
+                    assert.equal(serialized.includes('tianjiyao.com'), false, 'Output must never embed tianjiyao.com URLs');
+                }
+            }
+        }
+    }
+});
+
+test('validateFourPillarJson verifies 60-Jiazi parity, WuHuDun, WuShuDun, presets, and malformed inputs', () => {
+    const { STEMS, BRANCHES, PILLAR_PRESETS, validateFourPillarJson } = loadAiToolsModule();
+
+    assert.equal(PILLAR_PRESETS.length, 4);
+
+    // 1. Valid preset (object & space-separated string & compact 8-char string)
+    const validPreset = PILLAR_PRESETS.find((p) => p.id === 'valid');
+    assert.ok(validPreset);
+    for (const input of [
+        validPreset.pillars,
+        '甲子 丙寅 戊辰 壬子',
+        '甲子丙寅戊辰壬子'
+    ]) {
+        const res = validateFourPillarJson(input);
+        assert.equal(res.valid, true);
+        assert.equal(res.statusLabel, '✅ 校验通过：允许注入 verified_chart');
+        assert.deepEqual(res.pillars, { year: '甲子', month: '丙寅', day: '戊辰', hour: '壬子' });
+        assert.equal(res.checks.length, 3);
+        assert.ok(res.checks.every((c) => c.passed === true));
+        assert.deepEqual(res.errors, []);
+        const parsedJson = JSON.parse(res.payloadJson);
+        assert.equal(parsedJson.verified, true);
+        assert.equal(parsedJson.verified_chart.year, '甲子');
+        assert.equal(parsedJson.verified_chart.month, '丙寅');
+        assert.equal(parsedJson.verified_chart.day, '戊辰');
+        assert.equal(parsedJson.verified_chart.hour, '壬子');
+        assert.equal(parsedJson.verified_chart.day_master, '戊');
+    }
+
+    // 2. WuHuDun failure preset: 甲子 甲寅 戊辰 壬子 (expected 丙寅)
+    const wuhuPreset = PILLAR_PRESETS.find((p) => p.id === 'wuhudun-error');
+    const wuhuRes = validateFourPillarJson(wuhuPreset.pillars);
+    assert.equal(wuhuRes.valid, false);
+    assert.equal(wuhuRes.statusLabel, '⛔ 校验拦截：阻断错误排盘流入大模型');
+    assert.equal(wuhuRes.checks[0].passed, true);
+    assert.equal(wuhuRes.checks[1].passed, false);
+    assert.equal(wuhuRes.checks[2].passed, true);
+    assert.equal(wuhuRes.errors.length, 1);
+    assert.ok(wuhuRes.errors[0].includes('丙') && wuhuRes.errors[0].includes('丙寅'));
+    const wuhuJson = JSON.parse(wuhuRes.payloadJson);
+    assert.equal(wuhuJson.verified, false);
+    assert.equal(wuhuJson.action, 'recalculate_via_deterministic_engine');
+    assert.equal(wuhuJson.errors.length, 1);
+
+    // 3. WuShuDun failure preset: 丙寅 庚寅 甲午 丙子 (expected 甲子)
+    const wushuPreset = PILLAR_PRESETS.find((p) => p.id === 'wushudun-error');
+    const wushuRes = validateFourPillarJson(wushuPreset.pillars);
+    assert.equal(wushuRes.valid, false);
+    assert.equal(wushuRes.checks[0].passed, true);
+    assert.equal(wushuRes.checks[1].passed, true);
+    assert.equal(wushuRes.checks[2].passed, false);
+    assert.equal(wushuRes.errors.length, 1);
+    assert.ok(wushuRes.errors[0].includes('甲') && wushuRes.errors[0].includes('甲子'));
+
+    // 4. Yin-Yang parity failure preset: 甲丑 丙寅 戊辰 壬子
+    const parityPreset = PILLAR_PRESETS.find((p) => p.id === 'parity-error');
+    const parityRes = validateFourPillarJson(parityPreset.pillars);
+    assert.equal(parityRes.valid, false);
+    assert.equal(parityRes.checks[0].passed, false);
+    assert.equal(parityRes.checks[1].passed, true);
+    assert.equal(parityRes.checks[2].passed, true);
+    assert.ok(parityRes.errors.some((e) => e.includes('年柱') && e.includes('甲丑')));
+
+    // 5. Classical WuHuDun & WuShuDun spot checks across all 5 groups including 子/丑 month wrap-around
+    const canonicalValidCharts = [
+        '甲子 丙子 乙丑 丙子', // 甲年子月 -> 丙子; 乙日子时 -> 丙子
+        '乙丑 戊寅 丙寅 戊子', // 乙年寅月 -> 戊寅; 丙日子时 -> 戊子
+        '丙寅 庚寅 丁卯 庚子', // 丙年寅月 -> 庚寅; 丁日子时 -> 庚子
+        '丁卯 壬寅 戊辰 壬子', // 丁年寅月 -> 壬寅; 戊日子时 -> 壬子
+        '戊辰 乙丑 己巳 甲子', // 戊年丑月 -> 乙丑; 己日子时 -> 甲子
+        '己巳 丁卯 庚午 丙子', // 己年卯月 -> 丁卯; 庚日子时 -> 丙子
+        '庚午 己卯 辛未 戊子', // 庚年卯月 -> 己卯; 辛日子时 -> 戊子
+        '辛未 辛卯 壬申 庚子', // 辛年卯月 -> 辛卯; 壬日子时 -> 庚子
+        '壬申 癸卯 癸酉 壬子', // 壬年卯月 -> 癸卯; 癸日子时 -> 壬子
+        '癸酉 乙卯 甲戌 乙丑'  // 癸年卯月 -> 乙卯; 甲日丑时 -> 乙丑
+    ];
+    for (const chart of canonicalValidCharts) {
+        const res = validateFourPillarJson(chart);
+        assert.equal(res.valid, true, `Expected valid chart for "${chart}", got errors: ${res.errors.join('; ')}`);
+    }
+
+    // Verify formula consistency for every yearStem x monthBranch and dayStem x hourBranch
+    for (let yS = 0; yS < STEMS.length; yS += 1) {
+        const yB = yS % 2; // valid parity branch
+        for (let mB = 0; mB < BRANCHES.length; mB += 1) {
+            const expectedMS = (((yS % 5) * 2 + 2) + ((mB - 2 + 12) % 12)) % 10;
+            const dS = yS;
+            const dB = yB;
+            const hB = mB;
+            const expectedHS = (((dS % 5) * 2) + hB) % 10;
+            const res = validateFourPillarJson({
+                year: STEMS[yS] + BRANCHES[yB],
+                month: STEMS[expectedMS] + BRANCHES[mB],
+                day: STEMS[dS] + BRANCHES[dB],
+                hour: STEMS[expectedHS] + BRANCHES[hB]
+            });
+            assert.equal(res.valid, true);
+        }
+    }
+
+    // 6. Malformed & empty inputs
+    for (const bad of [
+        null,
+        undefined,
+        '',
+        '甲子 丙寅',
+        'invalid input',
+        {},
+        { year: 'AB', month: '丙寅', day: '戊辰', hour: '壬子' },
+        { year: '甲子', month: '丙', day: '戊辰', hour: '壬子' }
+    ]) {
+        const res = validateFourPillarJson(bad);
+        assert.equal(res.valid, false, `Malformed input ${JSON.stringify(bad)} must be invalid`);
+        assert.ok(res.errors.length >= 1);
+        const parsed = JSON.parse(res.payloadJson);
+        assert.equal(parsed.verified, false);
+        assert.equal(parsed.action, 'recalculate_via_deterministic_engine');
+    }
+});
+
+test('browser DOM init for ai-prompt-auditor enforces zero innerHTML, WAI-ARIA tabs keyboard nav, toggles, presets, and links', () => {
+    const src = fs.readFileSync(AI_MODULE_PATH, 'utf8');
+    assert.equal(src.includes('innerHTML'), false, 'ai-tools.js must not use innerHTML');
+    assert.equal(src.includes('tianjiyao.com'), false, 'ai-tools.js must not hardcode tianjiyao.com URLs');
+
+    const cssSrc = fs.readFileSync(WIDGETS_CSS_PATH, 'utf8');
+    assert.equal(cssSrc.includes('@import'), false, 'widgets.css must not use @import');
+    assert.equal(/https?:\/\//i.test(cssSrc), false, 'widgets.css must not contain http(s) URLs');
+    assert.ok(cssSrc.includes('.ai-auditor__tab[aria-selected="true"]::after'));
+    assert.ok(cssSrc.includes(':focus-visible'));
+
+    function verifyAiAuditorDom(env) {
+        const { mount, document, windowObj, decoratedCalls, trackedEvents, fireChange, fireKeydown } = env;
+        const prevDoc = global.document;
+        const prevWin = global.window;
+        global.document = document;
+        global.window = windowObj;
+        try {
+            const exported = loadAiToolsModule();
+            if (document.readyState === 'loading' && env.fireDomReady) {
+                env.fireDomReady();
+            }
+
+            assert.ok(windowObj.TianjiyaoAiTools, 'window.TianjiyaoAiTools must be registered');
+            assert.equal(typeof exported.evaluatePromptGuardrail, 'function');
+            assert.equal(typeof exported.validateFourPillarJson, 'function');
+            assert.equal(mount.getAttribute('data-initialized'), 'true');
+            assert.equal(trackedEvents.length, 0, 'Initial mount must not emit trackEvent');
+            assert.ok(decoratedCalls.includes(mount), 'decorateLinks must be called on mount');
+
+            // Double-init guard
+            const initialChildren = Array.from(mount.children);
+            exported.initAiTools();
+            assert.deepEqual(Array.from(mount.children), initialChildren);
+
+            // WAI-ARIA tabs structure & initial state
+            const tablist = mount.querySelector('[role="tablist"]');
+            assert.ok(tablist);
+            assert.equal(tablist.getAttribute('aria-label'), 'AI 校验演示模式');
+
+            const tabs = Array.from(mount.querySelectorAll('[role="tab"]'));
+            const panels = Array.from(mount.querySelectorAll('[role="tabpanel"]'));
+            assert.equal(tabs.length, 2);
+            assert.equal(panels.length, 2);
+
+            assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+            assert.equal(tabs[0].getAttribute('tabindex'), '0');
+            assert.equal(tabs[1].getAttribute('aria-selected'), 'false');
+            assert.equal(tabs[1].getAttribute('tabindex'), '-1');
+            assert.equal(panels[0].hidden, false);
+            assert.equal(panels[1].hidden, true);
+            assert.equal(panels[0].getAttribute('aria-labelledby'), tabs[0].getAttribute('id'));
+            assert.equal(panels[1].getAttribute('aria-labelledby'), tabs[1].getAttribute('id'));
+
+            // WAI-ARIA keyboard navigation: ArrowRight, ArrowRight (wrap), ArrowLeft (wrap), Home, End
+            fireKeydown(tabs[0], 'ArrowRight');
+            assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+            assert.equal(tabs[1].getAttribute('tabindex'), '0');
+            assert.equal(tabs[0].getAttribute('aria-selected'), 'false');
+            assert.equal(tabs[0].getAttribute('tabindex'), '-1');
+            assert.equal(panels[0].hidden, true);
+            assert.equal(panels[1].hidden, false);
+            assert.equal(document.activeElement, tabs[1]);
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.widget_id, 'ai-prompt-auditor');
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'tab:validator');
+
+            // ArrowRight on last tab wraps to first tab
+            fireKeydown(tabs[1], 'ArrowRight');
+            assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+            assert.equal(panels[0].hidden, false);
+            assert.equal(panels[1].hidden, true);
+            assert.equal(document.activeElement, tabs[0]);
+
+            // ArrowLeft on first tab wraps to last tab
+            fireKeydown(tabs[0], 'ArrowLeft');
+            assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+            assert.equal(panels[1].hidden, false);
+            assert.equal(document.activeElement, tabs[1]);
+
+            // Home jumps to first tab; End jumps to last tab
+            fireKeydown(tabs[1], 'Home');
+            assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+            assert.equal(panels[0].hidden, false);
+            assert.equal(document.activeElement, tabs[0]);
+
+            fireKeydown(tabs[0], 'End');
+            assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
+            assert.equal(panels[1].hidden, false);
+            assert.equal(document.activeElement, tabs[1]);
+
+            // Click back to Tab 1
+            tabs[0].click();
+            assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
+            assert.equal(panels[0].hidden, false);
+
+            // Accessible labels for scenario select, 3 guardrail checkboxes, and 8 pillar selects
+            const labels = Array.from(mount.querySelectorAll('label'));
+            const scenarioSelect = mount.querySelector('[data-ai-scenario]');
+            const cbInject = mount.querySelector('[data-ai-guardrail="injectJson"]');
+            const cbLayer = mount.querySelector('[data-ai-guardrail="sourceLayering"]');
+            const cbRouter = mount.querySelector('[data-ai-guardrail="riskRouter"]');
+            const pillarSelects = Array.from(mount.querySelectorAll('[data-ai-pillar]'));
+            assert.equal(pillarSelects.length, 8);
+
+            for (const ctrl of [scenarioSelect, cbInject, cbLayer, cbRouter, ...pillarSelects]) {
+                assert.ok(ctrl && ctrl.getAttribute('id'), 'Form control must have an id');
+                assert.ok(
+                    labels.some((lbl) => lbl.getAttribute('for') === ctrl.getAttribute('id')),
+                    `Missing <label for="${ctrl.getAttribute('id')}">`
+                );
+            }
+
+            // Tab 1 live region & scenario switching to ymyl-medical
+            const guardrailOut = mount.querySelector('[data-ai-guardrail-output]');
+            assert.ok(guardrailOut);
+            assert.equal(guardrailOut.getAttribute('role'), 'status');
+            assert.equal(guardrailOut.getAttribute('aria-live'), 'polite');
+
+            scenarioSelect.value = 'ymyl-medical';
+            fireChange(scenarioSelect);
+            assert.ok(guardrailOut.textContent.includes('🛡️ T3 高风险阻断'));
+            assert.ok(guardrailOut.querySelector('[data-ai-escalation="true"]'));
+            assert.equal(guardrailOut.querySelector('[data-ai-risk-alerts]'), null);
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'scenario:ymyl-medical');
+
+            // Unchecking riskRouter triggers warning, alerts, and UNCONSTRAINED_RAW_PROMPT
+            cbRouter.checked = false;
+            fireChange(cbRouter);
+            assert.ok(guardrailOut.textContent.includes('⚠️ 护栏缺口（高风险）'));
+            assert.ok(guardrailOut.querySelector('[data-ai-risk-alerts]'));
+            assert.ok(guardrailOut.querySelector('[data-ai-contract-json]').textContent.includes('UNCONSTRAINED_RAW_PROMPT'));
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'toggle:riskRouter=off');
+
+            // Re-checking restores T3 block
+            cbRouter.checked = true;
+            fireChange(cbRouter);
+            assert.ok(guardrailOut.textContent.includes('🛡️ T3 高风险阻断'));
+            assert.equal(guardrailOut.querySelector('[data-ai-risk-alerts]'), null);
+
+            // Base URL prefixing & zero main-site tianjiyao.com links across all links in widget
+            const allLinks = Array.from(mount.querySelectorAll('a'));
+            assert.ok(allLinks.length >= 4);
+            assert.ok(allLinks.every((a) => {
+                const rawHref = a.getAttribute('href') || '';
+                return rawHref.startsWith('/wiki/') && !rawHref.includes('tianjiyao.com') && !a.href.includes('://tianjiyao.com');
+            }));
+
+            // Tab 2: Four-Pillar JSON validator presets & select changes
+            tabs[1].click();
+            const validatorOut = mount.querySelector('[data-ai-validator-output]');
+            assert.ok(validatorOut);
+            assert.equal(validatorOut.getAttribute('role'), 'status');
+            assert.equal(validatorOut.getAttribute('aria-live'), 'polite');
+            assert.ok(validatorOut.textContent.includes('✅ 校验通过：允许注入 verified_chart'));
+
+            // Click wuhudun-error preset
+            const wuhuBtn = mount.querySelector('[data-ai-preset="wuhudun-error"]');
+            assert.ok(wuhuBtn);
+            wuhuBtn.click();
+            assert.ok(validatorOut.textContent.includes('⛔ 校验拦截：阻断错误排盘流入大模型'));
+            assert.ok(validatorOut.textContent.includes('丙寅'));
+            assert.equal(validatorOut.querySelectorAll('[data-ai-check-passed="false"]').length, 1);
+            assert.equal(trackedEvents[trackedEvents.length - 1].params.action, 'preset:wuhudun-error');
+
+            // Fix month stem to 丙 via select change -> valid again
+            const monthStemSelect = mount.querySelector('[data-ai-pillar="month-stem"]');
+            monthStemSelect.value = '丙';
+            fireChange(monthStemSelect);
+            assert.ok(validatorOut.textContent.includes('✅ 校验通过：允许注入 verified_chart'));
+            assert.equal(validatorOut.querySelectorAll('[data-ai-check-passed="true"]').length, 3);
+            assert.ok(validatorOut.querySelector('[data-ai-validator-json]').textContent.includes('"verified": true'));
+
+            // Click parity-error & wushudun-error presets
+            mount.querySelector('[data-ai-preset="parity-error"]').click();
+            assert.ok(validatorOut.textContent.includes('⛔ 校验拦截'));
+            assert.ok(validatorOut.textContent.includes('甲丑'));
+
+            mount.querySelector('[data-ai-preset="wushudun-error"]').click();
+            assert.ok(validatorOut.textContent.includes('⛔ 校验拦截'));
+            assert.ok(validatorOut.textContent.includes('甲子'));
+        } finally {
+            if (prevDoc === undefined) delete global.document;
+            else global.document = prevDoc;
+            if (prevWin === undefined) delete global.window;
+            else global.window = prevWin;
+        }
+    }
+
+    // Zero-dependency Mock DOM
+    {
+        const { tengodMount, document, windowObj, decoratedCalls, trackedEvents } = createBaziMockDomEnv();
+        const aiMount = document.createElement('div');
+        aiMount.className = 'ai-auditor-widget trigram-calc-widget';
+        aiMount.setAttribute('data-widget', 'ai-prompt-auditor');
+        aiMount.setAttribute('data-base-url', '/wiki/');
+        tengodMount.parentNode.appendChild(aiMount);
+
+        verifyAiAuditorDom({
+            mount: aiMount,
+            document,
+            windowObj,
+            decoratedCalls,
+            trackedEvents,
+            fireChange(el) { el.dispatchEvent({ type: 'change' }); },
+            fireKeydown(el, key) { el.dispatchEvent({ type: 'keydown', key, preventDefault() {} }); }
+        });
+    }
+
+    // Real JSDOM when available
+    if (OptionalJSDOM) {
+        const dom = new OptionalJSDOM(`<!doctype html><html><body>
+            <div class="ai-auditor-widget trigram-calc-widget" data-widget="ai-prompt-auditor" data-base-url="/wiki/"></div>
+        </body></html>`, { url: 'https://wiki.tianjiyao.com/ai/ai-prompt-boundary-design.html' });
+
+        const decoratedCalls = [];
+        const trackedEvents = [];
+        dom.window.TianjiyaoWiki = {
+            decorateLinks(root) { decoratedCalls.push(root); },
+            trackEvent(name, params) { trackedEvents.push({ name, params }); }
+        };
+
+        verifyAiAuditorDom({
+            mount: dom.window.document.querySelector('[data-widget="ai-prompt-auditor"]'),
+            document: dom.window.document,
+            windowObj: dom.window,
+            decoratedCalls,
+            trackedEvents,
+            fireChange(el) { el.dispatchEvent(new dom.window.Event('change', { bubbles: true })); },
+            fireKeydown(el, key) {
+                el.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+            },
+            fireDomReady() { dom.window.document.dispatchEvent(new dom.window.Event('DOMContentLoaded')); }
+        });
+    }
+});
+
+test('ai-prompt-auditor Jekyll partial satisfies Kramdown safety, YMYL cleanliness, and existing internal links', () => {
+    const partialPath = path.join(DOCS_ROOT, '_includes', 'widgets', 'ai-prompt-auditor.html');
+    assert.ok(fs.existsSync(partialPath), `Missing partial: ${partialPath}`);
+
+    const raw = fs.readFileSync(partialPath, 'utf8');
+    assert.ok(raw.includes('data-widget="ai-prompt-auditor"'));
+    assert.ok(raw.includes('data-base-url="{{ \'/\' | relative_url }}"'));
+    assert.ok(raw.includes('markdown="1"'));
+    assert.ok(raw.includes('/assets/js/ai-tools.js'));
+    assert.equal(raw.includes('tianjiyao.com'), false, 'ai-prompt-auditor partial must not contain tianjiyao.com links');
+    assert.equal((raw.match(/\{%/g) || []).length, (raw.match(/%\}/g) || []).length);
+    assert.equal((raw.match(/\{\{/g) || []).length, (raw.match(/\}\}/g) || []).length);
+
+    const lines = raw.split(/\r?\n/);
+    let divDepth = 0;
+    for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i];
+        const opens = (line.match(/<div\b/g) || []).length;
+        const closes = (line.match(/<\/div>/g) || []).length;
+        assert.equal(/^ {3,}/.test(line), false, `ai-prompt-auditor.html line ${i + 1} must use at most 2 spaces indent`);
+        if (divDepth > 0) {
+            assert.notEqual(line.trim(), '', `ai-prompt-auditor.html line ${i + 1} must not have blank lines inside div`);
+        }
+        divDepth = Math.max(0, divDepth + opens - closes);
+    }
+
+    const hrefRe = /\{\{\s*'([^']+\.html)'\s*\|\s*relative_url\s*\}\}/g;
+    let hm;
+    const foundLinks = [];
+    while ((hm = hrefRe.exec(raw)) !== null) {
+        foundLinks.push(hm[1]);
+        const targetMd = path.join(DOCS_ROOT, hm[1].slice(1).replace(/\.html$/, '.md'));
+        assert.ok(fs.existsSync(targetMd), `ai-prompt-auditor.html fallback link ${hm[1]} must resolve to existing doc`);
+    }
+    assert.ok(foundLinks.length >= 3, 'ai-prompt-auditor.html must provide at least 3 progressive-enhancement links');
+    assert.ok(foundLinks.includes('/ai/ai-prompt-boundary-design.html'));
+    assert.ok(foundLinks.includes('/ai/ai-prompt-template-spec.html'));
+    assert.ok(foundLinks.includes('/ai/ai-source-layering-spec.html'));
+});

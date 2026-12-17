@@ -27,7 +27,7 @@ faqs:
     answer: 这通常意味着“长期结构具备基础，但当前时间窗口或外部现实条件尚未对齐”。例如一方正处在工作变动期、家庭意见未统一或沟通误会未解。此时应参考六爻提示的阻碍点耐心疏通，而不是轻率否定整段关系。
   - question: 面对感情危机或重大婚姻决策，命理合盘能作为唯一决定依据吗？
     answer: 不能。合盘只能帮助双方识别潜在性格摩擦点与情绪节律差异。现实中的信任底线、经济责任、家庭边界以及双方解决冲突的真实意愿，才是决定关系能否长久的核心依据；涉及心理困境或亲密关系安全问题时，应寻求专业心理支持或法律保护。
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 ---
 
 # 综合关系匹配：八字、紫微与六爻的多层判断框架
@@ -47,6 +47,8 @@ last_modified_at: 2026-12-08
 | **第三层：当下推进** | 六爻占断 | 世应生克、财官用神与应期 | 应爻生合世爻、信息畅通有动作 | 应爻空破或伏藏、多阻隔反复 |
 
 这也是为什么关系问题最适合把八字、紫微和六爻一起用。
+
+<figure><img src="/assets/images/diagram-cross-compatibility.svg" alt="跨体系双人合盘四层评估漏斗图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：跨体系双人合盘四层漏斗（八字底盘 → 紫微互动 → 运限同步 → 六爻应期）</figcaption></figure>
 
 ## 一、三套体系分别负责什么
 
@@ -260,6 +262,9 @@ last_modified_at: 2026-12-08
 
 - [婚姻关系专题导航](marriage-topic-navigation.md)
 - [八字合婚方法](../bazi/compatibility-analysis.md)
+- [六十甲子日柱精解（含阴阳差错理性辨析）](../bazi/sixty-day-pillars.md)
 - [双人合盘方法](../ziwei/compatibility-analysis.md)
+- [紫微飞星四化与自化精讲](../ziwei/flying-sihua-self-trans.md)
 - [婚后协同专题](../ziwei/marital-collaboration-analysis.md)
+- [风火家人与风泽中孚精讲：家宅协同与诚信契约](../yijing/jiaren-zhongfu-hexagrams.md)
 - [六爻婚姻感情占断](../yijing/marriage-divination.md)

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="八字命理、紫微斗数与周易六爻三体系维度映射与交叉验证矩阵图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">八字命理 × 紫微斗数 × 周易六爻三体系维度映射矩阵</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">三套传统术数并非谁替代谁，而是分别负责「长期气势底盘」「人格宫位场域」与「具体单事应期」</text>
+
+    <!-- Column 1: Bazi -->
+    <rect x="24" y="64" width="236" height="296" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="82" y="74" width="120" height="22" rx="11" fill="#8e5b2f"/>
+    <text x="142" y="89" font-size="11" font-weight="700" fill="#fffdf9">体系一 · 长期结构</text>
+    <text x="142" y="116" font-size="15" font-weight="700" fill="#400101">八字命理（四柱子平）</text>
+
+    <rect x="38" y="128" width="208" height="54" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="142" y="146" font-size="10.5" font-weight="700" fill="#8e5b2f">核心符号语言</text>
+    <text x="142" y="164" font-size="10" fill="#400101">干支五行 · 十神 · 调候 · 四墓库</text>
+
+    <rect x="38" y="190" width="208" height="62" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="142" y="208" font-size="10.5" font-weight="700" fill="#8e5b2f">最擅长回答的维度</text>
+    <text x="142" y="226" font-size="10" fill="#400101">长期赛道承载力与财富模式</text>
+    <text x="142" y="242" font-size="10" fill="#400101">十年大运与流年顺逆节律</text>
+
+    <rect x="38" y="260" width="208" height="54" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1"/>
+    <text x="142" y="278" font-size="10.5" font-weight="700" fill="#a64141">依赖前提与边界</text>
+    <text x="142" y="296" font-size="10" fill="#400101">严守节气交接与真太阳时</text>
+    <text x="142" y="342" font-size="10.5" font-weight="700" fill="#400101">定位：先定人生宏观底盘与大运</text>
+
+    <!-- Arrow 1->2 -->
+    <line x1="262" y1="212" x2="278" y2="212" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Column 2: Ziwei -->
+    <rect x="282" y="64" width="236" height="296" rx="12" fill="#f7f2e8" stroke="#a64141" stroke-width="1.6"/>
+    <rect x="340" y="74" width="120" height="22" rx="11" fill="#a64141"/>
+    <text x="400" y="89" font-size="11" font-weight="700" fill="#fffdf9">体系二 · 人格场域</text>
+    <text x="400" y="116" font-size="15" font-weight="700" fill="#400101">紫微斗数（星盘十二宫）</text>
+
+    <rect x="296" y="128" width="208" height="54" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="400" y="146" font-size="10.5" font-weight="700" fill="#a64141">核心符号语言</text>
+    <text x="400" y="164" font-size="10" fill="#400101">十四主星 · 三方四正 · 飞星自化</text>
+
+    <rect x="296" y="190" width="208" height="62" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="400" y="208" font-size="10.5" font-weight="700" fill="#a64141">最擅长回答的维度</text>
+    <text x="400" y="226" font-size="10" fill="#400101">性格动机、关系互动与宫位联动</text>
+    <text x="400" y="242" font-size="10" fill="#400101">大限/流年/流月四盘叠宫细节</text>
+
+    <rect x="296" y="260" width="208" height="54" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1"/>
+    <text x="400" y="278" font-size="10.5" font-weight="700" fill="#a64141">依赖前提与边界</text>
+    <text x="400" y="296" font-size="10" fill="#400101">高度敏感精确时辰（差一时满盘移）</text>
+    <text x="400" y="342" font-size="10.5" font-weight="700" fill="#a64141">定位：细描十二领域心理与互动</text>
+
+    <!-- Arrow 2->3 -->
+    <line x1="520" y1="212" x2="536" y2="212" stroke="#8e5b2f" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Column 3: Yijing Liuyao -->
+    <rect x="540" y="64" width="236" height="296" rx="12" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.5"/>
+    <rect x="598" y="74" width="120" height="22" rx="11" fill="#400101"/>
+    <text x="658" y="89" font-size="11" font-weight="700" fill="#fffdf9">体系三 · 单事应期</text>
+    <text x="658" y="116" font-size="15" font-weight="700" fill="#400101">周易六爻（纳甲占断）</text>
+
+    <rect x="554" y="128" width="208" height="54" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="658" y="146" font-size="10.5" font-weight="700" fill="#8e5b2f">核心符号语言</text>
+    <text x="658" y="164" font-size="10" fill="#400101">京房八宫 · 世应六亲 · 动变空伏</text>
+
+    <rect x="554" y="190" width="208" height="62" rx="8" fill="#fffdf9" stroke="#d9c9af" stroke-width="1"/>
+    <text x="658" y="208" font-size="10.5" font-weight="700" fill="#8e5b2f">最擅长回答的维度</text>
+    <text x="658" y="226" font-size="10" fill="#400101">眼下单一事件的成败与卡点</text>
+    <text x="658" y="242" font-size="10" fill="#400101">对方当下态度与近中期消息应期</text>
+
+    <rect x="554" y="260" width="208" height="54" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1"/>
+    <text x="658" y="278" font-size="10.5" font-weight="700" fill="#a64141">依赖前提与边界</text>
+    <text x="658" y="296" font-size="10" fill="#400101">不依赖生辰，但须守“一事一卦”</text>
+    <text x="658" y="342" font-size="10.5" font-weight="700" fill="#400101">定位：验证眼前决策与短期节点</text>
+
+    <!-- Bottom Synergy Bar -->
+    <rect x="24" y="374" width="752" height="30" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="393" font-size="11" font-weight="700" fill="#400101">跨体系黄金协同顺序：八字定长期大盘与喜忌 → 紫微补人格宫位与飞星细节 → 六爻验眼前具体节点与应期</text>
+  </g>
+</svg>

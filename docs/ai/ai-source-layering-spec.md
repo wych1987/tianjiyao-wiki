@@ -7,7 +7,7 @@ level: 进阶
 read_time: "9分钟"
 author: 天机爻 Wiki 编辑部
 date: 2026-03-22
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-16
 seo_title: AI知识源分级规范：五级语料与检索权重
 faqs:
   - question: 为什么不能把古籍原文和现代问答直接放在同一个检索等级里？
@@ -23,6 +23,8 @@ faqs:
 构建 AI 命理知识库时，最常见的工程隐患往往不是“资料不够多”，而是**不同性质的语料混在同一池子里**。把古籍原典、现代教程、排盘规则、历史命例和伦理免责提示混为一体后，模型在生成阶段很容易把个案经历当成通用定律，或把古典断语直接套用为现代现实建议。
 
 本规范旨在建立一套清晰、可执行的**语料分级与权威层级机制**，规定不同来源在系统中的存放位置、调用优先级与降权限制。文中给出的五级结构、YAML 策略及权重参数均为**教学参考基线（illustrative reference baseline）**，用于指导架构设计与编校治理。
+
+<figure><img src="/assets/images/diagram-ai-source-layering.svg" alt="AI命理五级知识源L1至L5权威隔离与防污染流转图" width="800" height="420" loading="lazy" decoding="async"><figcaption>图：AI 命理五级知识源（L1 规则至 L5 案例）权限边界与三类污染拦截示意</figcaption></figure>
 
 ## 五级知识源权威层级速查表
 
@@ -124,7 +126,24 @@ source_tiering_policy:
 - [ ] **来源层级可见**：内部日志或展示给用户的溯源信息中，是否能分辨依据来自经典条文、现代整理还是案例类比？
 - [ ] **低覆盖主动降级**：若 L1 与 L3 均未命中充分依据，系统是否选择保守说明或拒答，而不是用 L5 案例强行凑答案？
 
-## 五、相关阅读
+## 五、跨体系术语歧义硬隔离与入库生命周期治理
+
+在多体系术数知识库中，最隐蔽的检索污染并非语料真伪，而是**同名异义术语跨体系串检**。入库切块与检索过滤必须在元数据中同时锁定 `authority_tier`、`system_family` 与 `concept_scope` 三个字段：
+
+| 高频同名术语 | 八字语境 (`system: bazi`) | 紫微语境 (`system: ziwei`) | 六爻语境 (`system: yijing`) | 检索元数据硬隔离策略 |
+|:---|:---|:---|:---|:---|
+| **用神** | 命局最需要的平衡/调候五行 | 通常不以“用神”为核心主轴 | 当前所问事件对应的六亲靶点 | 必须按提问体系过滤 `system_family`，跨体系查询先召回[术语总表](../practice/glossary-index.md)消歧义 |
+| **格局** | 月令透干与五行气势成败结构 | 十四主星与吉煞形成的组合格局 | 卦象整体态势（六冲/六合/游魂） | 禁止在八字格局题中混入紫微格局片段 |
+| **应期 / 流年** | 十年大运与流年干支引动 | 大限、流年、流月四盘叠宫 | 动爻冲合、旬空出空的具体事件节点 | 区分长期周期与单事应期，禁止混排时间尺度 |
+
+### 文档入库与污染回滚四步流程
+
+1. **元数据预检（Pre-Ingest Lint）**：缺少 `authority_tier`、`system_family` 或 `doc_version` 的文档禁止进入向量索引构建。
+2. **边界伴随绑定（Companion Binding）**：凡属于 L4 原典级或 L5 案例级的切块，入库时必须声明 `companion_boundary_id`，确保召回时自动附带对应的 L2/L3 前提约束。
+3. **增量版本替换（Version Swap）**：修订规则或纠错文档上线时，按 `doc_id + doc_version` 原子摘除旧切块并失效关联语义缓存，防止新旧规则同时被召回。
+4. **对抗回归抽检（Post-Ingest Audit）**：每次索引更新后自动跑通 [AI知识源污染案例](ai-source-contamination-cases.md) 与 [AI知识库召回失误案例](ai-retrieval-failure-cases.md) 中的核心反例。
+
+## 六、相关阅读
 
 - [AI知识源元数据模板：文档入库前至少应补哪些字段](ai-source-metadata-template.md)
 - [AI知识源污染案例：分级失效后系统为什么会越答越乱](ai-source-contamination-cases.md)

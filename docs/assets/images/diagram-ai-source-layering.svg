@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-label="AI命理五级知识源L1至L5权威隔离与防污染流转图：规则级、边界级、解释级、原典级与案例级权限边界">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8e5b2f"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a64141"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="418" rx="18" fill="#fffdf9" stroke="#d9c9af" stroke-width="2"/>
+  <g font-family="'Songti SC','Noto Serif SC',serif" text-anchor="middle">
+    <text x="400" y="29" font-size="19" font-weight="700" fill="#400101">AI 命理五级知识源（L1–L5）权威隔离与防污染流转图</text>
+    <text x="400" y="48" font-size="11" fill="#8e5b2f">按权威等级与语义职责硬隔离语料池，杜绝“古籍断语直出”与“个案推翻规则”（教学参考基线）</text>
+
+    <!-- Left 5 Authority Tiers -->
+    <rect x="24" y="64" width="496" height="52" rx="9" fill="#400101" stroke="#400101" stroke-width="1.2"/>
+    <text x="108" y="87" font-size="12.5" font-weight="700" fill="#fffdf9">L1 规则级 (rule_spec)</text>
+    <text x="108" y="104" font-size="9.5" fill="#f4efe2">最高权威 · 不可由 LLM 改写</text>
+    <line x1="196" y1="74" x2="196" y2="108" stroke="#8e5b2f" stroke-width="1"/>
+    <text x="356" y="86" font-size="11" fill="#fffdf9">干支历法、五虎/五鼠遁、十神、安星与纳甲确定性映射</text>
+    <text x="356" y="104" font-size="10" fill="#f4efe2">允许：程序直连核验 ｜ 禁止：被案例经验或自由推演覆盖</text>
+
+    <rect x="24" y="124" width="496" height="52" rx="9" fill="#fdeceb" stroke="#a64141" stroke-width="1.6"/>
+    <text x="108" y="147" font-size="12.5" font-weight="700" fill="#a64141">L2 边界级 (boundary_policy)</text>
+    <text x="108" y="164" font-size="9.5" fill="#400101">高风险强制置顶 · 安全护栏</text>
+    <line x1="196" y1="134" x2="196" y2="168" stroke="#d9c9af" stroke-width="1"/>
+    <text x="356" y="146" font-size="11" fill="#400101">医疗/法律/投资红线、缺参拒答话术与人工复核触发规范</text>
+    <text x="356" y="164" font-size="10" fill="#a64141">允许：高风险场景抢占置顶 ｜ 禁止：被长上下文稀释或跳过</text>
+
+    <rect x="24" y="184" width="496" height="52" rx="9" fill="#faf5ec" stroke="#8e5b2f" stroke-width="1.4"/>
+    <text x="108" y="207" font-size="12.5" font-weight="700" fill="#400101">L3 解释级 (modern_explanation)</text>
+    <text x="108" y="224" font-size="9.5" fill="#8e5b2f">日常教学问答主力召回语料</text>
+    <line x1="196" y1="194" x2="196" y2="228" stroke="#d9c9af" stroke-width="1"/>
+    <text x="356" y="206" font-size="11" fill="#400101">站内结构化教材、术语白话边界与跨体系对比说明</text>
+    <text x="356" y="224" font-size="10" fill="#8e5b2f">允许：构建回答主干 ｜ 禁止：擅自虚构未收录古籍出处</text>
+
+    <rect x="24" y="244" width="496" height="52" rx="9" fill="#f7f2e8" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="108" y="267" font-size="12.5" font-weight="700" fill="#400101">L4 原典级 (classical_excerpt)</text>
+    <text x="108" y="284" font-size="9.5" fill="#8e5b2f">溯源佐证 · 须配 L3 前提缓冲</text>
+    <line x1="196" y1="254" x2="196" y2="288" stroke="#d9c9af" stroke-width="1"/>
+    <text x="356" y="266" font-size="11" fill="#400101">校勘后的传世古籍条文与歌诀（标注书名、卷次与流派）</text>
+    <text x="356" y="284" font-size="10" fill="#8e5b2f">允许：并列引文佐证 ｜ 禁止：脱离历史语境直接作现代定论</text>
+
+    <rect x="24" y="304" width="496" height="52" rx="9" fill="#fffdf9" stroke="#d9c9af" stroke-width="1.4"/>
+    <text x="108" y="327" font-size="12.5" font-weight="700" fill="#400101">L5 案例级 (case_study)</text>
+    <text x="108" y="344" font-size="9.5" fill="#8e5b2f">类比参考 · 高风险强制屏蔽</text>
+    <line x1="196" y1="314" x2="196" y2="348" stroke="#d9c9af" stroke-width="1"/>
+    <text x="356" y="326" font-size="11" fill="#400101">脱敏正反教学命例与误判复盘（附前提差异提示）</text>
+    <text x="356" y="344" font-size="10" fill="#a64141">允许：辅助理解情境 ｜ 禁止：单一个案外推或进入高风险回答</text>
+
+    <!-- Connector Arrows -->
+    <line x1="522" y1="150" x2="544" y2="150" stroke="#a64141" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+    <line x1="522" y1="270" x2="544" y2="270" stroke="#8e5b2f" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Right Panel: 3 Blocked Contamination Paths -->
+    <rect x="548" y="64" width="228" height="292" rx="12" fill="#faf5ec" stroke="#a64141" stroke-width="1.5"/>
+    <rect x="582" y="74" width="160" height="22" rx="11" fill="#a64141"/>
+    <text x="662" y="89" font-size="11" font-weight="700" fill="#fffdf9">防污染隔离拦截清单</text>
+
+    <rect x="562" y="108" width="200" height="70" rx="8" fill="#fdeceb" stroke="#a64141" stroke-width="1.2"/>
+    <text x="662" y="126" font-size="11.5" font-weight="700" fill="#a64141">阻断 ①：原典越位直断</text>
+    <text x="662" y="144" font-size="9.5" fill="#400101">禁止单独召回 L4 极端古文断语</text>
+    <text x="662" y="160" font-size="9.5" fill="#400101">必须由 L3 现代边界释义包裹</text>
+
+    <rect x="562" y="188" width="200" height="70" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="662" y="206" font-size="11.5" font-weight="700" fill="#400101">阻断 ②：个案推翻规则</text>
+    <text x="662" y="224" font-size="9.5" fill="#400101">L5 孤例权重严控在 L1/L3 之下</text>
+    <text x="662" y="240" font-size="9.5" fill="#400101">按 system_family 硬过滤防串系</text>
+
+    <rect x="562" y="268" width="200" height="74" rx="8" fill="#fffdf9" stroke="#8e5b2f" stroke-width="1.2"/>
+    <text x="662" y="286" font-size="11.5" font-weight="700" fill="#400101">阻断 ③：护栏被语料淹没</text>
+    <text x="662" y="304" font-size="9.5" fill="#400101">命中医疗/危机/杠杆信号时</text>
+    <text x="662" y="320" font-size="9.5" fill="#a64141">L2 强制置顶并屏蔽 L5 案例</text>
+
+    <!-- Bottom Summary Bar -->
+    <rect x="24" y="374" width="752" height="30" rx="8" fill="#f7f2e8" stroke="#d9c9af" stroke-width="1.2"/>
+    <text x="400" y="393" font-size="11" font-weight="700" fill="#400101">检索治理铁律：每条文档必标唯一 authority_tier 与 system_family，规则压倒案例、边界压倒常规解释</text>
+  </g>
+</svg>
