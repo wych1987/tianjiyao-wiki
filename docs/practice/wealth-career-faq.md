@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 财富事业常见问题：跳槽、创业、副业与收入模式 FAQ
-description: 【财富事业FAQ速查表】集中解答跳槽时机、创业还是上班、大小平台、副业可行性与Offer比较等12个高频实务疑问。
+description: 【财富事业FAQ速查表】集中解答跳槽换岗时机、创业还是上班、大小平台选择、副业可行性与Offer比较等十二个高频实务疑问，附三体系排查入口。
 keywords: [ 财富事业FAQ, 跳槽问题, 创业问题, 副业问题, offer比较, 收入模式 ]
 level: 入门
 read_time: "9分钟"
