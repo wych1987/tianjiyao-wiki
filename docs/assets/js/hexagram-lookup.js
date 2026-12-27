@@ -493,7 +493,8 @@
                 entry.btn.textContent = entry.spec.label + '：' + target.name + '（' + target.subtitle + '）';
             });
 
-            detailLink.href = 'https://tianjiyao.com/zh/64-gua/' + hex.slug;
+            var locale = widget.getAttribute('data-detail-locale') === 'zh-TW' ? 'zh-TW' : 'zh';
+            detailLink.href = 'https://tianjiyao.com/' + locale + '/64-gua/' + hex.slug;
             decorateWidgetLinks(widget);
 
             if (shouldTrack) {

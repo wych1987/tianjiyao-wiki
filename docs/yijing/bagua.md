@@ -24,16 +24,22 @@ cta_primary_url: https://tianjiyao.com/zh/64-gua
 cta_primary_label: 去看 64 卦总览
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接去在线起卦
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-27
 hide_auto_faq: true
 ---
 
-# 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
+# 先天与后天八卦方位图
 
-> **八卦取象速记口诀**：  
-> **乾三连 (☰)**，**坤六断 (☷)**；**震仰盂 (☳)**，**艮覆碗 (☶)**；  
-> **离中虚 (☲)**，**坎中满 (☵)**；**兑上缺 (☱)**，**巽下断 (☴)**。  
-> 先天八卦重在**空间平衡**（乾南坤北、离东坎西），后天八卦重在**时节流转**（离南坎北、震东兑西）。
+<div id="bagua-compare" hidden>
+  <div class="bagua-controls" role="group" aria-label="八卦方位">
+    <button type="button" data-order="early" aria-pressed="true">先天八卦</button>
+    <button type="button" data-order="late" aria-pressed="false">后天八卦</button>
+    <button type="button" id="bagua-script" lang="zh-TW">繁體</button>
+  </div>
+  <div class="bagua-board"></div>
+  <div class="bagua-reading" aria-live="polite"></div>
+  <a href="#bagua-directions">查看两张高清图</a>
+</div>
 
 两图均按上南下北、左东右西排列，对照同一方位即可看清先天与后天各对应哪一卦。
 
@@ -52,9 +58,15 @@ hide_auto_faq: true
   </figure>
 </div>
 
-如果你想先弄清“先天八卦、后天八卦、卦数和 64 卦是什么关系”，可以先去 [主站 64 卦总览](https://tianjiyao.com/zh/64-gua) 看卦名、卦象和白话解读，再回来补八卦的底层结构；如果你遇到具体事情想推演卦象，也可以直接使用 [六爻在线起卦](https://tianjiyao.com/zh/ai-divination)。
+> **八卦取象速记口诀**： <br />
+> **乾三连 (☰)**，**坤六断 (☷)**；**震仰盂 (☳)**，**艮覆碗 (☶)**； <br />
+> **离中虚 (☲)**，**坎中满 (☵)**；**兑上缺 (☱)**，**巽下断 (☴)**。 <br />
+> 先天八卦重在**空间平衡**（乾南坤北、离东坎西），后天八卦重在**时节流转**（离南坎北、震东兑西）。
+
+已知上下卦时，可以在下方配对，也可以按卦名查 [六十四卦](https://tianjiyao.com/zh/64-gua)。想问一件具体的事，可以 [在线起卦](https://tianjiyao.com/zh/ai-divination)。
 
 {% include widgets/hexagram-calc.html %}
+<script src="{{ '/assets/js/bagua.js' | relative_url }}" defer></script>
 
 ## 一、八卦的起源与形成
 

@@ -3525,3 +3525,79 @@
         outline: 2px solid Highlight;
     }
 }
+
+/* 八卦方位对照 */
+#bagua-compare {
+    max-width: 28rem;
+    margin: 1rem auto;
+    text-align: center;
+}
+.bagua-controls, .bagua-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem;
+    margin-bottom: .6rem;
+}
+.bagua-controls { grid-template-columns: 1fr 1fr auto; }
+#bagua-compare button, .bagua-board > span {
+    border-radius: var(--wiki-radius-sm);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    color: var(--wiki-text);
+    font: inherit;
+    font-size: .92rem;
+    min-height: 44px;
+    padding: .35rem .5rem;
+    line-height: 1.5;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.bagua-board > span {
+    display: grid;
+    place-content: center;
+    white-space: pre-line;
+    color: var(--wiki-muted);
+    background: var(--wiki-bg-elevated);
+    cursor: default;
+    padding-inline: 0;
+    font-size: .82rem;
+}
+.bagua-board strong { display: block; font-size: 1.25rem; color: inherit; }
+#bagua-compare button[aria-pressed="true"] {
+    background: var(--wiki-highlight-strong);
+    border-color: var(--wiki-highlight-strong);
+    color: #fff;
+}
+#bagua-compare button:focus-visible { outline: 2px solid var(--wiki-accent); outline-offset: 2px; }
+.bagua-reading { font-weight: 600; }
+#bagua-compare a, #gua-script { display: inline-flex; align-items: center; min-height: 44px; }
+#bagua-directions { scroll-margin-top: 6rem; }
+@media (max-width: 640px) {
+    .wiki-prose:has(#bagua-compare) .article-meta-bar { font-size: .76rem; gap: .15rem .65rem; padding: .5rem; margin-bottom: .75rem; }
+    .wiki-prose:has(#bagua-compare) h1 { font-size: 1.38rem; margin-top: 0; }
+    /* 每卦分行展示，手指不必横向拖动才能看到上下卦和宫位。 */
+    #hexagram-table { margin-top: .5rem; }
+    #hexagram-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    #hexagram-table tbody { display: block; }
+    #hexagram-table tr {
+        display: grid;
+        grid-template-columns: 2rem 1fr auto;
+        align-items: center;
+        padding: .15rem .75rem .65rem;
+        border-top: 1px solid var(--wiki-border);
+    }
+    #hexagram-table tr:nth-child(even) { background: var(--wiki-surface-strong); }
+    #hexagram-table td {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        line-height: 1.55;
+    }
+    #hexagram-table td:first-child { font-variant-numeric: tabular-nums; }
+    #hexagram-table a { display: flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 1.08rem; }
+    #hexagram-table td:nth-child(3) { font-size: 1.8rem; line-height: 1; text-align: center; }
+    #hexagram-table td:nth-child(4) { grid-area: 3 / 1 / 4 / -1; margin-top: .2rem; }
+    #hexagram-table td:nth-child(5) { grid-area: 2 / 1 / 3 / 3; font-size: .88rem; }
+    #hexagram-table td:nth-child(6) { grid-area: 2 / 3; font-size: .88rem; }
+}
+@media print { #bagua-compare, #gua-script { display: none; } }

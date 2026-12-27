@@ -2407,6 +2407,11 @@ test('hexagram-lookup v2 resolves all 64 hexagrams, Jingfang 8-palace shi/ying, 
 
     // Parse 64-row table from docs/yijing/hexagrams.md to verify Jingfang palace assignment
     const hexDocRaw = fs.readFileSync(path.join(DOCS_ROOT, 'yijing', 'hexagrams.md'), 'utf8');
+    const links = new Map(Array.from(
+        hexDocRaw.matchAll(/^\|\s*(\d{2})\s*\|.*?\(https:\/\/tianjiyao\.com\/zh\/64-gua\/([\w-]+)\)/gm),
+        match => [Number(match[1]), match[2]]
+    ));
+    assert.equal(links.size, 64);
     const palaceByNumInDoc = new Map();
     const rowRe = /^\|\s*(\d{2})\s*\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*[^|]+\|\s*([乾兑离震巽坎艮坤])宫\s*\|/gm;
     let m;
@@ -2426,6 +2431,7 @@ test('hexagram-lookup v2 resolves all 64 hexagrams, Jingfang 8-palace shi/ying, 
             assert.ok(typeof hex.name === 'string' && hex.name.length > 0);
             assert.ok(typeof hex.subtitle === 'string' && hex.subtitle.length > 0);
             assert.match(hex.slug, /^\d{2}-[A-Za-z-]+$/);
+            assert.equal(links.get(hex.num), hex.slug, `Wiki 第 ${hex.num} 卦链接与查询结果一致`);
             assert.ok(typeof hex.symbol === 'string' && hex.symbol.length > 0);
             assert.ok(typeof hex.desc === 'string' && hex.desc.length > 0);
             assert.deepEqual(hex.lines, [...TRIGRAM_BITS[down], ...TRIGRAM_BITS[up]]);
