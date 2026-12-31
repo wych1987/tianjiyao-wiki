@@ -1,0 +1,42 @@
+{%- comment -%}
+Use the rendered article's own labelled illustrations, in reading order.
+Keep the landscape card for clients that only show a single PNG.
+{%- endcomment -%}
+{%- assign primary_image = resolved_image -%}
+{%- assign image_refs = '' -%}
+{%- assign pictures = content | split: '<img ' -%}
+{%- capture article_images -%}
+  {%- for picture in pictures offset:1 -%}
+    {%- assign tag = picture | split: '>' | first -%}
+    {%- if tag contains 'src="/assets/images/' and tag contains 'alt="' -%}
+      {%- assign caption = tag | split: 'alt="' | last | split: '"' | first | strip -%}
+      {%- if caption == '' -%}{%- continue -%}{%- endif -%}
+      {%- assign src = tag | split: 'src="' | last | split: '"' | first | absolute_url -%}
+      {%- if primary_image == resolved_image -%}{%- assign primary_image = src -%}{%- endif -%}
+      {%- capture image_refs -%}{{ image_refs }}{ "@id": {{ src | append: '#image' | jsonify }} },{%- endcapture -%}
+      {
+        "@type": "ImageObject",
+        "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
+        "@id": {{ src | append: '#image' | jsonify }},
+        "url": {{ src | jsonify }},
+        "contentUrl": {{ src | jsonify }},
+        {% if tag contains 'width="' and tag contains 'height="' %}
+        "width": {{ tag | split: 'width="' | last | split: '"' | first | plus: 0 }},
+        "height": {{ tag | split: 'height="' | last | split: '"' | first | plus: 0 }},
+        {% endif %}
+        "caption": {{ caption | jsonify }}
+      },
+    {%- endif -%}
+  {%- endfor -%}
+  {%- capture image_refs -%}{{ image_refs }}{ "@id": {{ resolved_image | append: '#image' | jsonify }} }{%- endcapture -%}
+  {
+    "@type": "ImageObject",
+    "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
+    "@id": {{ resolved_image | append: '#image' | jsonify }},
+    "url": {{ resolved_image | jsonify }},
+    "contentUrl": {{ resolved_image | jsonify }},
+    "width": 1200,
+    "height": 630,
+    "caption": {{ cover_alt | jsonify }}
+  }
+{%- endcapture -%}

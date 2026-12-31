@@ -1,8 +1,9 @@
 ---
 layout: default
 title: 六十四卦图表与图文详解：周易64卦八宫归属表、上下经卦序歌诀与世应速查
-seo_title: 六十四卦图文全解：八宫表与卦辞速查
-description: 【周易六十四卦速查对照表】完整收录六十四卦卦象符号、京房八宫世应归属、上下经卦序记忆口诀与白话卦辞精解，支持在线上下卦快速配对查卦。
+seo_title: 六十四卦八宫对照表｜查卦序、上下卦与卦辞
+description: 上坎下离是第63卦水火既济，属坎宫。选择上下卦查卦名，也可以在六十四卦对照表中按卦序查卦象、卦辞和八宫归属。附上下经卦序歌诀、世应定位方法与繁体表。
+image_alt: 易经六十四卦与上下卦组合图
 keywords: [ 六十四卦, 六十四卦图表, 六十四卦图文详解, 易经64卦速查表, 周易64卦, 八宫六十四卦, 64卦查询, 上下经卦序, 六爻世应规律 ]
 level: 入门
 read_time: "26分钟"
@@ -27,17 +28,15 @@ cta_primary_label: 去查 64 卦
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 有问题就直接起卦
 cta_topic: hexagram-index
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-31
 hide_auto_faq: true
 ---
 
 # 易经64卦全图解速查表：六十四卦卦名、卦象、卦辞爻辞与八宫世应
 
-> **这篇指南能帮你做什么**：  
-> 本文系统整理了**易经六十四卦八宫归属表**、**卦象卦辞白话全解**、**上下经演化顺序**与**上下卦速配查询工具**。适合在研读易理、查验卦辞或六爻装卦推演世应时作为高频速查工具。
+上卦选坎，下卦选离，就能查到[第 63 卦水火既济](https://tianjiyao.com/zh/64-gua/63-Ji-Ji)。在[六十四卦速查表](#hexagram-table)里看这一行，还能查到卦辞和所属的坎宫。
 
-
-如果你想先按卦名快速查看白话解读，可以直接用 [主站易经64卦查询大全](https://tianjiyao.com/zh/64-gua)；如果你已经有具体问题，不只是查卦义，而是想判断事情怎么走，下一步更适合进入 [六爻在线起卦入口](https://tianjiyao.com/zh/ai-divination)。
+已知卦名或卦序，可以[直接查卦辞和爻辞](https://tianjiyao.com/zh/64-gua)。想从一个具体问题开始，可以[用三枚铜钱起卦](https://tianjiyao.com/zh/ai-divination)。
 
 {% include widgets/hexagram-calc.html %}
 <script src="{{ '/assets/js/bagua.js' | relative_url }}" defer></script>
