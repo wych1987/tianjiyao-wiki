@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      sitemap_hash: ${{ steps.sitemap.outputs.digest }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -62,6 +64,12 @@ jobs:
         env:
           JEKYLL_ENV: production
           
+      - name: Record generated sitemap
+        id: sitemap
+        run: |
+          cmp docs/sitemap.xml docs/_site/sitemap.xml
+          echo "digest=$(sha256sum docs/_site/sitemap.xml | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -77,3 +85,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify public sitemap and revision dates
+        env:
+          EXPECTED: ${{ needs.build.outputs.sitemap_hash }}
+        run: |
+          for delay in 0 10 30 60 120 180 240; do
+            sleep "$delay"
+            if curl --fail --silent --show-error --compressed --max-time 30 https://wiki.tianjiyao.com/sitemap.xml -o sitemap.xml; then
+              if echo "$EXPECTED  sitemap.xml" | sha256sum --check -; then exit 0; fi
+            fi
+          done
+          echo "::error::The public Wiki sitemap still differs from this Pages build."
+          exit 1
