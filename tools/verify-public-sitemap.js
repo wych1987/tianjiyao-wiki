@@ -29,19 +29,24 @@ async function check(expected) {
   return inspectSitemap(await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(30000) }), expected);
 }
 
-async function verifyCI() {
+async function verifyCI(inspect = check, publish = status) {
   const { EXPECTED, GITHUB_SHA, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT } = process.env;
   if (!/^[a-f0-9]{64}$/.test(EXPECTED)) throw new Error('缺少构建时的 sitemap 校验值');
+  const link = target(GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT);
   for (const delay of [0, 10, 30, 60, 120, 180, 240]) {
     await sleep(delay * 1000);
-    const result = await check(EXPECTED).catch(error => console.warn(error.message));
-    if (result === 'match') return console.log('正式域名 sitemap 与构建产物一致', EXPECTED);
+    const result = await inspect(EXPECTED).catch(error => console.warn(error.message));
+    if (result === 'match') {
+      publish(GITHUB_SHA, link, 'success', '正式域名与构建产物一致 sha256:' + EXPECTED);
+      return console.log('正式域名 sitemap 与构建产物一致', EXPECTED);
+    }
     if (result === 'challenge') {
-      status(GITHUB_SHA, target(GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT), 'pending', 'sha256:' + EXPECTED);
+      publish(GITHUB_SHA, link, 'pending', 'sha256:' + EXPECTED);
       console.log('::warning::Cloudflare 要求验证。请在可访问正式域名的设备运行 npm run verify:public，结果见 release/wiki-sitemap。');
       return;
     }
   }
+  publish(GITHUB_SHA, link, 'failure', '无法确认正式域名 sitemap 与构建产物一致');
   throw new Error('无法确认正式域名 sitemap 与构建产物一致');
 }
 
@@ -62,7 +67,7 @@ async function verifyPublic() {
   console.log(url, sha, digest);
 }
 
-module.exports = { inspectSitemap, pendingDigest };
+module.exports = { inspectSitemap, pendingDigest, verifyCI };
 
 if (require.main === module) {
   (process.argv.includes('--ci') ? verifyCI() : verifyPublic()).catch(error => {
