@@ -32,7 +32,7 @@
         "兑_巽": { num: 28, name: "大过卦", subtitle: "澤風大過", slug: "28-Da-Guo", symbol: "䷛", desc: "栋桡非常，负重前行，刚毅自立，非常之时用非常之策。" },
         "坎_坎": { num: 29, name: "坎卦", subtitle: "坎為水", slug: "29-Kan", symbol: "䷜", desc: "险象重重，心存信念，常思危难，行险而不失其信。" },
         "离_离": { num: 30, name: "离卦", subtitle: "離為火", slug: "30-Li", symbol: "䷝", desc: "明照四方，柔顺附丽，择善依附，坚守中正光明。" },
-        "兑_艮": { num: 31, name: "咸卦", subtitle: "澤山鹹", slug: "31-Xian", symbol: "䷞", desc: "心灵感应，少男少女，相互吸引，顺畅融洽。" },
+        "兑_艮": { num: 31, name: "咸卦", subtitle: "澤山咸", slug: "31-Xian", symbol: "䷞", desc: "心灵感应，少男少女，相互吸引，顺畅融洽。" },
         "震_巽": { num: 32, name: "恒卦", subtitle: "雷風恆", slug: "32-Heng", symbol: "䷟", desc: "持之以恒，终始如一，久于其道，立不易方。" },
         "乾_艮": { num: 33, name: "遁卦", subtitle: "天山遯", slug: "33-Dun", symbol: "䷠", desc: "见机退避，收敛锋芒，明哲保身，蓄力避祸。" },
         "震_乾": { num: 34, name: "大壮卦", subtitle: "雷天大壯", slug: "34-Da-Zhuang", symbol: "䷡", desc: "声势壮大，雷鸣天上，戒骄戒躁，非礼勿履。" },

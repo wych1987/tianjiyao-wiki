@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
-description: 正南方是乾还是离？先天八卦图正南为乾，后天为离。两张高清图按上南下北、左东右西排列，可点开放大。切换简繁体，查八卦方位、五行和取象口诀。
+description: 正南方是乾还是离？先天八卦图正南为乾，后天为离。对照两张方位图，可切换南北朝向与简繁体，点卦查五行和口诀。支持全屏放大、下载高清图和打印。
 keywords: [ 八卦, 先天八卦, 后天八卦, 八卦方位, 八卦口诀, 八卦卦象, 八卦五行对照表 ]
 level: 入门
 read_time: "12分钟"
@@ -39,32 +39,52 @@ hide_auto_faq: true
   </div>
   <div class="bagua-board"></div>
   <div class="bagua-reading" aria-live="polite"></div>
-  <a href="#bagua-directions">查看两张高清图</a>
+  <div class="bagua-actions" data-nosnippet>
+    <button type="button" id="bagua-orientation">切换为北在上</button>
+    <button type="button" id="bagua-expand">全屏看图</button>
+    <a href="#bagua-directions">下载和打印</a>
+  </div>
 </div>
 
-看正南方，先天为乾，后天为离。两图都按上南下北、左东右西排列，点开任一张图即可放大对照。
+<p id="bagua-orientation-note">看正南方，先天为乾，后天为离。两图都按上南下北、左东右西排列，点开任一张图即可放大对照。</p>
 
 <div class="bagua-direction-figures" id="bagua-directions">
   <figure>
-    <a href="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" aria-label="查看先天八卦方位大图">
+    <a data-bagua-view="early" href="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" aria-label="查看先天八卦方位大图">
       <img src="{{ '/assets/images/bagua-xiantian-directions.png' | relative_url }}" alt="先天八卦图。东南兑、南乾、西南巽、东离、西坎、东北震、北坤、西北艮。" width="720" height="720" fetchpriority="high" decoding="async">
     </a>
     <figcaption><strong>先天八卦方位图</strong>乾在南、坤在北，离在东、坎在西。</figcaption>
   </figure>
   <figure>
-    <a href="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" aria-label="查看后天八卦方位大图">
+    <a data-bagua-view="late" href="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" aria-label="查看后天八卦方位大图">
       <img src="{{ '/assets/images/bagua-houtian-directions.png' | relative_url }}" alt="后天八卦图。东南巽、南离、西南坤、东震、西兑、东北艮、北坎、西北乾。" width="720" height="720" decoding="async">
     </a>
     <figcaption><strong>后天八卦方位图</strong>离在南、坎在北，震在东、兑在西。</figcaption>
   </figure>
 </div>
+<div class="bagua-actions" id="bagua-paper" data-nosnippet hidden>
+  <button type="button" id="bagua-print">打印双图和口诀</button>
+  <span>长按大图也可以保存</span>
+</div>
+<dialog id="bagua-viewer" aria-labelledby="bagua-view-title" data-nosnippet>
+  <div class="bagua-actions">
+    <strong id="bagua-view-title">先天八卦</strong>
+    <button type="button" data-swap>看后天图</button>
+    <button type="button" data-close>关闭</button>
+  </div>
+  <div class="bagua-pan" tabindex="0"><img alt=""></div>
+  <div class="bagua-actions">
+    <button type="button" data-zoom>放大 2 倍</button>
+    <a download href="#bagua-directions">下载高清图</a>
+  </div>
+</dialog>
 
 > **八卦取象速记口诀**： <br />
 > **乾三连 (☰)**，**坤六断 (☷)**；**震仰盂 (☳)**，**艮覆碗 (☶)**； <br />
 > **离中虚 (☲)**，**坎中满 (☵)**；**兑上缺 (☱)**，**巽下断 (☴)**。 <br />
 > 先天八卦重在**空间平衡**（乾南坤北、离东坎西），后天八卦重在**时节流转**（离南坎北、震东兑西）。
 
-已知上下卦时，可以在下方配对，也可以按卦名查 [六十四卦](https://tianjiyao.com/zh/64-gua)。想问一件具体的事，可以 [在线起卦](https://tianjiyao.com/zh/ai-divination)。
+<p id="bagua-next">已知上下卦时，可以在下方配对，也可以按卦名查<a href="https://tianjiyao.com/zh/64-gua">六十四卦</a>。想问一件具体的事，可以<a href="https://tianjiyao.com/zh/ai-divination">在线起卦</a>。</p>
 
 {% include widgets/hexagram-calc.html %}
 <script src="{{ '/assets/js/bagua.js' | relative_url }}" defer></script>

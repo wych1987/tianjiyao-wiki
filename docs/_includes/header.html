@@ -1,4 +1,4 @@
-<header class="wiki-header">
+<header class="wiki-header" data-nosnippet>
     <nav class="wiki-nav" aria-label="主导航">
         <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.short_title | default: '天机爻 Wiki' }}</a>
 
@@ -52,7 +52,7 @@
     </div>
 </div>
 
-<div id="wiki-drawer" class="wiki-drawer" hidden role="dialog" aria-modal="true" aria-label="移动端导航">
+<div id="wiki-drawer" class="wiki-drawer" data-nosnippet hidden role="dialog" aria-modal="true" aria-label="移动端导航">
     <div class="wiki-drawer__backdrop" data-drawer-close></div>
     <div class="wiki-drawer__panel">
         <div class="wiki-drawer__header">
