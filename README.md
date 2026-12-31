@@ -95,6 +95,8 @@
 
 GitHub Pages 的 branch-based 发布实际上会忽略 `_config.yml` 里的 `source: docs`。当前仓库因此补了 root fallback：根路径首页重定向到 `/docs/`，根路径 `sitemap.xml` 指向 `docs/sitemap.xml`，并在 branch-based 构建下为 `docs/` 页面补一层通用导航。若要使用正式的根路径站点结构，仍应切换到 GitHub Actions 发布。
 
+发布后会核对正式域名的站点地图。如果 Cloudflare 要求发布机完成人机验证，提交状态 `release/wiki-sitemap` 会保持待验。在能直接访问正式域名、已用 GitHub CLI 登录并有提交状态写入权限的设备上运行 `npm run verify:public`。只有线上文件与本次构建的 SHA-256 一致且仍是当前 `main`，才会标记通过。
+
 详细配置说明请查看 [docs/README.md](docs/README.md)
 
 ## 贡献
