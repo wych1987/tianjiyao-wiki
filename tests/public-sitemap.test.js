@@ -28,3 +28,19 @@ test('independent verification must use the pending digest from the same Actions
     assert.throws(() => pendingDigest({ ...status, ...patch }, target));
   }
 });
+
+test('a successful rerun supersedes the same commit’s earlier pending status', async (t) => {
+  const { verifyCI } = require('../tools/verify-public-sitemap');
+  const original = process.env;
+  t.after(() => { process.env = original; });
+  process.env = { ...original, EXPECTED: digest, GITHUB_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '123', GITHUB_RUN_ATTEMPT: '1' };
+  const writes = [];
+  const publish = (...args) => writes.push(args);
+  await verifyCI(async () => 'challenge', publish);
+  process.env.GITHUB_RUN_ATTEMPT = '2';
+  await verifyCI(async () => 'match', publish);
+  assert.deepEqual(writes.map(row => row.slice(0, 3)), [
+    ['a'.repeat(40), target, 'pending'],
+    ['a'.repeat(40), target.replace(/1$/, '2'), 'success'],
+  ]);
+});
