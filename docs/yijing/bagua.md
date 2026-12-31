@@ -1,13 +1,14 @@
 ---
 layout: default
 title: 八卦图解大全：先天八卦与后天八卦方位图、取象口诀与五行对照表
-description: 高清八卦图解与五行对照表：速查乾坤震巽坎离艮兑卦象符号、朱熹取象口诀、先天八卦与后天八卦方位差异，并支持在线上下卦配对查64卦与起卦。
+description: 正南方是乾还是离？先天八卦图正南为乾，后天为离。两张高清图按上南下北、左东右西排列，可点开放大。切换简繁体，查八卦方位、五行和取象口诀。
 keywords: [ 八卦, 先天八卦, 后天八卦, 八卦方位, 八卦口诀, 八卦卦象, 八卦五行对照表 ]
 level: 入门
 read_time: "12分钟"
 author: 天机爻 Wiki 编辑部
 date: 2026-11-18
-seo_title: 八卦图解大全：先天后天八卦方位、口诀与五行对照
+seo_title: 先天八卦图与后天八卦图｜高清方位对照、五行与口诀
+image_alt: 先天与后天八卦方位对照
 image: /assets/images/bagua-og.png
 faqs:
   - question: 八卦是哪八卦？各自的卦象符号和速记口诀是什么？
@@ -24,7 +25,7 @@ cta_primary_url: https://tianjiyao.com/zh/64-gua
 cta_primary_label: 去看 64 卦总览
 cta_secondary_url: https://tianjiyao.com/zh/ai-divination
 cta_secondary_label: 直接去在线起卦
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-31
 hide_auto_faq: true
 ---
 
@@ -41,7 +42,7 @@ hide_auto_faq: true
   <a href="#bagua-directions">查看两张高清图</a>
 </div>
 
-两图均按上南下北、左东右西排列，对照同一方位即可看清先天与后天各对应哪一卦。
+看正南方，先天为乾，后天为离。两图都按上南下北、左东右西排列，点开任一张图即可放大对照。
 
 <div class="bagua-direction-figures" id="bagua-directions">
   <figure>

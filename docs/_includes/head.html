@@ -23,10 +23,18 @@
     <meta name="robots" content="{% if page.noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
 
     {% assign resolved_image = '/assets/images/og-home.png' | absolute_url %}
+    {% assign cover_alt = section_name | default: '天机爻 Wiki 知识库' %}
     {% if page.image %}
+        {% assign cover_alt = page.image_alt | default: current_page_name %}
         {% assign resolved_image = page.image | absolute_url %}
     {% elsif page.path contains 'yijing/' %}
-        {% assign resolved_image = '/assets/images/bagua-og.png' | absolute_url %}
+        {% if page.path contains 'hexagrams' or page.path contains 'eight-palaces' or page.path contains 'index' %}
+            {% assign resolved_image = '/assets/images/gua-64-v2-og.png' | absolute_url %}
+            {% assign cover_alt = '易经六十四卦与上下卦组合图' %}
+        {% else %}
+            {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/liuyao-online-v2-og.png' %}
+            {% assign cover_alt = '六爻铜钱起卦与卦象' %}
+        {% endif %}
     {% elsif page.path contains 'bazi/' %}
         {% assign resolved_image = 'https://tianjiyao.com/img/search-previews/bazi-v2-og.png' %}
     {% elsif page.path contains 'ziwei/' %}
@@ -38,6 +46,7 @@
     {% elsif page.path contains 'practice/' %}
         {% assign resolved_image = '/assets/images/og-practice.png' | absolute_url %}
     {% endif %}
+    {% include preview-images.html %}
     <meta name="thumbnail" content="{{ resolved_image }}">
     <link rel="image_src" href="{{ resolved_image }}">
 
@@ -46,8 +55,9 @@
     <meta property="og:title" content="{{ full_title | escape }}">
     <meta property="og:description" content="{{ page_description | escape }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
-    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:site_name" content="{{ brand_suffix | escape }}">
     <meta property="og:image" content="{{ resolved_image }}">
+    <meta property="og:image:alt" content="{{ cover_alt | escape }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="zh_CN">
@@ -56,8 +66,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ full_title | escape }}">
     <meta name="twitter:description" content="{{ page_description | escape }}">
+    <meta name="twitter:image:alt" content="{{ cover_alt | escape }}">
     <meta name="twitter:image" content="{{ resolved_image }}">
 
+    {% assign organization_id = '/#organization' | absolute_url %}
+    {% assign website_id = '/#website' | absolute_url %}
+    {% assign page_id = page.url | absolute_url %}
+    {% assign article_id = page_id | append: '#article' %}
     <!-- Structured Data - Organization -->
     <script type="application/ld+json">
     {
@@ -65,7 +80,16 @@
         "@type": "Organization",
         "name": {{ site.author | default: '天机爻 Wiki 编辑部' | jsonify }},
         "url": {{ site.url | jsonify }},
-        "logo": {{ '/apple-touch-icon.png' | absolute_url | jsonify }},
+        "@id": {{ organization_id | jsonify }},
+        "logo": {
+            "@type": "ImageObject",
+            "@id": {{ '/#logo' | absolute_url | jsonify }},
+            "url": {{ '/assets/images/brand-logo-512.png' | absolute_url | jsonify }},
+            "contentUrl": {{ '/assets/images/brand-logo-512.png' | absolute_url | jsonify }},
+            "width": 512,
+            "height": 512,
+            "caption": "天机爻标志"
+        },
         "description": {{ site.description | jsonify }},
         "publishingPrinciples": {{ '/about.html' | absolute_url | jsonify }},
         "sameAs": [
@@ -75,41 +99,39 @@
     }
     </script>
 
-    <!-- Structured Data - WebSite (Homepage) -->
-    {% if page.url == '/' %}
+    <!-- Structured Data - WebSite -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": {{ site.title | jsonify }},
-        "alternateName": {{ site.short_title | default: '天机爻 Wiki' | jsonify }},
+        "@id": {{ website_id | jsonify }},
+        "name": {{ brand_suffix | jsonify }},
+        "alternateName": {{ site.title | jsonify }},
         "url": {{ site.url | jsonify }},
         "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
         "description": {{ site.description | jsonify }},
-        "publisher": {
-            "@type": "Organization",
-            "name": {{ site.author | default: '天机爻 Wiki 编辑部' | jsonify }},
-            "url": {{ site.url | jsonify }}
-        }
+        "publisher": { "@id": {{ organization_id | jsonify }} }
     }
     </script>
-    {% endif %}
 
     <!-- Structured Data - WebPage -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
+        "@id": {{ page_id | jsonify }},
         "name": {{ current_page_name | jsonify }},
         "url": {{ page.url | absolute_url | jsonify }},
         "description": {{ page_description | jsonify }},
-        "image": {{ resolved_image | jsonify }},
+        "primaryImageOfPage": { "@id": {{ primary_image | append: '#image' | jsonify }} },
+        {% if is_article_page and page.date %}
+        "mainEntity": { "@id": {{ article_id | jsonify }} },
+        "image": [{{ image_refs }}],
+        {% else %}
+        "image": [{{ article_images }}],
+        {% endif %}
         "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
-        "isPartOf": {
-            "@type": "WebSite",
-            "name": {{ site.title | jsonify }},
-            "url": {{ site.url | jsonify }}
-        }{% if page_keywords %},
+        "isPartOf": { "@id": {{ website_id | jsonify }} }{% if page_keywords %},
         "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
     }
     </script>
@@ -120,29 +142,20 @@
     {
         "@context": "https://schema.org",
         "@type": {% if page.path contains 'ai/' %}"TechArticle"{% else %}"Article"{% endif %},
+        "@id": {{ article_id | jsonify }},
         "headline": {{ current_page_name | jsonify }},
+        "inLanguage": {{ site.lang | default: 'zh-CN' | jsonify }},
         "description": {{ page_description | jsonify }},
-        "image": [{{ resolved_image | jsonify }}],
+        "image": [{{ article_images }}],
         "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
         "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": {{ page.url | absolute_url | jsonify }}
-        },
+        "mainEntityOfPage": { "@id": {{ page_id | jsonify }} },
         "author": {
             "@type": "Organization",
             "name": {{ page.author | default: site.author | jsonify }},
             "url": {{ '/about.html' | absolute_url | jsonify }}
         },
-        "publisher": {
-            "@type": "Organization",
-            "name": {{ site.title | jsonify }},
-            "url": {{ site.url | jsonify }},
-            "logo": {
-                "@type": "ImageObject",
-                "url": {{ '/apple-touch-icon.png' | absolute_url | jsonify }}
-            }
-        }{% if section_name != '' %},
+        "publisher": { "@id": {{ organization_id | jsonify }} }{% if section_name != '' %},
         "articleSection": {{ section_name | jsonify }}{% endif %}{% if page_keywords %},
         "keywords": {{ page_keywords | uniq | join: ', ' | jsonify }}{% endif %}
     }
@@ -245,6 +258,7 @@
     <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
 
     <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ '/assets/images/brand-logo-512.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png' | relative_url }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png' | relative_url }}">
     <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">

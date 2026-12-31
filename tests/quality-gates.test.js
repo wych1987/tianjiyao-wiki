@@ -911,3 +911,23 @@ test('Phase 3 Wave 3: all 200 docs satisfy whole-site depth, CTR, YMYL, link, an
     `Phase 3 Wave 3 quality gate failures (${failures.length}):\n- ${failures.join('\n- ')}`
   );
 });
+
+test('Wiki icons and direction diagrams match their declared sizes and captions', () => {
+  function dimensions(relativePath) {
+    const png = fs.readFileSync(path.join(DOCS_DIR, relativePath));
+    return [png.readUInt32BE(16), png.readUInt32BE(20)];
+  }
+  const head = fs.readFileSync(path.join(DOCS_DIR, '_includes/head.html'), 'utf8');
+  const icons = [...head.matchAll(/<link rel="(?:apple-touch-icon|icon)"[^>]*sizes="(\d+)x(\d+)"[^>]*'\/([^']+\.png)'/g)];
+  assert.ok(icons.length >= 3);
+  for (const [, width, height, file] of icons) {
+    assert.deepEqual(dimensions(file), [Number(width), Number(height)], file);
+  }
+  const page = fs.readFileSync(path.join(DOCS_DIR, 'yijing/bagua.md'), 'utf8');
+  const directions = [...page.matchAll(/<img src="{{ '\/(assets\/images\/bagua-[a-z]+-directions.png)' [^>]*alt="([^"]+)" width="(\d+)" height="(\d+)"/g)];
+  assert.equal(directions.length, 2);
+  for (const [, file, caption, width, height] of directions) {
+    assert.deepEqual(dimensions(file), [Number(width), Number(height)], file);
+    assert.match(caption, file.includes('xiantian') ? /先天八卦图.*南乾/ : /后天八卦图.*南离/);
+  }
+});
